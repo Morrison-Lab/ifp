@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 22:27:00 (PST)
+Last modified: 2026-12-13 11:40:54 (PST)
 
 > **NOTE:**
 >
@@ -154,12 +154,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 
 > **NOTE:**
 >
-> *Remark 4* (Further reading).
->
 > - Jerry Cain’s CS 107 handouts on Scheme, on the [course page](https://see.stanford.edu/Course/CS107), work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 ([Cain 2008](#ref-cain2008cs107videos)) cover the same ground.
-> - Will Crichton’s CS 242 notes on [functional basics](https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics) and [algebraic data types](https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types) build functional programs on types, in the language OCaml ([Crichton 2019](#ref-crichton2019cs242)).
-> - Stanford’s [CS 99](https://web.stanford.edu/class/cs99/) teaches Lean 4, a functional programming language in which a computer checks proofs about the programs ([Aniva and Mohamed 2025](#ref-aniva2025cs99)).
-> - David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), free online, teaches functional programming in Lean 4 to readers who already program. It goes beyond this course, into type classes, monads and dependent types, and its interludes connect the programs to the proofs Lean checks.
 > - The textbook [*How to Design Programs*](https://htdp.org/) teaches a step-by-step method for writing functional programs.
 > - Racket’s tutorial [*Quick: An Introduction to Racket with Pictures*](https://docs.racket-lang.org/quick/) is a short first tour of the language, built on drawing pictures.
 > - Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) ([Abelson et al. 1996](#ref-abelson1996structure)), free online, teaches recursion, higher-order procedures, [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and lists in Scheme, in its first two chapters; the modules of these notes follow its chapters 1 to 3.
@@ -169,9 +164,15 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 > - [Bootstrap](https://bootstrapworld.org/curricula/), a free curriculum for grades 4 to 12 whose team includes the four authors of DCIC, teaches functions with contracts, examples and the design recipe of *How to Design Programs*. Its data science lessons, such as [defining functions on table rows](https://bootstrapworld.org/materials/fall2026/en-us/lessons/table-functions-dr/index.shtml?pathway=data-science), are a gentle warm-up in Pyret.
 > - Charles Geyer’s [notes on functional programming in R](https://www.stat.umn.edu/geyer/8054/notes/functional.html#:~:text=A%20blog%20post,4.3.3%20Argument%20evaluation), for a statistics course at the University of Minnesota, cover functions as objects and argument evaluation.
 > - The R Core Team’s manual *R Language Definition* describes [argument evaluation](https://rstudio.github.io/r-manuals/r-lang/Functions.html), the lazy evaluation of the arguments of an R function, in its section on functions.
+> - Thomas Mailund’s [*Functional Programming in R 4*](https://link.springer.com/book/10.1007/978-1-4842-9487-1) (Apress) applies functional programming to statistical programming in R.
+
+> **NOTE:**
+>
+> - Will Crichton’s CS 242 notes on [functional basics](https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics) and [algebraic data types](https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types) build functional programs on types, in the language OCaml ([Crichton 2019](#ref-crichton2019cs242)).
+> - Stanford’s [CS 99](https://web.stanford.edu/class/cs99/) teaches Lean 4, a functional programming language in which a computer checks proofs about the programs ([Aniva and Mohamed 2025](#ref-aniva2025cs99)).
+> - David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), free online, teaches functional programming in Lean 4 to readers who already program. It goes beyond this course, into type classes, monads and dependent types, and its interludes connect the programs to the proofs Lean checks.
 > - John Hughes’s paper [*Why Functional Programming Matters*](https://doi.org/10.1093/comjnl/32.2.98) ([Hughes 1989](#ref-hughes1989why)) builds numerical methods and a game-playing program from small functions, to show how higher-order functions and lazy evaluation make programs modular.
 > - Paul Hudak’s survey [*Conception, Evolution, and Application of Functional Programming Languages*](https://doi.org/10.1145/72551.72554) ([Hudak 1989](#ref-hudak1989conception)) traces functional languages from the lambda calculus through Lisp and ML to Haskell, and weighs the arguments for the style.
-> - Thomas Mailund’s [*Functional Programming in R 4*](https://link.springer.com/book/10.1007/978-1-4842-9487-1) (Apress) applies functional programming to statistical programming in R.
 >
 > Textbooks that teach discrete mathematics through a functional language:
 >
