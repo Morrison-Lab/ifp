@@ -301,6 +301,11 @@ custom-callout:
     title: "Watch"
     icon-symbol: "fa-circle-play"
     color: "#283593"  # indigo
+  # The Read callout around reading lists, as in mcs.
+  reading:
+    title: "Read"
+    icon-symbol: "fa-book-open"
+    color: "#00695C"  # dark teal
 
 format:
   html:
