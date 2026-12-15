@@ -1,0 +1,25 @@
+# Fails a Watch (.videos) or Read (.reading) callout nested inside a div with
+# an id, such as a definition, example or remark, on lines a PR adds.
+# Put each such callout in its own _<stem>_videos.qmd subfile, included right
+# after the div it explains, or put
+# `<!-- check-nested-resource-callouts: allow: reason -->` on its opening line
+# or the line before it.
+# No push trigger: a push run has no base to diff against and would report
+# success having checked nothing. A manual run scans the whole tree.
+name: Check nested resource callouts
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-nested-resource-callouts.yml@v3
+    with:
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
+      paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,mds/**'
