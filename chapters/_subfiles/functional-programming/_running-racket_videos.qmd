@@ -1,0 +1,4 @@
+::: {.videos}
+Matthew Flatt introduces Racket's notation and DrRacket
+in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [@flatt2014htdplight].
+:::

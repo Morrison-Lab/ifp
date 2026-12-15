@@ -62,6 +62,8 @@ take from earlier pages. -->
 
 {{< include _subfiles/functional-programming/_higher-order_def.qmd >}}
 
+{{< include _subfiles/functional-programming/_higher-order_videos.qmd >}}
+
 {{< slidebreak >}}
 
 In mathematics, a higher-order function that takes functions to functions,

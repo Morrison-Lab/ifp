@@ -1,0 +1,7 @@
+::: {.videos}
+Cain uses `let` to save a result that would otherwise be computed twice, and shows how `let` becomes a `lambda`, in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) [@cain2008cs107videos].
+
+The Functional Craft of Programming shows how `let` makes a new frame of names
+and how Racket looks a name up,
+in [Racket Programming Part 15: Let Revisited](https://www.youtube.com/watch?v=LkK7fZG8US0) (11 min) [@functionalcraft2025racket].
+:::

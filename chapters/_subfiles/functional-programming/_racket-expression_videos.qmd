@@ -1,0 +1,5 @@
+::: {.videos}
+Harold Abelson types numbers, `+` and nested applications into Lisp
+and names the parts,
+in MIT's 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) [@abelson1986sicpvideos].
+:::

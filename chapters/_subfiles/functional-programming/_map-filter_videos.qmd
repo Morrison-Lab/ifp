@@ -1,0 +1,5 @@
+::: {.videos}
+Harold Abelson writes a function that scales every element of a list,
+then names the general pattern `map`,
+in [Lecture 3A, from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s) [@abelson1986sicpvideos].
+:::

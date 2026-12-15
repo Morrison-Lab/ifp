@@ -1,0 +1,5 @@
+::: {.videos}
+Gerald Jay Sussman writes `average-damp`,
+a function that takes a function and returns a new one,
+in [Lecture 2A, from 35:33](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=2133s) [@abelson1986sicpvideos].
+:::

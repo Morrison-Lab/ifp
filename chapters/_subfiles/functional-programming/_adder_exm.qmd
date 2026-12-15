@@ -24,10 +24,4 @@ So `adder` is a higher-order function (@def-higher-order), and its value can be 
 (map (adder 1) (list 5 7 9))
 ```
 
-::: {.videos}
-Gerald Jay Sussman writes `average-damp`,
-a function that takes a function and returns a new one,
-in [Lecture 2A, from 35:33](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=2133s) [@abelson1986sicpvideos].
-:::
-
 :::

@@ -13,10 +13,4 @@ The function in @exr-pair-with that squares its argument is $\lambda x.\, x \cdo
 
 *Media:* Will Crichton's [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford's CS 242, *Programming Languages*, go further [@crichton2019cs242].
 
-::: {.videos}
-Graham Hutton introduces the lambda calculus,
-from Church's idea of a function to encoding true and false,
-in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) [@hutton2017lambda].
-:::
-
 :::

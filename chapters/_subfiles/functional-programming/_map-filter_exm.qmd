@@ -23,10 +23,4 @@ Applied to `add-three` from @exr-twice and to Racket's test `even?`, they return
 
 Neither one changes `L`; each returns a new list.
 
-::: {.videos}
-Harold Abelson writes a function that scales every element of a list,
-then names the general pattern `map`,
-in [Lecture 3A, from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s) [@abelson1986sicpvideos].
-:::
-
 :::

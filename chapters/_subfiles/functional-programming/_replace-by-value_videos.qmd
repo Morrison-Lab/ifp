@@ -1,0 +1,5 @@
+::: {.videos}
+Gerald Jay Sussman explains why the programs written so far can be understood by substitution,
+and why changing a variable with `set!` breaks that,
+in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [@abelson1986sicpvideos].
+:::

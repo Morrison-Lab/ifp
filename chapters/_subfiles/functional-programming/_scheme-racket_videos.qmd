@@ -1,0 +1,3 @@
+::: {.videos}
+Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [@cain2008cs107videos].
+:::

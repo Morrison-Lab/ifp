@@ -34,6 +34,8 @@ and each term links ahead to its definition.
 
 {{< include _subfiles/functional-programming/_fp-ideas_rem.qmd >}}
 
+{{< include _subfiles/functional-programming/_fp-ideas_videos.qmd >}}
+
 What the style does well and what it does less well are compared in [Why functional programming?](conclusions.qmd#sec-why-functional-programming),
 once the notes have taught the ideas that the comparison uses.
 
@@ -69,9 +71,13 @@ A page marked "Planned page" has no notes yet.
 
 {{< include _subfiles/functional-programming/_running-racket_rem.qmd >}}
 
+{{< include _subfiles/functional-programming/_running-racket_videos.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_scheme-racket_rem.qmd >}}
+
+{{< include _subfiles/functional-programming/_scheme-racket_videos.qmd >}}
 
 # References {.unnumbered}
 
