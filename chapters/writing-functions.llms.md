@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-13 11:40:54 (PST)
+Last modified: 2026-12-15 13:52:13 (PST)
 
 > **NOTE:**
 >
@@ -56,10 +56,10 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > - an application `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
 >
 > Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: [`(* (+ 2 3) 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") adds first, and [`(+ 2 (* 3 4))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") multiplies first.
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Harold Abelson types numbers, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Harold Abelson types numbers, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
@@ -173,10 +173,10 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > ```
 >
 > The first step replaces `x` by 5 in the body of `h`, just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$. Each later step replaces one application by its value ([Remark 1](#rem-evaluation)).
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >

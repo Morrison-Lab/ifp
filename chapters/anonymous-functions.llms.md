@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 11:40:54 (PST)
+Last modified: 2026-12-15 13:52:13 (PST)
 
 > **NOTE:**
 >
@@ -58,22 +58,22 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > is a **[`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression**. Its value is the function with parameters `x1`, …, `xn` whose value at its arguments is the value of `body`, found as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define). The function has no name. The body may use any name defined where the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression appears, as the body of the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") in `pair-with` ([Exercise 1](#exr-pair-with)) uses `y`.
 >
 > The definition [`(define (f x) body)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for [`(define f (lambda (x) body))`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"): it gives the name `f` to the function the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression makes.
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Jerry Cain uses [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") with [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
-> >
-> > Harold Abelson defines `square` with [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and explains that [`(define (square x) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for it, in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Jerry Cain uses [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") with [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
+>
+> Harold Abelson defines `square` with [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and explains that [`(define (square x) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for it, in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 > **NOTE:**
 >
 > *Remark 1* (Where the name comes from). The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops ([Crichton 2019](#ref-crichton2019cs242)). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in evaluation by substitution ([Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution)). The function in [Exercise 1](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
 >
 > *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further ([Crichton 2019](#ref-crichton2019cs242)).
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) ([Hutton 2017](#ref-hutton2017lambda)).
+> Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) ([Hutton 2017](#ref-hutton2017lambda)).
 
 # Definitions on this page
 

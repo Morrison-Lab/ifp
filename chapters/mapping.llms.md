@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 11:40:54 (PST)
+Last modified: 2026-12-15 13:52:13 (PST)
 
 > **NOTE:**
 >
@@ -34,10 +34,10 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > ```
 >
 > Neither one changes `L`; each returns a new list.
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Harold Abelson writes a function that scales every element of a list, then names the general pattern [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation"), in [Lecture 3A, from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Harold Abelson writes a function that scales every element of a list, then names the general pattern [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation"), in [Lecture 3A, from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

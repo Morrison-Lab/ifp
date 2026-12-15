@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 11:40:54 (PST)
+Last modified: 2026-12-15 13:52:13 (PST)
 
 > **NOTE:**
 >
@@ -26,12 +26,12 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > evaluates `e1`, …, `en`, gives each value its name, and returns the value of `body`, which can use those names. The names last only inside `body`.
 >
 > A [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") expression is shorthand for applying a [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression ([Definition: `lambda`](../chapters/anonymous-functions.llms.md#def-lambda)): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So [`(let ([s (+ 1 2)]) (* s s))`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Cain uses [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") to save a result that would otherwise be computed twice, and shows how [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") becomes a [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
-> >
-> > The Functional Craft of Programming shows how [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") makes a new frame of names and how Racket looks a name up, in [Racket Programming Part 15: Let Revisited](https://www.youtube.com/watch?v=LkK7fZG8US0) (11 min) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+> Cain uses [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") to save a result that would otherwise be computed twice, and shows how [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") becomes a [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), in [CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
+>
+> The Functional Craft of Programming shows how [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") makes a new frame of names and how Racket looks a name up, in [Racket Programming Part 15: Let Revisited](https://www.youtube.com/watch?v=LkK7fZG8US0) (11 min) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 > **NOTE:**
 >

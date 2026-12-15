@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 11:40:54 (PST)
+Last modified: 2026-12-15 13:52:13 (PST)
 
 > **NOTE:**
 >
@@ -33,10 +33,10 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > (map (adder 1) (list 5 7 9))
 > ; '(6 8 10)
 > ```
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Gerald Jay Sussman writes `average-damp`, a function that takes a function and returns a new one, in [Lecture 2A, from 35:33](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=2133s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman writes `average-damp`, a function that takes a function and returns a new one, in [Lecture 2A, from 35:33](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=2133s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
 
 # References
 

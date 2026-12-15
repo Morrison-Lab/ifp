@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-13 11:40:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 13:52:13 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -410,9 +410,9 @@
 
 <div id="def-functional-programming" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/functional_programming">Functional programming</a></strong> <span class="citation" data-cites="wikipedia_functional_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a style of programming in which a program is built by defining and applying pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), rather than by running statements that change variables.</p>
+</div>
 <div class="videos">
 <p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos">(<a href="#/references" role="doc-biblioref" onclick="">Harvey 2011</a>)</span>.</p>
-</div>
 </div>
 </section>
 <section class="slide level2">
@@ -420,9 +420,9 @@
 <div id="rem-replace-by-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
 <p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a>, but this course does not use it.</p>
+</div>
 <div class="videos">
 <p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
-</div>
 </div>
 </section></section>
 <section>

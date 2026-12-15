@@ -270,7 +270,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-13 11:40:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 13:52:13 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -306,9 +306,9 @@
 </ul>
 <p>These ideas are older than electronic computers. <a href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo Church</a>’s <a href="../chapters/anonymous-functions.html#rem-lambda-calculus">lambda calculus</a> is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the <a href="https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis">Church-Turing thesis</a>, and used it to show that some problems cannot be solved by calculation <span class="citation" data-cites="church1936unsolvable">(<a href="#/references" role="doc-biblioref" onclick="">Church 1936</a>)</span>. <a href="https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)">John McCarthy</a>’s language <a href="https://en.wikipedia.org/wiki/Lisp_(programming_language)">Lisp</a> <span class="citation" data-cites="mccarthy1960recursive">(<a href="#/references" role="doc-biblioref" onclick="">McCarthy 1960</a>)</span>, the ancestor of <a href="#/rem-scheme-racket">Scheme and Racket</a>, defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.</p>
 <p><a href="https://en.wikipedia.org/wiki/John_Backus">John Backus</a>, who led the team that designed <a href="https://en.wikipedia.org/wiki/Fortran">Fortran</a>, argued for the style in his 1977 <a href="https://en.wikipedia.org/wiki/Turing_Award">Turing Award</a> lecture, whose title asks whether programming can be liberated from the von Neumann style <span class="citation" data-cites="backus1978liberated">(<a href="#/references" role="doc-biblioref" onclick="">Backus 1978</a>)</span>. Most languages, he said, follow the design of the computer they run on, the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann architecture</a>: a program changes the memory one word at a time, and splits into a world of expressions and a world of statements. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with. His alternative was a style built on what he called combining forms, <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order functions</a> that build new programs from existing ones, with an algebra for transforming programs “in much the same way one transforms equations in high school algebra” <span class="citation" data-cites="backus1978liberated">(<a href="#/references" role="doc-biblioref" onclick="">Backus 1978</a>)</span>.</p>
+</div>
 <div class="videos">
 <p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
-</div>
 </div>
 <p>What the style does well and what it does less well are compared in <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, once the notes have taught the ideas that the comparison uses.</p>
 </section>
@@ -345,9 +345,9 @@
 
 <div id="rem-running-racket" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
+</div>
 <div class="videos">
 <p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight">(<a href="#/references" role="doc-biblioref" onclick="">Flatt 2014</a>)</span>.</p>
-</div>
 </div>
 </section>
 <section class="slide level2">
@@ -360,9 +360,9 @@
 <li>Racket writes the cases of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> in square brackets, <code>[test a]</code>, where Scheme uses parentheses. Racket accepts both.</li>
 <li>CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.</li>
 </ul>
+</div>
 <div class="videos">
 <p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
-</div>
 </div>
 </section></section>
 <section>

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 11:40:54 (PST)
+Last modified: 2026-12-15 13:52:13 (PST)
 
 > **NOTE:**
 >
@@ -70,12 +70,12 @@ Last modified: 2026-12-13 11:40:54 (PST)
 > **NOTE:**
 >
 > **Definition 1 (Higher-order function)** A **[higher-order function](https://en.wiktionary.org/wiki/higher-order_function)** ([Wikipedia contributors 2026](#ref-wikipedia_higher_order_function)) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a function as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), or returns a function as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `twice` in [Exercise 1](#exr-twice) is a higher-order function.
+
+> **NOTE:**
 >
-> > **NOTE:**
-> >
-> > Gerald Jay Sussman notices that three summing functions differ only in the function they apply, and passes that function as an argument, in [Lecture 2A, from 8:58](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=538s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
-> >
-> > The Functional Craft of Programming passes functions to other functions in Racket in [Racket Programming Part 1, from 11:17](https://www.youtube.com/watch?v=CLPphLbBP7w&t=677s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+> Gerald Jay Sussman notices that three summing functions differ only in the function they apply, and passes that function as an argument, in [Lecture 2A, from 8:58](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=538s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+>
+> The Functional Craft of Programming passes functions to other functions in Racket in [Racket Programming Part 1, from 11:17](https://www.youtube.com/watch?v=CLPphLbBP7w&t=677s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
 
 In mathematics, a higher-order function that takes functions to functions, such as the [derivative](https://morrison-lab.github.io/mcs/chapters/functions.html#exm-operator), is an [operator](https://morrison-lab.github.io/mcs/chapters/functions.html#def-operator), and one that takes functions to numbers, such as [evaluation and integration](https://morrison-lab.github.io/mcs/chapters/functions.html#exm-functional), is a [functional](https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional).
 

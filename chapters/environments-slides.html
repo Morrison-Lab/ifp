@@ -334,7 +334,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-13 11:40:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 13:52:13 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -361,10 +361,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-4"><a aria-label="4"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>evaluates <code>e1</code>, …, <code>en</code>, gives each value its name, and returns the value of <code>body</code>, which can use those names. The names last only inside <code>body</code>.</p>
 <p>A <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> expression is shorthand for applying a <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression (<a href="../chapters/anonymous-functions.html#def-lambda">Definition: <code>lambda</code></a>): it has the same value as <code>((lambda (name1 ... namen) body) e1 ... en)</code>. So <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>(let ([s (+ 1 2)]) (* s s))</code></a> and <code>((lambda (s) (* s s)) (+ 1 2))</code> both return 9.</p>
+</div>
 <div class="videos">
 <p>Cain uses <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> to save a result that would otherwise be computed twice, and shows how <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> becomes a <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
 <p>The Functional Craft of Programming shows how <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> makes a new frame of names and how Racket looks a name up, in <a href="https://www.youtube.com/watch?v=LkK7fZG8US0">Racket Programming Part 15: Let Revisited</a> (11 min) <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
-</div>
 </div>
 </section><section class="slide level2"><div id="exm-quadratic-roots" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Naming a value used twice)</strong></span> The solutions of <span class="math inline">\(a x^2 + b x + c = 0\)</span> with <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(b^2 - 4ac \ge 0\)</span> are <span class="math display">\[
