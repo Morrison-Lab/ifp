@@ -35,9 +35,13 @@ Local names with `let`, which the course used to teach beside `lambda`, are now 
 
 {{< include _subfiles/functional-programming/_lambda_def.qmd >}}
 
+{{< include _subfiles/functional-programming/_lambda_videos.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_lambda-calculus_rem.qmd >}}
+
+{{< include _subfiles/functional-programming/_lambda-calculus_videos.qmd >}}
 
 
 # References {.unnumbered}

@@ -45,6 +45,8 @@ This section compares what they do well with what they do less well.
 
 {{< include _subfiles/functional-programming/_fp-mixed_rem.qmd >}}
 
+{{< include _subfiles/functional-programming/_fp-mixed_videos.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_overdue-pure_exr.qmd >}}

@@ -1,0 +1,6 @@
+::: {.videos}
+The Functional Craft of Programming defines functional programming
+and contrasts it with step-by-step, machine-inspired programming,
+with examples in Racket,
+in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) [@functionalcraft2025racket].
+:::

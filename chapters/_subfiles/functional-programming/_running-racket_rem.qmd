@@ -8,9 +8,4 @@ and Lab 1 walks through using it.
 Each Racket file in this course starts with the line `#lang racket`.
 The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
 
-::: {.videos}
-Matthew Flatt introduces Racket's notation and DrRacket
-in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [@flatt2014htdplight].
-:::
-
 :::

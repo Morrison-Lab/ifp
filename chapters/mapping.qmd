@@ -38,6 +38,8 @@ take from earlier pages. -->
 
 {{< include _subfiles/functional-programming/_map-filter_exm.qmd >}}
 
+{{< include _subfiles/functional-programming/_map-filter_videos.qmd >}}
+
 
 # References {.unnumbered}
 

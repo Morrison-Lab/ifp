@@ -1,0 +1,4 @@
+::: {.videos}
+Gerald Jay Sussman evaluates applications step by step with the substitution model
+in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) [@abelson1986sicpvideos].
+:::

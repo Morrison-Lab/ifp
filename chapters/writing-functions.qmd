@@ -37,6 +37,8 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< include _subfiles/functional-programming/_racket-expression_def.qmd >}}
 
+{{< include _subfiles/functional-programming/_racket-expression_videos.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_evaluation_rem.qmd >}}
@@ -64,6 +66,8 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_substitution_exm.qmd >}}
+
+{{< include _subfiles/functional-programming/_substitution_videos.qmd >}}
 
 {{< slidebreak >}}
 

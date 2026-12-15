@@ -48,9 +48,13 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< include _subfiles/functional-programming/_functional-programming_def.qmd >}}
 
+{{< include _subfiles/functional-programming/_functional-programming_videos.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_replace-by-value_rem.qmd >}}
+
+{{< include _subfiles/functional-programming/_replace-by-value_videos.qmd >}}
 
 
 # References {.unnumbered}

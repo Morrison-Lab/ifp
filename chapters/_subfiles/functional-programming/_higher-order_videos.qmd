@@ -1,0 +1,8 @@
+::: {.videos}
+Gerald Jay Sussman notices that three summing functions differ only in the function they apply,
+and passes that function as an argument,
+in [Lecture 2A, from 8:58](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=538s) [@abelson1986sicpvideos].
+
+The Functional Craft of Programming passes functions to other functions in Racket
+in [Racket Programming Part 1, from 11:17](https://www.youtube.com/watch?v=CLPphLbBP7w&t=677s) [@functionalcraft2025racket].
+:::

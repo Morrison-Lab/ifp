@@ -1,0 +1,7 @@
+::: {.videos}
+Jerry Cain uses `lambda` with `map` in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) [@cain2008cs107videos].
+
+Harold Abelson defines `square` with `lambda`
+and explains that `(define (square x) ...)` is shorthand for it,
+in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) [@abelson1986sicpvideos].
+:::

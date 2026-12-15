@@ -26,6 +26,8 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< include _subfiles/functional-programming/_let_def.qmd >}}
 
+{{< include _subfiles/functional-programming/_let_videos.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_quadratic-roots_exm.qmd >}}

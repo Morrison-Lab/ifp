@@ -38,6 +38,8 @@ take from earlier pages. -->
 
 {{< include _subfiles/functional-programming/_adder_exm.qmd >}}
 
+{{< include _subfiles/functional-programming/_adder_videos.qmd >}}
+
 
 # References {.unnumbered}
 

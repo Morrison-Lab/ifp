@@ -1,0 +1,3 @@
+::: {.videos}
+Brian Harvey opens Berkeley's CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) [@harvey2011cs61avideos].
+:::

@@ -1,0 +1,5 @@
+::: {.videos}
+Graham Hutton introduces the lambda calculus,
+from Church's idea of a function to encoding true and false,
+in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) [@hutton2017lambda].
+:::
