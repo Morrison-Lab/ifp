@@ -1,8 +1,10 @@
 ::: {#def-program-function}
 #### Function in a program, procedure
 
+<!-- local-definition-ok: a function in a program is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
+
 A **[function](https://en.wiktionary.org/wiki/function)** in a program [@wikipedia_function_programming],
-also called a **[procedure](https://en.wiktionary.org/wiki/procedure)** or a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**,
+also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**,
 is a named piece of code with parameters.
 Applying it to [arguments](@mcs:def-argument) runs the code,
 with each parameter standing for its argument,
@@ -17,6 +19,5 @@ A function in a program is not always a [function](@mcs:def-function) in the mat
 A [pure function](#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments,
 so when it returns a value for every argument,
 it computes a mathematical function of them.
-The Racket documentation calls functions in a program "procedures".
 
 :::
