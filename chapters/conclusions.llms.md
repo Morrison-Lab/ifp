@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 16:57:30 (PST)
+Last modified: 2026-12-15 17:04:36 (PST)
 
 > **NOTE:**
 >
@@ -16,7 +16,7 @@ Last modified: 2026-12-15 16:57:30 (PST)
 
 # 1 Why functional programming?
 
-The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas behind functional programming](../chapters/functional-programming.llms.md#rem-fp-ideas). This section compares what they do well with what they do less well.
+The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas behind functional programming](../chapters/functional-programming.llms.md#rem-fp-ideas) and [what they mean for values and reasoning](../chapters/functional-programming.llms.md#rem-fp-ideas-values). This section compares what they do well with what they do less well.
 
 > **NOTE:**
 >
