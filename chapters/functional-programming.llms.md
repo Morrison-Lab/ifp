@@ -6,7 +6,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-15 16:52:09 (PST)
+Last modified: 2026-12-15 16:57:30 (PST)
 
 What this page builds on in CSCI 201: arrows lead from earlier topics to this page's topics, in bold. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -29,7 +29,7 @@ flowchart TB
 >
 > Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to functional programming; these notes, their examples and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of Abelson et al. ([1996](#ref-abelson1996structure)), which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in Abelson et al. ([1996](#ref-abelson1996structure)). The notes teach each idea in Racket first, and add R beside it. The history in “The ideas behind functional programming” draws on Church ([1936](#ref-church1936unsolvable)), McCarthy ([1960](#ref-mccarthy1960recursive)) and Backus ([1978](#ref-backus1978liberated)).
 
-# 1 What functional programming is
+# 1 Previewing functional programming
 
 This section previews the whole style. Its terms, such as pure and higher-order functions, are defined on later pages of the notes, and each term links ahead to its definition.
 
@@ -52,7 +52,7 @@ This section previews the whole style. Its terms, such as pure and higher-order 
 
 What the style does well and what it does less well are compared in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
-# 2 How these notes are organized
+# 2 Navigating the modules
 
 Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) ([Abelson et al. 1996](#ref-abelson1996structure)), free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of Mailund ([2023](#ref-mailund2023functional)), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
