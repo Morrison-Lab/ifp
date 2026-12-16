@@ -16,14 +16,15 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to functional programming;
-these notes, their examples and their exercises are new.
+Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to functional programming.
+These notes, their examples, and their exercises are new.
 Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,
 which teaches functional programming in Scheme, the language Racket grew from.
 Module 9 follows the sections of @mailund2023functional,
 which teaches functional programming in R, that have no counterpart in @abelson1996structure.
 The notes teach each idea in Racket first, and add R beside it.
-The history in "Where the ideas came from" and the two remarks on Backus draws on @church1936unsolvable, @mccarthy1960recursive and @backus1978liberated.
+The history in "Where the ideas came from" draws on @church1936unsolvable and @mccarthy1960recursive.
+The two remarks on Backus draw on @backus1978liberated.
 :::
 
 # What functional programming is
