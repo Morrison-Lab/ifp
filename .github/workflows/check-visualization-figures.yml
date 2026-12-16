@@ -1,0 +1,23 @@
+# Flags a div that asks for a picture (visualize, plot, sketch, draw, diagram,
+# contour) with no figure in it or, for an exercise, in its solution, when a PR
+# adds a line to the div (psw "Show each idea applied and in a figure").
+# Add a figure, or `<!-- no-figure: reason -->` inside the div.
+# Warn-only, like the other figure checks here; annotation-gate still blocks
+# a PR on a warning it raises.
+name: Check visualization figures
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-visualization-figures.yml@v3
+    with:
+      fail: false
+      paths-ignore: '_extensions/**,**/outtakes/**'
