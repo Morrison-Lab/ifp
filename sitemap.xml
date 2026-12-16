@@ -2,222 +2,222 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/ifp/index.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/index-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/vectorized-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/vectorized-functions-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/thunks-trampolines.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/scope-lazy-defaults.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/representing-sets.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/reducing.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/reducing-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/recursion-runtime.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/quotation.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/pure-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/pure-functions-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/parameter-binding.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/nested-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/mapping.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/mapping-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/lists.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/lazy-evaluation.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/higher-order-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/higher-order-functions-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/functional-programming.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/functional-programming-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/filtering.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/environments.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/environments-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/currying.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/conclusions.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/conclusions-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/apply-family.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/anonymous-functions-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/anonymous-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/closures-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/closures.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/continuation-passing-style.html</loc>
-    <lastmod>2026-12-16T07:16:23.050Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/environment-chains.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/filter-map-reduce.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/function-composition-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/function-composition.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/hierarchical-data.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/infix-operators.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/lexical-dynamic-scope.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/local-state.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/named-default-parameters.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/outer-scope.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/pipelines.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/purrr.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.960Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/recursion-as-loops.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/recursive-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/replacement-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.051Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/rest-parameters.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/tail-recursion.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/tree-recursion.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/writing-functions-slides.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/ifp/chapters/writing-functions.html</loc>
-    <lastmod>2026-12-16T07:16:23.052Z</lastmod>
+    <lastmod>2026-12-16T10:43:33.961Z</lastmod>
   </url>
 </urlset>
