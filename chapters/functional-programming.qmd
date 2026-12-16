@@ -26,7 +26,7 @@ The notes teach each idea in Racket first, and add R beside it.
 The history in "The ideas behind functional programming" draws on @church1936unsolvable, @mccarthy1960recursive and @backus1978liberated.
 :::
 
-# What functional programming is
+# Previewing functional programming {#what-functional-programming-is}
 
 This section previews the whole style.
 Its terms, such as pure and higher-order functions, are defined on later pages of the notes,
@@ -41,7 +41,7 @@ once the notes have taught the ideas that the comparison uses.
 
 {{< slidebreak >}}
 
-# How these notes are organized
+# Navigating the modules {#how-these-notes-are-organized}
 
 Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of
 [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [@abelson1996structure],
