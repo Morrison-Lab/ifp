@@ -1,7 +1,8 @@
 ::: {#rem-fp-ideas}
 #### The ideas behind functional programming
 
-[Functional programming](#def-functional-programming) rests on a few ideas:
+[Functional programming](#def-functional-programming) rests on four ideas.
+The first two are about programs and functions:
 
 - A program is an expression to evaluate.
   Running a program computes the value of an [expression](#def-racket-expression),
@@ -11,38 +12,5 @@
   A function can be passed to another function, returned from one, or stored in a list,
   like a number can;
   a function that takes or returns a function is [higher-order](#def-higher-order).
-- Values do not change.
-  A program makes new values instead of changing old ones,
-  as `map` and `filter` in @exm-map-filter return new lists and leave their input alone.
-  A function that also does no input or output returns the same value for the same arguments
-  and has no side effects, so it is [pure](#def-pure-function).
-- Programs are mathematics.
-  A pure function is a [mathematical function](@mcs:def-function) of its arguments,
-  so [the reasoning of algebra and proof applies to programs](#rem-replace-by-value).
-
-These ideas are older than electronic computers.
-[Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)'s [lambda calculus](#rem-lambda-calculus)
-is a model of computation built from functions alone.
-In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it,
-a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis),
-and used it to show that some problems cannot be solved by calculation [@church1936unsolvable].
-[John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))'s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) [@mccarthy1960recursive],
-the ancestor of [Scheme and Racket](#rem-scheme-racket),
-defined programs as recursive functions of symbolic expressions,
-the nested lists in which Racket code is still written.
-
-[John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran),
-argued for the style in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture,
-whose title asks whether programming can be liberated from the von Neumann style [@backus1978liberated].
-Most languages, he said, follow the design of the computer they run on,
-the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture):
-a program changes the memory one word at a time,
-and splits into a world of expressions and a world of statements.
-That design, he argued, makes programs hard to combine
-and gives them few mathematical properties to reason with.
-His alternative was a style built on what he called combining forms,
-[higher-order functions](#def-higher-order) that build new programs from existing ones,
-with an algebra for transforming programs
-"in much the same way one transforms equations in high school algebra" [@backus1978liberated].
 
 :::

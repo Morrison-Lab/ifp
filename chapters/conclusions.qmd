@@ -28,7 +28,8 @@ The section on the strengths and weaknesses of functional programming draws on t
 
 # Why functional programming? {#sec-why-functional-programming}
 
-The [Introduction](functional-programming.qmd) stated [the ideas behind functional programming](functional-programming.qmd#rem-fp-ideas).
+The [Introduction](functional-programming.qmd) stated [the ideas behind functional programming](functional-programming.qmd#rem-fp-ideas)
+and [what they mean for values and reasoning](functional-programming.qmd#rem-fp-ideas-values).
 This section compares what they do well with what they do less well.
 
 {{< include _subfiles/functional-programming/_list-update_exm.qmd >}}

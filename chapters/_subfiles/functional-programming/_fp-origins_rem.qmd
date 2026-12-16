@@ -1,0 +1,15 @@
+::: {#rem-fp-origins}
+#### Where the ideas came from
+
+The ideas of @rem-fp-ideas and @rem-fp-ideas-values are older than electronic computers.
+[Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)'s [lambda calculus](#rem-lambda-calculus)
+is a model of computation built from functions alone.
+In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it,
+a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis),
+and used it to show that some problems cannot be solved by calculation [@church1936unsolvable].
+[John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))'s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) [@mccarthy1960recursive],
+the ancestor of [Scheme and Racket](#rem-scheme-racket),
+defined programs as recursive functions of symbolic expressions,
+the nested lists in which Racket code is still written.
+
+:::

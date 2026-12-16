@@ -16,14 +16,15 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to functional programming;
-these notes, their examples and their exercises are new.
+Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to [functional programming](#def-functional-programming).
+These notes, their examples, and their exercises are new.
 Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,
 which teaches functional programming in Scheme, the language Racket grew from.
 Module 9 follows the sections of @mailund2023functional,
 which teaches functional programming in R, that have no counterpart in @abelson1996structure.
 The notes teach each idea in Racket first, and add R beside it.
-The history in "The ideas behind functional programming" draws on @church1936unsolvable, @mccarthy1960recursive and @backus1978liberated.
+The history in "Where the ideas came from" draws on @church1936unsolvable and @mccarthy1960recursive.
+The two remarks on Backus draw on @backus1978liberated.
 :::
 
 # Previewing functional programming {#what-functional-programming-is}
@@ -32,9 +33,29 @@ This section previews the whole style.
 Its terms, such as pure and higher-order functions, are defined on later pages of the notes,
 and each term links ahead to its definition.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fp-ideas_rem.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-ideas-values_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-origins_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_backus-critique_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_backus-alternative_rem.qmd >}}
+
 {{< include _subfiles/functional-programming/_fp-ideas_videos.qmd >}}
+
+{{< slidebreak >}}
 
 What the style does well and what it does less well are compared in [Why functional programming?](conclusions.qmd#sec-why-functional-programming),
 once the notes have taught the ideas that the comparison uses.
@@ -56,14 +77,22 @@ Module 9 holds the sections of @mailund2023functional, which teaches functional 
 that have no counterpart in the Scheme book.
 A page marked "Planned page" has no notes yet.
 
+{{< slidebreak >}}
+
 1. Introduction (this page)
 2. The elements of programming (section 1.1): [writing functions](writing-functions.qmd), [writing pure functions](pure-functions.qmd), [nested functions](nested-functions.qmd)
 3. Procedures and the processes they generate (section 1.2): [the structure of a recursive function](recursive-functions.qmd), [tail recursion](tail-recursion.qmd), [tree recursion](tree-recursion.qmd), [runtime of recursion](recursion-runtime.qmd)
 4. Higher-order functions (section 1.3): [functions as values](higher-order-functions.qmd), [functions without names](anonymous-functions.qmd), [environments and functions](environments.qmd), [closures](closures.qmd), [currying](currying.qmd), [binding parameters](parameter-binding.qmd), [function composition](function-composition.qmd)
+
+{{< slidebreak >}}
+
 5. Lists and sequences (section 2.2): [lists](lists.qmd), [mapping](mapping.qmd), [lists of lists](hierarchical-data.qmd), [filtering](filtering.qmd), [reducing](reducing.qmd), [all three together](filter-map-reduce.qmd)
 6. Symbolic data (section 2.3): [quotation and symbols](quotation.qmd), [sets as lists and trees](representing-sets.qmd)
 7. Local state and the environment model (sections 3.1 and 3.2): [local state](local-state.qmd), [environment chains](environment-chains.qmd), [lexical and dynamic scope](lexical-dynamic-scope.qmd)
 8. Streams and delayed evaluation (section 3.5): [lazy evaluation](lazy-evaluation.qmd), [thunks and trampolines](thunks-trampolines.qmd)
+
+{{< slidebreak >}}
+
 9. More from functional programming in R: [named and default parameters](named-default-parameters.qmd), [any number of arguments](rest-parameters.qmd), [vectorized functions](vectorized-functions.qmd), [infix operators](infix-operators.qmd), [replacement functions](replacement-functions.qmd), [recursion as loops](recursion-as-loops.qmd), [scope, lazy evaluation and defaults](scope-lazy-defaults.qmd), [reaching outside the innermost scope](outer-scope.qmd), [continuation-passing style](continuation-passing-style.qmd), [the apply family](apply-family.qmd), [purrr](purrr.qmd), [pipelines](pipelines.qmd)
 10. [Conclusions](conclusions.qmd)
 
@@ -76,6 +105,10 @@ A page marked "Planned page" has no notes yet.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_scheme-racket_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_scheme-racket-tools_rem.qmd >}}
 
 {{< include _subfiles/functional-programming/_scheme-racket_videos.qmd >}}
 
