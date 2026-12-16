@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-15 22:34:48 (PST)
+Last modified: 2026-12-15 22:42:37 (PST)
 
 > **NOTE:**
 >
@@ -110,7 +110,7 @@ Last modified: 2026-12-15 22:34:48 (PST)
 >
 > **Definition 2 (Function in a program, procedure)**  
 >
-> A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, a **[routine](https://en.wiktionary.org/wiki/routine)**, or a **[subprogram](https://en.wiktionary.org/wiki/subprogram)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
 > A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
