@@ -1,7 +1,8 @@
 ::: {#rem-scheme-racket-tools}
 #### Scheme brackets and tools
 
-Two more differences matter when following the CS 107 lectures of @rem-scheme-racket in Racket:
+Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark,
+these matter when following the CS 107 lectures in Racket:
 
 - Racket writes the cases of a `cond` in square brackets, `[test a]`,
   where Scheme uses parentheses.
