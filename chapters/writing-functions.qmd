@@ -57,11 +57,11 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_program-function-names_rem.qmd >}}
+{{< include _subfiles/functional-programming/_program-function_exm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_program-function_exm.qmd >}}
+{{< include _subfiles/functional-programming/_program-function-names_rem.qmd >}}
 
 {{< slidebreak >}}
 
