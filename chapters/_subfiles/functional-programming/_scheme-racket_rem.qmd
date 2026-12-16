@@ -11,10 +11,5 @@ and most of the Scheme code in those lectures runs in Racket with few changes:
   but this course uses their clearer names `first` and `rest`.
 - A Scheme file needs no first line.
   A Racket file starts with `#lang racket`.
-- Racket writes the cases of a `cond` in square brackets, `[test a]`,
-  where Scheme uses parentheses.
-  Racket accepts both.
-- CS 107 typed its code into an interpreter called Kawa.
-  This course uses DrRacket.
 
 :::

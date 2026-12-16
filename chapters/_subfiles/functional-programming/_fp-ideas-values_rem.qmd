@@ -1,0 +1,15 @@
+::: {#rem-fp-ideas-values}
+#### Values and reasoning in functional programming
+
+The other two ideas behind [functional programming](#def-functional-programming) are about values and reasoning:
+
+- Values do not change.
+  A program makes new values instead of changing old ones,
+  as `map` and `filter` in @exm-map-filter return new lists and leave their input alone.
+  A function that also does no input or output returns the same value for the same arguments
+  and has no side effects, so it is [pure](#def-pure-function).
+- Programs are mathematics.
+  A pure function is a [mathematical function](@mcs:def-function) of its arguments,
+  so [the reasoning of algebra and proof applies to programs](#rem-replace-by-value).
+
+:::

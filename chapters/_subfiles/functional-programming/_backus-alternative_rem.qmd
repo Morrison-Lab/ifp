@@ -1,0 +1,9 @@
+::: {#rem-backus-alternative}
+#### Backus's combining forms
+
+Backus's alternative to the von Neumann style was a style built on what he called combining forms,
+[higher-order functions](#def-higher-order) that build new programs from existing ones,
+with an algebra for transforming programs
+"in much the same way one transforms equations in high school algebra" [@backus1978liberated].
+
+:::
