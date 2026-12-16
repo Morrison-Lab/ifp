@@ -1,6 +1,8 @@
 ::: {#def-program-function}
 #### Function in a program, procedure
 
+<!-- local-definition-ok: a function in a program is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
+
 A **[function](https://en.wiktionary.org/wiki/function)** in a program [@wikipedia_function_programming],
 also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**,
 a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**,
