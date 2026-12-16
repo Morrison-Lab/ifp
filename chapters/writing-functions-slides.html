@@ -335,7 +335,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-15 19:05:43 (PST)</p>
+  <p class="date">Last modified: 2026-12-15 23:16:23 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -439,14 +439,16 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="def-program-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Function in a program, procedure)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/function">function</a></strong> in a program <span class="citation" data-cites="wikipedia_function_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, also called a <strong><a href="https://en.wiktionary.org/wiki/procedure">procedure</a></strong> or a <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Function in a program, procedure)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: a function in a program is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
+<p>A <strong><a href="https://en.wiktionary.org/wiki/function">function</a></strong> in a program <span class="citation" data-cites="wikipedia_function_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span>, also called a <strong><a href="https://en.wiktionary.org/wiki/procedure">procedure</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
 <p>A function in a program is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
 <ul>
 <li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable;</li>
 <li>its value can depend on more than its arguments, such as the time of day or a variable outside it;</li>
 <li>it can run forever, or stop with an error, and return no value.</li>
 </ul>
-<p>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them. The Racket documentation calls functions in a program “procedures”.</p>
+<p>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them.</p>
 </div>
 </section><section class="slide level2"><div id="exm-program-function" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Two functions in a program that are not mathematical functions)</strong></span> <code>greet</code> prints a line, a side effect, besides returning a value:</p>
@@ -474,6 +476,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <p>No mathematical function gives two values at the same argument, so <code>next-ticket</code> does not compute one.</p>
 </div>
+</section><section class="slide level2"><div id="rem-program-function-names" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#/def-program-function">function in a program</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm">(<a href="#/references" role="doc-biblioref" onclick="">ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group 2023, sec. 6</a>)</span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide">(<a href="#/references" role="doc-biblioref" onclick="">Flatt et al. 2026, sec. 4.3</a>)</span>.</p>
+</div>
 </section><section class="slide level2"><div id="def-racket-define" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Defining a function in Racket)</strong></span> The Racket definition</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
@@ -494,7 +499,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Methods). </span>In object-oriented programming, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a <a href="#/def-program-function">function in a program</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Methods). </span>In object-oriented programming, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> is a <a href="#/def-program-function">function in a program</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
@@ -614,6 +619,12 @@ Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation 
 </div>
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+</div>
+<div id="ref-racketguide" class="csl-entry" role="listitem">
+Flatt, Matthew, Robert Bruce Findler, and PLT. 2026. <em>The <span>Racket</span> Guide</em>. <a href="https://docs.racket-lang.org/guide/application.html">https://docs.racket-lang.org/guide/application.html</a>.
+</div>
+<div id="ref-ada2022rm" class="csl-entry" role="listitem">
+ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group. 2023. <em>Ada Reference Manual: Language and Standard Libraries (<span>Ada</span> 2022)</em>. <a href="http://www.ada-auth.org/standards/22rm/html/RM-6.html">http://www.ada-auth.org/standards/22rm/html/RM-6.html</a>.
 </div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
 Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.

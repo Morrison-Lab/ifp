@@ -6,7 +6,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-15 19:05:43 (PST)
+Last modified: 2026-12-15 23:16:23 (PST)
 
 > **NOTE:**
 >
@@ -108,7 +108,9 @@ Last modified: 2026-12-15 19:05:43 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Function in a program, procedure)** A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)** or a **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> **Definition 2 (Function in a program, procedure)**  
+>
+> A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
 > A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
@@ -116,7 +118,7 @@ Last modified: 2026-12-15 19:05:43 (PST)
 > - its value can depend on more than its arguments, such as the time of day or a variable outside it;
 > - it can run forever, or stop with an error, and return no value.
 >
-> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them. The Racket documentation calls functions in a program “procedures”.
+> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them.
 
 > **NOTE:**
 >
@@ -151,6 +153,10 @@ Last modified: 2026-12-15 19:05:43 (PST)
 
 > **NOTE:**
 >
+> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [function in a program](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value ([ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group 2023, sec. 6](#ref-ada2022rm)). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” ([Flatt et al. 2026, sec. 4.3](#ref-racketguide)).
+
+> **NOTE:**
+>
 > **Definition 3 (Defining a function in Racket)** The Racket definition
 >
 > ``` racket
@@ -180,7 +186,7 @@ Last modified: 2026-12-15 19:05:43 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 3* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -311,6 +317,10 @@ Last modified: 2026-12-15 19:05:43 (PST)
 Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
 
 Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+
+Flatt, Matthew, Robert Bruce Findler, and PLT. 2026. *The Racket Guide*. <https://docs.racket-lang.org/guide/application.html>.
+
+ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group. 2023. *Ada Reference Manual: Language and Standard Libraries (Ada 2022)*. <http://www.ada-auth.org/standards/22rm/html/RM-6.html>.
 
 Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
 
