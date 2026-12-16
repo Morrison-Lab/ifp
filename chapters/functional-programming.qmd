@@ -16,7 +16,7 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to functional programming.
+Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to [functional programming](#def-functional-programming).
 These notes, their examples, and their exercises are new.
 Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,
 which teaches functional programming in Scheme, the language Racket grew from.
