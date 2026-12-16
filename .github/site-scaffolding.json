@@ -22,6 +22,20 @@
       "commit": "0cfef5de551ce2671434ce083c3d26030ea98dcb",
       "sha256": "409945e1a7b01f4852fee0ecac80c2f39d01a222ff06ed9c498e6ef90172aa75",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/0cfef5de551ce2671434ce083c3d26030ea98dcb/.github/ISSUE_TEMPLATE/request-a-change.yml"
+    },
+    {
+      "path": "div-edit-links.lua",
+      "source_path": "div-edit-links.lua",
+      "commit": "4680dd7ce3a9c662c90bce688f88df407b256e88",
+      "sha256": "931c85398ba29ce061a8bed50bd583edaa2f95ff4b1f48968a3d9db527924a70",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/4680dd7ce3a9c662c90bce688f88df407b256e88/div-edit-links.lua"
+    },
+    {
+      "path": "div-edit-links.html",
+      "source_path": "div-edit-links.html",
+      "commit": "4680dd7ce3a9c662c90bce688f88df407b256e88",
+      "sha256": "d0f62bf2df6cf210a21a5530f77ec5a9d2489a7bc50611e66e1e99d0be325908",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/4680dd7ce3a9c662c90bce688f88df407b256e88/div-edit-links.html"
     }
   ]
 }

@@ -42,6 +42,11 @@ filters:
   # Adds a "WWU courses" note from the CSCI 201 course-connections data (HTML only).
   - course-notes
   - div-anchors
+  # Gives each div that lives in its own subfile an edit link that opens that
+  # subfile on GitHub (vendored from qwt). It runs at pre-ast, before Quarto
+  # hides theorem ids.
+  - at: pre-ast
+    path: div-edit-links.lua
   - slidebreak
   - equation-anchors
   - code-language-labels

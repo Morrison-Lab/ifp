@@ -22,6 +22,8 @@ jobs:
       source-repo: Morrison-Lab/qwt
       dest-files: |
         topic-neighborhoods.lua=topic-neighborhoods.lua
+        div-edit-links.lua=div-edit-links.lua
+        div-edit-links.html=div-edit-links.html
         .github/ISSUE_TEMPLATE/report-an-error.yml=.github/ISSUE_TEMPLATE/report-an-error.yml
         .github/ISSUE_TEMPLATE/request-a-change.yml=.github/ISSUE_TEMPLATE/request-a-change.yml
       manifest-path: .github/site-scaffolding.json
