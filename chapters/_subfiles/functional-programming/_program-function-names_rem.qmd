@@ -1,0 +1,12 @@
+::: {#rem-program-function-names}
+#### Names that mark a difference
+
+Some languages use two of these names for different kinds of [function in a program](#def-program-function).
+In Ada, a subprogram is either a procedure or a function:
+a call of a procedure is a statement,
+while a call of a function is an expression and returns a value [@ada2022rm, sec. 6].
+Racket uses "function" and "procedure" for the same thing:
+its guide calls `(proc-expr arg-expr ...)` "a function call",
+"also known as a procedure application" [@racketguide, sec. 4.3].
+
+:::
