@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 14:43:58 (PST)
+Last modified: 2026-12-17 14:55:21 (PST)
 
 > **NOTE:**
 >
@@ -176,6 +176,9 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 >
 > - [*Software Foundations*](https://softwarefoundations.cis.upenn.edu/), by Benjamin Pierce et al., is free online under the MIT License. It teaches [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) and proofs about programs in the proof assistant Rocq (formerly Coq), with exercises that the computer checks.
 > - [*Programming Language Foundations in Agda*](https://plfa.github.io/), by Philip Wadler, Wen Kokke, and Jeremy Siek, is free online under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Its programs, and the proofs about them, are written in the functional language Agda, starting from the natural numbers. It goes on to the semantics and type systems of programming languages.
+
+> **NOTE:**
+>
 > - [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), by Jeremy Avigad, Leonardo de Moura, Soonho Kong, and Sebastian Ullrich, is free online under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It teaches how to state and prove theorems in Lean 4, the language CS 99 uses.
 
 > **NOTE:**
@@ -187,6 +190,9 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 >
 > - Thomas VanDrunen’s [*Discrete Mathematics and Functional Programming*](https://cs.wheaton.edu/~tvandrun/dmfp/) (Franklin, Beedle and Associates, 2012) teaches sets, logic, proof, relations and functions together with programming in the language Standard ML. His paper [*The Case for Teaching Functional Programming in Discrete Math*](https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf) (2011) argues for pairing the two subjects, as CSCI 201 does.
 > - John O’Donnell, Cordelia Hall and Rex Page’s *Discrete Mathematics Using a Computer* (Springer, 2nd edition, 2006) implements each topic as a program in the language [Haskell](https://www.haskell.org/), and assumes no experience with functional programming. Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor’s guide.
+
+> **NOTE:**
+>
 > - Kees Doets and Jan van Eijck’s [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (2nd edition, College Publications, 2012) teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
 > - Prabhakar Ragde’s [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/), free online, has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.
 
