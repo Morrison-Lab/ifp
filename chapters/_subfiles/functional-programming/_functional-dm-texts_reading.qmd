@@ -5,4 +5,6 @@
   His paper [*The Case for Teaching Functional Programming in Discrete Math*](https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf) (2011)
   argues for pairing the two subjects,
   as CSCI 201 does.
+- Kees Doets and Jan van Eijck's [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (2nd edition, College Publications, 2012)
+  teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
 :::
