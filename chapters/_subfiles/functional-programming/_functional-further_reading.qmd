@@ -13,7 +13,7 @@
   It teaches functional programming and proofs about programs in the proof assistant Rocq (formerly Coq),
   with exercises that the computer checks.
   It goes beyond this course.
-- Philip Wadler, Wen Kokke, and Jeremy Siek's [*Programming Language Foundations in Agda*](https://plfa.github.io/),
+- [*Programming Language Foundations in Agda*](https://plfa.github.io/), by Philip Wadler, Wen Kokke, and Jeremy Siek,
   is free online under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
   Its programs, and the proofs about them, are written in the functional language Agda,
   starting from the natural numbers.
