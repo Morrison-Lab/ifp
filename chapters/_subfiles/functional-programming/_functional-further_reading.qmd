@@ -8,6 +8,16 @@
   free online, teaches functional programming in Lean 4 to readers who already program.
   It goes beyond this course, into type classes, monads and dependent types,
   and its interludes connect the programs to the proofs Lean checks.
+- [*Software Foundations*](https://softwarefoundations.cis.upenn.edu/), by Benjamin Pierce with coauthors,
+  is free online under the MIT License.
+  It teaches functional programming and proofs about programs in the proof assistant Rocq (formerly Coq),
+  with exercises that the computer checks.
+  It goes beyond this course.
+- Philip Wadler, Wen Kokke, and Jeremy Siek's [*Programming Language Foundations in Agda*](https://plfa.github.io/),
+  is free online under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+  Its programs, and the proofs about them, are written in the functional language Agda,
+  starting from the natural numbers.
+  It goes beyond this course.
 - John Hughes's paper [*Why Functional Programming Matters*](https://doi.org/10.1093/comjnl/32.2.98) [@hughes1989why]
   builds numerical methods and a game-playing program from small functions,
   to show how higher-order functions and lazy evaluation make programs modular.
