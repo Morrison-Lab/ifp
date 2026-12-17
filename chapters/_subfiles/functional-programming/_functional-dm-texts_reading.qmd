@@ -5,8 +5,4 @@
   His paper [*The Case for Teaching Functional Programming in Discrete Math*](https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf) (2011)
   argues for pairing the two subjects,
   as CSCI 201 does.
-- John O'Donnell, Cordelia Hall and Rex Page's *Discrete Mathematics Using a Computer* (Springer, 2nd edition, 2006)
-  implements each topic as a program in the language [Haskell](https://www.haskell.org/),
-  and assumes no experience with functional programming.
-  Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor's guide.
 :::
