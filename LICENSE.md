@@ -7,7 +7,8 @@ This repository carries two licenses, one for words and pictures and one for cod
 | The notes: prose, equations, exercises and solutions, figures and diagrams in `chapters/`, `images/`, `index.qmd` and the rendered site | [Creative Commons Attribution-ShareAlike 4.0 International](#creative-commons-attribution-sharealike-40-international) (CC BY-SA 4.0) |
 | Code: the R package in `R/`, the figure scripts in `images/`, the Lua filters, the stylesheets and page includes, the workflow and helper scripts, and the code chunks in the notes | [MIT License](#mit-license) |
 
-The notes were under CC BY 4.0 until 2026-12-17, when they moved to CC BY-SA 4.0,
+The notes were under CC BY 4.0 until 2026-12-17,
+when they moved to CC BY-SA 4.0,
 so that material adapted from CC BY-SA works can join it under one license.
 Copies taken before that date keep CC BY 4.0.
 
@@ -16,7 +17,8 @@ Not covered by either license, and not ours to license:
 - **Quotations, cited figures and excerpts** belong to their authors.
   Material the notes only link to, such as Stanford's CS 107 handouts, is not part of this repository.
 - **Adapted items under another license**, such as an exercise adapted from a CC BY-NC-SA book,
-  carry that license in the Source note beside them, and that license, not this one, covers them.
+  carry that license in the collapsed Source callout at the end of each adapted item,
+  and that license, not this one, covers them.
 - **Submodules**: `mds/` and `latex-macros/` carry their own licenses.
 - **Vendored extensions** in `_extensions/` carry their own licenses where they include one.
   `_extensions/code-language-labels` and `_extensions/Morrison-Lab/callouty-theorem` have their own MIT `LICENSE` files.

@@ -88,6 +88,18 @@ This section compares what they do well with what they do less well.
 
 {{< include _subfiles/functional-programming/_functional-further_reading.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-proofs_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-papers_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-dm-texts_reading.qmd >}}
+
 
 # References {.unnumbered}
 
