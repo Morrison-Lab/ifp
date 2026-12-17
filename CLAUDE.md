@@ -50,7 +50,8 @@ Authoritative style guides:
   `chapters/functional-programming.qmd`, the old single-chapter address, is now the Introduction page;
   `anchor-landing.html` forwards a link to one of its old ids to the page that holds that id now
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx and run `quarto update Morrison-Lab/qwx`).
+  fix them in qwx and run `quarto update Morrison-Lab/qwx`;
+  the same file serves mcs, ifp and dsc, so change it in qwx, not in all three).
   `cross-page-refs.lua` turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
   an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
