@@ -1,0 +1,7 @@
+::: {.reading #read-functional-dm-texts-more title="More discrete mathematics through a functional language"}
+- Kees Doets and Jan van Eijck's [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (2nd edition, College Publications, 2012)
+  teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
+- Prabhakar Ragde's [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/),
+  free online,
+  has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.
+:::
