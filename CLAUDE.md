@@ -49,9 +49,11 @@ Authoritative style guides:
   so a page that uses a name an earlier page defined repeats that definition in a hidden (`#| include: false`) chunk.
   `chapters/functional-programming.qmd`, the old single-chapter address, is now the Introduction page;
   `anchor-landing.html` forwards a link to one of its old ids to the page that holds that id now
-- `cross-page-refs.lua` --- turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
+- `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
+  fix them in qwx and run `quarto update Morrison-Lab/qwx`;
+  the same file serves mcs, ifp, and dsc, so change it in qwx, not in all three).
+  `cross-page-refs.lua` turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
   an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
-  The same file serves mcs, ifp and dsc; change it in all three
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
   HTML only: the filter, listed at `pre-ast`, gives each div living in its own subfile (`_*.qmd`) a pencil link that opens that subfile in GitHub's editor
   ([qwt#254](https://github.com/Morrison-Lab/qwt/issues/254)).
@@ -75,7 +77,7 @@ Authoritative style guides:
   a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include.
   mcs is the source: change these there and copy them back
 - `tools/install-extensions.py` --- `pre-render` step that fetches `coatless-quarto/custom-callout`, which publishes no license, so it is not vendored
-- `label-first.lua` --- PDF only: moves each remark's and solution's `\label` next to its title, so a split callout box cannot drop it
+- `_extensions/Morrison-Lab/qwx/label-first.lua`, listed by path --- PDF only: moves each remark's and solution's `\label` next to its title, so a split callout box cannot drop it
 - `tabset-code-in-tabs.html` --- puts each folded code cell inside the language tab it belongs to
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
@@ -88,7 +90,7 @@ Authoritative style guides:
 - `anchor-index.py` --- `post-render` step that writes `_site/anchor-index.json`, which page holds each id, for `anchor-landing.html`;
   a site that vendors `anchor-landing.html` needs this step too, or its moved ids are not followed.
   The index also records each cross-referenceable id's number and title, each page's title and the site's title, for `cross-site-xrefs.lua`
-- `cross-site-xrefs.lua` --- filter that turns `@mcs:def-function`, a label on another lab notes site, into a link to the page of that site that holds it, labeled "Definition 1 in Functions (Math for Computer Science)";
+- `_extensions/Morrison-Lab/qwx/cross-site-xrefs.lua` --- filter that turns `@mcs:def-function`, a label on another lab notes site, into a link to the page of that site that holds it, labeled "Definition 1 in Functions (Math for Computer Science)";
   it fetches that site's `anchor-index.json` at render time and caches it in `.quarto/cross-site-xrefs/`
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
