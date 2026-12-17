@@ -17,4 +17,5 @@ Rendering needs R (with the `knitr` and `rmarkdown` packages) and [Racket](https
 
 ## License
 
-The notes are under CC BY-SA 4.0 and the code under the MIT License; see [`LICENSE.md`](LICENSE.md).
+The notes are under CC BY-SA 4.0 and the code under the MIT License.
+[LICENSE.md](LICENSE.md) says which covers what.
