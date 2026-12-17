@@ -13,4 +13,5 @@
   teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
 - Prabhakar Ragde's [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/),
   free online,
-  has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.:::
+  has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.
+:::

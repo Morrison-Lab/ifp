@@ -6,6 +6,6 @@
   a functional programming language in which a computer checks proofs about the programs [@aniva2025cs99].
 - David Thrane Christiansen's [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/),
   free online, teaches functional programming in Lean 4 to readers who already program.
-  It adds type classes, monads and dependent types,
+  It adds type classes, monads, and dependent types,
   and its interludes connect the programs to the proofs Lean checks.
 :::
