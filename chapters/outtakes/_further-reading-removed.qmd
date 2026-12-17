@@ -1,0 +1,7 @@
+<!-- Outtake (ifp#58): sentences the functional-programming reading boxes dropped on review. Kept here so check-removed-content can see where they went. -->
+
+It goes beyond this course, into type classes, monads and dependent types,
+
+Textbooks that teach discrete mathematics through a functional language:
+
+It goes beyond this course.
