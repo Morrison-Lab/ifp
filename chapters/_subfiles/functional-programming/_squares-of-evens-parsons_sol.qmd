@@ -1,0 +1,33 @@
+::: {#sol-squares-of-evens-parsons}
+
+Only the call needs `square` defined,
+so either definition may come first.
+This order defines `square` first,
+since `squares-of-evens` uses it.
+In `squares-of-evens`,
+`filter` keeps the even elements,
+and `map` squares the list that `filter` returns,
+as in @exm-map-filter:
+
+```{racket}
+#| code-fold: show
+(define (square x)
+  (* x x))
+
+(define (squares-of-evens L)
+  (map square
+       (filter even? L)))
+```
+
+Swapping the two calls, as `(filter even? (map square L))`, also returns 4 and 16 here,
+since a whole number and its square are both even or both odd,
+but it squares every element first.
+
+Racket returns the list of 4 and 16:
+
+```{racket}
+#| code-fold: show
+(squares-of-evens (list 1 2 3 4))
+```
+
+:::
