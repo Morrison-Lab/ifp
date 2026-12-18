@@ -325,7 +325,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<script type="application/json" id="racket-doc-links-map">{"racket":{"even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","filter":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","map":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29"}}</script>
+<script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","filter":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","map":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 02:31:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 03:35:02 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -379,6 +379,37 @@ take from earlier pages. -->
 </div>
 <div class="videos">
 <p>Harold Abelson writes a function that scales every element of a list, then names the general pattern <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a>, in <a href="https://www.youtube.com/watch?v=PEwZL3H2oKg&amp;t=1051s">Lecture 3A, from 17:31</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-squares-of-evens-parsons" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Ordering a <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> over a <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>)</strong></span> Here, in shuffled order, are the lines of two definitions. One defines <code>(square x)</code>. The other defines <code>(squares-of-evens L)</code>, a function that returns the squares of the even elements of the list of whole numbers <code>L</code>, in order:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
+<span id="cb3-2"><a aria-label="2"></a>       <span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> L<span class="op">)))</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>squares-of-evens L<span class="op">)</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>square x<span class="op">)</span></span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">map</span> square</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Give an order of these lines that makes <code>(squares-of-evens (list 1 2 3 4))</code> return the list of 4 and 16.</p>
+</div>
+</section><section class="slide level2"><div id="sol-squares-of-evens-parsons" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Only the call needs <code>square</code> defined, so either definition may come first. This order defines <code>square</code> first, since <code>squares-of-evens</code> uses it. In <code>squares-of-evens</code>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the even elements, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> squares the list that <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> returns, as in <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;1</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>square x<span class="op">)</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>squares-of-evens L<span class="op">)</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">map</span> square</span>
+<span id="cb4-6"><a aria-label="6"></a>       <span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> L<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Swapping the two calls, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>(filter even? (map square L))</code></a>, also returns 4 and 16 here, since a whole number and its square are both even or both odd, but it squares every element first.</p>
+<p>Racket returns the list of 4 and 16:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span>squares-of-evens <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">))</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="co">; '(4 16)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </div>
 </section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

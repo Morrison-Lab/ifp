@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-18 02:31:10 (PST)
+Last modified: 2026-12-18 03:35:02 (PST)
 
 > **NOTE:**
 >
@@ -38,6 +48,48 @@ Last modified: 2026-12-18 02:31:10 (PST)
 > **NOTE:**
 >
 > Harold Abelson writes a function that scales every element of a list, then names the general pattern [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation"), in [Lecture 3A, from 17:31](https://www.youtube.com/watch?v=PEwZL3H2oKg&t=1051s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+
+> **NOTE:**
+>
+> **Exercise 1 (Ordering a [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") over a [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"))** Here, in shuffled order, are the lines of two definitions. One defines `(square x)`. The other defines `(squares-of-evens L)`, a function that returns the squares of the even elements of the list of whole numbers `L`, in order:
+>
+> Show code
+>
+> ``` racket
+>   (* x x))
+>        (filter even? L)))
+> (define (squares-of-evens L)
+> (define (square x)
+>   (map square
+> ```
+>
+> Give an order of these lines that makes `(squares-of-evens (list 1 2 3 4))` return the list of 4 and 16.
+
+> **NOTE:**
+>
+> *Solution 1*. Only the call needs `square` defined, so either definition may come first. This order defines `square` first, since `squares-of-evens` uses it. In `squares-of-evens`, [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the even elements, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") squares the list that [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns, as in [Example 1](#exm-map-filter):
+>
+> Show code
+>
+> ``` racket
+> (define (square x)
+>   (* x x))
+>
+> (define (squares-of-evens L)
+>   (map square
+>        (filter even? L)))
+> ```
+>
+> Swapping the two calls, as [`(filter even? (map square L))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"), also returns 4 and 16 here, since a whole number and its square are both even or both odd, but it squares every element first.
+>
+> Racket returns the list of 4 and 16:
+>
+> Show code
+>
+> ``` racket
+> (squares-of-evens (list 1 2 3 4))
+> ; '(4 16)
+> ```
 
 # References
 

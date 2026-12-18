@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-18 02:31:10 (PST)
+Last modified: 2026-12-18 03:35:02 (PST)
 
 > **NOTE:**
 >
@@ -303,6 +313,53 @@ Last modified: 2026-12-18 02:31:10 (PST)
 > ```
 >
 > Racket already has this function, under the name [`abs`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29 "abs in the Racket documentation").
+
+> **NOTE:**
+>
+> **Exercise 5 (Ordering the cases of a [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation"))** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
+>
+> Show code
+>
+> ``` racket
+>         [(>= score 80) "B"]
+>         [else "F"]))
+> (define (letter-grade score)
+>         [(>= score 70) "C"]
+>   (cond [(>= score 90) "A"]
+> ```
+>
+> Give the order of these lines that makes `letter-grade` return those grades.
+
+> **NOTE:**
+>
+> *Solution 5*. In a correct order, the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") line comes first, and the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line comes last, since it closes the [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") and the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). The three tests go from the highest bound down:
+>
+> Show code
+>
+> ``` racket
+> (define (letter-grade score)
+>   (cond [(>= score 90) "A"]
+>         [(>= score 80) "B"]
+>         [(>= score 70) "C"]
+>         [else "F"]))
+> ```
+>
+> The order of the tests matters, because [`cond` returns the value beside the first true test](#def-if-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
+>
+> Racket returns those grades:
+>
+> Show code
+>
+> ``` racket
+> (letter-grade 95)
+> ; "A"
+> (letter-grade 85)
+> ; "B"
+> (letter-grade 70)
+> ; "C"
+> (letter-grade 42)
+> ; "F"
+> ```
 
 # Definitions on this page
 
