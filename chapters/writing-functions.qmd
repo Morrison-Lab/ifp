@@ -109,6 +109,14 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< include _subfiles/functional-programming/_absolute-value_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_letter-grade-parsons_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_letter-grade-parsons_sol.qmd >}}
+
 
 # References {.unnumbered}
 
