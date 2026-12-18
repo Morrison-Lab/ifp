@@ -6,7 +6,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-18 03:08:49 (PST)
+Last modified: 2026-12-18 03:22:29 (PST)
 
 > **NOTE:**
 >

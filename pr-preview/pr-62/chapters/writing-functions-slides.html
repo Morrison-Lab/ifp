@@ -337,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 03:08:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 03:22:29 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -615,15 +615,18 @@ x &amp; \text{otherwise}
 </div>
 </section><section class="slide level2"><div id="exr-letter-grade-parsons" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Ordering the cases of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
 <span id="cb15-2"><a aria-label="2"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
 <span id="cb15-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
 <span id="cb15-4"><a aria-label="4"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
 <span id="cb15-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Give the order of these lines that makes <code>letter-grade</code> return the grade described above.</p>
+</details>
+</div>
+<p>Give the order of these lines that makes <code>letter-grade</code> return those grades.</p>
 </div>
 </section><section class="slide level2"><div id="sol-letter-grade-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>In a correct order, the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> line comes first, and the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line, which closes both brackets, comes last. The three tests go from the highest bound down:</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>In a correct order, the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> line comes first, and the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line comes last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a>. The three tests go from the highest bound down:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
 <span id="cb16-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span>
@@ -632,8 +635,8 @@ x &amp; \text{otherwise}
 <span id="cb16-5"><a aria-label="5"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The order of the tests matters, because <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> returns the value beside the first true test (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;5</a>). With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
-<p>Racket returns the grades described above:</p>
+<p>The order of the tests matters, because <a href="#/def-if-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
+<p>Racket returns those grades:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a><span class="op">(</span>letter-grade <span class="dv">95</span><span class="op">)</span></span>
 <span id="cb17-2"><a aria-label="2"></a><span class="co">; "A"</span></span>

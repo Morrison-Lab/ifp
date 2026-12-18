@@ -336,7 +336,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-18 03:08:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-18 03:22:29 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -382,15 +382,18 @@ take from earlier pages. -->
 </div>
 </section><section class="slide level2"><div id="exr-squares-of-evens-parsons" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Ordering a <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> over a <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>)</strong></span> Here, in shuffled order, are the lines of two definitions. One defines <code>(square x)</code>. The other defines <code>(squares-of-evens L)</code>, a function that returns the squares of the even elements of the list of whole numbers <code>L</code>, in order:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
 <span id="cb3-2"><a aria-label="2"></a>       <span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> L<span class="op">)))</span></span>
 <span id="cb3-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>squares-of-evens L<span class="op">)</span></span>
 <span id="cb3-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>square x<span class="op">)</span></span>
 <span id="cb3-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">map</span> square</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <p>Give an order of these lines that makes <code>(squares-of-evens (list 1 2 3 4))</code> return the list of 4 and 16.</p>
 </div>
 </section><section class="slide level2"><div id="sol-squares-of-evens-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><code>square</code> has to be defined before <code>squares-of-evens</code> runs, so its two lines come first. In <code>squares-of-evens</code>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the even elements and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> squares the list that <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> returns (<a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;1</a>):</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>Only the call needs <code>square</code> defined, so either definition may come first. This order defines <code>square</code> first, since <code>squares-of-evens</code> uses it. In <code>squares-of-evens</code>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the even elements, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> squares the list that <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> returns, as in <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;1</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>square x<span class="op">)</span></span>
 <span id="cb4-2"><a aria-label="2"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
