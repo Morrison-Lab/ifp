@@ -4,7 +4,9 @@
 Here, in shuffled order, are the lines of a definition of `(letter-grade score)`,
 a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
 
-```racket
+```{racket}
+#| eval: false
+#| code-fold: show
         [(>= score 80) "B"]
         [else "F"]))
 (define (letter-grade score)
@@ -12,6 +14,6 @@ a function that returns `"A"` for a score of at least 90, `"B"` for at least 80,
   (cond [(>= score 90) "A"]
 ```
 
-Give the order of these lines that makes `letter-grade` return the grade described above.
+Give the order of these lines that makes `letter-grade` return those grades.
 
 :::

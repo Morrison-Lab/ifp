@@ -1,8 +1,13 @@
 ::: {#sol-squares-of-evens-parsons}
 
-`square` has to be defined before `squares-of-evens` runs,
-so its two lines come first.
-In `squares-of-evens`, `filter` keeps the even elements and `map` squares the list that `filter` returns (@exm-map-filter):
+Only the call needs `square` defined,
+so either definition may come first.
+This order defines `square` first,
+since `squares-of-evens` uses it.
+In `squares-of-evens`,
+`filter` keeps the even elements,
+and `map` squares the list that `filter` returns,
+as in @exm-map-filter:
 
 ```{racket}
 #| code-fold: show

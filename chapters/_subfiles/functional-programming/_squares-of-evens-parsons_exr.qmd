@@ -6,7 +6,9 @@ One defines `(square x)`.
 The other defines `(squares-of-evens L)`,
 a function that returns the squares of the even elements of the list of whole numbers `L`, in order:
 
-```racket
+```{racket}
+#| eval: false
+#| code-fold: show
   (* x x))
        (filter even? L)))
 (define (squares-of-evens L)
