@@ -1,0 +1,11 @@
+::: {.reading #read-functional-proofs title="Free books on proofs about programs"}
+- [*Software Foundations*](https://softwarefoundations.cis.upenn.edu/), by Benjamin Pierce et al.,
+  is free online under the MIT License.
+  It teaches [functional programming](#def-functional-programming) and proofs about programs in the proof assistant Rocq (formerly Coq),
+  with exercises that the computer checks.
+- [*Programming Language Foundations in Agda*](https://plfa.github.io/), by Philip Wadler, Wen Kokke, and Jeremy Siek,
+  is free online under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
+  Its programs, and the proofs about them, are written in the functional language Agda,
+  starting from the natural numbers.
+  It goes on to the semantics and type systems of programming languages.
+:::

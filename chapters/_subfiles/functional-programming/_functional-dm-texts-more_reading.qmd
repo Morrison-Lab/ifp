@@ -1,0 +1,9 @@
+::: {.reading #read-functional-dm-texts-more title="More discrete mathematics through a functional language"}
+- John O'Donnell, Cordelia Hall and Rex Page's *Discrete Mathematics Using a Computer* (Springer, 2nd edition, 2006)
+  implements each topic as a program in the language [Haskell](https://www.haskell.org/),
+  and assumes no experience with functional programming.
+  Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor's guide.
+- Prabhakar Ragde's [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/),
+  free online,
+  has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.
+:::

@@ -46,9 +46,9 @@ The notes are available in multiple formats:
 # License {.unnumbered}
 
 The notes are released under the
-[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0),
-and their code under the MIT License;
-the `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/ifp) says which covers what.
+[Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/) license (CC BY-SA 4.0),
+and their code under the MIT License.
+The `LICENSE.md` file in the [repository](https://github.com/Morrison-Lab/ifp) says which covers what.
 
 # References {.unnumbered}
 

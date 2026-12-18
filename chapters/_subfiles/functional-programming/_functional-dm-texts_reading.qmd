@@ -1,0 +1,10 @@
+::: {.reading #read-functional-dm-texts title="Discrete mathematics through a functional language"}
+- Thomas VanDrunen's [*Discrete Mathematics and Functional Programming*](https://cs.wheaton.edu/~tvandrun/dmfp/)
+  (Franklin, Beedle and Associates, 2012)
+  teaches sets, logic, proof, relations and functions together with programming in the language Standard ML.
+  His paper [*The Case for Teaching Functional Programming in Discrete Math*](https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf) (2011)
+  argues for pairing the two subjects,
+  as CSCI 201 does.
+- Kees Doets and Jan van Eijck's [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (2nd edition, College Publications, 2012)
+  teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
+:::

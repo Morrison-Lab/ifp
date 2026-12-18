@@ -1,0 +1,8 @@
+::: {.reading #read-functional-papers title="Classic papers"}
+- John Hughes's paper [*Why Functional Programming Matters*](https://doi.org/10.1093/comjnl/32.2.98) [@hughes1989why]
+  builds numerical methods and a game-playing program from small functions,
+  to show how higher-order functions and lazy evaluation make programs modular.
+- Paul Hudak's survey [*Conception, Evolution, and Application of Functional Programming Languages*](https://doi.org/10.1145/72551.72554) [@hudak1989conception]
+  traces functional languages from the lambda calculus through Lisp and ML to Haskell,
+  and weighs the arguments for the style.
+:::

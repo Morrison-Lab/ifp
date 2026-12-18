@@ -128,6 +128,7 @@ Rosen
 rulesets
 SageMath
 SERG
+ShareAlike
 Stanford
 Subgraph
 subgraph
@@ -192,3 +193,14 @@ tabset
 Brailsford
 TypeScript
 variadic
+Agda
+Kokke
+Pierce
+Rocq
+Siek
+Wadler
+coauthors
+Avigad
+Moura
+Soonho
+Ullrich
