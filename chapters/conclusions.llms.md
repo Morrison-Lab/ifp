@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 16:27:27 (PST)
+Last modified: 2026-12-17 17:20:57 (PST)
 
 > **NOTE:**
 >
@@ -170,16 +170,31 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 >
 > - Will Crichton’s CS 242 notes on [functional basics](https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics) and [algebraic data types](https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types) build functional programs on types, in the language OCaml ([Crichton 2019](#ref-crichton2019cs242)).
 > - Stanford’s [CS 99](https://web.stanford.edu/class/cs99/) teaches Lean 4, a functional programming language in which a computer checks proofs about the programs ([Aniva and Mohamed 2025](#ref-aniva2025cs99)).
-> - David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), free online, teaches functional programming in Lean 4 to readers who already program. It goes beyond this course, into type classes, monads and dependent types, and its interludes connect the programs to the proofs Lean checks.
+> - David Thrane Christiansen’s [*Functional Programming in Lean*](https://lean-lang.org/functional_programming_in_lean/), free online, teaches functional programming in Lean 4 to readers who already program. It adds type classes, monads, and dependent types, and its interludes connect the programs to the proofs Lean checks.
+
+> **NOTE:**
+>
+> - [*Software Foundations*](https://softwarefoundations.cis.upenn.edu/), by Benjamin Pierce et al., is free online under the MIT License. It teaches [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) and proofs about programs in the proof assistant Rocq (formerly Coq), with exercises that the computer checks.
+> - [*Programming Language Foundations in Agda*](https://plfa.github.io/), by Philip Wadler, Wen Kokke, and Jeremy Siek, is free online under a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license. Its programs, and the proofs about them, are written in the functional language Agda, starting from the natural numbers. It goes on to the semantics and type systems of programming languages.
+
+> **NOTE:**
+>
+> - [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/), by Jeremy Avigad, Leonardo de Moura, Soonho Kong, and Sebastian Ullrich, is free online under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It teaches how to state and prove theorems in Lean 4, the language CS 99 uses.
+
+> **NOTE:**
+>
 > - John Hughes’s paper [*Why Functional Programming Matters*](https://doi.org/10.1093/comjnl/32.2.98) ([Hughes 1989](#ref-hughes1989why)) builds numerical methods and a game-playing program from small functions, to show how higher-order functions and lazy evaluation make programs modular.
 > - Paul Hudak’s survey [*Conception, Evolution, and Application of Functional Programming Languages*](https://doi.org/10.1145/72551.72554) ([Hudak 1989](#ref-hudak1989conception)) traces functional languages from the lambda calculus through Lisp and ML to Haskell, and weighs the arguments for the style.
->
-> Textbooks that teach discrete mathematics through a functional language:
+
+> **NOTE:**
 >
 > - Thomas VanDrunen’s [*Discrete Mathematics and Functional Programming*](https://cs.wheaton.edu/~tvandrun/dmfp/) (Franklin, Beedle and Associates, 2012) teaches sets, logic, proof, relations and functions together with programming in the language Standard ML. His paper [*The Case for Teaching Functional Programming in Discrete Math*](https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf) (2011) argues for pairing the two subjects, as CSCI 201 does.
-> - John O’Donnell, Cordelia Hall and Rex Page’s *Discrete Mathematics Using a Computer* (Springer, 2nd edition, 2006) implements each topic as a program in the language [Haskell](https://www.haskell.org/), and assumes no experience with functional programming. Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor’s guide.
 > - Kees Doets and Jan van Eijck’s [*The Haskell Road to Logic, Maths and Programming*](https://www.collegepublications.co.uk/computing/?00004) (2nd edition, College Publications, 2012) teaches logic, proof, sets, relations, functions and induction with programs in Haskell.
-> - Prabhakar Ragde’s [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/), free online, has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic. It goes beyond this course.
+
+> **NOTE:**
+>
+> - John O’Donnell, Cordelia Hall and Rex Page’s *Discrete Mathematics Using a Computer* (Springer, 2nd edition, 2006) implements each topic as a program in the language [Haskell](https://www.haskell.org/), and assumes no experience with functional programming. Its [companion page](https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/) has the software and an instructor’s guide.
+> - Prabhakar Ragde’s [*Logic and Computation Intertwined*](https://cs.uwaterloo.ca/~plragde/flaneries/LACI/), free online, has the reader build a small proof assistant in Racket and use it to check proofs in propositional and predicate logic.
 
 # References
 
