@@ -5,7 +5,7 @@ so its two lines come first.
 In `squares-of-evens`, `filter` keeps the even elements and `map` squares the list that `filter` returns (@exm-map-filter):
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (define (square x)
   (* x x))
 
@@ -21,7 +21,7 @@ but it squares every element first.
 Racket returns the list of 4 and 16:
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (squares-of-evens (list 1 2 3 4))
 ```
 

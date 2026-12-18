@@ -1,8 +1,8 @@
 ::: {#exr-letter-grade-parsons}
 #### Ordering the cases of a `cond`
 
-The lines below, shuffled, define `(letter-grade score)`,
-which returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
+Here, in shuffled order, are the lines of a definition of `(letter-grade score)`,
+a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
 
 ```racket
         [(>= score 80) "B"]
@@ -12,6 +12,6 @@ which returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for
   (cond [(>= score 90) "A"]
 ```
 
-Put the lines in an order that makes `letter-grade` return the grade described above.
+Give the order of these lines that makes `letter-grade` return the grade described above.
 
 :::

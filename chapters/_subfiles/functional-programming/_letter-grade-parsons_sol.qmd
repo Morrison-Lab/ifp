@@ -1,10 +1,10 @@
 ::: {#sol-letter-grade-parsons}
 
-The `define` line comes first, and the `else` line, which closes both brackets, comes last.
+In a correct order, the `define` line comes first, and the `else` line, which closes both brackets, comes last.
 The three tests go from the highest bound down:
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (define (letter-grade score)
   (cond [(>= score 90) "A"]
         [(>= score 80) "B"]
@@ -18,7 +18,7 @@ With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C
 Racket returns the grades described above:
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (letter-grade 95)
 (letter-grade 85)
 (letter-grade 70)

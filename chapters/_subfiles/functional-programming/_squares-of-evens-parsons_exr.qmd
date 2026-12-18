@@ -1,8 +1,10 @@
 ::: {#exr-squares-of-evens-parsons}
 #### Ordering a `map` over a `filter`
 
-The lines below, shuffled, define `(square x)` and `(squares-of-evens L)`,
-which returns the squares of the even elements of the list of whole numbers `L`, in order:
+Here, in shuffled order, are the lines of two definitions.
+One defines `(square x)`.
+The other defines `(squares-of-evens L)`,
+a function that returns the squares of the even elements of the list of whole numbers `L`, in order:
 
 ```racket
   (* x x))
@@ -12,6 +14,6 @@ which returns the squares of the even elements of the list of whole numbers `L`,
   (map square
 ```
 
-Put the lines in an order that makes `(squares-of-evens (list 1 2 3 4))` return the list of 4 and 16.
+Give an order of these lines that makes `(squares-of-evens (list 1 2 3 4))` return the list of 4 and 16.
 
 :::
