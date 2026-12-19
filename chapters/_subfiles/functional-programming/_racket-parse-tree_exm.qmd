@@ -3,9 +3,11 @@
 
 @fig-racket-parse-tree draws the [Racket expression](#def-racket-expression) `(+ 1 (* 2 3))` as a [parse tree](@mcs:def-parse-tree).
 Each application is a node labeled by its operation, with its operands as children,
-and each constant is a leaf.
+and each constant or name is a leaf.
 Racket evaluates the tree from the leaves up:
-`(* 2 3)` is 6, so the whole [expression](@mcs:def-expression) is `(+ 1 6)`, which is 7.
+`(* 2 3)` is 6,
+so the whole [expression](@mcs:def-expression) is `(+ 1 6)`,
+which is 7.
 
 ::: {#fig-racket-parse-tree}
 

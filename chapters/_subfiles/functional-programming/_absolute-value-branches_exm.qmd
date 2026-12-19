@@ -3,7 +3,8 @@
 
 @fig-absolute-value-branches draws the `if` in `absolute` (@exm-absolute-value) as a flowchart.
 For `(absolute -7)`, the test `(< -7 0)` is true,
-so the evaluation follows the arrow down and returns `(- -7)`, which is 7.
+so the evaluation follows the arrow down and returns `(- -7)`,
+which is 7.
 For `(absolute 2)`, the test is false,
 so it follows the arrow right and returns 2.
 

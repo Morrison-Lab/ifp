@@ -3,9 +3,13 @@
 
 @fig-twice-box draws `(twice add-three 10)` from @exr-twice.
 `twice` is the large box.
-Its argument `f` is the function `add-three`, a smaller box that enters from above,
-and its argument `x` is 10, which enters from the left.
-Inside, `add-three` runs twice, so 10 becomes 13 and then 16, the value `twice` returns.
+Its argument `f` is the function `add-three`,
+a smaller box that enters from above,
+and its argument `x` is 10,
+which enters from the left.
+Inside, `add-three` runs twice,
+so 10 becomes 13 and then 16,
+the value `twice` returns.
 
 ::: {#fig-twice-box}
 

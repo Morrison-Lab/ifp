@@ -50,7 +50,7 @@ plot_function_box <- function(outer, inner, values,
   arrowhead <- ggplot2::arrow(length = ggplot2::unit(0.08, "inches"))
 
   # lint-project lints R/ without loading the package, so object_usage_linter
-  # cannot see the imported .data pronoun.
+  # reads .data as an undefined global; aes() supplies it at plot time.
   # nolint start: object_usage_linter.
   ggplot2::ggplot() +
     ggplot2::geom_rect(
