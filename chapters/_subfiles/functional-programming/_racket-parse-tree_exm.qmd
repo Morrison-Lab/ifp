@@ -1,7 +1,7 @@
 ::: {#exm-racket-parse-tree}
 #### The parse tree of a Racket expression
 
-@fig-racket-parse-tree draws `(+ 1 (* 2 3))` (@def-racket-expression) as a [parse tree](@mcs:def-parse-tree).
+@fig-racket-parse-tree draws the [Racket expression](#def-racket-expression) `(+ 1 (* 2 3))` as a [parse tree](@mcs:def-parse-tree).
 Each application is a node labeled by its operation, with its operands as children,
 and each constant is a leaf.
 Racket evaluates the tree from the leaves up:
