@@ -66,6 +66,10 @@ take from earlier pages. -->
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_twice-box_exm.qmd >}}
+
+{{< slidebreak >}}
+
 In mathematics, a higher-order function that takes functions to functions,
 such as the [derivative](@mcs:exm-operator), is an [operator](@mcs:def-operator),
 and one that takes functions to numbers,

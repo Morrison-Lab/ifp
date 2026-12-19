@@ -1,0 +1,42 @@
+::: {#exm-absolute-value-branches}
+#### The branches of `absolute`
+
+@fig-absolute-value-branches draws the `if` in `absolute` (@exm-absolute-value) as a flowchart.
+For `(absolute -7)`, the test `(< -7 0)` is true,
+so the evaluation follows the arrow down and returns `(- -7)`,
+which is 7.
+For `(absolute 2)`, the test is false,
+so it follows the arrow right and returns 2.
+
+::: {#fig-absolute-value-branches}
+
+```{r}
+#| label: absolute-value-branches-plot
+#| echo: false
+#| fig-width: 5
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   A diamond holding the test (< x 0). An arrow labeled true goes
+#|   down from it to a box holding (- x), and an arrow labeled false
+#|   goes right from it to a box holding x.
+
+source(file.path("..", "R", "plot_cond_flowchart.R"))
+plot_cond_flowchart(tests = "(< x 0)", results = c("(- x)", "x"))
+```
+
+The two branches of `(if (< x 0) (- x) x)`.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: absolute-value-branches-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
