@@ -1,0 +1,45 @@
+::: {#exm-twice-box}
+#### `twice` as a box that takes a box
+
+@fig-twice-box draws `(twice add-three 10)` from @exr-twice.
+`twice` is the large box.
+Its argument `f` is the function `add-three`, a smaller box that enters from above,
+and its argument `x` is 10, which enters from the left.
+Inside, `add-three` runs twice, so 10 becomes 13 and then 16, the value `twice` returns.
+
+::: {#fig-twice-box}
+
+```{r}
+#| label: twice-box-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.2
+#| fig-alt: >-
+#|   A large box labeled twice. A small box labeled add-three, marked
+#|   f, enters it from above. An arrow labeled x = 10 enters from the
+#|   left and passes through two copies of add-three inside the box;
+#|   the arrow between them is labeled 13, and the arrow that leaves
+#|   the box on the right is labeled 16.
+
+source(file.path("..", "R", "plot_function_box.R"))
+plot_function_box(
+  outer = "twice", inner = "add-three", values = c("10", "13", "16")
+)
+```
+
+`twice` takes the function `add-three` and applies it twice to 10.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: twice-box-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

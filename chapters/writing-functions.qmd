@@ -41,6 +41,10 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_racket-parse-tree_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_evaluation_rem.qmd >}}
 
 # Functions {#sec-racket-functions}
@@ -70,6 +74,8 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_substitution_exm.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_substitution_videos.qmd >}}
 
@@ -108,6 +114,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_absolute-value_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_absolute-value-branches_exm.qmd >}}
 
 {{< slidebreak >}}
 

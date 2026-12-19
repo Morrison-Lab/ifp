@@ -1,20 +1,49 @@
 ::: {#exm-racket-substitution}
 #### Replacing a parameter by its argument
 
-With `h` from @exr-formula-from-code, @def-racket-define evaluates `(h 5)` in four steps:
-
-```text
-(h 5)
-= (- (* 5 5) (* 2 5))
-= (- 25 (* 2 5))
-= (- 25 10)
-= 15
-```
-
-The first step replaces `x` by 5 in the body of `h`,
-just as computing $h(5)$ replaces $x$ by 5 in $x^2 - 2x$.
+@fig-racket-substitution shows how @def-racket-define evaluates `(h 5)`, with `h` from @exr-formula-from-code.
+Its first step replaces each `x` in the body of `h` by the argument 5.
 Each later step replaces one application by its value (@rem-evaluation).
 
-<!-- no-figure: the evaluation steps are the display -->
+::: {#fig-racket-substitution}
+
+```{r}
+#| label: racket-substitution-plot
+#| echo: false
+#| fig-width: 6
+#| fig-height: 2.8
+#| out-width: 55%
+#| fig-alt: >-
+#|   Five boxes from top to bottom, joined by arrows: (h 5),
+#|   (- (* 5 5) (* 2 5)), (- 25 (* 2 5)), (- 25 10), and 15.
+#|   The arrows are labeled "replace x by 5 in the body of h",
+#|   "(* 5 5) is 25", "(* 2 5) is 10", and "(- 25 10) is 15".
+
+source(file.path("..", "R", "plot_reduction.R"))
+plot_reduction(
+  steps = c(
+    "(h 5)", "(- (* 5 5) (* 2 5))", "(- 25 (* 2 5))", "(- 25 10)", "15"
+  ),
+  rules = c(
+    "replace x by 5 in the body of h",
+    "(* 5 5) is 25", "(* 2 5) is 10", "(- 25 10) is 15"
+  )
+)
+```
+
+The steps that evaluate `(h 5)`, each labeled by its replacement.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: racket-substitution-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
 
 :::
