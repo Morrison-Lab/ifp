@@ -1,0 +1,29 @@
+# Copied from Morrison-Lab/gha's examples/check-accessibility.yml (gha#2543).
+# Part of the PR-preview family, beside preview.yml, preview-deploy.yml and
+# check-slide-overflow.yml: triggered when the build workflow finishes, it
+# downloads the build artifact, runs axe-core on every page in a headless
+# browser, and comments on the pull request with the WCAG 2.1 A and AA
+# violations the pull request adds (a contrast failure or an unnamed control
+# shows only in the laid-out page, so the build never shows it).
+#
+# The `workflows:` value below must match the `name:` of preview.yml.
+# `workflow_run` triggers fire only when this file is on the default branch.
+name: Check Accessibility
+
+on:  # zizmor: ignore[dangerous-triggers] -- build and check are split on purpose; see header
+  workflow_run:
+    workflows: ["Quarto Preview Build"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      actions: read  # download the build artifact
+      pull-requests: write  # comment the findings
+    uses: Morrison-Lab/gha/.github/workflows/check-accessibility.yml@v3
+    with:
+      theme-key: lds-theme  # the localStorage key theme-picker.html saves the choice under
+      themes: 'light offwhite parchment dark'  # check each page in each theme
