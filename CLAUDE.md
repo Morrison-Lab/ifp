@@ -52,11 +52,11 @@ Authoritative style guides:
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
   fix them in qwx and run `quarto update Morrison-Lab/qwx`;
   the same file serves mcs, ifp, and dsc, so change it in qwx, not in all three).
+  `cross-page-refs.lua` turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
+  an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
   `watch-callouts.lua` folds and anchors each Watch (`.videos`) and Read (`.reading`) callout.
   The site lists it by path, before custom-callout.
   It was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12).
-  `cross-page-refs.lua` turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
-  an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
   HTML only: the filter, listed at `pre-ast`, gives each div living in its own subfile (`_*.qmd`) a pencil link that opens that subfile in GitHub's editor
   ([qwt#254](https://github.com/Morrison-Lab/qwt/issues/254)).
@@ -78,8 +78,9 @@ Authoritative style guides:
   to change a page's note, change that YAML in csci201
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- [the knitr engine that runs `{racket}` chunks](https://github.com/Morrison-Lab/mcs/issues/131);
   a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include.
-  [Vendored from `Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt/issues/257) by `.github/workflows/sync-site-scaffolding.yml`;
-  do not edit them here, edit them in qwt
+  The engine was written in mcs for mcs#131;
+  since [qwt#257](https://github.com/Morrison-Lab/qwt/issues/257) it is vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml`,
+  so do not edit these files here; edit them in qwt.
 - `tools/install-extensions.py`, `tools/install_extensions/` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit, which is [under the AGPL 3.0 (csci201#32)](https://github.com/Morrison-Lab/csci201/issues/32), so it is not vendored.
   Vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here; edit them in qwt).
   The filters list the extension by path, because Quarto resolves an extension by name before the `pre-render` step runs
