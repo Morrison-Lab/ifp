@@ -14,11 +14,11 @@ Code
 
 Published
 
-Last modified: 2026-12-20 17:56:14 (PST)
+Last modified: 2026-12-20 22:02:32 (PST)
 
 > **NOTE:**
 >
-> This page follows section 1.3.1, “Procedures as Arguments”, of Abelson et al. ([1996](#ref-abelson1996structure)), and chapter 5, “Higher-Order Functions”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. It takes the place of the chapter’s opening, before its first section.
+> This page follows section 1.3.1, “Procedures as Arguments”, of Abelson et al. [\[1\]](#ref-abelson1996structure), and chapter 5, “Higher-Order Functions”, of Mailund [\[2\]](#ref-mailund2023functional). Its examples and exercises were written for this course, not taken from either book. It takes the place of the chapter’s opening, before its first section.
 
 # 1 Functions as values
 
@@ -79,13 +79,13 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Higher-order function)** A **[higher-order function](https://en.wiktionary.org/wiki/higher-order_function)** ([Wikipedia contributors 2026](#ref-wikipedia_higher_order_function)) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a function as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), or returns a function as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `twice` in [Exercise 1](#exr-twice) is a higher-order function.
+> **Definition 1 (Higher-order function)** A **[higher-order function](https://en.wiktionary.org/wiki/higher-order_function)** [\[3\]](#ref-wikipedia_higher_order_function) is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) that takes a function as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), or returns a function as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `twice` in [Exercise 1](#exr-twice) is a higher-order function.
 
 > **NOTE:**
 >
-> Gerald Jay Sussman notices that three summing functions differ only in the function they apply, and passes that function as an argument, in [Lecture 2A, from 8:58](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=538s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman notices that three summing functions differ only in the function they apply, and passes that function as an argument, in [Lecture 2A, from 8:58](https://www.youtube.com/watch?v=eJeMOEiHv8c&t=538s) [\[4\]](#ref-abelson1986sicpvideos).
 >
-> The Functional Craft of Programming passes functions to other functions in Racket in [Racket Programming Part 1, from 11:17](https://www.youtube.com/watch?v=CLPphLbBP7w&t=677s) ([The Functional Craft of Programming 2025](#ref-functionalcraft2025racket)).
+> The Functional Craft of Programming passes functions to other functions in Racket in [Racket Programming Part 1, from 11:17](https://www.youtube.com/watch?v=CLPphLbBP7w&t=677s) [\[5\]](#ref-functionalcraft2025racket).
 
 > **NOTE:**
 >
@@ -112,14 +112,24 @@ In mathematics, a higher-order function that takes functions to functions, such 
 
 # References
 
-Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
+\[1\]
 
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+H. Abelson, G. J. Sussman, and J. Sussman, *Structure and interpretation of computer programs*, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>
 
-Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+\[2\]
 
-The Functional Craft of Programming. 2025. *Racket and Functional Programming Videos*. YouTube. <https://www.youtube.com/@stumblingtosomething>.
+T. Mailund, *Functional programming in R 4: Advanced statistical programming for data science, analysis, and finance*, 2nd ed. Berkeley, CA: Apress, 2023. doi: [10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1).
 
-Wikipedia contributors. 2026. *Higher-Order Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Higher-order_function>.
+\[3\]
+
+Wikipedia contributors, “Higher-order function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Higher-order_function>
+
+\[4\]
+
+H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
+
+\[5\]
+
+The Functional Craft of Programming, “Racket and functional programming videos.” YouTube, 2025. Available: <https://www.youtube.com/@stumblingtosomething>
 
 Back to top

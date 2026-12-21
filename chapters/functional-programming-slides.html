@@ -42,6 +42,7 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
+      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -272,7 +273,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 17:56:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 22:02:32 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -285,7 +286,7 @@
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>. These notes, their examples, and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>, which teaches functional programming in R, that have no counterpart in <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>. The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on <span class="citation" data-cites="church1936unsolvable">Church (<a href="#/references" role="doc-biblioref" onclick="">1936</a>)</span> and <span class="citation" data-cites="mccarthy1960recursive">McCarthy (<a href="#/references" role="doc-biblioref" onclick="">1960</a>)</span>. The two remarks on Backus draw on <span class="citation" data-cites="backus1978liberated">Backus (<a href="#/references" role="doc-biblioref" onclick="">1978</a>)</span>.</p>
+<p>Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>. These notes, their examples, and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of <span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches functional programming in R, that have no counterpart in <span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on <span class="citation" data-cites="church1936unsolvable">Church <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> and <span class="citation" data-cites="mccarthy1960recursive">McCarthy <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. The two remarks on Backus draw on <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -322,22 +323,22 @@
 <section class="slide level2">
 
 <div id="rem-fp-origins" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Where the ideas came from). </span>The ideas of <a href="#/rem-fp-ideas" class="quarto-xref">Remark&nbsp;1</a> and <a href="#/rem-fp-ideas-values" class="quarto-xref">Remark&nbsp;2</a> are older than electronic computers. <a href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo Church</a>’s <a href="../chapters/anonymous-functions.html#rem-lambda-calculus">lambda calculus</a> is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the <a href="https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis">Church-Turing thesis</a>, and used it to show that some problems cannot be solved by calculation <span class="citation" data-cites="church1936unsolvable">(<a href="#/references" role="doc-biblioref" onclick="">Church 1936</a>)</span>. <a href="https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)">John McCarthy</a>’s language <a href="https://en.wikipedia.org/wiki/Lisp_(programming_language)">Lisp</a> <span class="citation" data-cites="mccarthy1960recursive">(<a href="#/references" role="doc-biblioref" onclick="">McCarthy 1960</a>)</span>, the ancestor of <a href="#/rem-scheme-racket">Scheme and Racket</a>, defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Where the ideas came from). </span>The ideas of <a href="#/rem-fp-ideas" class="quarto-xref">Remark&nbsp;1</a> and <a href="#/rem-fp-ideas-values" class="quarto-xref">Remark&nbsp;2</a> are older than electronic computers. <a href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo Church</a>’s <a href="../chapters/anonymous-functions.html#rem-lambda-calculus">lambda calculus</a> is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the <a href="https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis">Church-Turing thesis</a>, and used it to show that some problems cannot be solved by calculation <span class="citation" data-cites="church1936unsolvable"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <a href="https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)">John McCarthy</a>’s language <a href="https://en.wikipedia.org/wiki/Lisp_(programming_language)">Lisp</a> <span class="citation" data-cites="mccarthy1960recursive"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, the ancestor of <a href="#/rem-scheme-racket">Scheme and Racket</a>, defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="rem-backus-critique" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Backus’s case against the von Neumann style). </span><a href="https://en.wikipedia.org/wiki/John_Backus">John Backus</a>, who led the team that designed <a href="https://en.wikipedia.org/wiki/Fortran">Fortran</a>, argued for <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in his 1977 <a href="https://en.wikipedia.org/wiki/Turing_Award">Turing Award</a> lecture, whose title asks whether programming can be liberated from the von Neumann style <span class="citation" data-cites="backus1978liberated">(<a href="#/references" role="doc-biblioref" onclick="">Backus 1978</a>)</span>. Most languages, he said, follow the design of the computer they run on, the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann architecture</a>: a program changes the memory one word at a time, and splits into a world of expressions and a world of statements. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Backus’s case against the von Neumann style). </span><a href="https://en.wikipedia.org/wiki/John_Backus">John Backus</a>, who led the team that designed <a href="https://en.wikipedia.org/wiki/Fortran">Fortran</a>, argued for <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in his 1977 <a href="https://en.wikipedia.org/wiki/Turing_Award">Turing Award</a> lecture, whose title asks whether programming can be liberated from the von Neumann style <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. Most languages, he said, follow the design of the computer they run on, the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann architecture</a>: a program changes the memory one word at a time, and splits into a world of expressions and a world of statements. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="rem-backus-alternative" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Backus’s combining forms). </span>Backus’s alternative to <a href="#/rem-backus-critique">the von Neumann style</a> was a style built on what he called combining forms, <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order functions</a> that build new programs from existing ones, with an algebra for transforming programs “in much the same way one transforms equations in high school algebra” <span class="citation" data-cites="backus1978liberated">(<a href="#/references" role="doc-biblioref" onclick="">Backus 1978</a>)</span>.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Backus’s combining forms). </span>Backus’s alternative to <a href="#/rem-backus-critique">the von Neumann style</a> was a style built on what he called combining forms, <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order functions</a> that build new programs from existing ones, with an algebra for transforming programs “in much the same way one transforms equations in high school algebra” <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 <div class="videos">
-<p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
+<p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -354,7 +355,7 @@
 </section>
 <section class="slide level2">
 
-<p>Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure">(<a href="#/references" role="doc-biblioref" onclick="">Abelson et al. 1996</a>)</span>, free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>, which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
+<p>Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
 </section>
 <section class="slide level2 scrollable">
 
@@ -392,13 +393,13 @@
 <p><span class="proof-title"><em>Remark 6</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
 </div>
 <div class="videos">
-<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight">(<a href="#/references" role="doc-biblioref" onclick="">Flatt 2014</a>)</span>.</p>
+<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="rem-scheme-racket" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
+<p><span class="proof-title"><em>Remark 7</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
 <ul>
 <li>Scheme’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29" class="racket-doc-link" title="car in the Racket documentation"><code>car</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29" class="racket-doc-link" title="cdr in the Racket documentation"><code>cdr</code></a> return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>.</li>
 <li>A Scheme file needs no first line. A Racket file starts with <code>#lang racket</code>.</li>
@@ -415,7 +416,7 @@
 </ul>
 </div>
 <div class="videos">
-<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
+<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section></section>
 <section>
@@ -425,30 +426,30 @@
 </section>
 <section class="slide level2 smaller scrollable" id="references">
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
-</div>
-<div id="ref-backus1978liberated" class="csl-entry" role="listitem">
-Backus, John. 1978. <span>“Can Programming Be Liberated from the von <span>Neumann</span> Style? <span>A</span> Functional Style and Its Algebra of Programs.”</span> <em>Communications of the <span>ACM</span></em> 21 (8): 613–41. <a href="https://doi.org/10.1145/359576.359579">https://doi.org/10.1145/359576.359579</a>.
-</div>
-<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
-Cain, Jerry. 2008. <em>Programming Paradigms (<span>Stanford</span> <span>CS107</span>), Lectures 19–23</em>. Stanford Engineering Everywhere. <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>.
-</div>
-<div id="ref-church1936unsolvable" class="csl-entry" role="listitem">
-Church, Alonzo. 1936. <span>“An Unsolvable Problem of Elementary Number Theory.”</span> <em>American Journal of Mathematics</em> 58 (2): 345–63. <a href="https://doi.org/10.2307/2371045">https://doi.org/10.2307/2371045</a>.
-</div>
-<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
-Flatt, Matthew. 2014. <em>How to Design Programs <span>“Light”</span> Videos</em>. University of Utah. <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a>.
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a></div>
 </div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
-Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
+</div>
+<div id="ref-church1936unsolvable" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Church, <span>“An unsolvable problem of elementary number theory,”</span> <em>American Journal of Mathematics</em>, vol. 58, no. 2, pp. 345–363, 1936, doi: <a href="https://doi.org/10.2307/2371045">10.2307/2371045</a>.</div>
 </div>
 <div id="ref-mccarthy1960recursive" class="csl-entry" role="listitem">
-McCarthy, John. 1960. <span>“Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part <span>I</span>.”</span> <em>Communications of the <span>ACM</span></em> 3 (4): 184–95. <a href="https://doi.org/10.1145/367177.367199">https://doi.org/10.1145/367177.367199</a>.
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">J. McCarthy, <span>“Recursive functions of symbolic expressions and their computation by machine, part <span>I</span>,”</span> <em>Communications of the <span>ACM</span></em>, vol. 3, no. 4, pp. 184–195, 1960, doi: <a href="https://doi.org/10.1145/367177.367199">10.1145/367177.367199</a>.</div>
+</div>
+<div id="ref-backus1978liberated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">J. Backus, <span>“Can programming be liberated from the von <span>Neumann</span> style? <span>A</span> functional style and its algebra of programs,”</span> <em>Communications of the <span>ACM</span></em>, vol. 21, no. 8, pp. 613–641, 1978, doi: <a href="https://doi.org/10.1145/359576.359579">10.1145/359576.359579</a>.</div>
 </div>
 <div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
-The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">The Functional Craft of Programming, <span>“Racket and functional programming videos.”</span> YouTube, 2025. Available: <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a></div>
+</div>
+<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">M. Flatt, <span>“How to design programs <span>‘light’</span> videos.”</span> University of Utah, 2014. Available: <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a></div>
+</div>
+<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">J. Cain, <span>“Programming paradigms (<span>Stanford</span> <span>CS107</span>), lectures 19–23.”</span> Stanford Engineering Everywhere, 2008. Available: <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a></div>
 </div>
 </div>
 

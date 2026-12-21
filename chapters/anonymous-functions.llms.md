@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-20 17:56:14 (PST)
+Last modified: 2026-12-20 22:02:32 (PST)
 
 > **NOTE:**
 >
-> This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Functions Don’t Have Names” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. Local names with [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation"), which the course used to teach beside [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), are now on [Environments and functions](../chapters/environments.llms.md).
+> This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of Abelson et al. [\[1\]](#ref-abelson1996structure), and section “Functions Don’t Have Names” of chapter 2, “Functions in R”, of Mailund [\[2\]](#ref-mailund2023functional). Its examples and exercises were written for this course, not taken from either book. Local names with [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation"), which the course used to teach beside [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), are now on [Environments and functions](../chapters/environments.llms.md).
 
 # 1 Anonymous functions
 
@@ -61,19 +61,19 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> Jerry Cain uses [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") with [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) ([Cain 2008](#ref-cain2008cs107videos)).
+> Jerry Cain uses [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") with [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in Scheme, the language Racket grew out of, in [Stanford CS 107 Lecture 22](https://www.youtube.com/watch?v=3LeCydausnk) [\[3\]](#ref-cain2008cs107videos).
 >
-> Harold Abelson defines `square` with [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and explains that [`(define (square x) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for it, in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Harold Abelson defines `square` with [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and explains that [`(define (square x) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for it, in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) [\[4\]](#ref-abelson1986sicpvideos).
 
 > **NOTE:**
 >
-> *Remark 1* (Where the name comes from). The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops ([Crichton 2019](#ref-crichton2019cs242)). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in evaluation by substitution ([Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution)). The function in [Exercise 1](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
+> *Remark 1* (Where the name comes from). The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops [\[5\]](#ref-crichton2019cs242). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in evaluation by substitution ([Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution)). The function in [Exercise 1](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
 >
-> *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further ([Crichton 2019](#ref-crichton2019cs242)).
+> *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further [\[5\]](#ref-crichton2019cs242).
 
 > **NOTE:**
 >
-> Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) ([Hutton 2017](#ref-hutton2017lambda)).
+> Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) [\[6\]](#ref-hutton2017lambda).
 
 # Definitions on this page
 
@@ -81,16 +81,28 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 # References
 
-Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
+\[1\]
 
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+H. Abelson, G. J. Sussman, and J. Sussman, *Structure and interpretation of computer programs*, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>
 
-Cain, Jerry. 2008. *Programming Paradigms (Stanford CS107), Lectures 19–23*. Stanford Engineering Everywhere. <https://see.stanford.edu/Course/CS107>.
+\[2\]
 
-Crichton, Will. 2019. *CS 242: Programming Languages, Fall 2019*. Stanford University. <https://stanford-cs242.github.io/f19/>.
+T. Mailund, *Functional programming in R 4: Advanced statistical programming for data science, analysis, and finance*, 2nd ed. Berkeley, CA: Apress, 2023. doi: [10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1).
 
-Hutton, Graham. 2017. *Lambda Calculus*. Computerphile, YouTube. <https://www.youtube.com/watch?v=eis11j_iGMs>.
+\[3\]
 
-Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+J. Cain, “Programming paradigms (Stanford CS107), lectures 19–23.” Stanford Engineering Everywhere, 2008. Available: <https://see.stanford.edu/Course/CS107>
+
+\[4\]
+
+H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
+
+\[5\]
+
+W. Crichton, “CS 242: Programming languages, fall 2019.” Stanford University, 2019. Available: <https://stanford-cs242.github.io/f19/>
+
+\[6\]
+
+G. Hutton, “Lambda calculus.” Computerphile, YouTube, 2017. Available: <https://www.youtube.com/watch?v=eis11j_iGMs>
 
 Back to top

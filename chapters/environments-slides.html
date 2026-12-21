@@ -108,6 +108,7 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
+      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -336,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 17:56:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 22:02:32 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -348,7 +349,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Environments and Functions” of chapter 4, “Scope and Closures”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book.</p>
+<p>This page follows section 1.3.2, “Constructing Procedures Using Lambda”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, and section “Environments and Functions” of chapter 4, “Scope and Closures”, of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. Its examples and exercises were written for this course, not taken from either book.</p>
 </div>
 </div>
 </div>
@@ -365,8 +366,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>A <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> expression is shorthand for applying a <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression (<a href="../chapters/anonymous-functions.html#def-lambda">Definition: <code>lambda</code></a>): it has the same value as <code>((lambda (name1 ... namen) body) e1 ... en)</code>. So <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>(let ([s (+ 1 2)]) (* s s))</code></a> and <code>((lambda (s) (* s s)) (+ 1 2))</code> both return 9.</p>
 </div>
 <div class="videos">
-<p>Cain uses <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> to save a result that would otherwise be computed twice, and shows how <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> becomes a <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span>.</p>
-<p>The Functional Craft of Programming shows how <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> makes a new frame of names and how Racket looks a name up, in <a href="https://www.youtube.com/watch?v=LkK7fZG8US0">Racket Programming Part 15: Let Revisited</a> (11 min) <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
+<p>Cain uses <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> to save a result that would otherwise be computed twice, and shows how <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> becomes a <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>The Functional Craft of Programming shows how <a href="https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29" class="racket-doc-link" title="let in the Racket documentation"><code>let</code></a> makes a new frame of names and how Racket looks a name up, in <a href="https://www.youtube.com/watch?v=LkK7fZG8US0">Racket Programming Part 15: Let Revisited</a> (11 min) <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-quadratic-roots" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Naming a value used twice)</strong></span> The solutions of <span class="math inline">\(a x^2 + b x + c = 0\)</span> with <span class="math inline">\(a \ne 0\)</span> and <span class="math inline">\(b^2 - 4ac \ge 0\)</span> are <span class="math display">\[
@@ -387,18 +388,25 @@ x = \frac{-b \pm s}{2a}, \qquad \text{where } s = \sqrt{b^2 - 4ac}.
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>
 </div>
-<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
-Cain, Jerry. 2008. <em>Programming Paradigms (<span>Stanford</span> <span>CS107</span>), Lectures 19–23</em>. Stanford Engineering Everywhere. <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>.
 </div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
-Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
+</div>
+<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">J. Cain, <span>“Programming paradigms (<span>Stanford</span> <span>CS107</span>), lectures 19–23.”</span> Stanford Engineering Everywhere, 2008. Available: <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>
+</div>
 </div>
 <div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
-The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">The Functional Craft of Programming, <span>“Racket and functional programming videos.”</span> YouTube, 2025. Available: <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>
+</div>
 </div>
 </div>
 

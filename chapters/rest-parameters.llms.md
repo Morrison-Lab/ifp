@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-20 17:56:14 (PST)
+Last modified: 2026-12-20 22:02:32 (PST)
 
 > **NOTE:**
 >
-> This page will follow section “The”Gobble Up Everything Else” Parameter: “…”” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)), with examples in Racket and R. So far it has only a definition and one example.
+> This page will follow section “The”Gobble Up Everything Else” Parameter: “…”” of chapter 2, “Functions in R”, of Mailund [\[1\]](#ref-mailund2023functional), with examples in Racket and R. So far it has only a definition and one example.
 
 A function can take any number of arguments and collect the extra ones. Racket collects them in a list held by a [rest parameter](#def-rest-parameter); R passes them on with [`...`](https://cran.r-project.org/doc/manuals/r-release/R-lang.html#Dot_002ddot_002ddot).
 
@@ -61,6 +61,8 @@ A function can take any number of arguments and collect the extra ones. Racket c
 
 # References
 
-Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+\[1\]
+
+T. Mailund, *Functional programming in R 4: Advanced statistical programming for data science, analysis, and finance*, 2nd ed. Berkeley, CA: Apress, 2023. doi: [10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1).
 
 Back to top

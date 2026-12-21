@@ -108,6 +108,7 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
+      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -337,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 17:56:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 22:02:32 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -350,7 +351,7 @@
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows section 1.1.5, “The Substitution Model for Procedure Application”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. (<a href="#/references" role="doc-biblioref" onclick="">1996</a>)</span>, and section “Writing Pure Functions” of chapter 3, “Pure Functional Programming”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from either book.</p>
+<p>This page follows section 1.1.5, “The Substitution Model for Procedure Application”, of <span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, and section “Writing Pure Functions” of chapter 3, “Pure Functional Programming”, of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. Its examples and exercises were written for this course, not taken from either book.</p>
 </div>
 </div>
 </div>
@@ -400,21 +401,21 @@
 <section class="slide level2">
 
 <div id="def-pure-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Pure function)</strong></span> A function in a program is <strong>pure</strong> <span class="citation" data-cites="wikipedia_pure_function">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026b</a>)</span> if</p>
+<p><span class="theorem-title"><strong>Definition 2 (Pure function)</strong></span> A function in a program is <strong>pure</strong> <span class="citation" data-cites="wikipedia_pure_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> if</p>
 <ul>
 <li>it returns the same value whenever it is called with the same arguments, and</li>
 <li>it has no side effects (<a href="#/def-side-effect" class="quarto-xref">Definition&nbsp;1</a>).</li>
 </ul>
-<p>A pure function computes a mathematical function (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Definition&nbsp;1 in Functions (Math for Computer Science)</a>) of its arguments.</p>
+<p>A pure function computes a mathematical function (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">Definition&nbsp;1 in Functions (Mathematics for Computational Sciences)</a>) of its arguments.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-functional-programming" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/functional_programming">Functional programming</a></strong> <span class="citation" data-cites="wikipedia_functional_programming">(<a href="#/references" role="doc-biblioref" onclick="">Wikipedia contributors 2026a</a>)</span> is a style of programming in which a program is built by defining and applying pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), rather than by running statements that change variables.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/functional_programming">Functional programming</a></strong> <span class="citation" data-cites="wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a style of programming in which a program is built by defining and applying pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), rather than by running statements that change variables.</p>
 </div>
 <div class="videos">
-<p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos">(<a href="#/references" role="doc-biblioref" onclick="">Harvey 2011</a>)</span>.</p>
+<p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -424,7 +425,7 @@
 <p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a>, but this course does not use it.</p>
 </div>
 <div class="videos">
-<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos">(<a href="#/references" role="doc-biblioref" onclick="">Abelson and Sussman 1986</a>)</span>.</p>
+<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section></section>
 <section>
@@ -434,24 +435,24 @@
 </section>
 <section class="slide level2 smaller scrollable" id="references">
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
-Abelson, Harold, and Gerald Jay Sussman. 1986. <em>Structure and Interpretation of Computer Programs (<span>MIT</span> 6.001), Video Lectures</em>. MIT OpenCourseWare. <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>.
-</div>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
-</div>
-<div id="ref-harvey2011cs61avideos" class="csl-entry" role="listitem">
-Harvey, Brian. 2011. <em>Computer Science 61A, Spring 2011: The Structure and Interpretation of Computer Programs</em>. University of California, Berkeley, via the Internet Archive. <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a>.
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a></div>
 </div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
-Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
-</div>
-<div id="ref-wikipedia_functional_programming" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026a. <em>Functional Programming — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a>.
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
 <div id="ref-wikipedia_pure_function" class="csl-entry" role="listitem">
-Wikipedia contributors. 2026b. <em>Pure Function — <span>Wikipedia</span><span>,</span> the Free Encyclopedia</em>. <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a>.
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Pure function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a></div>
+</div>
+<div id="ref-wikipedia_functional_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Functional programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a></div>
+</div>
+<div id="ref-harvey2011cs61avideos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">B. Harvey, <span>“Computer science 61A, spring 2011: The structure and interpretation of computer programs.”</span> University of California, Berkeley, via the Internet Archive, 2011. Available: <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a></div>
+</div>
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a></div>
 </div>
 </div>
 

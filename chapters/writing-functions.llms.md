@@ -16,11 +16,11 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-20 17:56:14 (PST)
+Last modified: 2026-12-20 22:02:32 (PST)
 
 > **NOTE:**
 >
-> This page follows sections 1.1.1 to 1.1.6 of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book. Abelson et al. ([1996](#ref-abelson1996structure)) covers cases in section 1.1.6, “Conditional Expressions and Predicates”; Mailund ([2023](#ref-mailund2023functional)) has no section on them.
+> This page follows sections 1.1.1 to 1.1.6 of Abelson et al. [\[1\]](#ref-abelson1996structure), and section “Writing Functions in R” of chapter 2, “Functions in R”, of Mailund [\[2\]](#ref-mailund2023functional). Its examples and exercises were written for this course, not taken from either book. Abelson et al. [\[1\]](#ref-abelson1996structure) covers cases in section 1.1.6, “Conditional Expressions and Predicates”; Mailund [\[2\]](#ref-mailund2023functional) has no section on them.
 
 # 1 Expressions
 
@@ -59,7 +59,7 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition 1 in Expressions and Algorithms (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression)) is one of:
+> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition 1 in Expressions and Algorithms (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression)) is one of:
 >
 > - a constant, such as the number `7`;
 > - a name, such as `x` or [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation");
@@ -69,7 +69,7 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> Harold Abelson types numbers, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Harold Abelson types numbers, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") and nested applications into Lisp and names the parts, in MIT’s 6.001 [Lecture 1A, from 30:40](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=1840s) [\[3\]](#ref-abelson1986sicpvideos).
 
 > **NOTE:**
 >
@@ -139,7 +139,7 @@ Last modified: 2026-12-20 17:56:14 (PST)
 >
 > **Definition 2 (Function in a program, procedure)**  
 >
-> A **[function](https://en.wiktionary.org/wiki/function)** in a program ([Wikipedia contributors 2026a](#ref-wikipedia_function_programming)), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> A **[function](https://en.wiktionary.org/wiki/function)** in a program [\[4\]](#ref-wikipedia_function_programming), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
 > A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
@@ -182,7 +182,7 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [function in a program](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value ([ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group 2023, sec. 6](#ref-ada2022rm)). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” ([Flatt et al. 2026, sec. 4.3](#ref-racketguide)).
+> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [function in a program](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[5, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[6, Sec. 4.3\]](#ref-racketguide).
 
 > **NOTE:**
 >
@@ -193,7 +193,7 @@ Last modified: 2026-12-20 17:56:14 (PST)
 >   body)
 > ```
 >
-> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 2 in Functions (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 3 in Functions (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value)) of `f` at those arguments.
+> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 2 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 3 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value)) of `f` at those arguments.
 
 > **NOTE:**
 >
@@ -220,11 +220,11 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman evaluates applications step by step with the substitution model in [Lecture 1B, from 2:31](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=151s) [\[3\]](#ref-abelson1986sicpvideos).
 
 > **NOTE:**
 >
-> *Remark 3* (Methods). In object-oriented programming, a **method** ([Wikipedia contributors 2026b](#ref-wikipedia_method_programming)) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 3* (Methods). In object-oriented programming, a **method** [\[7\]](#ref-wikipedia_method_programming) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -414,18 +414,32 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 # References
 
-Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
+\[1\]
 
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+H. Abelson, G. J. Sussman, and J. Sussman, *Structure and interpretation of computer programs*, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>
 
-Flatt, Matthew, Robert Bruce Findler, and PLT. 2026. *The Racket Guide*. <https://docs.racket-lang.org/guide/application.html>.
+\[2\]
 
-ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group. 2023. *Ada Reference Manual: Language and Standard Libraries (Ada 2022)*. <http://www.ada-auth.org/standards/22rm/html/RM-6.html>.
+T. Mailund, *Functional programming in R 4: Advanced statistical programming for data science, analysis, and finance*, 2nd ed. Berkeley, CA: Apress, 2023. doi: [10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1).
 
-Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+\[3\]
 
-Wikipedia contributors. 2026a. *Function (Computer Programming) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Function_(computer_programming)>.
+H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
 
-Wikipedia contributors. 2026b. *Method (Computer Programming) — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Method_(computer_programming)>.
+\[4\]
+
+Wikipedia contributors, “Function (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_(computer_programming)>
+
+\[5\]
+
+ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
+
+\[6\]
+
+M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
+
+\[7\]
+
+Wikipedia contributors, “Method (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Method_(computer_programming)>
 
 Back to top

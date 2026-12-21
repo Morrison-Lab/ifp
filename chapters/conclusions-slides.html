@@ -108,6 +108,7 @@
     div.csl-bib-body { }
     div.csl-entry {
       clear: both;
+      margin-bottom: 0em;
     }
     .hanging-indent div.csl-entry {
       margin-left:2em;
@@ -336,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 17:56:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 22:02:32 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -348,14 +349,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>This page follows chapter 8, “Conclusions”, of <span class="citation" data-cites="mailund2023functional">Mailund (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>. Its examples and exercises were written for this course, not taken from the book. The section on the strengths and weaknesses of functional programming draws on these papers:</p>
+<p>This page follows chapter 8, “Conclusions”, of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. Its examples and exercises were written for this course, not taken from the book. The section on the strengths and weaknesses of functional programming draws on these papers:</p>
 <ul>
 <li>
-<span class="citation" data-cites="hughes1989why">Hughes (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span>;</li>
+<span class="citation" data-cites="hughes1989why">Hughes <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>;</li>
 <li>
-<span class="citation" data-cites="hudak1989conception">Hudak (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span>;</li>
+<span class="citation" data-cites="hudak1989conception">Hudak <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>;</li>
 <li>
-<span class="citation" data-cites="pippenger1997pure">Pippenger (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> and <span class="citation" data-cites="bird1997haste">Bird et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span>.</li>
+<span class="citation" data-cites="pippenger1997pure">Pippenger <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> and <span class="citation" data-cites="bird1997haste">Bird et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</li>
 </ul>
 </div>
 </div>
@@ -398,7 +399,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb3-5"><a aria-label="5"></a>ys</span>
 <span id="cb3-6"><a aria-label="6"></a><span class="co">#&gt; [1]  5 70  9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>An R vector is one block of memory, so R copies all of <code>xs</code> to make <code>ys</code>, and the two share nothing. Even the assignment <code>ys[2] &lt;- 70</code> leaves any other name for the old vector unchanged, because R copies a vector before it changes one that is shared, a rule <span class="citation" data-cites="wickham2019advanced">Wickham (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span> calls <a href="https://adv-r.hadley.nz/names-values.html#copy-on-modify">copy-on-modify</a>.</p>
+<p>An R vector is one block of memory, so R copies all of <code>xs</code> to make <code>ys</code>, and the two share nothing. Even the assignment <code>ys[2] &lt;- 70</code> leaves any other name for the old vector unchanged, because R copies a vector before it changes one that is shared, a rule <span class="citation" data-cites="wickham2019advanced">Wickham <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> calls <a href="https://adv-r.hadley.nz/names-values.html#copy-on-modify">copy-on-modify</a>.</p>
 </div>
 </div>
 </div>
@@ -409,16 +410,16 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>Reasoning by substitution. An expression built from pure functions <a href="../chapters/pure-functions.html#rem-replace-by-value">can be replaced by its value anywhere</a>, a property called <a href="https://en.wikipedia.org/wiki/Referential_transparency">referential transparency</a>. So a reader can work out what code does one piece at a time, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a>.</li>
 <li>Proofs about programs. A recursive function on lists follows the recursive definition of a list, so a proof by <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-structural-induction" class="cross-site-xref">structural induction</a> can show that it is correct, and the proof follows the code case by case. A loop that changes variables needs a <a href="https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-loop-invariant" class="cross-site-xref">loop invariant</a>, a statement about the loop’s variables that must be found first and then proved by induction on the number of passes.</li>
 <li>Testing. A pure function’s result depends only on its arguments, so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. <code>next_id</code> in <a href="../chapters/pure-functions.html#exr-next-id">Exercise: Same call, different answer</a>, which is not pure, returns a different answer on each call.</li>
-<li>Reuse by composition. Small functions combine into larger ones, by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a> and by higher-order functions such as <a href="../chapters/mapping.html#exm-map-filter"><code>map</code> and <code>filter</code></a>. <span class="citation" data-cites="hughes1989why">Hughes (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span> argued that this is the main strength of the style: higher-order functions and <a href="../chapters/lazy-evaluation.html">lazy evaluation</a> let a program be split into small, reusable parts, and “modularity is the key to successful programming”.</li>
+<li>Reuse by composition. Small functions combine into larger ones, by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a> and by higher-order functions such as <a href="../chapters/mapping.html#exm-map-filter"><code>map</code> and <code>filter</code></a>. <span class="citation" data-cites="hughes1989why">Hughes <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> argued that this is the main strength of the style: higher-order functions and <a href="../chapters/lazy-evaluation.html">lazy evaluation</a> let a program be split into small, reusable parts, and “modularity is the key to successful programming”.</li>
 <li>Safe parallel work. Calls to pure functions do not change any shared value, so they can run at the same time, on different <a href="https://en.wikipedia.org/wiki/Multi-core_processor">cores</a> of a processor, and give the same answer in any order. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/clusterApply.html"><code>parallel::parLapply()</code></a>, for example, is a version of <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> that splits its calls across cores. Two <a href="https://en.wikipedia.org/wiki/Thread_(computing)">threads</a> that change the same variable can interfere, so that the answer depends on which thread runs first, a bug called a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>.</li>
 <li>Caching. A pure function returns the same value whenever it is called with the same arguments, so a program can store each result and look it up instead of computing it again. This technique is called <a href="https://en.wikipedia.org/wiki/Memoization">memoization</a>; the R package <a href="https://memoise.r-lib.org/">memoise</a> does it for any R function. A function with <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> cannot be cached that way, because skipping a call would skip its side effects.</li>
-<li>Sharing data. Since a value never changes, two data structures can share their common parts safely. In <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>, the new list shares its last pair, the one holding 9, with the old list. <span class="citation" data-cites="okasaki1998purely">Okasaki (<a href="#/references" role="doc-biblioref" onclick="">1998</a>)</span> designs efficient data structures on this idea.</li>
+<li>Sharing data. Since a value never changes, two data structures can share their common parts safely. In <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>, the new list shares its last pair, the one holding 9, with the old list. <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> designs efficient data structures on this idea.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-fp-costs" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (What functional programming does less well). </span></p>
 <ul>
-<li><p>Time. Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> does in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>. <span class="citation" data-cites="pippenger1997pure">Pippenger (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and showed that a pure Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki (<a href="#/references" role="doc-biblioref" onclick="">1998</a>)</span> designs pure data structures that come close to their changeable counterparts.</p></li>
+<li><p>Time. Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> does in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>. <span class="citation" data-cites="pippenger1997pure">Pippenger <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and showed that a pure Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> designs pure data structures that come close to their changeable counterparts.</p></li>
 <li><p>Memory. Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector</a> must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.</p></li>
 <li>
 <p>Input, output and state. A program is useful only if it does at least one of these:</p>
@@ -428,7 +429,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>saves files;</li>
 <li>talks to other programs.</li>
 </ul>
-<p>Each of these is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>. A program that tracks something that changes, such as a bank balance or the board in a game, must pass the current state into each function and return the new state, which takes more code than changing a variable. <span class="citation" data-cites="hudak1989conception">Hudak (<a href="#/references" role="doc-biblioref" onclick="">1989</a>)</span> lists input, output and state-oriented computation among the open research areas of functional languages.</p>
+<p>Each of these is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>. A program that tracks something that changes, such as a bank balance or the board in a game, must pass the current state into each function and return the new state, which takes more code than changing a variable. <span class="citation" data-cites="hudak1989conception">Hudak <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> lists input, output and state-oriented computation among the open research areas of functional languages.</p>
 </li>
 <li><p>Deep recursion. A loop written as recursion makes one nested call per step. A language that does not reuse memory for <a href="../chapters/tail-recursion.html">tail calls</a> keeps every step’s call open until the steps after it finish, so a long input can use up the <a href="https://en.wikipedia.org/wiki/Call_stack">call stack</a>, the memory set aside for calls. R is one such language: it stops with an error once evaluation nests deeper than its <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html"><code>expressions</code> option</a> allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> of R 4.4 and later. Racket <a href="https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29">reuses that memory for tail calls</a>. An error deep in a recursion also prints a long list of nested calls to read.</p></li>
 <li>
@@ -455,7 +456,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#/rem-fp-strengths" class="quarto-xref">Remark&nbsp;1</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
 </div>
 <div class="videos">
-<p>The Functional Craft of Programming discusses languages that mix functional and object-oriented programming, such as TypeScript, in <a href="https://www.youtube.com/watch?v=k8X2nGGiut4&amp;t=640s">More on Functional Programming, from 10:40</a> <span class="citation" data-cites="functionalcraft2025racket">(<a href="#/references" role="doc-biblioref" onclick="">The Functional Craft of Programming 2025</a>)</span>.</p>
+<p>The Functional Craft of Programming discusses languages that mix functional and object-oriented programming, such as TypeScript, in <a href="https://www.youtube.com/watch?v=k8X2nGGiut4&amp;t=640s">More on Functional Programming, from 10:40</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-overdue-pure" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Can <code>overdue</code> be pure?)</strong></span> A library program has a function <code>overdue</code>. It takes the list of books a member has borrowed, each with its due date, and today’s date. It returns the list of those books that are past their due date.</p>
@@ -488,10 +489,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 
 </section><section class="slide level2"><div id="read-functional" class="reading" title="Another take">
 <ul>
-<li>Jerry Cain’s CS 107 handouts on Scheme, on the <a href="https://see.stanford.edu/Course/CS107">course page</a>, work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 <span class="citation" data-cites="cain2008cs107videos">(<a href="#/references" role="doc-biblioref" onclick="">Cain 2008</a>)</span> cover the same ground.</li>
+<li>Jerry Cain’s CS 107 handouts on Scheme, on the <a href="https://see.stanford.edu/Course/CS107">course page</a>, work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> cover the same ground.</li>
 <li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
 <li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
-<li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure">(<a href="#/references" role="doc-biblioref" onclick="">Abelson et al. 1996</a>)</span>, free online, teaches recursion, higher-order procedures, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> and lists in Scheme, in its first two chapters; the modules of these notes follow its chapters 1 to 3.</li>
+<li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, free online, teaches recursion, higher-order procedures, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> and lists in Scheme, in its first two chapters; the modules of these notes follow its chapters 1 to 3.</li>
 <li>The Racket website’s <a href="https://racket-lang.org/books.html">list of books</a> names textbooks that teach Racket, among them <em>How to Design Programs</em> and <em>Programming Languages: Application and Interpretation</em>.</li>
 <li>Dorai Sitaram’s <a href="https://ds26gte.github.io/tyscheme/"><em>Teach Yourself Scheme in Fixnum Days</em></a>, free online, is a short, practical introduction to <a href="https://www.scheme.org/">Scheme</a>, the language Racket grew from. Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion, including mapping a procedure across a list; its later chapters go on to macros, continuations and other features this course does not use.</li>
 <li>
@@ -505,8 +506,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </section><section class="slide level2"><div id="read-functional-further" class="reading" title="Going further">
 <ul>
-<li>Will Crichton’s CS 242 notes on <a href="https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics">functional basics</a> and <a href="https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types">algebraic data types</a> build functional programs on types, in the language OCaml <span class="citation" data-cites="crichton2019cs242">(<a href="#/references" role="doc-biblioref" onclick="">Crichton 2019</a>)</span>.</li>
-<li>Stanford’s <a href="https://web.stanford.edu/class/cs99/">CS 99</a> teaches Lean 4, a functional programming language in which a computer checks proofs about the programs <span class="citation" data-cites="aniva2025cs99">(<a href="#/references" role="doc-biblioref" onclick="">Aniva and Mohamed 2025</a>)</span>.</li>
+<li>Will Crichton’s CS 242 notes on <a href="https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics">functional basics</a> and <a href="https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types">algebraic data types</a> build functional programs on types, in the language OCaml <span class="citation" data-cites="crichton2019cs242"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</li>
+<li>Stanford’s <a href="https://web.stanford.edu/class/cs99/">CS 99</a> teaches Lean 4, a functional programming language in which a computer checks proofs about the programs <span class="citation" data-cites="aniva2025cs99"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</li>
 <li>David Thrane Christiansen’s <a href="https://lean-lang.org/functional_programming_in_lean/"><em>Functional Programming in Lean</em></a>, free online, teaches functional programming in Lean 4 to readers who already program. It adds type classes, monads, and dependent types, and its interludes connect the programs to the proofs Lean checks.</li>
 </ul>
 </div>
@@ -526,8 +527,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </section><section class="slide level2"><div id="read-functional-papers" class="reading" title="Classic papers">
 <ul>
-<li>John Hughes’s paper <a href="https://doi.org/10.1093/comjnl/32.2.98"><em>Why Functional Programming Matters</em></a> <span class="citation" data-cites="hughes1989why">(<a href="#/references" role="doc-biblioref" onclick="">Hughes 1989</a>)</span> builds numerical methods and a game-playing program from small functions, to show how higher-order functions and lazy evaluation make programs modular.</li>
-<li>Paul Hudak’s survey <a href="https://doi.org/10.1145/72551.72554"><em>Conception, Evolution, and Application of Functional Programming Languages</em></a> <span class="citation" data-cites="hudak1989conception">(<a href="#/references" role="doc-biblioref" onclick="">Hudak 1989</a>)</span> traces functional languages from the lambda calculus through Lisp and ML to Haskell, and weighs the arguments for the style.</li>
+<li>John Hughes’s paper <a href="https://doi.org/10.1093/comjnl/32.2.98"><em>Why Functional Programming Matters</em></a> <span class="citation" data-cites="hughes1989why"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> builds numerical methods and a game-playing program from small functions, to show how higher-order functions and lazy evaluation make programs modular.</li>
+<li>Paul Hudak’s survey <a href="https://doi.org/10.1145/72551.72554"><em>Conception, Evolution, and Application of Functional Programming Languages</em></a> <span class="citation" data-cites="hudak1989conception"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> traces functional languages from the lambda calculus through Lisp and ML to Haskell, and weighs the arguments for the style.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="read-functional-dm-texts" class="reading" title="Discrete mathematics through a functional language">
@@ -544,42 +545,59 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. <em>Structure and Interpretation of Computer Programs</em>. 2nd ed. MIT Press. <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>.
-</div>
-<div id="ref-aniva2025cs99" class="csl-entry" role="listitem">
-Aniva, Leni, and Abdalrhman Mohamed. 2025. <em><span>CS</span> 99: Functional Programming and Theorem Proving in <span>Lean</span> 4</em>. Stanford University. <a href="https://web.stanford.edu/class/cs99/">https://web.stanford.edu/class/cs99/</a>.
-</div>
-<div id="ref-bird1997haste" class="csl-entry" role="listitem">
-Bird, Richard, Geraint Jones, and Oege de Moor. 1997. <span>“More Haste, Less Speed: Lazy Versus Eager Evaluation.”</span> <em>Journal of Functional Programming</em> 7 (5): 541–47. <a href="https://doi.org/10.1017/S0956796897002827">https://doi.org/10.1017/S0956796897002827</a>.
-</div>
-<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
-Cain, Jerry. 2008. <em>Programming Paradigms (<span>Stanford</span> <span>CS107</span>), Lectures 19–23</em>. Stanford Engineering Everywhere. <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>.
-</div>
-<div id="ref-crichton2019cs242" class="csl-entry" role="listitem">
-Crichton, Will. 2019. <em><span>CS</span> 242: Programming Languages, Fall 2019</em>. Stanford University. <a href="https://stanford-cs242.github.io/f19/">https://stanford-cs242.github.io/f19/</a>.
-</div>
-<div id="ref-hudak1989conception" class="csl-entry" role="listitem">
-Hudak, Paul. 1989. <span>“Conception, Evolution, and Application of Functional Programming Languages.”</span> <em><span>ACM</span> Computing Surveys</em> 21 (3): 359–411. <a href="https://doi.org/10.1145/72551.72554">https://doi.org/10.1145/72551.72554</a>.
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-mailund2023functional" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
 <div id="ref-hughes1989why" class="csl-entry" role="listitem">
-Hughes, John. 1989. <span>“Why Functional Programming Matters.”</span> <em>The Computer Journal</em> 32 (2): 98–107. <a href="https://doi.org/10.1093/comjnl/32.2.98">https://doi.org/10.1093/comjnl/32.2.98</a>.
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">J. Hughes, <span>“Why functional programming matters,”</span> <em>The Computer Journal</em>, vol. 32, no. 2, pp. 98–107, 1989, doi: <a href="https://doi.org/10.1093/comjnl/32.2.98">10.1093/comjnl/32.2.98</a>.</div>
 </div>
-<div id="ref-mailund2023functional" class="csl-entry" role="listitem">
-Mailund, Thomas. 2023. <em>Functional Programming in <span>R</span> 4: Advanced Statistical Programming for Data Science, Analysis, and Finance</em>. 2nd ed. Apress. <a href="https://doi.org/10.1007/978-1-4842-9487-1">https://doi.org/10.1007/978-1-4842-9487-1</a>.
-</div>
-<div id="ref-okasaki1998purely" class="csl-entry" role="listitem">
-Okasaki, Chris. 1998. <em>Purely Functional Data Structures</em>. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511530104">https://doi.org/10.1017/CBO9780511530104</a>.
+<div id="ref-hudak1989conception" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">P. Hudak, <span>“Conception, evolution, and application of functional programming languages,”</span> <em><span>ACM</span> Computing Surveys</em>, vol. 21, no. 3, pp. 359–411, 1989, doi: <a href="https://doi.org/10.1145/72551.72554">10.1145/72551.72554</a>.</div>
 </div>
 <div id="ref-pippenger1997pure" class="csl-entry" role="listitem">
-Pippenger, Nicholas. 1997. <span>“Pure Versus Impure <span>Lisp</span>.”</span> <em><span>ACM</span> Transactions on Programming Languages and Systems</em> 19 (2): 223–38. <a href="https://doi.org/10.1145/244795.244798">https://doi.org/10.1145/244795.244798</a>.
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">N. Pippenger, <span>“Pure versus impure <span>Lisp</span>,”</span> <em><span>ACM</span> Transactions on Programming Languages and Systems</em>, vol. 19, no. 2, pp. 223–238, 1997, doi: <a href="https://doi.org/10.1145/244795.244798">10.1145/244795.244798</a>.</div>
 </div>
-<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
-The Functional Craft of Programming. 2025. <em>Racket and Functional Programming Videos</em>. YouTube. <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>.
+<div id="ref-bird1997haste" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">R. Bird, G. Jones, and O. de Moor, <span>“More haste, less speed: Lazy versus eager evaluation,”</span> <em>Journal of Functional Programming</em>, vol. 7, no. 5, pp. 541–547, 1997, doi: <a href="https://doi.org/10.1017/S0956796897002827">10.1017/S0956796897002827</a>.</div>
 </div>
 <div id="ref-wickham2019advanced" class="csl-entry" role="listitem">
-Wickham, Hadley. 2019. <em>Advanced <span>R</span></em>. 2nd ed. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9781351201315">https://doi.org/10.1201/9781351201315</a>.
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">H. Wickham, <em>Advanced <span>R</span></em>, 2nd ed. Chapman; Hall/CRC, 2019. doi: <a href="https://doi.org/10.1201/9781351201315">10.1201/9781351201315</a>.</div>
+</div>
+<div id="ref-okasaki1998purely" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">C. Okasaki, <em>Purely functional data structures</em>. Cambridge: Cambridge University Press, 1998. doi: <a href="https://doi.org/10.1017/CBO9780511530104">10.1017/CBO9780511530104</a>.</div>
+</div>
+<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">The Functional Craft of Programming, <span>“Racket and functional programming videos.”</span> YouTube, 2025. Available: <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>
+</div>
+</div>
+<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">J. Cain, <span>“Programming paradigms (<span>Stanford</span> <span>CS107</span>), lectures 19–23.”</span> Stanford Engineering Everywhere, 2008. Available: <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>
+</div>
+</div>
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>
+</div>
+</div>
+<div id="ref-crichton2019cs242" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">W. Crichton, <span>“<span>CS</span> 242: Programming languages, fall 2019.”</span> Stanford University, 2019. Available: <a href="https://stanford-cs242.github.io/f19/">https://stanford-cs242.github.io/f19/</a>
+</div>
+</div>
+<div id="ref-aniva2025cs99" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">L. Aniva and A. Mohamed, <span>“<span>CS</span> 99: Functional programming and theorem proving in <span>Lean</span> 4.”</span> Stanford University, 2025. Available: <a href="https://web.stanford.edu/class/cs99/">https://web.stanford.edu/class/cs99/</a>
+</div>
 </div>
 </div>
 

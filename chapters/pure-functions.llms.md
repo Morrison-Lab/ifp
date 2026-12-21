@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-20 17:56:14 (PST)
+Last modified: 2026-12-20 22:02:32 (PST)
 
 > **NOTE:**
 >
-> This page follows section 1.1.5, “The Substitution Model for Procedure Application”, of Abelson et al. ([1996](#ref-abelson1996structure)), and section “Writing Pure Functions” of chapter 3, “Pure Functional Programming”, of Mailund ([2023](#ref-mailund2023functional)). Its examples and exercises were written for this course, not taken from either book.
+> This page follows section 1.1.5, “The Substitution Model for Procedure Application”, of Abelson et al. [\[1\]](#ref-abelson1996structure), and section “Writing Pure Functions” of chapter 3, “Pure Functional Programming”, of Mailund [\[2\]](#ref-mailund2023functional). Its examples and exercises were written for this course, not taken from either book.
 
 # 1 Pure functions
 
@@ -45,20 +45,20 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Pure function)** A function in a program is **pure** ([Wikipedia contributors 2026b](#ref-wikipedia_pure_function)) if
+> **Definition 2 (Pure function)** A function in a program is **pure** [\[3\]](#ref-wikipedia_pure_function) if
 >
 > - it returns the same value whenever it is called with the same arguments, and
 > - it has no side effects ([Definition 1](#def-side-effect)).
 >
-> A pure function computes a mathematical function ([Definition 1 in Functions (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)) of its arguments.
+> A pure function computes a mathematical function ([Definition 1 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)) of its arguments.
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** ([Wikipedia contributors 2026a](#ref-wikipedia_functional_programming)) is a style of programming in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
+> **Definition 3 (Functional programming)** **[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** [\[4\]](#ref-wikipedia_functional_programming) is a style of programming in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
 
 > **NOTE:**
 >
-> Brian Harvey opens Berkeley’s CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) ([Harvey 2011](#ref-harvey2011cs61avideos)).
+> Brian Harvey opens Berkeley’s CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) [\[5\]](#ref-harvey2011cs61avideos).
 
 > **NOTE:**
 >
@@ -68,7 +68,7 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 > **NOTE:**
 >
-> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) ([Abelson and Sussman 1986](#ref-abelson1986sicpvideos)).
+> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[6\]](#ref-abelson1986sicpvideos).
 
 # Definitions on this page
 
@@ -78,16 +78,28 @@ Last modified: 2026-12-20 17:56:14 (PST)
 
 # References
 
-Abelson, Harold, and Gerald Jay Sussman. 1986. *Structure and Interpretation of Computer Programs (MIT 6.001), Video Lectures*. MIT OpenCourseWare. <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>.
+\[1\]
 
-Abelson, Harold, Gerald Jay Sussman, and Julie Sussman. 1996. *Structure and Interpretation of Computer Programs*. 2nd ed. MIT Press. <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>.
+H. Abelson, G. J. Sussman, and J. Sussman, *Structure and interpretation of computer programs*, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html>
 
-Harvey, Brian. 2011. *Computer Science 61A, Spring 2011: The Structure and Interpretation of Computer Programs*. University of California, Berkeley, via the Internet Archive. <https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E>.
+\[2\]
 
-Mailund, Thomas. 2023. *Functional Programming in R 4: Advanced Statistical Programming for Data Science, Analysis, and Finance*. 2nd ed. Apress. <https://doi.org/10.1007/978-1-4842-9487-1>.
+T. Mailund, *Functional programming in R 4: Advanced statistical programming for data science, analysis, and finance*, 2nd ed. Berkeley, CA: Apress, 2023. doi: [10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1).
 
-Wikipedia contributors. 2026a. *Functional Programming — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Functional_programming>.
+\[3\]
 
-Wikipedia contributors. 2026b. *Pure Function — Wikipedia, the Free Encyclopedia*. <https://en.wikipedia.org/wiki/Pure_function>.
+Wikipedia contributors, “Pure function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pure_function>
+
+\[4\]
+
+Wikipedia contributors, “Functional programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_programming>
+
+\[5\]
+
+B. Harvey, “Computer science 61A, spring 2011: The structure and interpretation of computer programs.” University of California, Berkeley, via the Internet Archive, 2011. Available: <https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E>
+
+\[6\]
+
+H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
 
 Back to top
