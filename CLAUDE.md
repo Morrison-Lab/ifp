@@ -75,9 +75,9 @@ Authoritative style guides:
   It reads csci201's `data/course-connections.yml` at render time (cached for an hour in `.quarto/course-notes/`)
   and matches a page by the topics' `url` against `course-notes: site-url:` in `_quarto.yml`;
   to change a page's note, change that YAML in csci201
-- `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- the knitr engine that runs `{racket}` chunks ([mcs#131](https://github.com/Morrison-Lab/mcs/issues/131));
+- `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- [the knitr engine that runs `{racket}` chunks](https://github.com/Morrison-Lab/mcs/issues/131);
   a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include.
-  Vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` ([qwt#257](https://github.com/Morrison-Lab/qwt/issues/257));
+  [Vendored from `Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt/issues/257) by `.github/workflows/sync-site-scaffolding.yml`;
   do not edit them here, edit them in qwt
 - `tools/install-extensions.py`, `tools/install_extensions/` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit, which is [under the AGPL 3.0 (csci201#32)](https://github.com/Morrison-Lab/csci201/issues/32), so it is not vendored.
   Vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here; edit them in qwt).
