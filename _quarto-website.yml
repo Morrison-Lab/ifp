@@ -312,8 +312,8 @@ format:
     filters:
       - Morrison-Lab/callouty-theorem
       # Folds and anchors each Watch (`.videos`) and Read (`.reading`) callout;
-      # must precede custom-callout. A copy of lds's filter, by way of mcs.
-      - filters/watch-callouts.lua
+      # must precede custom-callout. From the qwx extension (qwx#12).
+      - _extensions/Morrison-Lab/qwx/watch-callouts.lua
       # custom-callout is listed by path, not as an extension name: Quarto looks
       # extensions up before a `pre-render` script runs, so the copy that
       # tools/install-extensions.py fetches would not be found by name.

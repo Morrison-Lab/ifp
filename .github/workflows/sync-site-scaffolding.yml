@@ -32,6 +32,10 @@ jobs:
         tools/install_extensions/fix_font_path.py=tools/install_extensions/fix_font_path.py
         tools/install_extensions/install.py=tools/install_extensions/install.py
         tools/install_extensions/run.py=tools/install_extensions/run.py
+        tools/racket-engine.R=tools/racket-engine.R
+        tools/racket-pieces.R=tools/racket-pieces.R
+        tools/racket-eval.rkt=tools/racket-eval.rkt
+        chapters/_subfiles/_racket-setup.qmd=chapters/_subfiles/_racket-setup.qmd
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
