@@ -78,6 +78,34 @@
       "commit": "7b7106093026dfd59f633640342328639f01ee6f",
       "sha256": "d8e8d926e7417ecbcb3407f311845dff9e24ff5d011dca14e667445af467ace9",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/run.py"
+    },
+    {
+      "path": "tools/racket-engine.R",
+      "source_path": "tools/racket-engine.R",
+      "commit": "9fbfd51bed641cca07a7fac2e876a644a6d2d8e2",
+      "sha256": "02b3b4a5b3c18e19d3156c422805e9481c334dfdad98c2116bc31a3ea6ea9863",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/9fbfd51bed641cca07a7fac2e876a644a6d2d8e2/tools/racket-engine.R"
+    },
+    {
+      "path": "tools/racket-pieces.R",
+      "source_path": "tools/racket-pieces.R",
+      "commit": "9fbfd51bed641cca07a7fac2e876a644a6d2d8e2",
+      "sha256": "03c6635edd1d1f209b2e0745f63677d9f3ad3693b187c3527089daafb1539452",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/9fbfd51bed641cca07a7fac2e876a644a6d2d8e2/tools/racket-pieces.R"
+    },
+    {
+      "path": "tools/racket-eval.rkt",
+      "source_path": "tools/racket-eval.rkt",
+      "commit": "9fbfd51bed641cca07a7fac2e876a644a6d2d8e2",
+      "sha256": "03bb72e2ce52dd844b90e95aab4895ff215f9e708753f32b2e57e6f3115e887a",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/9fbfd51bed641cca07a7fac2e876a644a6d2d8e2/tools/racket-eval.rkt"
+    },
+    {
+      "path": "chapters/_subfiles/_racket-setup.qmd",
+      "source_path": "chapters/_subfiles/_racket-setup.qmd",
+      "commit": "efe73d9f7160114ccc26d6ce6d874cb3739ff071",
+      "sha256": "d98147612ce5ca5cbaad0de124e78fb6e99e91744fe6cbd19d0c30c90e619404",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/efe73d9f7160114ccc26d6ce6d874cb3739ff071/chapters/_subfiles/_racket-setup.qmd"
     }
   ]
 }
