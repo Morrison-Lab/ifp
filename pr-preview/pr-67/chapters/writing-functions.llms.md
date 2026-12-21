@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-20 19:20:46 (PST)
+Last modified: 2026-12-20 21:10:13 (PST)
 
 > **NOTE:**
 >
@@ -59,7 +59,7 @@ Last modified: 2026-12-20 19:20:46 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition 1 in Expressions and Algorithms (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression)) is one of:
+> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition 1 in Expressions and Algorithms (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression)) is one of:
 >
 > - a constant, such as the number `7`;
 > - a name, such as `x` or [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation");
@@ -193,7 +193,7 @@ Last modified: 2026-12-20 19:20:46 (PST)
 >   body)
 > ```
 >
-> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 2 in Functions (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 3 in Functions (Math for Computer Science)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value)) of `f` at those arguments.
+> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 2 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 3 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value)) of `f` at those arguments.
 
 > **NOTE:**
 >

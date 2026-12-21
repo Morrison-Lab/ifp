@@ -340,7 +340,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 19:20:46 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 21:10:13 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -392,7 +392,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="def-racket-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/Racket">Racket</a> <a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> (<a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">Definition&nbsp;1 in Expressions and Algorithms (Math for Computer Science)</a>) is one of:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/Racket">Racket</a> <a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> (<a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">Definition&nbsp;1 in Expressions and Algorithms (Mathematics for Computational Sciences)</a>) is one of:</p>
 <ul>
 <li>a constant, such as the number <code>7</code>;</li>
 <li>a name, such as <code>x</code> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a>;</li>
@@ -506,7 +506,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <p><span class="theorem-title"><strong>Definition 3 (Defining a function in Racket)</strong></span> The Racket definition</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
 <span id="cb7-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">Definition&nbsp;2 in Functions (Math for Computer Science)</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">Definition&nbsp;3 in Functions (Math for Computer Science)</a>) of <code>f</code> at those arguments.</p>
+<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">Definition&nbsp;2 in Functions (Mathematics for Computational Sciences)</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">Definition&nbsp;3 in Functions (Mathematics for Computational Sciences)</a>) of <code>f</code> at those arguments.</p>
 </div>
 </section><section class="slide level2"><div id="exm-racket-substitution" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Replacing a parameter by its argument)</strong></span> <a href="#/fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;3</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step replaces one application by its value (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>).</p>
