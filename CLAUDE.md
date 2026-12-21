@@ -76,7 +76,7 @@ Authoritative style guides:
 - `tools/racket-engine.R`, `tools/racket-pieces.R`, `tools/racket-eval.rkt`, `chapters/_subfiles/_racket-setup.qmd` --- the knitr engine that runs `{racket}` chunks, copied from mcs (mcs#131);
   a chapter with racket chunks includes `_racket-setup.qmd` once, after the macros include.
   mcs is the source: change these there and copy them back
-- `tools/install-extensions.py`, `tools/install_extensions/` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit, which is under the AGPL 3.0, so it is not vendored ([csci201#32](https://github.com/Morrison-Lab/csci201/issues/32)).
+- `tools/install-extensions.py`, `tools/install_extensions/` --- `pre-render` step that fetches `coatless-quarto/custom-callout` at a pinned commit, which is [under the AGPL 3.0 (csci201#32)](https://github.com/Morrison-Lab/csci201/issues/32), so it is not vendored.
   Vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here; edit them in qwt).
   The filters list the extension by path, because Quarto resolves an extension by name before the `pre-render` step runs
 - `_extensions/Morrison-Lab/qwx/label-first.lua`, listed by path --- PDF only: moves each remark's and solution's `\label` next to its title, so a split callout box cannot drop it
