@@ -26,6 +26,12 @@ jobs:
         div-edit-links.html=div-edit-links.html
         .github/ISSUE_TEMPLATE/report-an-error.yml=.github/ISSUE_TEMPLATE/report-an-error.yml
         .github/ISSUE_TEMPLATE/request-a-change.yml=.github/ISSUE_TEMPLATE/request-a-change.yml
+        tools/install-extensions.py=tools/install-extensions.py
+        tools/install_extensions/__init__.py=tools/install_extensions/__init__.py
+        tools/install_extensions/config.py=tools/install_extensions/config.py
+        tools/install_extensions/fix_font_path.py=tools/install_extensions/fix_font_path.py
+        tools/install_extensions/install.py=tools/install_extensions/install.py
+        tools/install_extensions/run.py=tools/install_extensions/run.py
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

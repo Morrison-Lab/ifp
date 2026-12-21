@@ -36,6 +36,48 @@
       "commit": "4680dd7ce3a9c662c90bce688f88df407b256e88",
       "sha256": "d0f62bf2df6cf210a21a5530f77ec5a9d2489a7bc50611e66e1e99d0be325908",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/4680dd7ce3a9c662c90bce688f88df407b256e88/div-edit-links.html"
+    },
+    {
+      "path": "tools/install-extensions.py",
+      "source_path": "tools/install-extensions.py",
+      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
+      "sha256": "ed2f208e4adbfe04f107c96e1b118c21085cb6f9f801859e844cc9e8dbeceef6",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install-extensions.py"
+    },
+    {
+      "path": "tools/install_extensions/__init__.py",
+      "source_path": "tools/install_extensions/__init__.py",
+      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
+      "sha256": "a7456e528798d6250bdaefd5d87856561146086429ab1206174d8e76c5221f14",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/__init__.py"
+    },
+    {
+      "path": "tools/install_extensions/config.py",
+      "source_path": "tools/install_extensions/config.py",
+      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
+      "sha256": "f6344eda4a8c4194857e6f72d83d7e951965a308378e0b509bdd3ea4a911ce61",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/config.py"
+    },
+    {
+      "path": "tools/install_extensions/fix_font_path.py",
+      "source_path": "tools/install_extensions/fix_font_path.py",
+      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
+      "sha256": "88b313aea289f61211d9fe847012bcd024bd9ecd158e00a73b0d41a092188c3e",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/fix_font_path.py"
+    },
+    {
+      "path": "tools/install_extensions/install.py",
+      "source_path": "tools/install_extensions/install.py",
+      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
+      "sha256": "0a909480c05502e6c7c86fa8830b4ea0f78551e66396b843fa9e59a1058a01c1",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/install.py"
+    },
+    {
+      "path": "tools/install_extensions/run.py",
+      "source_path": "tools/install_extensions/run.py",
+      "commit": "7b7106093026dfd59f633640342328639f01ee6f",
+      "sha256": "d8e8d926e7417ecbcb3407f311845dff9e24ff5d011dca14e667445af467ace9",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/7b7106093026dfd59f633640342328639f01ee6f/tools/install_extensions/run.py"
     }
   ]
 }
