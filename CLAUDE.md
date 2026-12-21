@@ -52,8 +52,9 @@ Authoritative style guides:
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
   fix them in qwx and run `quarto update Morrison-Lab/qwx`;
   the same file serves mcs, ifp, and dsc, so change it in qwx, not in all three).
-  `watch-callouts.lua`, listed by path before custom-callout, folds and anchors each Watch (`.videos`) and Read (`.reading`) callout;
-  it was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12).
+  `watch-callouts.lua` folds and anchors each Watch (`.videos`) and Read (`.reading`) callout.
+  The site lists it by path, before custom-callout.
+  It was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12).
   `cross-page-refs.lua` turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
   an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
