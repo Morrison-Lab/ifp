@@ -16,7 +16,7 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2026-12-22 14:08:45 (PST)
+Last modified: 2026-12-22 14:24:55 (PST)
 
 > **NOTE:**
 >
@@ -45,19 +45,11 @@ A recursive function has base cases, which it answers directly, and recursive ca
 >       (+ n (sum-to (- n 1)))))
 > ```
 >
-> The [three questions for writing a recursive function](https://morrison-lab.github.io/mcs/chapters/recursion.html#rem-racket-recursion) remark applies here:
->
-> - the base case answers 0 for the input 0;
-> - the recursive call is `(sum-to (- n 1))`, on an input one smaller;
-> - the combination adds `n` to the result of the recursive call.
->
-> Racket gives the sums of 1 to 0, 1 to 4, and 1 to 100:
+> Racket gives the sums of 1 to 4 and of 1 to 100:
 >
 > Show code
 >
 > ``` racket
-> (sum-to 0)
-> ; 0
 > (sum-to 4)
 > ; 10
 > (sum-to 100)
@@ -66,7 +58,15 @@ A recursive function has base cases, which it answers directly, and recursive ca
 
 > **NOTE:**
 >
-> **Example 1 (The process that computes** ${{4}!}$) The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one branch of a recursive function.
+> *Remark 1* (The three questions, answered for `sum-to`). The [three questions for writing a recursive function](https://morrison-lab.github.io/mcs/chapters/recursion.html#rem-racket-recursion) remark applies to `sum-to` in [Solution 1](#sol-sum-to):
+>
+> - the base case answers 0 for the input 0;
+> - the recursive call is `(sum-to (- n 1))`, on an input one smaller;
+> - the combination adds `n` to the result of the recursive call.
+
+> **NOTE:**
+>
+> **Example 1 (A recursive factorial)** The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one branch of a recursive function.
 >
 > ## Racket
 >
@@ -79,21 +79,6 @@ A recursive function has base cases, which it answers directly, and recursive ca
 >       (* n (fact (- n 1)))))
 > (fact 4)
 > ; 24
-> ```
->
-> Replacing each call of `fact` with its body shows the steps Racket takes:
->
-> ``` text
-> (fact 4)
-> = (* 4 (fact 3))
-> = (* 4 (* 3 (fact 2)))
-> = (* 4 (* 3 (* 2 (fact 1))))
-> = (* 4 (* 3 (* 2 (* 1 (fact 0)))))
-> = (* 4 (* 3 (* 2 (* 1 1))))
-> = (* 4 (* 3 (* 2 1)))
-> = (* 4 (* 3 2))
-> = (* 4 6)
-> = 24
 > ```
 >
 > ## R
@@ -111,8 +96,27 @@ A recursive function has base cases, which it answers directly, and recursive ca
 > fact(4)
 > #> [1] 24
 > ```
+
+> **NOTE:**
 >
-> Replacing each call of `fact` with its body shows the steps R takes:
+> **Example 2 (The process that computes** ${{4}!}$) Replacing each call of `fact` from [Example 1](#exm-fact) with its body shows the steps:
+>
+> ## Racket
+>
+> ``` text
+> (fact 4)
+> = (* 4 (fact 3))
+> = (* 4 (* 3 (fact 2)))
+> = (* 4 (* 3 (* 2 (fact 1))))
+> = (* 4 (* 3 (* 2 (* 1 (fact 0)))))
+> = (* 4 (* 3 (* 2 (* 1 1))))
+> = (* 4 (* 3 (* 2 1)))
+> = (* 4 (* 3 2))
+> = (* 4 6)
+> = 24
+> ```
+>
+> ## R
 >
 > ``` text
 > fact(4)
@@ -127,7 +131,35 @@ A recursive function has base cases, which it answers directly, and recursive ca
 > = 24
 > ```
 >
-> The [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) grows while the calls go down to the base case, since no multiplication can happen until `fact` returns. It then shrinks as the multiplications are done, from the innermost out.
+> The [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) grows until `(fact 0)` returns, then shrinks as the multiplications are done.
+
+Show code
+
+``` downlit
+fact_steps <- c(
+  "(fact 4)",
+  "(* 4 (fact 3))",
+  "(* 4 (* 3 (fact 2)))",
+  "(* 4 (* 3 (* 2 (fact 1))))",
+  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
+  "(* 4 (* 3 (* 2 (* 1 1))))",
+  "(* 4 (* 3 (* 2 1)))",
+  "(* 4 (* 3 2))",
+  "(* 4 6)",
+  "24"
+)
+waiting <- lengths(regmatches(fact_steps, gregexpr("*", fact_steps, fixed = TRUE)))
+barplot(
+  waiting,
+  names.arg = seq_along(fact_steps),
+  xlab = "Step",
+  ylab = "Multiplications waiting"
+)
+```
+
+[![Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10.](recursive-functions_files/figure-html/fig-fact-waiting-1.png)](recursive-functions_files/figure-html/fig-fact-waiting-1.png "Figure 1: The number of multiplications waiting at each step of computing (fact 4), counted from the Racket steps of Example 2.")
+
+Figure 1: The number of multiplications waiting at each step of computing `(fact 4)`, counted from the Racket steps of [Example 2](#exm-factorial-process).
 
 # 2 Linear recursive processes
 
@@ -135,11 +167,11 @@ A recursive function has base cases, which it answers directly, and recursive ca
 >
 > **Definition 1 (Linear recursive process)** A **linear recursive process** is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case [\[1, Sec. 1.2.1\]](#ref-abelson1996structure), [\[3\]](#ref-wiktionary_linear), [\[4\]](#ref-wiktionary_recursive), [\[5\]](#ref-wiktionary_process). The length of the chain grows linearly with the input.
 >
-> `(fact 4)` in [Example 1](#exm-factorial-process) is a linear recursive process: its longest [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) holds one waiting operation for each call that has not returned.
+> `(fact 4)` in [Example 2](#exm-factorial-process) is a linear recursive process: its longest [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) holds one waiting operation for each call that has not returned, as [Figure 1](#fig-fact-waiting) shows.
 
 > **NOTE:**
 >
-> **Exercise 2 (The steps of `(sum-to 3)`)** [Example 1](#exm-factorial-process) shows the steps that Racket takes to compute `(fact 4)`, replacing one call of `fact` or doing one multiplication in each step.
+> **Exercise 2 (The steps of `(sum-to 3)`)** [Example 2](#exm-factorial-process) shows the steps that Racket takes to compute `(fact 4)`, replacing one call of `fact` or doing one multiplication in each step.
 >
 > List the steps that Racket takes to compute `(sum-to 3)` with the function `sum-to` from [Solution 1](#sol-sum-to), replacing one call of `sum-to` or doing one addition in each step.
 
