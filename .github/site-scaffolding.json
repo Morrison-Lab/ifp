@@ -5,9 +5,23 @@
     {
       "path": "topic-neighborhoods.lua",
       "source_path": "topic-neighborhoods.lua",
-      "commit": "2188222adbf22939caf505a788918e42fcfc7ae7",
-      "sha256": "767db3da728593e54de1f304bc7a3b76e89ef9ee7f294e42f81a01bbcaec872a",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/2188222adbf22939caf505a788918e42fcfc7ae7/topic-neighborhoods.lua"
+      "commit": "c8abe5ba80ca52ecaa1ec6018307e22b33ec2744",
+      "sha256": "1a2b2e75b330fb12e865f86fc959656b289503472bfe2d22e6b8912b4db599e7",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/c8abe5ba80ca52ecaa1ec6018307e22b33ec2744/topic-neighborhoods.lua"
+    },
+    {
+      "path": "div-edit-links.lua",
+      "source_path": "div-edit-links.lua",
+      "commit": "e48f3758ed2be4960dbb2ffc184ff0977fbf48f3",
+      "sha256": "931c85398ba29ce061a8bed50bd583edaa2f95ff4b1f48968a3d9db527924a70",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/e48f3758ed2be4960dbb2ffc184ff0977fbf48f3/div-edit-links.lua"
+    },
+    {
+      "path": "div-edit-links.html",
+      "source_path": "div-edit-links.html",
+      "commit": "3978d2e621e4ba71e3f5b5115dd4a895a6d145b4",
+      "sha256": "c36f2284c4b3a6f9bbdb10934823d7d42004b865d8bac02025045043b5f3f290",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/3978d2e621e4ba71e3f5b5115dd4a895a6d145b4/div-edit-links.html"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/report-an-error.yml",
@@ -22,20 +36,6 @@
       "commit": "0cfef5de551ce2671434ce083c3d26030ea98dcb",
       "sha256": "409945e1a7b01f4852fee0ecac80c2f39d01a222ff06ed9c498e6ef90172aa75",
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/0cfef5de551ce2671434ce083c3d26030ea98dcb/.github/ISSUE_TEMPLATE/request-a-change.yml"
-    },
-    {
-      "path": "div-edit-links.lua",
-      "source_path": "div-edit-links.lua",
-      "commit": "4680dd7ce3a9c662c90bce688f88df407b256e88",
-      "sha256": "931c85398ba29ce061a8bed50bd583edaa2f95ff4b1f48968a3d9db527924a70",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/4680dd7ce3a9c662c90bce688f88df407b256e88/div-edit-links.lua"
-    },
-    {
-      "path": "div-edit-links.html",
-      "source_path": "div-edit-links.html",
-      "commit": "4680dd7ce3a9c662c90bce688f88df407b256e88",
-      "sha256": "d0f62bf2df6cf210a21a5530f77ec5a9d2489a7bc50611e66e1e99d0be325908",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/4680dd7ce3a9c662c90bce688f88df407b256e88/div-edit-links.html"
     },
     {
       "path": "tools/install-extensions.py",
