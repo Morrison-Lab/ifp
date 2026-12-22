@@ -1,7 +1,7 @@
 ::: {#def-tail-call}
 #### Tail call
 
-A **tail call** is a call that a function makes as its last step,
+A **tail call** is a call that a [function](@mcs:def-function) makes as its last step,
 so that the value of the call is the value of the whole function
 [@abelson1996structure, section 1.2.1; @wiktionary_tail_call].
 The function has nothing left to do with that value but return it.
