@@ -349,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 14:37:53 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 14:47:41 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -400,7 +400,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-fact" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A recursive factorial)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one branch of a recursive function.</p>
+<p><span class="theorem-title"><strong>Example 1 (A recursive factorial)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one branch of a recursive function, and <a href="#/fig-fact-values" class="quarto-xref">Figure&nbsp;1</a> shows how fast the values grow.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -434,9 +436,28 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
+</div><div class="column" style="width:45%;">
+<div id="fig-fact-values" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fact-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The values of <code>fact</code> from 0 to 5, computed by the R version.
+</figcaption><div aria-describedby="fig-fact-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="recursive-functions_files/figure-html/fact-values-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The values of fact from 0 to 5, computed by the R version."><img data-src="recursive-functions_files/figure-html/fact-values-plot-1.png" alt="Bar chart of fact(n) against n for n from 0 to 5, with bar heights 1, 1, 2, 6, 24, and 120." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
 </div>
 </section><section class="slide level2"><div id="exm-factorial-process" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> Replacing each call of <code>fact</code> from <a href="#/exm-fact" class="quarto-xref">Example&nbsp;1</a> with its body shows the steps:</p>
+<p><span class="theorem-title"><strong>Example 2 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> Replacing each call of <code>fact</code> from <a href="#/exm-fact" class="quarto-xref">Example&nbsp;1</a> with its body shows the steps, and <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> counts the multiplications waiting at each one.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
@@ -469,46 +490,31 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p>The <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> grows until <code>(fact 0)</code> returns, then shrinks as the multiplications are done.</p>
-</div>
-</section><section class="slide level2"><div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>fact_steps <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="st">"(fact 4)"</span>,</span>
-<span id="cb7-3"><a aria-label="3"></a>  <span class="st">"(* 4 (fact 3))"</span>,</span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="st">"(* 4 (* 3 (fact 2)))"</span>,</span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="st">"(* 4 (* 3 (* 2 (fact 1))))"</span>,</span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="st">"(* 4 (* 3 (* 2 (* 1 (fact 0)))))"</span>,</span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="st">"(* 4 (* 3 (* 2 (* 1 1))))"</span>,</span>
-<span id="cb7-8"><a aria-label="8"></a>  <span class="st">"(* 4 (* 3 (* 2 1)))"</span>,</span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="st">"(* 4 (* 3 2))"</span>,</span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="st">"(* 4 6)"</span>,</span>
-<span id="cb7-11"><a aria-label="11"></a>  <span class="st">"24"</span></span>
-<span id="cb7-12"><a aria-label="12"></a>)</span>
-<span id="cb7-13"><a aria-label="13"></a>star_matches <span class="ot">&lt;-</span> <span class="fu">gregexpr</span>(<span class="st">"*"</span>, fact_steps, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb7-14"><a aria-label="14"></a>waiting <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">regmatches</span>(fact_steps, star_matches))</span>
-<span id="cb7-15"><a aria-label="15"></a><span class="fu">barplot</span>(</span>
-<span id="cb7-16"><a aria-label="16"></a>  waiting,</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="at">names.arg =</span> <span class="fu">seq_along</span>(fact_steps),</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="at">xlab =</span> <span class="st">"Step"</span>,</span>
-<span id="cb7-19"><a aria-label="19"></a>  <span class="at">ylab =</span> <span class="st">"Multiplications waiting"</span></span>
-<span id="cb7-20"><a aria-label="20"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-fact-waiting" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10.">
+</div><div class="column" style="width:45%;">
+<div id="fig-fact-waiting" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fact-waiting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The number of multiplications waiting at each step of computing <code>(fact 4)</code>, counted from the Racket steps of <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;2</a>.
+Figure&nbsp;2: The multiplications waiting at each Racket step of <code>(fact 4)</code>.
 </figcaption><div aria-describedby="fig-fact-waiting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="recursive-functions_files/figure-html/fig-fact-waiting-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The number of multiplications waiting at each step of computing (fact 4), counted from the Racket steps of Example&nbsp;2."><img data-src="recursive-functions_files/figure-html/fig-fact-waiting-1.png" alt="Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="recursive-functions_files/figure-html/fact-waiting-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The multiplications waiting at each Racket step of (fact 4)."><img data-src="recursive-functions_files/figure-html/fact-waiting-plot-1.png" alt="Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10." width="384"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> grows until <code>(fact 0)</code> returns, then shrinks.</p>
 </div>
 </section></section><section><section id="sec-linear-recursive-processes" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Linear recursive processes</h1>
 
 </section><section class="slide level2"><div id="def-linear-recursive-process" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Linear recursive process)</strong></span> A <strong>linear recursive process</strong> is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case <span class="citation" data-cites="abelson1996structure wiktionary_linear wiktionary_recursive wiktionary_process"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.2.1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. The length of the chain grows linearly with the input.</p>
-<p><code>(fact 4)</code> in <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;2</a> is a linear recursive process: its longest <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> holds one waiting operation for each call that has not returned, as <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;1</a> shows.</p>
+<p><code>(fact 4)</code> in <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;2</a> is a linear recursive process: its longest <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> holds one waiting operation for each call that has not returned, as <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
 </div>
 </section><section class="slide level2"><div id="exr-sum-to-trace" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (The steps of <code>(sum-to 3)</code>)</strong></span> <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;2</a> shows the steps that Racket takes to compute <code>(fact 4)</code>, replacing one call of <code>fact</code> or doing one multiplication in each step.</p>
@@ -516,18 +522,18 @@ Figure&nbsp;1: The number of multiplications waiting at each step of computing <
 </div>
 </section><section class="slide level2"><div id="sol-sum-to-trace" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb8-1"><a aria-label="1"></a>(sum-to 3)</span>
-<span id="cb8-2"><a aria-label="2"></a>= (+ 3 (sum-to 2))</span>
-<span id="cb8-3"><a aria-label="3"></a>= (+ 3 (+ 2 (sum-to 1)))</span>
-<span id="cb8-4"><a aria-label="4"></a>= (+ 3 (+ 2 (+ 1 (sum-to 0))))</span>
-<span id="cb8-5"><a aria-label="5"></a>= (+ 3 (+ 2 (+ 1 0)))</span>
-<span id="cb8-6"><a aria-label="6"></a>= (+ 3 (+ 2 1))</span>
-<span id="cb8-7"><a aria-label="7"></a>= (+ 3 3)</span>
-<span id="cb8-8"><a aria-label="8"></a>= 6</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a aria-label="1"></a>(sum-to 3)</span>
+<span id="cb7-2"><a aria-label="2"></a>= (+ 3 (sum-to 2))</span>
+<span id="cb7-3"><a aria-label="3"></a>= (+ 3 (+ 2 (sum-to 1)))</span>
+<span id="cb7-4"><a aria-label="4"></a>= (+ 3 (+ 2 (+ 1 (sum-to 0))))</span>
+<span id="cb7-5"><a aria-label="5"></a>= (+ 3 (+ 2 (+ 1 0)))</span>
+<span id="cb7-6"><a aria-label="6"></a>= (+ 3 (+ 2 1))</span>
+<span id="cb7-7"><a aria-label="7"></a>= (+ 3 3)</span>
+<span id="cb7-8"><a aria-label="8"></a>= 6</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The additions wait until the call <code>(sum-to 0)</code> returns 0, so the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> holds three of them at its longest. Racket agrees with the last line:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(</span>sum-to <span class="dv">3</span><span class="op">)</span></span>
-<span id="cb9-2"><a aria-label="2"></a><span class="co">; 6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span>sum-to <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co">; 6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>

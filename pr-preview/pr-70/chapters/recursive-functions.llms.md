@@ -16,7 +16,7 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2026-12-22 14:37:53 (PST)
+Last modified: 2026-12-22 14:47:41 (PST)
 
 > **NOTE:**
 >
@@ -66,7 +66,7 @@ A recursive function has base cases, which it answers directly, and recursive ca
 
 > **NOTE:**
 >
-> **Example 1 (A recursive factorial)** The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one branch of a recursive function.
+> **Example 1 (A recursive factorial)** The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one branch of a recursive function, and [Figure 1](#fig-fact-values) shows how fast the values grow.
 >
 > ## Racket
 >
@@ -96,10 +96,14 @@ A recursive function has base cases, which it answers directly, and recursive ca
 > fact(4)
 > #> [1] 24
 > ```
+>
+> [![Bar chart of fact(n) against n for n from 0 to 5, with bar heights 1, 1, 2, 6, 24, and 120.](recursive-functions_files/figure-html/fact-values-plot-1.png)](recursive-functions_files/figure-html/fact-values-plot-1.png "Figure 1: The values of fact from 0 to 5, computed by the R version.")
+>
+> Figure 1: The values of `fact` from 0 to 5, computed by the R version.
 
 > **NOTE:**
 >
-> **Example 2 (The process that computes** ${{4}!}$) Replacing each call of `fact` from [Example 1](#exm-fact) with its body shows the steps:
+> **Example 2 (The process that computes** ${{4}!}$) Replacing each call of `fact` from [Example 1](#exm-fact) with its body shows the steps, and [Figure 2](#fig-fact-waiting) counts the multiplications waiting at each one.
 >
 > ## Racket
 >
@@ -131,36 +135,11 @@ A recursive function has base cases, which it answers directly, and recursive ca
 > = 24
 > ```
 >
-> The [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) grows until `(fact 0)` returns, then shrinks as the multiplications are done.
-
-Show code
-
-``` downlit
-fact_steps <- c(
-  "(fact 4)",
-  "(* 4 (fact 3))",
-  "(* 4 (* 3 (fact 2)))",
-  "(* 4 (* 3 (* 2 (fact 1))))",
-  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
-  "(* 4 (* 3 (* 2 (* 1 1))))",
-  "(* 4 (* 3 (* 2 1)))",
-  "(* 4 (* 3 2))",
-  "(* 4 6)",
-  "24"
-)
-star_matches <- gregexpr("*", fact_steps, fixed = TRUE)
-waiting <- lengths(regmatches(fact_steps, star_matches))
-barplot(
-  waiting,
-  names.arg = seq_along(fact_steps),
-  xlab = "Step",
-  ylab = "Multiplications waiting"
-)
-```
-
-[![Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10.](recursive-functions_files/figure-html/fig-fact-waiting-1.png)](recursive-functions_files/figure-html/fig-fact-waiting-1.png "Figure 1: The number of multiplications waiting at each step of computing (fact 4), counted from the Racket steps of Example 2.")
-
-Figure 1: The number of multiplications waiting at each step of computing `(fact 4)`, counted from the Racket steps of [Example 2](#exm-factorial-process).
+> [![Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10.](recursive-functions_files/figure-html/fact-waiting-plot-1.png)](recursive-functions_files/figure-html/fact-waiting-plot-1.png "Figure 2: The multiplications waiting at each Racket step of (fact 4).")
+>
+> Figure 2: The multiplications waiting at each Racket step of `(fact 4)`.
+>
+> The [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) grows until `(fact 0)` returns, then shrinks.
 
 # 2 Linear recursive processes
 
@@ -168,7 +147,7 @@ Figure 1: The number of multiplications waiting at each step of computing `(fac
 >
 > **Definition 1 (Linear recursive process)** A **linear recursive process** is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case [\[1, Sec. 1.2.1\]](#ref-abelson1996structure), [\[3\]](#ref-wiktionary_linear), [\[4\]](#ref-wiktionary_recursive), [\[5\]](#ref-wiktionary_process). The length of the chain grows linearly with the input.
 >
-> `(fact 4)` in [Example 2](#exm-factorial-process) is a linear recursive process: its longest [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) holds one waiting operation for each call that has not returned, as [Figure 1](#fig-fact-waiting) shows.
+> `(fact 4)` in [Example 2](#exm-factorial-process) is a linear recursive process: its longest [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) holds one waiting operation for each call that has not returned, as [Figure 2](#fig-fact-waiting) shows.
 
 > **NOTE:**
 >
