@@ -2,9 +2,15 @@
 #### Building a list one pair at a time
 
 A [list](@mcs:def-list) is either empty or a first element followed by a list of the rest.
-Racket builds the second kind with `cons`.
+Racket builds the second kind with `cons`,
+one pair for each element, as @fig-cons-cells draws.
+`(list 1 2 3)` is a shorter way to write the same chain of three pairs.
 
-::: {.panel-tabset group="language"}
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
 
 ## Racket
 
@@ -15,16 +21,42 @@ xs
 (equal? xs (list 1 2 3))
 ```
 
-`(list 1 2 3)` is a shorter way to write the same chain of three `cons` pairs.
-
 ## R
 
 ```{r}
 #| code-fold: show
 xs <- list(1, 2, 3)
-xs
+length(xs)
 ```
 
+:::::
+
 :::
+
+::: {.column width="45%"}
+
+::::: {#fig-cons-cells}
+
+```{r}
+#| label: cons-cells-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 1.2
+#| fig-alt: >-
+#|   Three pairs of boxes in a row. The left boxes hold 1, 2 and 3.
+#|   An arrow from the right box of each of the first two pairs points
+#|   to the next pair, and the right box of the last pair holds a slash
+#|   for the empty list.
+source(file.path("..", "R", "plot_cons_cells.R"))
+plot_cons_cells(c("1", "2", "3"))
+```
+
+The list of 1, 2 and 3 as three `cons` pairs.
+
+:::::
+
+:::
+
+::::
 
 :::
