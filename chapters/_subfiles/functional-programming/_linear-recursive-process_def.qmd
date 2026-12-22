@@ -10,6 +10,7 @@ and does them only after the calls reach a base case
 The length of the chain grows linearly with the input.
 
 `(fact 4)` in @exm-factorial-process is a linear recursive process:
-its longest [expression](@mcs:def-expression) holds one waiting operation for each call that has not returned.
+its longest [expression](@mcs:def-expression) holds one waiting operation for each call that has not returned,
+as @fig-fact-waiting shows.
 
 :::

@@ -1,0 +1,24 @@
+```{r}
+#| label: fig-fact-waiting
+#| fig-cap: "The number of multiplications waiting at each step of computing `(fact 4)`, counted from the Racket steps of @exm-factorial-process."
+#| fig-alt: "Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10."
+fact_steps <- c(
+  "(fact 4)",
+  "(* 4 (fact 3))",
+  "(* 4 (* 3 (fact 2)))",
+  "(* 4 (* 3 (* 2 (fact 1))))",
+  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
+  "(* 4 (* 3 (* 2 (* 1 1))))",
+  "(* 4 (* 3 (* 2 1)))",
+  "(* 4 (* 3 2))",
+  "(* 4 6)",
+  "24"
+)
+waiting <- lengths(regmatches(fact_steps, gregexpr("*", fact_steps, fixed = TRUE)))
+barplot(
+  waiting,
+  names.arg = seq_along(fact_steps),
+  xlab = "Step",
+  ylab = "Multiplications waiting"
+)
+```
