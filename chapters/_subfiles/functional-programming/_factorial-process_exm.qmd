@@ -1,9 +1,9 @@
 ::: {#exm-factorial-process}
-#### The process that computes $4!$
+#### The process that computes $\factorial{4}$
 
-The [factorial](@mcs:def-factorial) satisfies $0! = 1$,
+The [factorial](@mcs:def-factorial) satisfies $\factorial{0} = 1$,
 and the factorial of each positive integer is that integer times the factorial of the integer before it,
-as in $4! = 4 \cdot 3!$.
+as in $\factorial{4} = 4 \cdot \factorial{3}$.
 Each of those two facts becomes one branch of a recursive function.
 
 ::: {.panel-tabset group="language"}
