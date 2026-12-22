@@ -1,0 +1,25 @@
+::: {#sol-sum-list-acc-parsons}
+
+The header comes first, then the test, then the value for an empty list, then the recursive call:
+
+```{racket}
+#| code-fold: show
+(define (sum-acc xs total)
+  (if (empty? xs)
+      total
+      (sum-acc (rest xs) (+ total (first xs)))))
+```
+
+The base case returns `total`, which by then holds the whole sum.
+The recursive call is a [tail call](#def-tail-call):
+it adds the first element to `total` before the call,
+so nothing is left to do after it returns.
+
+Racket returns 6:
+
+```{racket}
+#| code-fold: show
+(sum-acc (list 1 2 3) 0)
+```
+
+:::

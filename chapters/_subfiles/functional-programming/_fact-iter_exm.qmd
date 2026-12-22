@@ -1,0 +1,70 @@
+::: {#exm-fact-iter}
+#### A factorial that carries its product along
+
+This version of the [factorial](@mcs:def-factorial) passes the product so far, `acc`, to each call,
+so that its recursive call is a [tail call](#def-tail-call).
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (fact-iter n acc)
+  (if (= n 0)
+      acc
+      (fact-iter (- n 1) (* acc n))))
+(fact-iter 4 1)
+```
+
+Replacing each call of `fact-iter` with its body shows the steps Racket takes:
+
+```text
+(fact-iter 4 1)
+= (fact-iter 3 4)
+= (fact-iter 2 12)
+= (fact-iter 1 24)
+= (fact-iter 0 24)
+= 24
+```
+
+## R
+
+```{r}
+#| code-fold: show
+fact_iter <- function(n, acc) {
+  force(acc)
+  if (n == 0) {
+    acc
+  } else {
+    Tailcall(fact_iter, n - 1, acc * n)
+  }
+}
+fact_iter(4, 1)
+```
+
+R evaluates an argument only when the function first uses it,
+so `force(acc)` multiplies at each call instead of leaving a chain of products to do at the end.
+[`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html), added in R 4.4.0 and marked experimental,
+replaces the current call with the new one instead of adding a call on top of it.
+
+Replacing each call of `fact_iter` with its body shows the steps R takes:
+
+```text
+fact_iter(4, 1)
+= fact_iter(3, 4)
+= fact_iter(2, 12)
+= fact_iter(1, 24)
+= fact_iter(0, 24)
+= 24
+```
+
+:::
+
+Each step is one call with two numbers,
+so the [expression](@mcs:def-expression) stays the same size,
+and nothing waits for a call to return.
+Racket runs this in constant stack space,
+and so does R with `Tailcall()`.
+
+:::

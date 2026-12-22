@@ -1,0 +1,12 @@
+::: {#def-tail-call}
+#### Tail call
+
+A **[tail call](https://en.wiktionary.org/wiki/tail_call)** is a call that a function makes as its last step,
+so that the value of the call is the value of the whole function
+[@abelson1996structure, section 1.2.1].
+The function has nothing left to do with that value but return it.
+
+In `(define (f n) (g (h n)))`, the call of `g` is a tail call,
+and the call of `h` is not, since `g` still has to run on its value.
+
+:::

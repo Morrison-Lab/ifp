@@ -1,31 +1,52 @@
 ---
 title: "Tail recursion"
+subtitle: "Recursive calls with nothing left to do after them"
 format:
   html: default
+  revealjs:
+    output-file: tail-recursion-slides.html
+  pdf:
+    output-file: tail-recursion-handout.pdf
+  docx:
+    output-file: tail-recursion.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 1.2.1, "Linear Recursion and Iteration", of @abelson1996structure,
-and section "Tail-Recursion" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+@abelson1996structure covers tail recursion in the second half of section 1.2.1, "Linear Recursion and Iteration". <!-- check-serial-comma: allow: the "and" is in the book's section title -->
+@mailund2023functional covers it in the section "Tail-Recursion" of chapter 3, "Pure Functional Programming".
+The examples and exercises on tail recursion here were written for this course, not taken from either book.
 :::
+
+# Tail calls {#sec-tail-calls}
 
 A call is in tail position when its value is the value of the whole function.
-Racket runs such calls in constant stack space, and R does not.
+Racket runs such calls in constant stack space,
+and R does so only for a call written with `Tailcall()`.
 
-::: {.videos}
-Gerald Jay Sussman compares two ways to add numbers,
-one that defers work and one that does not,
-in [Lecture 1B, from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s) [@abelson1986sicpvideos].
+{{< include _subfiles/functional-programming/_tail-call_def.qmd >}}
 
-Graham Hutton rewrites factorial and Fibonacci with an accumulator
-so that they are tail recursive,
-in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [@hutton2020tail].
-:::
+{{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_fact-iter_exm.qmd >}}
+
+# Accumulators {#sec-accumulators}
+
+An accumulator is a parameter that carries the answer so far,
+as `acc` does in @exm-fact-iter.
+
+{{< include _subfiles/functional-programming/_sum-list-acc-parsons_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_sum-list-acc-parsons_sol.qmd >}}
+
+{{< include _subfiles/functional-programming/_tail-recursion_videos.qmd >}}
 
 # References {.unnumbered}
 
