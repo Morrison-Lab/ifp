@@ -1,0 +1,38 @@
+::: {#exm-fact}
+#### A recursive factorial
+
+The [factorial](@mcs:def-factorial) of 0 is 1,
+and the factorial of each positive integer is that integer times the factorial of the integer before it.
+For example, $\factorial{4} = 4 \cdot \factorial{3}$.
+Each of those two facts becomes one branch of a recursive function.
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (fact n)
+  (if (= n 0)
+      1
+      (* n (fact (- n 1)))))
+(fact 4)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+fact <- function(n) {
+  if (n == 0) {
+    1
+  } else {
+    n * fact(n - 1)
+  }
+}
+fact(4)
+```
+
+:::
+
+:::

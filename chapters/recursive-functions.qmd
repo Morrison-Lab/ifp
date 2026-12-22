@@ -36,6 +36,14 @@ A recursive function has base cases, which it answers directly, and recursive ca
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_sum-to-questions_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fact_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_factorial-process_exm.qmd >}}
 
 # Linear recursive processes {#sec-linear-recursive-processes}
@@ -49,6 +57,8 @@ A recursive function has base cases, which it answers directly, and recursive ca
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_sum-to-trace_sol.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_linear-recursive-process_videos.qmd >}}
 

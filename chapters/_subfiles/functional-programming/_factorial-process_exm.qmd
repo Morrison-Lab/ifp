@@ -1,25 +1,11 @@
 ::: {#exm-factorial-process}
 #### The process that computes $\factorial{4}$
 
-The [factorial](@mcs:def-factorial) of 0 is 1,
-and the factorial of each positive integer is that integer times the factorial of the integer before it.
-For example, $\factorial{4} = 4 \cdot \factorial{3}$.
-Each of those two facts becomes one branch of a recursive function.
+Replacing each call of `fact` from @exm-fact with its body shows the steps:
 
 ::: {.panel-tabset group="language"}
 
 ## Racket
-
-```{racket}
-#| code-fold: show
-(define (fact n)
-  (if (= n 0)
-      1
-      (* n (fact (- n 1)))))
-(fact 4)
-```
-
-Replacing each call of `fact` with its body shows the steps Racket takes:
 
 ```text
 (fact 4)
@@ -36,20 +22,6 @@ Replacing each call of `fact` with its body shows the steps Racket takes:
 
 ## R
 
-```{r}
-#| code-fold: show
-fact <- function(n) {
-  if (n == 0) {
-    1
-  } else {
-    n * fact(n - 1)
-  }
-}
-fact(4)
-```
-
-Replacing each call of `fact` with its body shows the steps R takes:
-
 ```text
 fact(4)
 = 4 * fact(3)
@@ -65,9 +37,7 @@ fact(4)
 
 :::
 
-The [expression](@mcs:def-expression) grows while the calls go down to the base case,
-since no multiplication can happen until `fact` returns.
-It then shrinks as the multiplications are done,
-from the innermost out.
+The [expression](@mcs:def-expression) grows until `(fact 0)` returns,
+then shrinks as the multiplications are done.
 
 :::
