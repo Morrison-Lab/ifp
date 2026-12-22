@@ -1,0 +1,28 @@
+::: {#sol-sum-to}
+
+The two facts in @exr-sum-to become the two branches of an `if`:
+
+```{racket}
+#| code-fold: show
+(define (sum-to n)
+  (if (= n 0)
+      0
+      (+ n (sum-to (- n 1)))))
+```
+
+Following the [three questions for writing a recursive function](@mcs:rem-racket-recursion):
+
+- the base case answers 0 for the input 0;
+- the recursive call is `(sum-to (- n 1))`, on an input one smaller;
+- the combination adds `n` to the result of the recursive call.
+
+Racket gives the sums of 1 to 0, 1 to 4, and 1 to 100:
+
+```{racket}
+#| code-fold: show
+(sum-to 0)
+(sum-to 4)
+(sum-to 100)
+```
+
+:::

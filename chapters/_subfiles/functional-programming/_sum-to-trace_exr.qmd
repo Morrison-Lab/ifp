@@ -1,0 +1,9 @@
+::: {#exr-sum-to-trace}
+#### The steps of `(sum-to 3)`
+
+Using the function `sum-to` from @sol-sum-to,
+write the steps that Racket takes to compute `(sum-to 3)`,
+replacing one call of `sum-to` or doing one addition in each step,
+as @exm-factorial-process does for `(fact 4)`.
+
+:::
