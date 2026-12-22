@@ -8,7 +8,7 @@ and does them only after the calls reach a base case
 [@abelson1996structure, section 1.2.1; @wiktionary_linear; @wiktionary_recursive; @wiktionary_process].
 The length of the chain grows linearly with the input.
 
-`(fact 4)` in @exm-factorial-process and `(sum-to 3)` in @sol-sum-to-trace are linear recursive processes:
-the longest [expression](@mcs:def-expression) in each holds one waiting operation for each call that has not returned.
+`(fact 4)` in @exm-factorial-process is a linear recursive process:
+its longest [expression](@mcs:def-expression) holds one waiting operation for each call that has not returned.
 
 :::
