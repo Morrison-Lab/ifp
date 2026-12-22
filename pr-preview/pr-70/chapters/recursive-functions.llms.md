@@ -16,7 +16,7 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2026-12-22 14:24:55 (PST)
+Last modified: 2026-12-22 14:37:53 (PST)
 
 > **NOTE:**
 >
@@ -148,7 +148,8 @@ fact_steps <- c(
   "(* 4 6)",
   "24"
 )
-waiting <- lengths(regmatches(fact_steps, gregexpr("*", fact_steps, fixed = TRUE)))
+star_matches <- gregexpr("*", fact_steps, fixed = TRUE)
+waiting <- lengths(regmatches(fact_steps, star_matches))
 barplot(
   waiting,
   names.arg = seq_along(fact_steps),

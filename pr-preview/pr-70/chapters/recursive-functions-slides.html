@@ -349,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 14:24:55 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 14:37:53 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -484,13 +484,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb7-10"><a aria-label="10"></a>  <span class="st">"(* 4 6)"</span>,</span>
 <span id="cb7-11"><a aria-label="11"></a>  <span class="st">"24"</span></span>
 <span id="cb7-12"><a aria-label="12"></a>)</span>
-<span id="cb7-13"><a aria-label="13"></a>waiting <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">regmatches</span>(fact_steps, <span class="fu">gregexpr</span>(<span class="st">"*"</span>, fact_steps, <span class="at">fixed =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb7-14"><a aria-label="14"></a><span class="fu">barplot</span>(</span>
-<span id="cb7-15"><a aria-label="15"></a>  waiting,</span>
-<span id="cb7-16"><a aria-label="16"></a>  <span class="at">names.arg =</span> <span class="fu">seq_along</span>(fact_steps),</span>
-<span id="cb7-17"><a aria-label="17"></a>  <span class="at">xlab =</span> <span class="st">"Step"</span>,</span>
-<span id="cb7-18"><a aria-label="18"></a>  <span class="at">ylab =</span> <span class="st">"Multiplications waiting"</span></span>
-<span id="cb7-19"><a aria-label="19"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-13"><a aria-label="13"></a>star_matches <span class="ot">&lt;-</span> <span class="fu">gregexpr</span>(<span class="st">"*"</span>, fact_steps, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-14"><a aria-label="14"></a>waiting <span class="ot">&lt;-</span> <span class="fu">lengths</span>(<span class="fu">regmatches</span>(fact_steps, star_matches))</span>
+<span id="cb7-15"><a aria-label="15"></a><span class="fu">barplot</span>(</span>
+<span id="cb7-16"><a aria-label="16"></a>  waiting,</span>
+<span id="cb7-17"><a aria-label="17"></a>  <span class="at">names.arg =</span> <span class="fu">seq_along</span>(fact_steps),</span>
+<span id="cb7-18"><a aria-label="18"></a>  <span class="at">xlab =</span> <span class="st">"Step"</span>,</span>
+<span id="cb7-19"><a aria-label="19"></a>  <span class="at">ylab =</span> <span class="st">"Multiplications waiting"</span></span>
+<span id="cb7-20"><a aria-label="20"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-fact-waiting" class="quarto-float quarto-figure quarto-figure-center" alt="Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fact-waiting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
