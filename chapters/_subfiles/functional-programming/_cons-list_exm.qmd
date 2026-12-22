@@ -11,7 +11,7 @@ as in [taking a list apart](@mcs:exm-first-rest).
 ## Racket
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (define xs (cons 1 (cons 2 (cons 3 empty))))
 xs
 (equal? xs (list 1 2 3))
@@ -26,7 +26,7 @@ xs
 ## R
 
 ```{r}
-#| code-fold: false
+#| code-fold: show
 xs <- list(1, 2, 3)
 xs[[1]]
 xs[-1]

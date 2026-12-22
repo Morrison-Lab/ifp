@@ -18,9 +18,9 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-This page follows section 2.2.1 of @abelson1996structure, "Representing Sequences".
-It also follows section "The General Sequence Object in R Is a List" in chapter 6 of @mailund2023functional.
-Its examples and exercises were written for this course, not taken from either book.
+@abelson1996structure covers lists in section 2.2.1, "Representing Sequences".
+@mailund2023functional covers them in the section "The General Sequence Object in R Is a List" in chapter 6.
+The examples and exercises on lists here were written for this course, not taken from either book.
 The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes defines lists and their length.
 :::
 

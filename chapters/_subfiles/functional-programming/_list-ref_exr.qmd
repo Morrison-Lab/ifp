@@ -1,10 +1,11 @@
 ::: {#exr-list-ref}
 #### Finding the element at a position
 
-Write a Racket function `(element-at xs n)` that returns the element at position `n` of the list `xs`,
-counting from 0,
+The positions of a list's elements are counted from 0,
+so the list `(list 10 20 30)` holds 20 at position 1.
+Assume that `n` is less than the length of `xs`.
+
+Define a Racket function `(element-at xs n)` that returns the element at position `n` of the list `xs`,
 using only `first`, `rest`, and a recursive call of `element-at`.
-For example, `(element-at (list 10 20 30) 1)` should give 20.
-You may assume that `n` is less than the length of `xs`.
 
 :::
