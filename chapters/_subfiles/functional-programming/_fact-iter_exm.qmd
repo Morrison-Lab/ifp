@@ -3,8 +3,13 @@
 
 This version of the [factorial](@mcs:def-factorial) passes the product so far, `acc`, to each call,
 so that its recursive call is a [tail call](#def-tail-call).
+@fig-fact-iter-acc shows `acc` at each call of `(fact-iter 4 1)`.
 
-::: {.panel-tabset group="language"}
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
 
 ## Racket
 
@@ -32,6 +37,36 @@ fact_iter <- function(n, acc) {
 fact_iter(4, 1)
 ```
 
+:::::
+
 :::
+
+::: {.column width="45%"}
+
+::::: {#fig-fact-iter-acc}
+
+```{r}
+#| label: fact-iter-acc-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   Bar chart of acc against n for the calls of (fact-iter 4 1):
+#|   acc is 1 when n is 4, 4 when n is 3, 12 when n is 2,
+#|   and 24 when n is 1 and when n is 0.
+n_values <- 4:0
+acc_values <- cumprod(c(1, 4:1))
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(acc_values, names.arg = n_values, xlab = "n", ylab = "acc")
+par(old_par)
+```
+
+The value of `acc` in each call of `(fact-iter 4 1)`.
+
+:::::
+
+:::
+
+::::
 
 :::
