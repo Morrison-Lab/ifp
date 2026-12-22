@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2026-12-22 14:38:16 (PST)
+Last modified: 2026-12-22 14:52:20 (PST)
 
 > **NOTE:**
 >
@@ -34,7 +34,7 @@ A call is in tail position when its value is the value of the whole function. Ra
 
 > **NOTE:**
 >
-> **Example 1 (A factorial that carries its product along)** This version of the [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) passes the product so far, `acc`, to each call, so that its recursive call is a [tail call](#def-tail-call).
+> **Example 1 (A factorial that carries its product along)** This version of the [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) passes the product so far, `acc`, to each call, so that its recursive call is a [tail call](#def-tail-call). [Figure 1](#fig-fact-iter-acc) shows `acc` at each call of `(fact-iter 4 1)`.
 >
 > ## Racket
 >
@@ -65,6 +65,10 @@ A call is in tail position when its value is the value of the whole function. Ra
 > fact_iter(4, 1)
 > #> [1] 24
 > ```
+>
+> [![Bar chart of acc against n for the calls of (fact-iter 4 1): acc is 1 when n is 4, 4 when n is 3, 12 when n is 2, and 24 when n is 1 and when n is 0.](tail-recursion_files/figure-html/fact-iter-acc-plot-1.png)](tail-recursion_files/figure-html/fact-iter-acc-plot-1.png "Figure 1: The value of acc in each call of (fact-iter 4 1).")
+>
+> Figure 1: The value of `acc` in each call of `(fact-iter 4 1)`.
 
 > **NOTE:**
 >
@@ -72,7 +76,7 @@ A call is in tail position when its value is the value of the whole function. Ra
 
 > **NOTE:**
 >
-> **Example 2 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 1](#exm-fact-iter) with its body shows the steps:
+> **Example 2 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 1](#exm-fact-iter) with its body shows the steps. Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. [Figure 2](#fig-waiting-compare) compares them with those of the [recursive `fact`](../chapters/recursive-functions.llms.md).
 >
 > ## Racket
 >
@@ -96,59 +100,9 @@ A call is in tail position when its value is the value of the whole function. Ra
 > = 24
 > ```
 >
-> Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. Racket runs `(fact-iter 4 1)` in constant stack space, and so does R with [`Tailcall()`](https://rdrr.io/r/base/Tailcall.html).
-
-[Figure 1](#fig-waiting-compare) compares `fact-iter` with the recursive `fact` on the page on [the structure of a recursive function](../chapters/recursive-functions.llms.md): no multiplication ever waits in `fact-iter`.
-
-Show code
-
-``` downlit
-fact_steps <- c(
-  "(fact 4)",
-  "(* 4 (fact 3))",
-  "(* 4 (* 3 (fact 2)))",
-  "(* 4 (* 3 (* 2 (fact 1))))",
-  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
-  "(* 4 (* 3 (* 2 (* 1 1))))",
-  "(* 4 (* 3 (* 2 1)))",
-  "(* 4 (* 3 2))",
-  "(* 4 6)",
-  "24"
-)
-fact_iter_steps <- c(
-  "(fact-iter 4 1)",
-  "(fact-iter 3 4)",
-  "(fact-iter 2 12)",
-  "(fact-iter 1 24)",
-  "(fact-iter 0 24)",
-  "24"
-)
-count_waiting <- function(steps) {
-  lengths(regmatches(steps, gregexpr("(*", steps, fixed = TRUE)))
-}
-fact_waiting <- count_waiting(fact_steps)
-fact_iter_waiting <- count_waiting(fact_iter_steps)
-old_par <- par(mar = c(4, 4, 0.5, 0.5))
-plot(
-  seq_along(fact_waiting), fact_waiting,
-  type = "b", pch = 19,
-  xlab = "Step", ylab = "Multiplications waiting"
-)
-lines(
-  seq_along(fact_iter_waiting), fact_iter_waiting,
-  type = "b", pch = 17, lty = 2
-)
-legend(
-  "topleft",
-  legend = c("(fact 4)", "(fact-iter 4 1)"),
-  pch = c(19, 17), lty = c(1, 2)
-)
-par(old_par)
-```
-
-[![Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps.](tail-recursion_files/figure-html/fig-waiting-compare-1.png)](tail-recursion_files/figure-html/fig-waiting-compare-1.png "Figure 1: Multiplications waiting at each Racket step of (fact 4) and of (fact-iter 4 1).")
-
-Figure 1: Multiplications waiting at each Racket step of `(fact 4)` and of `(fact-iter 4 1)`.
+> [![Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps.](tail-recursion_files/figure-html/waiting-compare-plot-1.png)](tail-recursion_files/figure-html/waiting-compare-plot-1.png "Figure 2: Multiplications waiting at each Racket step.")
+>
+> Figure 2: Multiplications waiting at each Racket step.
 
 # 2 Accumulators
 

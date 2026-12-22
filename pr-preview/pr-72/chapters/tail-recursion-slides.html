@@ -349,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 14:38:16 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 14:52:20 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -374,7 +374,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>In <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f n) (g (h n)))</code></a>, the call of <code>g</code> is a tail call, and the call of <code>h</code> is not, since <code>g</code> still has to run on its value.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fact-iter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A factorial that carries its product along)</strong></span> This version of the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> passes the product so far, <code>acc</code>, to each call, so that its recursive call is a <a href="#/def-tail-call">tail call</a>.</p>
+<p><span class="theorem-title"><strong>Example 1 (A factorial that carries its product along)</strong></span> This version of the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> passes the product so far, <code>acc</code>, to each call, so that its recursive call is a <a href="#/def-tail-call">tail call</a>. <a href="#/fig-fact-iter-acc" class="quarto-xref">Figure&nbsp;1</a> shows <code>acc</code> at each call of <code>(fact-iter 4 1)</code>.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -409,12 +411,31 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
+</div><div class="column" style="width:45%;">
+<div id="fig-fact-iter-acc" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fact-iter-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The value of <code>acc</code> in each call of <code>(fact-iter 4 1)</code>.
+</figcaption><div aria-describedby="fig-fact-iter-acc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="tail-recursion_files/figure-html/fact-iter-acc-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The value of acc in each call of (fact-iter 4 1)."><img data-src="tail-recursion_files/figure-html/fact-iter-acc-plot-1.png" alt="Bar chart of acc against n for the calls of (fact-iter 4 1): acc is 1 when n is 4, 4 when n is 3, 12 when n is 2, and 24 when n is 1 and when n is 0." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
 </div>
 </section><section class="slide level2"><div id="rem-r-tailcall" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (<code><a href="https://rdrr.io/r/base/force.html">force()</a></code> and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> in R). </span>R evaluates an argument only when the function first uses it, so <code>force(acc)</code> in <a href="#/exm-fact-iter" class="quarto-xref">Example&nbsp;1</a> multiplies at each call instead of leaving a chain of products to do at the end. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> is an experimental function added in R 4.4.0. It replaces the current call with the new one instead of adding a call on top of it.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fact-iter-process" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The process that <code>fact-iter</code> generates)</strong></span> Replacing each call of <code>fact-iter</code> from <a href="#/exm-fact-iter" class="quarto-xref">Example&nbsp;1</a> with its body shows the steps:</p>
+<p><span class="theorem-title"><strong>Example 2 (The process that <code>fact-iter</code> generates)</strong></span> Replacing each call of <code>fact-iter</code> from <a href="#/exm-fact-iter" class="quarto-xref">Example&nbsp;1</a> with its body shows the steps. Each step is one call with two numbers, so the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> stays the same size. <a href="#/fig-waiting-compare" class="quarto-xref">Figure&nbsp;2</a> compares them with those of the <a href="../chapters/recursive-functions.html">recursive <code>fact</code></a>.</p>
+<div class="columns">
+<div class="column" style="width:45%;">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
@@ -439,61 +460,23 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p>Each step is one call with two numbers, so the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> stays the same size. Racket runs <code>(fact-iter 4 1)</code> in constant stack space, and so does R with <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code>.</p>
-</div>
-</section><section class="slide level2"><p><a href="#/fig-waiting-compare" class="quarto-xref">Figure&nbsp;1</a> compares <code>fact-iter</code> with the recursive <code>fact</code> on the page on <a href="../chapters/recursive-functions.html">the structure of a recursive function</a>: no multiplication ever waits in <code>fact-iter</code>.</p>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>fact_steps <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb5-2"><a aria-label="2"></a>  <span class="st">"(fact 4)"</span>,</span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="st">"(* 4 (fact 3))"</span>,</span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="st">"(* 4 (* 3 (fact 2)))"</span>,</span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="st">"(* 4 (* 3 (* 2 (fact 1))))"</span>,</span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="st">"(* 4 (* 3 (* 2 (* 1 (fact 0)))))"</span>,</span>
-<span id="cb5-7"><a aria-label="7"></a>  <span class="st">"(* 4 (* 3 (* 2 (* 1 1))))"</span>,</span>
-<span id="cb5-8"><a aria-label="8"></a>  <span class="st">"(* 4 (* 3 (* 2 1)))"</span>,</span>
-<span id="cb5-9"><a aria-label="9"></a>  <span class="st">"(* 4 (* 3 2))"</span>,</span>
-<span id="cb5-10"><a aria-label="10"></a>  <span class="st">"(* 4 6)"</span>,</span>
-<span id="cb5-11"><a aria-label="11"></a>  <span class="st">"24"</span></span>
-<span id="cb5-12"><a aria-label="12"></a>)</span>
-<span id="cb5-13"><a aria-label="13"></a>fact_iter_steps <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb5-14"><a aria-label="14"></a>  <span class="st">"(fact-iter 4 1)"</span>,</span>
-<span id="cb5-15"><a aria-label="15"></a>  <span class="st">"(fact-iter 3 4)"</span>,</span>
-<span id="cb5-16"><a aria-label="16"></a>  <span class="st">"(fact-iter 2 12)"</span>,</span>
-<span id="cb5-17"><a aria-label="17"></a>  <span class="st">"(fact-iter 1 24)"</span>,</span>
-<span id="cb5-18"><a aria-label="18"></a>  <span class="st">"(fact-iter 0 24)"</span>,</span>
-<span id="cb5-19"><a aria-label="19"></a>  <span class="st">"24"</span></span>
-<span id="cb5-20"><a aria-label="20"></a>)</span>
-<span id="cb5-21"><a aria-label="21"></a>count_waiting <span class="ot">&lt;-</span> <span class="cf">function</span>(steps) {</span>
-<span id="cb5-22"><a aria-label="22"></a>  <span class="fu">lengths</span>(<span class="fu">regmatches</span>(steps, <span class="fu">gregexpr</span>(<span class="st">"(*"</span>, steps, <span class="at">fixed =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb5-23"><a aria-label="23"></a>}</span>
-<span id="cb5-24"><a aria-label="24"></a>fact_waiting <span class="ot">&lt;-</span> <span class="fu">count_waiting</span>(fact_steps)</span>
-<span id="cb5-25"><a aria-label="25"></a>fact_iter_waiting <span class="ot">&lt;-</span> <span class="fu">count_waiting</span>(fact_iter_steps)</span>
-<span id="cb5-26"><a aria-label="26"></a>old_par <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
-<span id="cb5-27"><a aria-label="27"></a><span class="fu">plot</span>(</span>
-<span id="cb5-28"><a aria-label="28"></a>  <span class="fu">seq_along</span>(fact_waiting), fact_waiting,</span>
-<span id="cb5-29"><a aria-label="29"></a>  <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb5-30"><a aria-label="30"></a>  <span class="at">xlab =</span> <span class="st">"Step"</span>, <span class="at">ylab =</span> <span class="st">"Multiplications waiting"</span></span>
-<span id="cb5-31"><a aria-label="31"></a>)</span>
-<span id="cb5-32"><a aria-label="32"></a><span class="fu">lines</span>(</span>
-<span id="cb5-33"><a aria-label="33"></a>  <span class="fu">seq_along</span>(fact_iter_waiting), fact_iter_waiting,</span>
-<span id="cb5-34"><a aria-label="34"></a>  <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">17</span>, <span class="at">lty =</span> <span class="dv">2</span></span>
-<span id="cb5-35"><a aria-label="35"></a>)</span>
-<span id="cb5-36"><a aria-label="36"></a><span class="fu">legend</span>(</span>
-<span id="cb5-37"><a aria-label="37"></a>  <span class="st">"topleft"</span>,</span>
-<span id="cb5-38"><a aria-label="38"></a>  <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"(fact 4)"</span>, <span class="st">"(fact-iter 4 1)"</span>),</span>
-<span id="cb5-39"><a aria-label="39"></a>  <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="dv">17</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb5-40"><a aria-label="40"></a>)</span>
-<span id="cb5-41"><a aria-label="41"></a><span class="fu">par</span>(old_par)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="fig-waiting-compare" class="quarto-float quarto-figure quarto-figure-center" alt="Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps.">
+</div><div class="column" style="width:55%;">
+<div id="fig-waiting-compare" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-waiting-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Multiplications waiting at each Racket step of <code>(fact 4)</code> and of <code>(fact-iter 4 1)</code>.
+Figure&nbsp;2: Multiplications waiting at each Racket step.
 </figcaption><div aria-describedby="fig-waiting-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="tail-recursion_files/figure-html/fig-waiting-compare-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Multiplications waiting at each Racket step of (fact 4) and of (fact-iter 4 1)."><img data-src="tail-recursion_files/figure-html/fig-waiting-compare-1.png" alt="Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps." width="672"></a>
-</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="tail-recursion_files/figure-html/waiting-compare-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Multiplications waiting at each Racket step."><img data-src="tail-recursion_files/figure-html/waiting-compare-plot-1.png" alt="Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps." width="432"></a></p>
 </figure>
 </div>
 </div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
 </div>
 </section></section><section><section id="sec-accumulators" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Accumulators</h1>
@@ -502,10 +485,10 @@ Figure&nbsp;1: Multiplications waiting at each Racket step of <code>(fact 4)</co
 <div id="exr-sum-list-acc-parsons" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Ordering a sum with an accumulator)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(sum-acc xs total)</code>, a tail-recursive function that returns <code>total</code> plus the sum of the numbers in the list <code>xs</code>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a>      <span class="op">(</span>sum-acc <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(+</span> total <span class="op">(</span>first xs<span class="op">)))))</span></span>
-<span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? xs<span class="op">)</span></span>
-<span id="cb6-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>sum-acc xs total<span class="op">)</span></span>
-<span id="cb6-4"><a aria-label="4"></a>      total</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a>      <span class="op">(</span>sum-acc <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(+</span> total <span class="op">(</span>first xs<span class="op">)))))</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? xs<span class="op">)</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>sum-acc xs total<span class="op">)</span></span>
+<span id="cb5-4"><a aria-label="4"></a>      total</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Give an order of these lines that makes <code>(sum-acc (list 1 2 3) 0)</code> return 6.</p>
@@ -513,12 +496,12 @@ Figure&nbsp;1: Multiplications waiting at each Racket step of <code>(fact 4)</co
 </section><section class="slide level2"><div id="sol-sum-list-acc-parsons" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>A working order puts the header first, then the test, then the value for an empty list, then the recursive call. Racket then returns 6:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>sum-acc xs total<span class="op">)</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? xs<span class="op">)</span></span>
-<span id="cb7-3"><a aria-label="3"></a>      total</span>
-<span id="cb7-4"><a aria-label="4"></a>      <span class="op">(</span>sum-acc <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(+</span> total <span class="op">(</span>first xs<span class="op">)))))</span></span>
-<span id="cb7-5"><a aria-label="5"></a><span class="op">(</span>sum-acc <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb7-6"><a aria-label="6"></a><span class="co">; 6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>sum-acc xs total<span class="op">)</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? xs<span class="op">)</span></span>
+<span id="cb6-3"><a aria-label="3"></a>      total</span>
+<span id="cb6-4"><a aria-label="4"></a>      <span class="op">(</span>sum-acc <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(+</span> total <span class="op">(</span>first xs<span class="op">)))))</span></span>
+<span id="cb6-5"><a aria-label="5"></a><span class="op">(</span>sum-acc <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="co">; 6</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The recursive call is a <a href="#/def-tail-call">tail call</a>: it adds the first element to <code>total</code> before the call, so the base case returns the whole sum.</p>
