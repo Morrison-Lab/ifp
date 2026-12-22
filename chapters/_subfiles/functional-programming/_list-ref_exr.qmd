@@ -6,6 +6,6 @@ so the list `(list 10 20 30)` holds 20 at position 1.
 Assume that `n` is less than the length of `xs`.
 
 Define a Racket function `(element-at xs n)` that returns the element at position `n` of the list `xs`,
-using only `first`, `rest`, and a recursive call of `element-at`.
+taking the list apart with `first` and `rest` and a recursive call of `element-at`, not with `list-ref`.
 
 :::
