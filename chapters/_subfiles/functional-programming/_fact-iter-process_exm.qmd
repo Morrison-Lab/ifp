@@ -29,8 +29,7 @@ fact_iter(4, 1)
 
 :::
 
-Each step is one call with two numbers, so the [expression](@mcs:def-expression) stays the same size,
-as @fig-waiting-compare shows.
+Each step is one call with two numbers, so the [expression](@mcs:def-expression) stays the same size.
 Racket runs `(fact-iter 4 1)` in constant stack space, and so does R with `Tailcall()`.
 
 :::

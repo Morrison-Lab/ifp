@@ -45,6 +45,9 @@ and R does so only for a call written with `Tailcall()`.
 
 {{< slidebreak >}}
 
+@fig-waiting-compare counts the multiplications waiting at each step of the two factorials:
+none ever wait in `fact-iter`.
+
 {{< include _subfiles/functional-programming/_waiting-compare_fig.qmd >}}
 
 # Accumulators {#sec-accumulators}
