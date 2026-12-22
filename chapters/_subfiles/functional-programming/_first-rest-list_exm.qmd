@@ -49,7 +49,7 @@ where Racket's `rest` hands back the pair that is already there.
 #| fig-width: 4
 #| fig-height: 1.4
 #| fig-alt: >-
-#|   The three pairs holding 1, 2 and 3, as in the cons diagram.
+#|   The three pairs holding 1, 2, and 3, as in the cons diagram.
 #|   The label first sits above the box holding 1,
 #|   and the label rest sits under the arrow from the first pair
 #|   to the pair holding 2.

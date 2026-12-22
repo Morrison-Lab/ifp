@@ -43,7 +43,7 @@ length(xs)
 #| fig-width: 4
 #| fig-height: 1.2
 #| fig-alt: >-
-#|   Three pairs of boxes in a row. The left boxes hold 1, 2 and 3.
+#|   Three pairs of boxes in a row. The left boxes hold 1, 2, and 3.
 #|   An arrow from the right box of each of the first two pairs points
 #|   to the next pair, and the right box of the last pair holds a slash
 #|   for the empty list.
@@ -51,7 +51,7 @@ source(file.path("..", "R", "plot_cons_cells.R"))
 plot_cons_cells(c("1", "2", "3"))
 ```
 
-The list of 1, 2 and 3 as three `cons` pairs.
+The list of 1, 2, and 3 as three `cons` pairs.
 
 :::::
 
