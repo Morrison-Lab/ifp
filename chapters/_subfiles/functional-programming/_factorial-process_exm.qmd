@@ -1,8 +1,10 @@
 ::: {#exm-factorial-process}
 #### The process that computes $4!$
 
-The [factorial](@mcs:def-factorial) satisfies $0! = 1$ and $n! = n \cdot (n - 1)!$ for $n \ge 1$,
-and each of those facts becomes one branch of a recursive function.
+The [factorial](@mcs:def-factorial) satisfies $0! = 1$,
+and the factorial of each positive integer is that integer times the factorial of the integer before it,
+as in $4! = 4 \cdot 3!$.
+Each of those two facts becomes one branch of a recursive function.
 
 ::: {.panel-tabset group="language"}
 
