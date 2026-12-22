@@ -1,5 +1,6 @@
 ```{r}
 #| label: fig-fact-waiting
+#| fig-height: 3.5
 #| fig-cap: "The number of multiplications waiting at each step of computing `(fact 4)`, counted from the Racket steps of @exm-factorial-process."
 #| fig-alt: "Bar chart of waiting multiplications against step number for (fact 4): the bars rise from 0 at step 1 to 4 at steps 5 and 6, then fall back to 0 at step 10."
 fact_steps <- c(
