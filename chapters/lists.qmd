@@ -1,30 +1,45 @@
 ---
 title: "Lists as sequences"
+subtitle: "Building lists with cons and walking them with first and rest"
 format:
   html: default
+  revealjs:
+    output-file: lists-slides.html
+  pdf:
+    output-file: lists-handout.pdf
+  docx:
+    output-file: lists.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 2.2.1, "Representing Sequences", of @abelson1996structure,
-and section "The General Sequence Object in R Is a List" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section 2.2.1 of @abelson1996structure, "Representing Sequences".
+It also follows section "The General Sequence Object in R Is a List" in chapter 6 of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from either book.
+The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes defines lists and their length.
 :::
 
-Racket's `list` and R's `list` hold values of any type in order;
-`filter`, `map` and `reduce` take them as input.
+Racket's `list` and R's `list` hold values of any type in order.
+`filter`, `map`, and `reduce` take them as input.
 
-::: {.videos}
-Matthew Flatt shows how Racket represents lists
-in [Representing lists](https://www.youtube.com/watch?v=Y0TCjQ9XyKA) (5 min) [@flatt2014htdplight].
+# Building and taking apart lists {#sec-building-lists}
 
-The Functional Craft of Programming takes lists apart with `car` and `cdr`
-and builds them with `cons`,
-in [Racket Programming Part 1, from 1:28](https://www.youtube.com/watch?v=CLPphLbBP7w&t=88s) [@functionalcraft2025racket].
-:::
+{{< include _subfiles/functional-programming/_cons-list_exm.qmd >}}
 
+{{< include _subfiles/functional-programming/_lists_videos.qmd >}}
+
+# Walking down a list {#sec-walking-lists}
+
+{{< include _subfiles/functional-programming/_list-ref_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_list-ref_sol.qmd >}}
 
 # References {.unnumbered}
 

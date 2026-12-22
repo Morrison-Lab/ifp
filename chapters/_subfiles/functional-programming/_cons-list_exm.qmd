@@ -1,0 +1,43 @@
+::: {#exm-cons-list}
+#### Building a list one pair at a time
+
+A [list](@mcs:def-list) is either empty or a first element followed by a list of the rest.
+Racket builds the second kind with `cons`,
+and takes it apart again with `first` and `rest`,
+as in [taking a list apart](@mcs:exm-first-rest).
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: false
+(define xs (cons 1 (cons 2 (cons 3 empty))))
+xs
+(equal? xs (list 1 2 3))
+(first xs)
+(rest xs)
+(first (rest xs))
+(empty? (rest (rest (rest xs))))
+```
+
+`(list 1 2 3)` is a shorter way to write the same chain of three `cons` pairs.
+
+## R
+
+```{r}
+#| code-fold: false
+xs <- list(1, 2, 3)
+xs[[1]]
+xs[-1]
+xs[-1][[1]]
+length(xs[-1][-1][-1]) == 0
+```
+
+R stores a list as one block of elements rather than a chain of pairs,
+so `xs[-1]` copies the rest of the list,
+where Racket's `rest` hands back the pair that is already there.
+
+:::
+
+:::
