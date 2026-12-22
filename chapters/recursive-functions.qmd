@@ -18,7 +18,7 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-@abelson1996structure covers recursive functions in the first half of section 1.2.1, "Linear Recursion and Iteration".
+@abelson1996structure covers recursive functions in the first half of section 1.2.1, "Linear Recursion and Iteration". <!-- check-serial-comma: allow: the "and" is in the book's section title -->
 @mailund2023functional covers them in the section "The Structure of a Recursive Function" in chapter 3.
 The examples and exercises on recursive functions here were written for this course, not taken from either book.
 The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics of recursive definitions.
