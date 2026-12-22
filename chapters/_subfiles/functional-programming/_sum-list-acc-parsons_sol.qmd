@@ -1,6 +1,7 @@
 ::: {#sol-sum-list-acc-parsons}
 
-A working order puts the header first, then the test, then the value for an empty list, then the recursive call:
+A working order puts the header first, then the test, then the value for an empty list, then the recursive call.
+Racket then returns 6:
 
 ```{racket}
 #| code-fold: show
@@ -8,18 +9,11 @@ A working order puts the header first, then the test, then the value for an empt
   (if (empty? xs)
       total
       (sum-acc (rest xs) (+ total (first xs)))))
-```
-
-The base case returns `total`, which by then holds the whole sum.
-The recursive call is a [tail call](#def-tail-call):
-it adds the first element to `total` before the call,
-so nothing is left to do after it returns.
-
-Racket returns 6:
-
-```{racket}
-#| code-fold: show
 (sum-acc (list 1 2 3) 0)
 ```
+
+The recursive call is a [tail call](#def-tail-call):
+it adds the first element to `total` before the call,
+so the base case returns the whole sum.
 
 :::

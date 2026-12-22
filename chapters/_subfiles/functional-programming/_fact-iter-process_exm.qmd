@@ -1,0 +1,35 @@
+::: {#exm-fact-iter-process}
+#### The process that `fact-iter` generates
+
+Replacing each call of `fact-iter` from @exm-fact-iter with its body shows the steps:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```text
+(fact-iter 4 1)
+= (fact-iter 3 4)
+= (fact-iter 2 12)
+= (fact-iter 1 24)
+= (fact-iter 0 24)
+= 24
+```
+
+## R
+
+```text
+fact_iter(4, 1)
+= fact_iter(3, 4)
+= fact_iter(2, 12)
+= fact_iter(1, 24)
+= fact_iter(0, 24)
+= 24
+```
+
+:::
+
+Each step is one call with two numbers, so the [expression](@mcs:def-expression) stays the same size.
+Racket runs `(fact-iter 4 1)` in constant stack space, and so does R with `Tailcall()`.
+
+:::
