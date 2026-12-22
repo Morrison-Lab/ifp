@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2026-12-22 14:18:04 (PST)
+Last modified: 2026-12-22 14:38:16 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ A call is in tail position when its value is the value of the whole function. Ra
 
 > **NOTE:**
 >
-> **Definition 1 (Tail call)** A **[tail call](https://en.wiktionary.org/wiki/tail_call)** is a call that a function makes as its last step, so that the value of the call is the value of the whole function [\[1, Sec. 1.2.1\]](#ref-abelson1996structure). The function has nothing left to do with that value but return it.
+> **Definition 1 (Tail call)** A **tail call** is a call that a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) makes as its last step, so that the value of the call is the value of the whole function [\[1, Sec. 1.2.1\]](#ref-abelson1996structure), [\[3\]](#ref-wiktionary_tail_call). The function has nothing left to do with that value but return it.
 >
 > In [`(define (f n) (g (h n)))`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"), the call of `g` is a tail call, and the call of `h` is not, since `g` still has to run on its value.
 
@@ -49,17 +49,6 @@ A call is in tail position when its value is the value of the whole function. Ra
 > ; 24
 > ```
 >
-> Replacing each call of `fact-iter` with its body shows the steps Racket takes:
->
-> ``` text
-> (fact-iter 4 1)
-> = (fact-iter 3 4)
-> = (fact-iter 2 12)
-> = (fact-iter 1 24)
-> = (fact-iter 0 24)
-> = 24
-> ```
->
 > ## R
 >
 > Show code
@@ -76,10 +65,27 @@ A call is in tail position when its value is the value of the whole function. Ra
 > fact_iter(4, 1)
 > #> [1] 24
 > ```
+
+> **NOTE:**
 >
-> R evaluates an argument only when the function first uses it, so `force(acc)` multiplies at each call instead of leaving a chain of products to do at the end. [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) is an experimental function added in R 4.4.0. It replaces the current call with the new one instead of adding a call on top of it.
+> *Remark 1* ([`force()`](https://rdrr.io/r/base/force.html) and [`Tailcall()`](https://rdrr.io/r/base/Tailcall.html) in R). R evaluates an argument only when the function first uses it, so `force(acc)` in [Example 1](#exm-fact-iter) multiplies at each call instead of leaving a chain of products to do at the end. [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) is an experimental function added in R 4.4.0. It replaces the current call with the new one instead of adding a call on top of it.
+
+> **NOTE:**
 >
-> Replacing each call of `fact_iter` with its body shows the steps R takes:
+> **Example 2 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 1](#exm-fact-iter) with its body shows the steps:
+>
+> ## Racket
+>
+> ``` text
+> (fact-iter 4 1)
+> = (fact-iter 3 4)
+> = (fact-iter 2 12)
+> = (fact-iter 1 24)
+> = (fact-iter 0 24)
+> = 24
+> ```
+>
+> ## R
 >
 > ``` text
 > fact_iter(4, 1)
@@ -90,7 +96,59 @@ A call is in tail position when its value is the value of the whole function. Ra
 > = 24
 > ```
 >
-> Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size, and nothing waits for a call to return. Racket runs `(fact-iter 4 1)` in constant stack space, and so does R with [`Tailcall()`](https://rdrr.io/r/base/Tailcall.html).
+> Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. Racket runs `(fact-iter 4 1)` in constant stack space, and so does R with [`Tailcall()`](https://rdrr.io/r/base/Tailcall.html).
+
+[Figure 1](#fig-waiting-compare) compares `fact-iter` with the recursive `fact` on the page on [the structure of a recursive function](../chapters/recursive-functions.llms.md): no multiplication ever waits in `fact-iter`.
+
+Show code
+
+``` downlit
+fact_steps <- c(
+  "(fact 4)",
+  "(* 4 (fact 3))",
+  "(* 4 (* 3 (fact 2)))",
+  "(* 4 (* 3 (* 2 (fact 1))))",
+  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
+  "(* 4 (* 3 (* 2 (* 1 1))))",
+  "(* 4 (* 3 (* 2 1)))",
+  "(* 4 (* 3 2))",
+  "(* 4 6)",
+  "24"
+)
+fact_iter_steps <- c(
+  "(fact-iter 4 1)",
+  "(fact-iter 3 4)",
+  "(fact-iter 2 12)",
+  "(fact-iter 1 24)",
+  "(fact-iter 0 24)",
+  "24"
+)
+count_waiting <- function(steps) {
+  lengths(regmatches(steps, gregexpr("(*", steps, fixed = TRUE)))
+}
+fact_waiting <- count_waiting(fact_steps)
+fact_iter_waiting <- count_waiting(fact_iter_steps)
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+plot(
+  seq_along(fact_waiting), fact_waiting,
+  type = "b", pch = 19,
+  xlab = "Step", ylab = "Multiplications waiting"
+)
+lines(
+  seq_along(fact_iter_waiting), fact_iter_waiting,
+  type = "b", pch = 17, lty = 2
+)
+legend(
+  "topleft",
+  legend = c("(fact 4)", "(fact-iter 4 1)"),
+  pch = c(19, 17), lty = c(1, 2)
+)
+par(old_par)
+```
+
+[![Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps.](tail-recursion_files/figure-html/fig-waiting-compare-1.png)](tail-recursion_files/figure-html/fig-waiting-compare-1.png "Figure 1: Multiplications waiting at each Racket step of (fact 4) and of (fact-iter 4 1).")
+
+Figure 1: Multiplications waiting at each Racket step of `(fact 4)` and of `(fact-iter 4 1)`.
 
 # 2 Accumulators
 
@@ -113,7 +171,7 @@ An accumulator is a parameter that carries the answer so far, as `acc` does in [
 
 > **NOTE:**
 >
-> *Solution 1*. A working order puts the header first, then the test, then the value for an empty list, then the recursive call:
+> *Solution 1*. A working order puts the header first, then the test, then the value for an empty list, then the recursive call. Racket then returns 6:
 >
 > Show code
 >
@@ -122,24 +180,17 @@ An accumulator is a parameter that carries the answer so far, as `acc` does in [
 >   (if (empty? xs)
 >       total
 >       (sum-acc (rest xs) (+ total (first xs)))))
-> ```
->
-> The base case returns `total`, which by then holds the whole sum. The recursive call is a [tail call](#def-tail-call): it adds the first element to `total` before the call, so nothing is left to do after it returns.
->
-> Racket returns 6:
->
-> Show code
->
-> ``` racket
 > (sum-acc (list 1 2 3) 0)
 > ; 6
 > ```
+>
+> The recursive call is a [tail call](#def-tail-call): it adds the first element to `total` before the call, so the base case returns the whole sum.
 
 > **NOTE:**
 >
-> Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in [Lecture 1B, from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s) [\[3\]](#ref-abelson1986sicpvideos).
+> Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in [Lecture 1B, from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s) [\[4\]](#ref-abelson1986sicpvideos).
 >
-> Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [\[4\]](#ref-hutton2020tail).
+> Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [\[5\]](#ref-hutton2020tail).
 
 # Definitions on this page
 
@@ -157,9 +208,13 @@ T. Mailund, *Functional programming in R 4: Advanced statistical programming for
 
 \[3\]
 
-H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
+Wiktionary contributors, “Tail call — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/tail_call>
 
 \[4\]
+
+H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
+
+\[5\]
 
 G. Hutton, “Tail recursion explained.” Computerphile, YouTube, 2020. Available: <https://www.youtube.com/watch?v=_JtPhF8MshA>
 
