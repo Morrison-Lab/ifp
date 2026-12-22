@@ -12,7 +12,7 @@
 ```
 
 The additions wait until the call `(sum-to 0)` returns 0,
-so the expression holds three of them at its longest.
+so the [expression](@mcs:def-expression) holds three of them at its longest.
 Racket agrees with the last line:
 
 ```{racket}

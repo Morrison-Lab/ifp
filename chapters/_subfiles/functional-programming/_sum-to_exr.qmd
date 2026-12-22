@@ -1,10 +1,11 @@
 ::: {#exr-sum-to}
-#### Adding the numbers up to $n$
+#### Adding the numbers up to `n`
 
-The sum $1 + 2 + \cdots + n$ is $n$ more than the sum $1 + 2 + \cdots + (n - 1)$,
-and the sum of no numbers, for $n = 0$, is 0.
+For each non-negative integer `n`,
+adding the numbers from 1 to `n` gives `n` more than adding the numbers from 1 to `n - 1`,
+and adding no numbers, for `n` equal to 0, gives 0.
 
-Write a Racket function `(sum-to n)` that returns $1 + 2 + \cdots + n$ for each non-negative integer $n$
-by calling itself on $n - 1$.
+Define a Racket function `(sum-to n)` that returns the sum of the numbers from 1 to `n`
+by calling itself on `n - 1`.
 
 :::

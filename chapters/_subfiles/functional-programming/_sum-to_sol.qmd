@@ -10,7 +10,7 @@ The two facts in @exr-sum-to become the two branches of an `if`:
       (+ n (sum-to (- n 1)))))
 ```
 
-Following the [three questions for writing a recursive function](@mcs:rem-racket-recursion):
+The [three questions for writing a recursive function](@mcs:rem-racket-recursion) remark applies here:
 
 - the base case answers 0 for the input 0;
 - the recursive call is `(sum-to (- n 1))`, on an input one smaller;

@@ -9,7 +9,7 @@ and each of those facts becomes one branch of a recursive function.
 ## Racket
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (define (fact n)
   (if (= n 0)
       1
@@ -35,7 +35,7 @@ Replacing each call of `fact` with its body shows the steps Racket takes:
 ## R
 
 ```{r}
-#| code-fold: false
+#| code-fold: show
 fact <- function(n) {
   if (n == 0) {
     1
@@ -63,7 +63,7 @@ fact(4)
 
 :::
 
-The expression grows while the calls go down to the base case,
+The [expression](@mcs:def-expression) grows while the calls go down to the base case,
 since no multiplication can happen until `fact` returns.
 It then shrinks as the multiplications are done,
 from the innermost out.
