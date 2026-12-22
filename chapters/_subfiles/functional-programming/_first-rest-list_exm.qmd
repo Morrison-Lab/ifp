@@ -1,0 +1,35 @@
+::: {#exm-first-rest-list}
+#### Taking a list apart
+
+Racket takes the list `xs` from @exm-cons-list apart again with `first` and `rest`,
+as in [taking a list apart](@mcs:exm-first-rest).
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(first xs)
+(rest xs)
+(first (rest xs))
+(empty? (rest (rest (rest xs))))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+xs[[1]]
+xs[-1]
+xs[-1][[1]]
+length(xs[-1][-1][-1]) == 0
+```
+
+R stores a list as a vector of references to its elements rather than a chain of pairs,
+so `xs[-1]` builds a new vector for the rest of the list,
+where Racket's `rest` hands back the pair that is already there.
+
+:::
+
+:::
