@@ -1,7 +1,7 @@
 ```{r}
 #| label: fig-waiting-compare
-#| fig-height: 3.5
-#| fig-cap: "The multiplications waiting at each step of `(fact 4)`, from the page on [the structure of a recursive function](recursive-functions.qmd), and of `(fact-iter 4 1)` from @exm-fact-iter-process, counted from their Racket steps."
+#| fig-height: 3
+#| fig-cap: "Multiplications waiting at each Racket step of `(fact 4)` and of `(fact-iter 4 1)`."
 #| fig-alt: "Line chart of waiting multiplications against step number. The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6, then falls to 0 at step 10. The line for (fact-iter 4 1) stays at 0 for all six of its steps."
 fact_steps <- c(
   "(fact 4)",
