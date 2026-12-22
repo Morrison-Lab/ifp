@@ -4,7 +4,8 @@
 A **linear recursive process** [@abelson1996structure, section 1.2.1] is a computation
 that builds up a chain of operations it cannot do yet,
 one for each call of a function on a smaller input,
-and does them only after the calls reach a base case.
+and does them only after the calls reach a base case
+[@wiktionary_linear; @wiktionary_recursive; @wiktionary_process].
 The length of the chain grows linearly with the input.
 
 `(fact 4)` in @exm-factorial-process and `(sum-to 3)` in @sol-sum-to-trace are linear recursive processes:
