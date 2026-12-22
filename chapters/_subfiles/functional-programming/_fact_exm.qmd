@@ -6,7 +6,11 @@ and the factorial of each positive integer is that integer times the factorial o
 For example, $\factorial{4} = 4 \cdot \factorial{3}$.
 Each of those two facts becomes one branch of a recursive function.
 
-::: {.panel-tabset group="language"}
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
 
 ## Racket
 
@@ -33,6 +37,39 @@ fact <- function(n) {
 fact(4)
 ```
 
+:::::
+
 :::
+
+::: {.column width="45%"}
+
+::::: {#fig-fact-values}
+
+```{r}
+#| label: fact-values-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   Bar chart of fact(n) against n for n from 0 to 5,
+#|   with bar heights 1, 1, 2, 6, 24, and 120.
+n_values <- 0:5
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(
+  vapply(n_values, fact, numeric(1)),
+  names.arg = n_values,
+  xlab = "n",
+  ylab = "fact(n)"
+)
+par(old_par)
+```
+
+The values of `fact` from 0 to 5, computed by the R version.
+
+:::::
+
+:::
+
+::::
 
 :::
