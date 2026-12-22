@@ -45,8 +45,8 @@ fact_iter(4, 1)
 
 R evaluates an argument only when the function first uses it,
 so `force(acc)` multiplies at each call instead of leaving a chain of products to do at the end.
-[`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html), added in R 4.4.0 and marked experimental,
-replaces the current call with the new one instead of adding a call on top of it.
+[`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) is an experimental function added in R 4.4.0.
+It replaces the current call with the new one instead of adding a call on top of it.
 
 Replacing each call of `fact_iter` with its body shows the steps R takes:
 
@@ -64,7 +64,7 @@ fact_iter(4, 1)
 Each step is one call with two numbers,
 so the [expression](@mcs:def-expression) stays the same size,
 and nothing waits for a call to return.
-Racket runs this in constant stack space,
+Racket runs `(fact-iter 4 1)` in constant stack space,
 and so does R with `Tailcall()`.
 
 :::

@@ -19,7 +19,7 @@ format:
 ## Source
 
 @abelson1996structure covers tail recursion in the second half of section 1.2.1, "Linear Recursion and Iteration". <!-- check-serial-comma: allow: the "and" is in the book's section title -->
-@mailund2023functional covers it in the section "Tail-Recursion" of chapter 3, "Pure Functional Programming".
+@mailund2023functional covers it in the section "Tail-Recursion" of chapter 3.
 The examples and exercises on tail recursion here were written for this course, not taken from either book.
 :::
 

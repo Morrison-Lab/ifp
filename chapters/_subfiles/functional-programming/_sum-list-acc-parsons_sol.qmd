@@ -1,6 +1,6 @@
 ::: {#sol-sum-list-acc-parsons}
 
-The header comes first, then the test, then the value for an empty list, then the recursive call:
+A working order puts the header first, then the test, then the value for an empty list, then the recursive call:
 
 ```{racket}
 #| code-fold: show
