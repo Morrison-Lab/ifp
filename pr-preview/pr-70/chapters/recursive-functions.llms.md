@@ -16,19 +16,21 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2026-12-22 13:49:11 (PST)
+Last modified: 2026-12-22 13:59:25 (PST)
 
 > **NOTE:**
 >
-> This page follows the first half of section 1.2.1, “Linear Recursion and Iteration”, of Abelson et al. [\[1\]](#ref-abelson1996structure), and section “The Structure of a Recursive Function” of chapter 3, “Pure Functional Programming”, of Mailund [\[2\]](#ref-mailund2023functional). Its examples and exercises were written for this course, not taken from either book. The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics of recursive definitions.
+> Abelson et al. [\[1\]](#ref-abelson1996structure) covers recursive functions in the first half of section 1.2.1, “Linear Recursion and Iteration”. Mailund [\[2\]](#ref-mailund2023functional) covers them in the section “The Structure of a Recursive Function” in chapter 3. The examples and exercises on recursive functions here were written for this course, not taken from either book. The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics of recursive definitions.
 
 # 1 Base cases and recursive calls
 
+A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
+
 > **NOTE:**
 >
-> **Exercise 1 (Adding the numbers up to** $n$) The sum $1 + 2 + \cdots + n$ is $n$ more than the sum $1 + 2 + \cdots + (n - 1)$, and the sum of no numbers, for $n = 0$, is 0.
+> **Exercise 1 (Adding the numbers up to `n`)** For each non-negative integer `n`, adding the numbers from 1 to `n` gives `n` more than adding the numbers from 1 to `n - 1`, and adding no numbers, for `n` equal to 0, gives 0.
 >
-> Write a Racket function `(sum-to n)` that returns $1 + 2 + \cdots + n$ for each non-negative integer $n$ by calling itself on $n - 1$.
+> Define a Racket function `(sum-to n)` that returns the sum of the numbers from 1 to `n` by calling itself on `n - 1`.
 
 > **NOTE:**
 >
@@ -43,7 +45,7 @@ Last modified: 2026-12-22 13:49:11 (PST)
 >       (+ n (sum-to (- n 1)))))
 > ```
 >
-> Following the [three questions for writing a recursive function](https://morrison-lab.github.io/mcs/chapters/recursion.html#rem-racket-recursion):
+> The [three questions for writing a recursive function](https://morrison-lab.github.io/mcs/chapters/recursion.html#rem-racket-recursion) remark applies here:
 >
 > - the base case answers 0 for the input 0;
 > - the recursive call is `(sum-to (- n 1))`, on an input one smaller;
@@ -64,9 +66,11 @@ Last modified: 2026-12-22 13:49:11 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (The process that computes** $4!$) The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) satisfies $0! = 1$ and $n! = n \cdot (n - 1)!$ for $n \ge 1$, and each of those facts becomes one branch of a recursive function.
+> **Example 1 (The process that computes** $4!$) The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) satisfies $0! = 1$, and the factorial of each positive integer is that integer times the factorial of the integer before it, as in $4! = 4 \cdot 3!$. Each of those two facts becomes one branch of a recursive function.
 >
 > ## Racket
+>
+> Show code
 >
 > ``` racket
 > (define (fact n)
@@ -93,6 +97,8 @@ Last modified: 2026-12-22 13:49:11 (PST)
 > ```
 >
 > ## R
+>
+> Show code
 >
 > ``` downlit
 > fact <- function(n) {
@@ -121,13 +127,21 @@ Last modified: 2026-12-22 13:49:11 (PST)
 > = 24
 > ```
 >
-> The expression grows while the calls go down to the base case, since no multiplication can happen until `fact` returns. It then shrinks as the multiplications are done, from the innermost out.
+> The [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) grows while the calls go down to the base case, since no multiplication can happen until `fact` returns. It then shrinks as the multiplications are done, from the innermost out.
 
 # 2 Linear recursive processes
 
 > **NOTE:**
 >
-> **Exercise 2 (The steps of `(sum-to 3)`)** Using the function `sum-to` from [Solution 1](#sol-sum-to), write the steps that Racket takes to compute `(sum-to 3)`, replacing one call of `sum-to` or doing one addition in each step, as [Example 1](#exm-factorial-process) does for `(fact 4)`.
+> **Definition 1 (Linear recursive process)** A **linear recursive process** is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case [\[1, Sec. 1.2.1\]](#ref-abelson1996structure), [\[3\]](#ref-wiktionary_linear), [\[4\]](#ref-wiktionary_recursive), [\[5\]](#ref-wiktionary_process). The length of the chain grows linearly with the input.
+>
+> `(fact 4)` in [Example 1](#exm-factorial-process) is a linear recursive process: its longest [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) holds one waiting operation for each call that has not returned.
+
+> **NOTE:**
+>
+> **Exercise 2 (The steps of `(sum-to 3)`)** [Example 1](#exm-factorial-process) shows the steps that Racket takes to compute `(fact 4)`, replacing one call of `fact` or doing one multiplication in each step.
+>
+> List the steps that Racket takes to compute `(sum-to 3)` with the function `sum-to` from [Solution 1](#sol-sum-to), replacing one call of `sum-to` or doing one addition in each step.
 
 > **NOTE:**
 >
@@ -144,7 +158,7 @@ Last modified: 2026-12-22 13:49:11 (PST)
 > = 6
 > ```
 >
-> The additions wait until the call `(sum-to 0)` returns 0, so the expression holds three of them at its longest. Racket agrees with the last line:
+> The additions wait until the call `(sum-to 0)` returns 0, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) holds three of them at its longest. Racket agrees with the last line:
 >
 > Show code
 >
@@ -152,12 +166,6 @@ Last modified: 2026-12-22 13:49:11 (PST)
 > (sum-to 3)
 > ; 6
 > ```
-
-> **NOTE:**
->
-> **Definition 1 (Linear recursive process)** A **linear recursive process** [\[1, Sec. 1.2.1\]](#ref-abelson1996structure) is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case [\[3\]](#ref-wiktionary_linear), [\[4\]](#ref-wiktionary_recursive), [\[5\]](#ref-wiktionary_process). The length of the chain grows linearly with the input.
->
-> `(fact 4)` in [Example 1](#exm-factorial-process) and `(sum-to 3)` in [Solution 2](#sol-sum-to-trace) are linear recursive processes: the longest expression in each holds one waiting operation for each call that has not returned.
 
 > **NOTE:**
 >
