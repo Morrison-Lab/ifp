@@ -12,7 +12,10 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Lists as sequences</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -346,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 14:09:19 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 14:43:44 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -367,7 +370,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> Building and taking apart lists</h1>
 
 </section><section class="slide level2"><div id="exm-cons-list" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Building a list one pair at a time)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> is either empty or a first element followed by a list of the rest. Racket builds the second kind with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a>, and takes it apart again with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>, as in <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#exm-first-rest" class="cross-site-xref">taking a list apart</a>.</p>
+<p><span class="theorem-title"><strong>Example 1 (Building a list one pair at a time)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> is either empty or a first element followed by a list of the rest. Racket builds the second kind with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a>, one pair for each element, as <a href="#/fig-cons-cells" class="quarto-xref">Figure&nbsp;1</a> draws. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 1 2 3)</code></a> is a shorter way to write the same chain of three pairs.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -380,42 +385,96 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-2"><a aria-label="2"></a>xs</span>
 <span id="cb1-3"><a aria-label="3"></a><span class="co">; '(1 2 3)</span></span>
 <span id="cb1-4"><a aria-label="4"></a><span class="op">(</span><span class="kw">equal?</span> xs <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="co">; #t</span></span>
-<span id="cb1-6"><a aria-label="6"></a><span class="op">(</span>first xs<span class="op">)</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="co">; 1</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="op">(</span>rest xs<span class="op">)</span></span>
-<span id="cb1-9"><a aria-label="9"></a><span class="co">; '(2 3)</span></span>
-<span id="cb1-10"><a aria-label="10"></a><span class="op">(</span>first <span class="op">(</span>rest xs<span class="op">))</span></span>
-<span id="cb1-11"><a aria-label="11"></a><span class="co">; 2</span></span>
-<span id="cb1-12"><a aria-label="12"></a><span class="op">(</span>empty? <span class="op">(</span>rest <span class="op">(</span>rest <span class="op">(</span>rest xs<span class="op">))))</span></span>
-<span id="cb1-13"><a aria-label="13"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 1 2 3)</code></a> is a shorter way to write the same chain of three <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a> pairs.</p>
 </div>
 <div id="tabset-1-2">
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>xs <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb2-2"><a aria-label="2"></a>xs[[<span class="dv">1</span>]]</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="co">#&gt; [1] 1</span></span>
-<span id="cb2-4"><a aria-label="4"></a>xs[<span class="sc">-</span><span class="dv">1</span>]</span>
-<span id="cb2-5"><a aria-label="5"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="co">#&gt; [1] 2</span></span>
-<span id="cb2-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
-<span id="cb2-8"><a aria-label="8"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb2-9"><a aria-label="9"></a><span class="co">#&gt; [1] 3</span></span>
-<span id="cb2-10"><a aria-label="10"></a>xs[<span class="sc">-</span><span class="dv">1</span>][[<span class="dv">1</span>]]</span>
-<span id="cb2-11"><a aria-label="11"></a><span class="co">#&gt; [1] 2</span></span>
-<span id="cb2-12"><a aria-label="12"></a><span class="fu">length</span>(xs[<span class="sc">-</span><span class="dv">1</span>][<span class="sc">-</span><span class="dv">1</span>][<span class="sc">-</span><span class="dv">1</span>]) <span class="sc">==</span> <span class="dv">0</span></span>
-<span id="cb2-13"><a aria-label="13"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a aria-label="2"></a><span class="fu">length</span>(xs)</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="co">#&gt; [1] 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>R stores a list as one block of elements rather than a chain of pairs, so <code>xs[-1]</code> copies the rest of the list, where Racket’s <code>rest</code> hands back the pair that is already there.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<div id="fig-cons-cells" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cons-cells-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The list of 1, 2, and 3 as three <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a> pairs.
+</figcaption><div aria-describedby="fig-cons-cells-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="lists_files/figure-html/cons-cells-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The list of 1, 2, and 3 as three cons pairs."><img data-src="lists_files/figure-html/cons-cells-plot-1.png" alt="Three pairs of boxes in a row. The left boxes hold 1, 2, and 3. An arrow from the right box of each of the first two pairs points to the next pair, and the right box of the last pair holds a slash for the empty list." width="384"></a></p>
+</figure>
 </div>
 </div>
 </div>
 </div>
-<div class="videos">
+</figure>
+</div>
+</div></div>
+</div>
+</section><section class="slide level2"><div id="exm-first-rest-list" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Taking a list apart)</strong></span> Racket takes the list <code>xs</code> from <a href="#/exm-cons-list" class="quarto-xref">Example&nbsp;1</a> apart again with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>, as in <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#exm-first-rest" class="cross-site-xref">taking a list apart</a>. <a href="#/fig-first-rest" class="quarto-xref">Figure&nbsp;2</a> marks the two parts on the pairs.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span>first xs<span class="op">)</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">; 1</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="op">(</span>rest xs<span class="op">)</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co">; '(2 3)</span></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="op">(</span>first <span class="op">(</span>rest xs<span class="op">))</span></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="co">; 2</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="op">(</span>empty? <span class="op">(</span>rest <span class="op">(</span>rest <span class="op">(</span>rest xs<span class="op">))))</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>xs[[<span class="dv">1</span>]]</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">#&gt; [1] 1</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">length</span>(xs[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] 2</span></span>
+<span id="cb4-5"><a aria-label="5"></a>xs[<span class="sc">-</span><span class="dv">1</span>][[<span class="dv">1</span>]]</span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt; [1] 2</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="fu">length</span>(xs[<span class="sc">-</span><span class="dv">1</span>][<span class="sc">-</span><span class="dv">1</span>][<span class="sc">-</span><span class="dv">1</span>]) <span class="sc">==</span> <span class="dv">0</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>R stores a list as a vector of references to its elements rather than a chain of pairs, so <code>xs[-1]</code> builds a new vector for the rest of the list, where Racket’s <code>rest</code> hands back the pair that is already there.</p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<div id="fig-first-rest" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-first-rest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> is the element in the first pair, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a> is the list its arrow points to.
+</figcaption><div aria-describedby="fig-first-rest-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="lists_files/figure-html/first-rest-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: first is the element in the first pair, and rest is the list its arrow points to."><img data-src="lists_files/figure-html/first-rest-plot-1.png" alt="The three pairs holding 1, 2, and 3, as in the cons diagram. The label first sits above the box holding 1, and the label rest sits under the arrow from the first pair to the pair holding 2." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
+</div>
+</section><section class="slide level2"><div class="videos">
 <p>Matthew Flatt shows how Racket represents lists in <a href="https://www.youtube.com/watch?v=Y0TCjQ9XyKA">Representing lists</a> (5 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 <p>The Functional Craft of Programming takes lists apart with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29" class="racket-doc-link" title="car in the Racket documentation"><code>car</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29" class="racket-doc-link" title="cdr in the Racket documentation"><code>cdr</code></a> and builds them with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>cons</code></a>, in <a href="https://www.youtube.com/watch?v=CLPphLbBP7w&amp;t=88s">Racket Programming Part 1, from 1:28</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
@@ -429,16 +488,16 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="sol-list-ref" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Position 0 is the first element. Position <code>n</code> of <code>xs</code> is position <code>n - 1</code> of the rest of <code>xs</code>, so each call moves one pair along the list and one step down in <code>n</code>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>element-at xs n<span class="op">)</span></span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(=</span> n <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb3-3"><a aria-label="3"></a>      <span class="op">(</span>first xs<span class="op">)</span></span>
-<span id="cb3-4"><a aria-label="4"></a>      <span class="op">(</span>element-at <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(-</span> n <span class="dv">1</span><span class="op">))))</span></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="op">(</span>element-at <span class="op">(</span><span class="kw">list</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span><span class="op">)</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb3-6"><a aria-label="6"></a><span class="co">; 10</span></span>
-<span id="cb3-7"><a aria-label="7"></a><span class="op">(</span>element-at <span class="op">(</span><span class="kw">list</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span><span class="op">)</span> <span class="dv">1</span><span class="op">)</span></span>
-<span id="cb3-8"><a aria-label="8"></a><span class="co">; 20</span></span>
-<span id="cb3-9"><a aria-label="9"></a><span class="op">(</span>element-at <span class="op">(</span><span class="kw">list</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span><span class="op">)</span> <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb3-10"><a aria-label="10"></a><span class="co">; 30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>element-at xs n<span class="op">)</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(=</span> n <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb5-3"><a aria-label="3"></a>      <span class="op">(</span>first xs<span class="op">)</span></span>
+<span id="cb5-4"><a aria-label="4"></a>      <span class="op">(</span>element-at <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(-</span> n <span class="dv">1</span><span class="op">))))</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="op">(</span>element-at <span class="op">(</span><span class="kw">list</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span><span class="op">)</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="co">; 10</span></span>
+<span id="cb5-7"><a aria-label="7"></a><span class="op">(</span>element-at <span class="op">(</span><span class="kw">list</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span><span class="op">)</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="co">; 20</span></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="op">(</span>element-at <span class="op">(</span><span class="kw">list</span> <span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span><span class="op">)</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb5-10"><a aria-label="10"></a><span class="co">; 30</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Racket’s built-in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29" class="racket-doc-link" title="list-ref in the Racket documentation"><code>list-ref</code></a> does the same job.</p>
@@ -1127,7 +1186,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 <script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>

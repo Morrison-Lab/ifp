@@ -16,7 +16,7 @@ Building lists with cons and walking them with first and rest
 
 Published
 
-Last modified: 2026-12-22 14:09:19 (PST)
+Last modified: 2026-12-22 14:43:44 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ Racket’s [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%2
 
 > **NOTE:**
 >
-> **Example 1 (Building a list one pair at a time)** A [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is either empty or a first element followed by a list of the rest. Racket builds the second kind with [`cons`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29 "cons in the Racket documentation"), and takes it apart again with [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation"), as in [taking a list apart](https://morrison-lab.github.io/mcs/chapters/recursion.html#exm-first-rest).
+> **Example 1 (Building a list one pair at a time)** A [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is either empty or a first element followed by a list of the rest. Racket builds the second kind with [`cons`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29 "cons in the Racket documentation"), one pair for each element, as [Figure 1](#fig-cons-cells) draws. [`(list 1 2 3)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") is a shorter way to write the same chain of three pairs.
 >
 > ## Racket
 >
@@ -40,6 +40,31 @@ Racket’s [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%2
 > ; '(1 2 3)
 > (equal? xs (list 1 2 3))
 > ; #t
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> xs <- list(1, 2, 3)
+> length(xs)
+> #> [1] 3
+> ```
+>
+> [![Three pairs of boxes in a row. The left boxes hold 1, 2, and 3. An arrow from the right box of each of the first two pairs points to the next pair, and the right box of the last pair holds a slash for the empty list.](lists_files/figure-html/cons-cells-plot-1.png)](lists_files/figure-html/cons-cells-plot-1.png "Figure 1: The list of 1, 2, and 3 as three cons pairs.")
+>
+> Figure 1: The list of 1, 2, and 3 as three [`cons`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29 "cons in the Racket documentation") pairs.
+
+> **NOTE:**
+>
+> **Example 2 (Taking a list apart)** Racket takes the list `xs` from [Example 1](#exm-cons-list) apart again with [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation"), as in [taking a list apart](https://morrison-lab.github.io/mcs/chapters/recursion.html#exm-first-rest). [Figure 2](#fig-first-rest) marks the two parts on the pairs.
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
 > (first xs)
 > ; 1
 > (rest xs)
@@ -50,29 +75,26 @@ Racket’s [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%2
 > ; #t
 > ```
 >
-> [`(list 1 2 3)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") is a shorter way to write the same chain of three [`cons`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29 "cons in the Racket documentation") pairs.
->
 > ## R
 >
 > Show code
 >
 > ``` downlit
-> xs <- list(1, 2, 3)
 > xs[[1]]
 > #> [1] 1
-> xs[-1]
-> #> [[1]]
+> length(xs[-1])
 > #> [1] 2
-> #> 
-> #> [[2]]
-> #> [1] 3
 > xs[-1][[1]]
 > #> [1] 2
 > length(xs[-1][-1][-1]) == 0
 > #> [1] TRUE
 > ```
 >
-> R stores a list as one block of elements rather than a chain of pairs, so `xs[-1]` copies the rest of the list, where Racket’s `rest` hands back the pair that is already there.
+> R stores a list as a vector of references to its elements rather than a chain of pairs, so `xs[-1]` builds a new vector for the rest of the list, where Racket’s `rest` hands back the pair that is already there.
+>
+> [![The three pairs holding 1, 2, and 3, as in the cons diagram. The label first sits above the box holding 1, and the label rest sits under the arrow from the first pair to the pair holding 2.](lists_files/figure-html/first-rest-plot-1.png)](lists_files/figure-html/first-rest-plot-1.png "Figure 2: first is the element in the first pair, and rest is the list its arrow points to.")
+>
+> Figure 2: [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") is the element in the first pair, and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is the list its arrow points to.
 
 > **NOTE:**
 >
