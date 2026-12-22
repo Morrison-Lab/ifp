@@ -4,7 +4,8 @@
 The [factorial](@mcs:def-factorial) of 0 is 1,
 and the factorial of each positive integer is that integer times the factorial of the integer before it.
 For example, $\factorial{4} = 4 \cdot \factorial{3}$.
-Each of those two facts becomes one branch of a recursive function.
+Each of those two facts becomes one branch of a recursive function,
+and @fig-fact-values shows how fast the values grow.
 
 :::: {.columns}
 
