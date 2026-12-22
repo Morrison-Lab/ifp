@@ -1,7 +1,7 @@
 ::: {#exr-list-ref}
 #### Finding the element at a position
 
-The positions of a list's elements are counted from 0,
+Positions in a list are counted from 0,
 so the list `(list 10 20 30)` holds 20 at position 1.
 Assume that `n` is less than the length of `xs`.
 
