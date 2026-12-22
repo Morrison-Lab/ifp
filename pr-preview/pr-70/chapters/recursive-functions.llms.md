@@ -16,7 +16,7 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2026-12-22 13:59:25 (PST)
+Last modified: 2026-12-22 14:08:45 (PST)
 
 > **NOTE:**
 >
@@ -66,7 +66,7 @@ A recursive function has base cases, which it answers directly, and recursive ca
 
 > **NOTE:**
 >
-> **Example 1 (The process that computes** $4!$) The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) satisfies $0! = 1$, and the factorial of each positive integer is that integer times the factorial of the integer before it, as in $4! = 4 \cdot 3!$. Each of those two facts becomes one branch of a recursive function.
+> **Example 1 (The process that computes** ${{4}!}$) The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one branch of a recursive function.
 >
 > ## Racket
 >

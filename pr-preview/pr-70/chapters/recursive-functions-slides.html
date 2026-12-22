@@ -346,7 +346,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 13:59:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 14:08:45 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -358,7 +358,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> covers recursive functions in the first half of section 1.2.1, “Linear Recursion and Iteration”. <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> covers them in the section “The Structure of a Recursive Function” in chapter 3. The examples and exercises on recursive functions here were written for this course, not taken from either book. The <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html">recursion chapter</a> of the Math for Computer Science notes covers the mathematics of recursive definitions.</p>
+<p><span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> covers recursive functions in the first half of section 1.2.1, “Linear Recursion and Iteration”. <!-- check-serial-comma: allow: the "and" is in the book's section title --> <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> covers them in the section “The Structure of a Recursive Function” in chapter 3. The examples and exercises on recursive functions here were written for this course, not taken from either book. The <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html">recursion chapter</a> of the Math for Computer Science notes covers the mathematics of recursive definitions.</p>
 </div>
 </div>
 </div>
@@ -397,7 +397,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-factorial-process" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The process that computes <span class="math inline">\(4!\)</span>)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> satisfies <span class="math inline">\(0! = 1\)</span>, and the factorial of each positive integer is that integer times the factorial of the integer before it, as in <span class="math inline">\(4! = 4 \cdot 3!\)</span>. Each of those two facts becomes one branch of a recursive function.</p>
+<p><span class="theorem-title"><strong>Example 1 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one branch of a recursive function.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
