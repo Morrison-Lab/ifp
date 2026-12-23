@@ -1,6 +1,6 @@
 ::: {#sol-list-depth}
 
-`list-depth` follows the rule, one branch of the `if` for each kind of value:
+`list-depth` follows @def-list-depth, and @fig-list-depth shows what it returns for each list in `nested`:
 
 :::: {.columns}
 
@@ -48,20 +48,22 @@ list_depth(nested)
 #| fig-width: 4.4
 #| fig-height: 2.5
 #| fig-alt: >-
-#|   The tree of the nested list, with "value 3" beside the root,
-#|   "value 2" beside the list inside it,
-#|   and "value 1" beside the innermost list, which holds only 3.
+#|   The tree of the nested list, with "depth 3" beside the root,
+#|   "depth 2" beside the list inside it,
+#|   and "depth 1" beside the innermost list, which holds only 3.
 plot_parse_tree(
   nested_tree,
   values = c(
     list_depth(nested),
     list_depth(nested[[2]]),
     list_depth(nested[[2]][[2]])
-  )
+  ),
+  value_name = "depth",
+  kinds = c("list", "not a list")
 )
 ```
 
-The value of `list-depth` for each list in `nested`.
+The [depth](#def-list-depth) of each list in `nested`.
 
 :::::
 

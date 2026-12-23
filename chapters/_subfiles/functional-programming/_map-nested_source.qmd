@@ -1,0 +1,9 @@
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+Adapted from `map-everywhere`, Problem 5b of the practice final, and its solution (Handouts 38 and 38S)
+of Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107), taught by Jerry Cain (Spring 2008),
+used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
+and shared under the same license.
+The function has a new name, and the wording, the example, and the R version are new.
+:::

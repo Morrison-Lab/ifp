@@ -1,0 +1,13 @@
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+Adapted from `depth` in Jerry Cain's "Scheme: Functions As Data" (Handout 31)
+for Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Spring 2008),
+used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
+that [Stanford Engineering Everywhere](https://see.stanford.edu/) gives its course materials.
+This adaptation is shared under the same license.
+The original gives an empty list the [depth](#def-list-depth) 0 and assumes that no empty list is nested.
+Here an empty list has depth 1.
+The function is renamed, `max` takes an extra 0 in place of the test for an empty list,
+and the wording, the example, the figure, and the R version are new.
+:::

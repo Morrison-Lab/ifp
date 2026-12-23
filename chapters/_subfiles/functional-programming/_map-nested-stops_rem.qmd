@@ -5,7 +5,7 @@
 Each recursive call takes a list that sits inside the list before it,
 so the calls reach a list that holds no lists,
 and `map` makes no calls of `map-nested` there.
-An empty list is one such list: `map` returns it unchanged.
+An empty list is one such list: `map` returns it unchanged, as this call with `add1`, which adds 1 to a number, shows:
 
 ```{racket}
 #| code-fold: show

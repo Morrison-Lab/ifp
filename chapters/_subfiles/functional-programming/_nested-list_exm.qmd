@@ -51,7 +51,7 @@ is.list(nested[[2]])
 source(file.path("..", "R", "layout_parse_tree.R"))
 source(file.path("..", "R", "plot_parse_tree.R"))
 nested_tree <- list("list", "1", list("list", "2", list("list", "3")), "4")
-plot_parse_tree(nested_tree)
+plot_parse_tree(nested_tree, kinds = c("list", "not a list"))
 ```
 
 The [parse tree](@mcs:def-parse-tree) of the [expression](@mcs:def-expression) that makes `nested`,
