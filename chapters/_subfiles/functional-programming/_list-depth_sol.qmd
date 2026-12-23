@@ -1,0 +1,75 @@
+::: {#sol-list-depth}
+
+`list-depth` follows @def-list-depth,
+and @fig-list-depth shows what it returns for each list in `nested`:
+
+:::: {.columns}
+
+::: {.column width="56%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (list-depth x)
+  (if (list? x)
+      (+ 1
+         (apply max 0
+                (map list-depth x)))
+      0))
+(list-depth nested)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+list_depth <- function(x) {
+  if (!is.list(x)) {
+    return(0)
+  }
+  1 + max(0, vapply(x, list_depth, numeric(1)))
+}
+list_depth(nested)
+```
+
+:::::
+
+:::
+
+::: {.column width="44%"}
+
+::::: {#fig-list-depth}
+
+```{r}
+#| label: list-depth-plot
+#| echo: false
+#| fig-width: 4.4
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   The tree of the nested list, with "depth 3" beside the root,
+#|   "depth 2" beside the list inside it,
+#|   and "depth 1" beside the innermost list, which holds only 3.
+plot_parse_tree(
+  nested_tree,
+  values = c(
+    list_depth(nested),
+    list_depth(nested[[2]]),
+    list_depth(nested[[2]][[2]])
+  ),
+  value_name = "depth",
+  kinds = c("list", "not a list")
+)
+```
+
+The [depth](#def-list-depth) of each list in `nested`.
+
+:::::
+
+:::
+
+::::
+
+:::

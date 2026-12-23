@@ -15,7 +15,7 @@ Copies taken before that date keep CC BY 4.0.
 Not covered by either license, and not ours to license:
 
 - **Quotations, cited figures and excerpts** belong to their authors.
-  Material the notes only link to, such as Stanford's CS 107 handouts, is not part of this repository.
+  Material the notes only link to, such as Stanford's CS 107 lecture videos, is not part of this repository.
 - **Adapted items under another license**, such as an exercise adapted from a CC BY-NC-SA book,
   carry that license in the collapsed Source callout at the end of each adapted item,
   and that license, not this one, covers them.

@@ -1,0 +1,17 @@
+::: {#exr-map-nested}
+#### Mapping over a nested list
+
+`(map f L)` applies `f` to each element of `L`, even to an element that is itself a list.
+
+`(map-nested f L)` is to apply `f` instead to each element that is not a list,
+however deeply it is nested,
+and to return the results in a list with the same nesting as `L`.
+For example, `(map-nested string-length (list "set" (list "map" "union") (list (list "proof"))))`
+returns `'(3 (3 5) ((5)))`.
+`(string-length s)` is the number of characters in `s`,
+and `(list? x)` is true
+when `x` is a list.
+
+Define `map-nested` in Racket.
+
+:::

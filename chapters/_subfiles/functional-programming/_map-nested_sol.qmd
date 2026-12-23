@@ -1,0 +1,37 @@
+::: {#sol-map-nested}
+
+`map` visits the elements of `L`.
+The [`lambda` expression](#def-lambda) calls `map-nested` on an element that is a list, and `f` on any other element:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (map-nested f L)
+  (map (lambda (x)
+         (if (list? x)
+             (map-nested f x)
+             (f x)))
+       L))
+(map-nested string-length
+            (list "set" (list "map" "union") (list (list "proof"))))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+map_nested <- function(f, x) {
+  lapply(x, function(element) {
+    if (is.list(element)) map_nested(f, element) else f(element)
+  })
+}
+words <- list("set", list("map", "union"), list(list("proof")))
+str(map_nested(nchar, words))
+```
+
+:::
+
+:::

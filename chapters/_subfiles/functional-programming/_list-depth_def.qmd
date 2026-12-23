@@ -1,0 +1,15 @@
+::: {#def-list-depth}
+#### Depth of a nested list
+
+The **[depth](https://en.wiktionary.org/wiki/depth)** of a Racket value is
+
+$$
+\text{depth} =
+\begin{cases}
+0, & \text{for a value that is not a list} \\
+1, & \text{for an empty list} \\
+1 + \text{the largest depth of an element}, & \text{for any other list.}
+\end{cases}
+$$ {#eq-list-depth}
+
+:::

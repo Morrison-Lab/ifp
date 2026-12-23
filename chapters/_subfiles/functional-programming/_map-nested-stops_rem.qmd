@@ -1,0 +1,19 @@
+::: {#rem-map-nested-stops}
+#### Stopping without a written base case
+
+`map-nested` has no test for an empty list,
+yet its recursion stops.
+Each recursive call takes a list that sits inside the list before it,
+so the calls reach a list that holds no lists,
+and `map` makes no calls of `map-nested` there.
+An empty list is one such list:
+`map` returns it unchanged,
+as a call with `add1` shows,
+since `(add1 n)` is `n + 1`:
+
+```{racket}
+#| code-fold: show
+(map-nested add1 (list 1 (list) (list 2)))
+```
+
+:::
