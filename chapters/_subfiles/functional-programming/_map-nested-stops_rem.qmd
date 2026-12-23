@@ -8,7 +8,8 @@ so the calls reach a list that holds no lists,
 and `map` makes no calls of `map-nested` there.
 An empty list is one such list:
 `map` returns it unchanged,
-as this call with `add1`, which adds 1 to a number, shows:
+as a call with `add1` shows,
+since `(add1 n)` is `n + 1`:
 
 ```{racket}
 #| code-fold: show
