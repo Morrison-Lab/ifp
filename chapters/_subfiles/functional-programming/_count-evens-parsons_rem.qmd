@@ -1,0 +1,12 @@
+::: {#rem-count-evens-parsons-order}
+#### The order of the lines is unique
+
+In @sol-count-evens-parsons, no other order works.
+The line that opens `cond` also holds the empty-list test,
+so that test comes first.
+The `else` line has to come last,
+since it closes the `cond` and the definition,
+and since `cond` takes the first test that holds,
+and `else` always holds.
+
+:::

@@ -1,6 +1,7 @@
 ::: {#sol-sum-list-acc-parsons}
 
-A working order puts the header first, then the test, then the value for an empty list, then the recursive call.
+Put the header first, then the test for an empty list,
+then the value `total` for that case, then the recursive call.
 Racket then returns 6:
 
 ```{racket}

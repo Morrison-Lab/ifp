@@ -56,6 +56,10 @@ as `acc` does in @exm-fact-iter.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_sum-list-acc-parsons_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_tail-recursion_videos.qmd >}}
 
 # References {.unnumbered}

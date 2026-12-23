@@ -1,0 +1,12 @@
+::: {#rem-sum-list-acc-parsons-order}
+#### The order of the lines is unique
+
+In @sol-sum-list-acc-parsons, no other order works.
+The recursive call has to come last,
+since its closing parentheses end the `if` and the definition.
+The line `(if (empty? xs)` opens the `if`,
+so it comes before both of its branches.
+That leaves `total` between the test and the recursive call,
+as the branch `if` returns when the list is empty.
+
+:::
