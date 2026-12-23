@@ -1,0 +1,30 @@
+::: {#exr-list-depth}
+#### Finding the depth of a nested list
+
+A value that is not a list has depth 0.
+An empty list has depth 1,
+and the depth of any other list is one more than the largest depth among its elements.
+So the list `nested` from @exm-nested-list has depth 3.
+
+`(apply max L)` returns the largest number in a nonempty list `L`,
+and `(apply max 0 L)` puts 0 in front of the numbers first, so it works for an empty `L` too.
+
+Define a Racket function `(list-depth x)` that returns the depth of `x`, using `map`, `apply`, and `max`.
+
+::: {.content-hidden when-format="revealjs"}
+
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+Adapted from `depth` in Jerry Cain's "Scheme: Functions As Data" (Handout 31)
+for Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Spring 2008),
+used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
+that [Stanford Engineering Everywhere](https://see.stanford.edu/) gives its course materials.
+This adaptation is shared under the same license.
+The original gives an empty list the depth 0 and assumes that no empty list is nested.
+The wording, the example, the figure, and the R version are new.
+:::
+
+:::
+
+:::

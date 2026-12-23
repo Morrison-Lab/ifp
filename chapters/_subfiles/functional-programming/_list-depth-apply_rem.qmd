@@ -1,0 +1,9 @@
+::: {#rem-list-depth-apply}
+#### Combining the results of a recursion
+
+In the Racket version of @sol-list-depth, `map` finds the depth of each element,
+and `apply` calls `max` with 0 and those depths as its arguments.
+For `nested`, the elements have depths 0, 2, and 0,
+so its depth is 1 plus `(max 0 0 2 0)`, which is 3.
+
+:::

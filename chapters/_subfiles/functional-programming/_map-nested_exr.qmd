@@ -1,20 +1,30 @@
 ::: {#exr-map-nested}
+#### Mapping over a nested list
 
-b) Now write a function called map-everywhere, which traverses a heterogeneous list (of integers, strings,
-doubles, and/or nested heterogeneous lists), and evaluates to the same exact structure, where every atom
-has been transformed by the specified function. You may assume that there are no empty lists anywhere,
-and that the initial argument to map-everywhere is always a list.
+`(map f L)` applies `f` to each element of `L`, even to an element that is itself a list.
 
-```scheme
-    > (map-everywhere (lambda (x) (+ x 1)) '(1 (2 (3) 4 (5 (6))) (8 9)))
-    (2 (3 (4) 5 (6 (7))) (9 10))
-    > (map-everywhere list '("a" ("b" ("c" ("d" "e" "f" "g")))))
-    ((a) ((b) ((c) ((d) (e) (f) (g)))))
-    > (map-everywhere factorial '(4 ((5)) (6 (7))))
-    (24 ((120)) (720 (5040)))
+`(map-nested f L)` is to apply `f` instead to each element that is not a list,
+however deeply it is nested,
+and to return the results in a list with the same nesting as `L`.
+For example, `(map-nested string-length (list "set" (list "map" "union") (list (list "proof"))))`
+returns `'(3 (3 5) ((5)))`.
+Racket's `(list? x)` is true when `x` is a list.
 
-    (define (map-everywhere func structure)
-       (
-```
+Define `map-nested` in Racket.
+
+::: {.content-hidden when-format="revealjs"}
+
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+Adapted from `map-everywhere`, Problem 5b of the practice final, and its solution (Handouts 38 and 38S)
+of Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107), taught by Jerry Cain (Spring 2008),
+used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
+that [Stanford Engineering Everywhere](https://see.stanford.edu/) gives its course materials.
+This adaptation is shared under the same license.
+The function has a new name, and the wording, the example, and the R version are new.
+:::
+
+:::
 
 :::

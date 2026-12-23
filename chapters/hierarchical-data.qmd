@@ -1,19 +1,78 @@
 ---
 title: "Lists of lists"
+subtitle: "Nested lists as trees, and functions that walk them"
 format:
   html: default
+  revealjs:
+    output-file: hierarchical-data-slides.html
+  pdf:
+    output-file: hierarchical-data-handout.pdf
+  docx:
+    output-file: hierarchical-data.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 2.2.2, "Hierarchical Structures", of @abelson1996structure,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+@abelson1996structure covers lists of lists in section 2.2.2, "Hierarchical Structures".
+The two exercises and their solutions are adapted from Jerry Cain's
+[CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Stanford, Spring 2008),
+used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license,
+and the adaptations are shared under the same license.
+The note in each exercise says what changed.
+The rest of this page was written for this course.
 :::
 
 A list whose elements may themselves be lists is a tree;
 a function that recurs on the elements, and on their elements in turn, walks the whole tree.
+
+# Nested lists as trees {#sec-nested-lists}
+
+@fig-nested-list draws a list that holds another list, which holds a third.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_nested-list_exm.qmd >}}
+
+
+# Walking a nested list {#sec-walking-nested-lists}
+
+`map` stops at the elements of one list.
+Calling a function on each element that is itself a list carries the work to every level.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_map-nested_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_map-nested_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_map-nested-stops_rem.qmd >}}
+
+{{< slidebreak >}}
+
+The same recursion can also return one number for a whole nested list,
+as @exr-list-depth asks.
+@fig-list-depth shows that number for each list in the tree of `nested`.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_list-depth_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_list-depth_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_list-depth-apply_rem.qmd >}}
 
 
 # References {.unnumbered}
