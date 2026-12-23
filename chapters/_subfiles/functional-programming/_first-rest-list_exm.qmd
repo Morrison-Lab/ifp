@@ -1,0 +1,69 @@
+::: {#exm-first-rest-list}
+#### Taking a list apart
+
+Racket takes the list `xs` from @exm-cons-list apart again with `first` and `rest`,
+as in [taking a list apart](@mcs:exm-first-rest).
+@fig-first-rest marks the two parts on the pairs.
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(first xs)
+(rest xs)
+(first (rest xs))
+(empty? (rest (rest (rest xs))))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+xs[[1]]
+length(xs[-1])
+xs[-1][[1]]
+length(xs[-1][-1][-1]) == 0
+```
+
+R stores a list as a vector of references to its elements rather than a chain of pairs,
+so `xs[-1]` builds a new vector for the rest of the list,
+where Racket's `rest` hands back the pair that is already there.
+
+:::::
+
+:::
+
+::: {.column width="45%"}
+
+::::: {#fig-first-rest}
+
+```{r}
+#| label: first-rest-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 1.4
+#| fig-alt: >-
+#|   The three pairs holding 1, 2, and 3, as in the cons diagram.
+#|   The label first sits above the box holding 1,
+#|   and the label rest sits under the arrow from the first pair
+#|   to the pair holding 2.
+source(file.path("..", "R", "plot_cons_cells.R"))
+plot_cons_cells(c("1", "2", "3"), highlight = TRUE)
+```
+
+`first` is the element in the first pair,
+and `rest` is the list its arrow points to.
+
+:::::
+
+:::
+
+::::
+
+:::
