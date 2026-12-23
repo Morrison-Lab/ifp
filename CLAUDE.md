@@ -32,8 +32,8 @@ Authoritative style guides:
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
   Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
-- `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
-- the pages link to mcs content with `@mcs:` references, which `cross-site-xrefs.lua` resolves from mcs's published `anchor-index.json`, so no notes site is a submodule
+- `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`), and the only submodule:
+  the pages cite other lab notes sites with references such as `@mcs:`, which `cross-site-xrefs.lua` resolves from that site's published `anchor-index.json`
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
   grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
   A module with one page is a direct link in the sidebar and the menu, not a section holding one page

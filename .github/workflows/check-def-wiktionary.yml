@@ -34,7 +34,7 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-def-wiktionary.yml@v3
     with:
       # Vendored and submodule files are not ours to edit.
-      globs: "*.qmd :(exclude)_extensions :(exclude)latex-macros :(exclude)mds"
+      globs: "*.qmd :(exclude)_extensions :(exclude)latex-macros"
       fail: true
       # A manual run has no PR to diff against; make it report the whole tree.
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
