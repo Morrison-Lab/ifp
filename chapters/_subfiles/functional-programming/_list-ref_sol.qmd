@@ -1,0 +1,20 @@
+::: {#sol-list-ref}
+
+Position 0 is the first element.
+Position `n` of `xs` is position `n - 1` of the rest of `xs`,
+so each call moves one pair along the list and one step down in `n`:
+
+```{racket}
+#| code-fold: show
+(define (element-at xs n)
+  (if (= n 0)
+      (first xs)
+      (element-at (rest xs) (- n 1))))
+(element-at (list 10 20 30) 0)
+(element-at (list 10 20 30) 1)
+(element-at (list 10 20 30) 2)
+```
+
+Racket's built-in `list-ref` does the same job.
+
+:::

@@ -1,0 +1,10 @@
+::: {#rem-sum-to-questions}
+#### The three questions, answered for `sum-to`
+
+The [three questions for writing a recursive function](@mcs:rem-racket-recursion) remark applies to `sum-to` in @sol-sum-to:
+
+- the base case answers 0 for the input 0;
+- the recursive call is `(sum-to (- n 1))`, on an input one smaller;
+- the combination adds `n` to the result of the recursive call.
+
+:::
