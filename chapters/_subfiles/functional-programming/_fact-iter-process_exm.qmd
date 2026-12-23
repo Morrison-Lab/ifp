@@ -1,0 +1,106 @@
+::: {#exm-fact-iter-process}
+#### The process that `fact-iter` generates
+
+Replacing each call of `fact-iter` from @exm-fact-iter with its body shows the steps.
+Each step is one call with two numbers,
+so the [expression](@mcs:def-expression) stays the same size.
+@fig-waiting-compare compares them with those of the [recursive `fact`](recursive-functions.qmd).
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```text
+(fact-iter 4 1)
+= (fact-iter 3 4)
+= (fact-iter 2 12)
+= (fact-iter 1 24)
+= (fact-iter 0 24)
+= 24
+```
+
+## R
+
+```text
+fact_iter(4, 1)
+= fact_iter(3, 4)
+= fact_iter(2, 12)
+= fact_iter(1, 24)
+= fact_iter(0, 24)
+= 24
+```
+
+:::::
+
+:::
+
+::: {.column width="55%"}
+
+::::: {#fig-waiting-compare}
+
+```{r}
+#| label: waiting-compare-plot
+#| echo: false
+#| fig-width: 4.5
+#| fig-height: 2.1
+#| fig-alt: >-
+#|   Line chart of waiting multiplications against step number.
+#|   The line for (fact 4) rises from 0 at step 1 to 4 at steps 5 and 6,
+#|   then falls to 0 at step 10.
+#|   The line for (fact-iter 4 1) stays at 0 for all six of its steps.
+fact_steps <- c(
+  "(fact 4)",
+  "(* 4 (fact 3))",
+  "(* 4 (* 3 (fact 2)))",
+  "(* 4 (* 3 (* 2 (fact 1))))",
+  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
+  "(* 4 (* 3 (* 2 (* 1 1))))",
+  "(* 4 (* 3 (* 2 1)))",
+  "(* 4 (* 3 2))",
+  "(* 4 6)",
+  "24"
+)
+fact_iter_steps <- c(
+  "(fact-iter 4 1)",
+  "(fact-iter 3 4)",
+  "(fact-iter 2 12)",
+  "(fact-iter 1 24)",
+  "(fact-iter 0 24)",
+  "24"
+)
+count_waiting <- function(steps) {
+  lengths(regmatches(steps, gregexpr("(*", steps, fixed = TRUE)))
+}
+fact_waiting <- count_waiting(fact_steps)
+fact_iter_waiting <- count_waiting(fact_iter_steps)
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+plot(
+  seq_along(fact_waiting), fact_waiting,
+  type = "b", pch = 19, ylim = c(0, 5.5),
+  xlab = "Step", ylab = "Waiting"
+)
+lines(
+  seq_along(fact_iter_waiting), fact_iter_waiting,
+  type = "b", pch = 17, lty = 2
+)
+legend(
+  "top",
+  legend = c("fact", "fact-iter"),
+  pch = c(19, 17), lty = c(1, 2), horiz = TRUE, bty = "n"
+)
+par(old_par)
+```
+
+Multiplications waiting at each Racket step.
+
+:::::
+
+:::
+
+::::
+
+:::

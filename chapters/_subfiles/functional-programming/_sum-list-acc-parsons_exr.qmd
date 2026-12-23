@@ -1,0 +1,18 @@
+::: {#exr-sum-list-acc-parsons}
+#### Ordering a sum with an accumulator
+
+Here, in shuffled order, are the lines of a definition of `(sum-acc xs total)`,
+a tail-recursive function that returns `total` plus the sum of the numbers in the list `xs`:
+
+```{racket}
+#| eval: false
+#| code-fold: show
+      (sum-acc (rest xs) (+ total (first xs)))))
+  (if (empty? xs)
+(define (sum-acc xs total)
+      total
+```
+
+Give an order of these lines that makes `(sum-acc (list 1 2 3) 0)` return 6.
+
+:::

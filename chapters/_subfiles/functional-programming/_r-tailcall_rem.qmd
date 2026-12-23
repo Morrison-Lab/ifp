@@ -1,0 +1,11 @@
+::: {#rem-r-tailcall}
+#### `force()` and `Tailcall()` in R
+
+R evaluates an argument only
+when the function first uses it,
+so `force(acc)` in @exm-fact-iter multiplies at each call
+instead of leaving a chain of products to do at the end.
+[`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) is an experimental function added in R 4.4.0.
+It replaces the current call with the new one instead of adding a call on top of it.
+
+:::
