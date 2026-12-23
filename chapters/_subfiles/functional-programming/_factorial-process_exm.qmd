@@ -1,0 +1,94 @@
+::: {#exm-factorial-process}
+#### The process that computes $\factorial{4}$
+
+Replacing each call of `fact` from @exm-fact with its body shows the steps,
+and @fig-fact-waiting counts the multiplications waiting at each one.
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```text
+(fact 4)
+= (* 4 (fact 3))
+= (* 4 (* 3 (fact 2)))
+= (* 4 (* 3 (* 2 (fact 1))))
+= (* 4 (* 3 (* 2 (* 1 (fact 0)))))
+= (* 4 (* 3 (* 2 (* 1 1))))
+= (* 4 (* 3 (* 2 1)))
+= (* 4 (* 3 2))
+= (* 4 6)
+= 24
+```
+
+## R
+
+```text
+fact(4)
+= 4 * fact(3)
+= 4 * (3 * fact(2))
+= 4 * (3 * (2 * fact(1)))
+= 4 * (3 * (2 * (1 * fact(0))))
+= 4 * (3 * (2 * (1 * 1)))
+= 4 * (3 * (2 * 1))
+= 4 * (3 * 2)
+= 4 * 6
+= 24
+```
+
+:::::
+
+:::
+
+::: {.column width="45%"}
+
+::::: {#fig-fact-waiting}
+
+```{r}
+#| label: fact-waiting-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   Bar chart of waiting multiplications against step number for (fact 4):
+#|   the bars rise from 0 at step 1 to 4 at steps 5 and 6,
+#|   then fall back to 0 at step 10.
+fact_steps <- c(
+  "(fact 4)",
+  "(* 4 (fact 3))",
+  "(* 4 (* 3 (fact 2)))",
+  "(* 4 (* 3 (* 2 (fact 1))))",
+  "(* 4 (* 3 (* 2 (* 1 (fact 0)))))",
+  "(* 4 (* 3 (* 2 (* 1 1))))",
+  "(* 4 (* 3 (* 2 1)))",
+  "(* 4 (* 3 2))",
+  "(* 4 6)",
+  "24"
+)
+star_matches <- gregexpr("*", fact_steps, fixed = TRUE)
+waiting <- lengths(regmatches(fact_steps, star_matches))
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(
+  waiting,
+  names.arg = seq_along(fact_steps),
+  xlab = "Step",
+  ylab = "Waiting"
+)
+par(old_par)
+```
+
+The multiplications waiting at each Racket step of `(fact 4)`.
+
+:::::
+
+:::
+
+::::
+
+The [expression](@mcs:def-expression) grows until `(fact 0)` returns, then shrinks.
+
+:::

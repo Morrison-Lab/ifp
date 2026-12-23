@@ -1,0 +1,21 @@
+::: {#sol-sum-to}
+
+The two facts in @exr-sum-to become the two branches of an `if`:
+
+```{racket}
+#| code-fold: show
+(define (sum-to n)
+  (if (= n 0)
+      0
+      (+ n (sum-to (- n 1)))))
+```
+
+Racket gives the sums of 1 to 4 and of 1 to 100:
+
+```{racket}
+#| code-fold: show
+(sum-to 4)
+(sum-to 100)
+```
+
+:::

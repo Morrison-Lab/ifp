@@ -1,0 +1,8 @@
+::: {.videos}
+Matthew Flatt writes functions that process lists
+in [Processing lists](https://www.youtube.com/watch?v=9eH4mX_GfOM) (5 min) [@flatt2014htdplight].
+
+David Brailsford explains recursion with factorial
+and shows the stack that keeps track of the calls,
+in [What on Earth is Recursion?](https://www.youtube.com/watch?v=Mv9NEXX1VHc) (10 min) [@brailsford2014recursion].
+:::

@@ -1,31 +1,66 @@
 ---
 title: "The structure of a recursive function"
+subtitle: "Base cases, recursive calls, and the processes they generate"
 format:
   html: default
+  revealjs:
+    output-file: recursive-functions-slides.html
+  pdf:
+    output-file: recursive-functions-handout.pdf
+  docx:
+    output-file: recursive-functions.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 1.2.1, "Linear Recursion and Iteration", of @abelson1996structure,
-and section "The Structure of a Recursive Function" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+@abelson1996structure covers recursive functions in the first half of section 1.2.1, "Linear Recursion and Iteration". <!-- check-serial-comma: allow: the "and" is in the book's section title -->
+@mailund2023functional covers them in the section "The Structure of a Recursive Function" in chapter 3.
+The examples and exercises on recursive functions here were written for this course, not taken from either book.
+The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics of recursive definitions.
 :::
+
+# Base cases and recursive calls {#sec-base-cases-recursive-calls}
 
 A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
 
-The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.html) of the Math for Computer Science notes covers the mathematics.
+{{< include _subfiles/functional-programming/_sum-to_exr.qmd >}}
 
-::: {.videos}
-Matthew Flatt writes functions that process lists
-in [Processing lists](https://www.youtube.com/watch?v=9eH4mX_GfOM) (5 min) [@flatt2014htdplight].
+{{< slidebreak >}}
 
-David Brailsford explains recursion with factorial
-and shows the stack that keeps track of the calls,
-in [What on Earth is Recursion?](https://www.youtube.com/watch?v=Mv9NEXX1VHc) (10 min) [@brailsford2014recursion].
-:::
+{{< include _subfiles/functional-programming/_sum-to_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_sum-to-questions_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fact_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_factorial-process_exm.qmd >}}
+
+# Linear recursive processes {#sec-linear-recursive-processes}
+
+{{< include _subfiles/functional-programming/_linear-recursive-process_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_sum-to-trace_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_sum-to-trace_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_linear-recursive-process_videos.qmd >}}
 
 # References {.unnumbered}
 
