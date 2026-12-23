@@ -1,6 +1,6 @@
 ::: {#sol-count-evens-parsons}
 
-The order puts the header first, then the test for an empty list,
+Put the header first, then the test for an empty list,
 then the case where the first element is even, then the `else` case.
 Racket then returns 2:
 
