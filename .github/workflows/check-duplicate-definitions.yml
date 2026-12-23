@@ -26,7 +26,7 @@ jobs:
       # The sibling CSCI 201 notes site: a match warns.
       warn-sites: 'dsc'
       # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
-      paths-ignore: '_extensions/**,mds/**,latex-macros/**'
+      paths-ignore: '_extensions/**,latex-macros/**'
       # Examples, remarks and exercises have no title term to compare,
       # but two of them must not share an id.
       id-prefixes: 'exm rem exr'

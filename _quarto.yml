@@ -3,7 +3,6 @@ profile:
 
 bibliography:
   - references.bib
-  - mds/references.bib
 
 # Numbered citations, as in lds: `[@key]` prints "[1]" and an in-text
 # `@key` prints "Author [1]". The style and its filter are shared through
@@ -105,7 +104,7 @@ knitr:
     collapse: true
     comment: "#>"
 
-# The submodules whose pages cross-page-refs.lua links to when a cited or
-# linked id is on none of this site's pages, in the order they are tried.
+# No submodule site is a fallback: ids on other lab sites are cited with
+# `@mcs:id` and the like, which cross-site-xrefs.lua resolves.
 cross-page-refs:
-  fallbacks: [mds]
+  fallbacks: []

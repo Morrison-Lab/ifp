@@ -22,4 +22,4 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-nested-resource-callouts.yml@v3
     with:
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
-      paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,mds/**'
+      paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'

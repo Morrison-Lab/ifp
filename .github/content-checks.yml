@@ -6,7 +6,7 @@
 # gha adds later, with no change to this repository (gha#2440).
 defaults:
   # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
-  paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,mds/**'
+  paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**'
 checks:
   check-avoided-words: false
   check-def-wiktionary: false
