@@ -17,7 +17,8 @@
 #'   and an application is a list whose first element is its operation
 #'   and whose other elements are its operands,
 #'   such as `list("+", "1", list("*", "2", "3"))`.
-#' @param values A character or numeric vector with the value of each application,
+#' @param values A character or numeric vector with the value of each
+#'   application,
 #'   in the order a preorder walk meets them (root first),
 #'   drawn to the right of its node; `NULL` draws none.
 #' @param value_name The word drawn before each of `values`.
@@ -41,7 +42,10 @@ plot_parse_tree <- function(
     is.null(values) || length(values) == sum(is_application),
     length(kinds) == 2
   )
-  nodes$kind <- factor(ifelse(is_application, kinds[1], kinds[2]), levels = kinds)
+  nodes$kind <- factor(
+    ifelse(is_application, kinds[1], kinds[2]),
+    levels = kinds
+  )
   fills <- c("#CCE5F6", "#F9DDBF")
   names(fills) <- kinds
 
