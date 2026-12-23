@@ -12,7 +12,7 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Conclusions</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -337,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 04:42:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:25:56 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -446,11 +446,11 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="rem-fp-mixed" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Most programs mix the two styles). </span>Few languages force one style. Racket allows changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, which this course uses only to <a href="../chapters/writing-functions.html#exm-program-function">show what a pure function avoids</a>. Most mainstream languages, in turn, have borrowed the main tools of functional programming:</p>
 <ul>
-<li>Python has <a href="https://docs.python.org/3/howto/functional.html"><code>lambda</code>, <code>map()</code>, <code>filter()</code> and <code>functools.reduce()</code></a>, and its standard library has a chapter of <a href="https://docs.python.org/3/library/functional.html">functional programming modules</a>: <a href="https://docs.python.org/3.14/library/itertools.html#module-itertools" class="racket-doc-link python-doc-link" title="itertools in the Python documentation"><code>itertools</code></a>, <a href="https://docs.python.org/3.14/library/functools.html#module-functools" class="racket-doc-link python-doc-link" title="functools in the Python documentation"><code>functools</code></a> and <a href="https://docs.python.org/3.14/library/operator.html#module-operator" class="racket-doc-link python-doc-link" title="operator in the Python documentation"><code>operator</code></a>.</li>
+<li>Python has <a href="https://docs.python.org/3/howto/functional.html"><code>lambda</code>, <code>map()</code>, <code>filter()</code> and <code>functools.reduce()</code></a>, and its standard library has a chapter of <a href="https://docs.python.org/3/library/functional.html">functional programming modules</a>: <code>itertools</code>, <code>functools</code> and <code>operator</code>.</li>
 <li>In <a href="https://julialang.org/">Julia</a>, functions are values too: the manual covers <a href="https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions">anonymous functions</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping">composition and piping</a> with <code>∘</code> and <code>|&gt;</code>, and <a href="https://docs.julialang.org/en/v1/manual/functions/#man-vectorized">applying a function to each element</a> with a dot, as in <code>f.(xs)</code>. Julia also <a href="https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing">marks a function that changes its arguments</a> with a name ending in <code>!</code>, such as <code>sort!</code>, so a reader can tell at the call which functions are not pure.</li>
-<li>JavaScript arrays have <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"><code>map()</code></a>, <a href="https://docs.python.org/3.14/builtins/functions.html#filter" class="racket-doc-link python-doc-link" title="filter in the Python documentation"><code>filter()</code></a> and <code>reduce()</code>.</li>
+<li>JavaScript arrays have <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"><code>map()</code></a>, <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code> and <code>reduce()</code>.</li>
 <li>Java added <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html">lambda expressions</a> in Java 8.</li>
-<li>In R, functions are values. Base R has <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html"><code>Map()</code>, <code>Filter()</code> and <code>Reduce()</code></a> and <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>, and the package <a href="https://purrr.tidyverse.org/">purrr</a> provides <a href="https://docs.python.org/3.14/builtins/functions.html#map" class="racket-doc-link python-doc-link" title="map in the Python documentation"><code>map()</code></a> and its relatives.</li>
+<li>In R, functions are values. Base R has <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html"><code>Map()</code>, <code>Filter()</code> and <code>Reduce()</code></a> and <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>, and the package <a href="https://purrr.tidyverse.org/">purrr</a> provides <code>map()</code> and its relatives.</li>
 </ul>
 <p>At the other end, <a href="https://www.haskell.org/">Haskell</a> keeps every function pure, and marks in each function’s type whether it does input or output.</p>
 <p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#/rem-fp-strengths" class="quarto-xref">Remark&nbsp;1</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
@@ -1264,7 +1264,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.js"></script>
 </body></html>

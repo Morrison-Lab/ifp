@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-23 04:42:38 (PST)
+Last modified: 2026-12-23 10:25:56 (PST)
 
 > **NOTE:**
 >
@@ -301,7 +301,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 ([`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation"))** The expression [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates [`test`](https://docs.python.org/3.14/library/test.html#module-test "test in the Python documentation"), and returns the value of `a` if [`test`](https://docs.python.org/3.14/library/test.html#module-test "test in the Python documentation") is true and the value of `b` if it is false.
+> **Definition 5 (`if` and `cond`)** The expression [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
 >
 > The expression
 >
@@ -318,7 +318,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Absolute value with [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"))** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> **Example 4 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
@@ -359,7 +359,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (Ordering the cases of a [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation"))** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
+> **Exercise 5 (Ordering the cases of a `cond`)** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
 >
 > Show code
 >

@@ -12,7 +12,7 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 04:42:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:25:56 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -611,7 +611,7 @@ p(a) =
 <p><span class="theorem-title"><strong>Definition 4 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns one of them, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine them: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-if-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (<a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a>)</strong></span> The expression <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <a href="https://docs.python.org/3.14/library/test.html#module-test" class="racket-doc-link python-doc-link" title="test in the Python documentation"><code>test</code></a>, and returns the value of <code>a</code> if <a href="https://docs.python.org/3.14/library/test.html#module-test" class="racket-doc-link python-doc-link" title="test in the Python documentation"><code>test</code></a> is true and the value of <code>b</code> if it is false.</p>
+<p><span class="theorem-title"><strong>Definition 5 (<code>if</code> and <code>cond</code>)</strong></span> The expression <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
 <p>The expression</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
 <span id="cb11-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
@@ -621,7 +621,7 @@ p(a) =
 <p><a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> look like applications (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>), while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one branch they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
 </div>
 </section><section class="slide level2"><div id="exm-absolute-value" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Absolute value with <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>)</strong></span> The absolute value <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 4 (Absolute value with <code>if</code>)</strong></span> The absolute value <span class="math display">\[
 \mathopen{}\left|x\right|\mathclose{} =
 \begin{cases}
 -x &amp; \text{if } x &lt; 0, \\
@@ -662,7 +662,7 @@ Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-letter-grade-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Ordering the cases of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Ordering the cases of a <code>cond</code>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a aria-label="1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
 <span id="cb14-2"><a aria-label="2"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
@@ -1430,7 +1430,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
               </script>
 
 
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.js"></script>
 </body></html>

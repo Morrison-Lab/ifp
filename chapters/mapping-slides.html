@@ -12,7 +12,7 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Mapping over sequences</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -337,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 04:42:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:25:56 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -357,7 +357,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 so this hidden chunk repeats the definitions that the examples below
 take from earlier pages. -->
 <div id="exm-map-filter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>)</strong></span> Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 5 7 9)</code></a> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
+<p><span class="theorem-title"><strong>Example 1 (<code>map</code> and <code>filter</code>)</strong></span> Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 5 7 9)</code></a> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">)</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="co">; '(5 7 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -382,7 +382,7 @@ take from earlier pages. -->
 <p>Harold Abelson writes a function that scales every element of a list, then names the general pattern <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a>, in <a href="https://www.youtube.com/watch?v=PEwZL3H2oKg&amp;t=1051s">Lecture 3A, from 17:31</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-squares-of-evens-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Ordering a <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> over a <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>)</strong></span> Here, in shuffled order, are the lines of two definitions. One defines <code>(square x)</code>. The other defines <code>(squares-of-evens L)</code>, a function that returns the squares of the even elements of the list of whole numbers <code>L</code>, in order:</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Ordering a <code>map</code> over a <code>filter</code>)</strong></span> Here, in shuffled order, are the lines of two definitions. One defines <code>(square x)</code>. The other defines <code>(squares-of-evens L)</code>, a function that returns the squares of the even elements of the list of whole numbers <code>L</code>, in order:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
 <span id="cb3-2"><a aria-label="2"></a>       <span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> L<span class="op">)))</span></span>
@@ -1094,7 +1094,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
       </script>
 
 
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-racket.js"></script>
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links-python.js"></script>
-<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.0/racket-doc-links.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.js"></script>
 </body></html>

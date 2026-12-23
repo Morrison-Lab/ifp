@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 04:42:38 (PST)
+Last modified: 2026-12-23 10:25:56 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 ([`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation"))** The Racket expression
+> **Definition 1 (`let`)** The Racket expression
 >
 > ``` racket
 > (let ([name1 e1]

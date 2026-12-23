@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 04:42:38 (PST)
+Last modified: 2026-12-23 10:25:56 (PST)
 
 > **NOTE:**
 >
@@ -100,11 +100,11 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 >
 > *Remark 3* (Most programs mix the two styles). Few languages force one style. Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html), which this course uses only to [show what a pure function avoids](../chapters/writing-functions.llms.md#exm-program-function). Most mainstream languages, in turn, have borrowed the main tools of functional programming:
 >
-> - Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html), and its standard library has a chapter of [functional programming modules](https://docs.python.org/3/library/functional.html): [`itertools`](https://docs.python.org/3.14/library/itertools.html#module-itertools "itertools in the Python documentation"), [`functools`](https://docs.python.org/3.14/library/functools.html#module-functools "functools in the Python documentation") and [`operator`](https://docs.python.org/3.14/library/operator.html#module-operator "operator in the Python documentation").
+> - Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html), and its standard library has a chapter of [functional programming modules](https://docs.python.org/3/library/functional.html): `itertools`, `functools` and `operator`.
 > - In [Julia](https://julialang.org/), functions are values too: the manual covers [anonymous functions](https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions), [composition and piping](https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping) with `∘` and `|>`, and [applying a function to each element](https://docs.julialang.org/en/v1/manual/functions/#man-vectorized) with a dot, as in `f.(xs)`. Julia also [marks a function that changes its arguments](https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing) with a name ending in `!`, such as `sort!`, so a reader can tell at the call which functions are not pure.
-> - JavaScript arrays have [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [`filter()`](https://docs.python.org/3.14/builtins/functions.html#filter "filter in the Python documentation") and `reduce()`.
+> - JavaScript arrays have [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [`filter()`](https://rdrr.io/r/stats/filter.html) and `reduce()`.
 > - Java added [lambda expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html) in Java 8.
-> - In R, functions are values. Base R has [`Map()`, `Filter()` and `Reduce()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html) and [`lapply()`](https://rdrr.io/r/base/lapply.html), and the package [purrr](https://purrr.tidyverse.org/) provides [`map()`](https://docs.python.org/3.14/builtins/functions.html#map "map in the Python documentation") and its relatives.
+> - In R, functions are values. Base R has [`Map()`, `Filter()` and `Reduce()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html) and [`lapply()`](https://rdrr.io/r/base/lapply.html), and the package [purrr](https://purrr.tidyverse.org/) provides `map()` and its relatives.
 >
 > At the other end, [Haskell](https://www.haskell.org/) keeps every function pure, and marks in each function’s type whether it does input or output.
 >

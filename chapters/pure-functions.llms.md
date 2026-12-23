@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 04:42:38 (PST)
+Last modified: 2026-12-23 10:25:56 (PST)
 
 > **NOTE:**
 >
@@ -29,7 +29,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. The first call changes [`count`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29 "count in the Racket documentation") from 0 to 1 and returns 1. The second call changes [`count`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29 "count in the Racket documentation") from 1 to 2 and returns 2.
+> *Solution 1*. The first call changes `count` from 0 to 1 and returns 1. The second call changes `count` from 1 to 2 and returns 2.
 
 > **NOTE:**
 >
@@ -37,11 +37,11 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 1](#sol-next-id). What it returns depends on the variable [`count`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29 "count in the Racket documentation"), which is not an argument and which each call changes.
+> *Solution 2*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 1](#sol-next-id). What it returns depends on the variable `count`, which is not an argument and which each call changes.
 
 > **NOTE:**
 >
-> **Definition 1 (Side effect)** A **[side effect](https://en.wiktionary.org/wiki/side_effect)** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes [`count`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29 "count in the Racket documentation").
+> **Definition 1 (Side effect)** A **[side effect](https://en.wiktionary.org/wiki/side_effect)** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
 
 > **NOTE:**
 >
@@ -64,11 +64,11 @@ Last modified: 2026-12-23 04:42:38 (PST)
 >
 > *Remark 1* (Why this course uses functional programming). In a program built from pure functions ([Definition 2](#def-pure-function)), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution ([Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution)) work, and it is also how algebra works: $h(5)$ can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.
 >
-> `next_id` in [Exercise 1](#exr-next-id) is not pure, so `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2. Racket can change variables too, with [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation"), but this course does not use it.
+> `next_id` in [Exercise 1](#exr-next-id) is not pure, so `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2. Racket can change variables too, with `set!`, but this course does not use it.
 
 > **NOTE:**
 >
-> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[6\]](#ref-abelson1986sicpvideos).
+> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[6\]](#ref-abelson1986sicpvideos).
 
 # Definitions on this page
 

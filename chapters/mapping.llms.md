@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 04:42:38 (PST)
+Last modified: 2026-12-23 10:25:56 (PST)
 
 > **NOTE:**
 >
@@ -22,7 +22,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Example 1 ([`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") and [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"))** Racket’s [`(list 5 7 9)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
+> **Example 1 (`map` and `filter`)** Racket’s [`(list 5 7 9)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
 >
 > ``` racket
 > (list 5 7 9)
@@ -51,7 +51,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Exercise 1 (Ordering a [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") over a [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"))** Here, in shuffled order, are the lines of two definitions. One defines `(square x)`. The other defines `(squares-of-evens L)`, a function that returns the squares of the even elements of the list of whole numbers `L`, in order:
+> **Exercise 1 (Ordering a `map` over a `filter`)** Here, in shuffled order, are the lines of two definitions. One defines `(square x)`. The other defines `(squares-of-evens L)`, a function that returns the squares of the even elements of the list of whole numbers `L`, in order:
 >
 > Show code
 >

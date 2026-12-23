@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 04:42:38 (PST)
+Last modified: 2026-12-23 10:25:56 (PST)
 
 > **NOTE:**
 >
@@ -48,7 +48,7 @@ Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 ([`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"))** The Racket expression
+> **Definition 1 (`lambda`)** The Racket expression
 >
 > ``` racket
 > (lambda (x1 ... xn)

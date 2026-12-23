@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 04:42:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 10:25:56 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -377,7 +377,7 @@
 <section class="slide level2">
 
 <div id="sol-next-id" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>The first call changes <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29" class="racket-doc-link" title="count in the Racket documentation"><code>count</code></a> from 0 to 1 and returns 1. The second call changes <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29" class="racket-doc-link" title="count in the Racket documentation"><code>count</code></a> from 1 to 2 and returns 2.</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>The first call changes <code>count</code> from 0 to 1 and returns 1. The second call changes <code>count</code> from 1 to 2 and returns 2.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -389,13 +389,13 @@
 <section class="slide level2">
 
 <div id="sol-next-id-function" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the variable <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29" class="racket-doc-link" title="count in the Racket documentation"><code>count</code></a>, which is not an argument and which each call changes.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="def-side-effect" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/side_effect">side effect</a></strong> of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._count%29%29" class="racket-doc-link" title="count in the Racket documentation"><code>count</code></a>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/side_effect">side effect</a></strong> of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <code>count</code>.</p>
 </div>
 </section>
 <section class="slide level2">
@@ -422,10 +422,10 @@
 
 <div id="rem-replace-by-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
-<p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a>, but this course does not use it.</p>
+<p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
 </div>
 <div class="videos">
-<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section></section>
 <section>
