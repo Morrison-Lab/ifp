@@ -1,0 +1,19 @@
+::: {#sol-count-evens-parsons}
+
+A working order puts the header first, then the test for an empty list,
+then the case where the first element is even, then the `else` case.
+Racket then returns 2:
+
+```{racket}
+#| code-fold: show
+(define (count-evens L)
+  (cond [(empty? L) 0]
+        [(even? (first L)) (+ 1 (count-evens (rest L)))]
+        [else (count-evens (rest L))]))
+(count-evens (list 1 2 3 4))
+```
+
+The `else` line has to come last, since `cond` takes the first test that holds,
+and `else` always holds.
+
+:::

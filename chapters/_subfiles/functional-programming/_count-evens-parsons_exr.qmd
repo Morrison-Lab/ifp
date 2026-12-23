@@ -1,0 +1,18 @@
+::: {#exr-count-evens-parsons}
+#### Ordering a recursion on a list
+
+Here, in shuffled order, are the lines of a definition of `(count-evens L)`,
+a function that returns how many elements of the list of whole numbers `L` are even:
+
+```{racket}
+#| eval: false
+#| code-fold: show
+        [else (count-evens (rest L))]))
+  (cond [(empty? L) 0]
+(define (count-evens L)
+        [(even? (first L)) (+ 1 (count-evens (rest L)))]
+```
+
+Give an order of these lines that makes `(count-evens (list 1 2 3 4))` return 2.
+
+:::
