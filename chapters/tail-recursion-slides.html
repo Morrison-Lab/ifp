@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 18:04:47 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 04:42:38 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -486,7 +486,7 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 <p>Give an order of these lines that makes <code>(sum-acc (list 1 2 3) 0)</code> return 6.</p>
 </div>
 </section><section class="slide level2"><div id="sol-sum-list-acc-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>A working order puts the header first, then the test, then the value for an empty list, then the recursive call. Racket then returns 6:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>Put the header first, then the test for an empty list, then the value <code>total</code> for that case, then the recursive call. Racket then returns 6:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>sum-acc xs total<span class="op">)</span></span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? xs<span class="op">)</span></span>
@@ -497,6 +497,9 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </details>
 </div>
 <p>The recursive call is a <a href="#/def-tail-call">tail call</a>: it adds the first element to <code>total</code> before the call, so the base case returns the whole sum.</p>
+</div>
+</section><section class="slide level2"><div id="rem-sum-list-acc-parsons-order" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (The order of the lines is unique). </span>In <a href="#/sol-sum-list-acc-parsons" class="quarto-xref">Solution&nbsp;1</a>, no other order works. The recursive call has to come last, since its closing parentheses end the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and the definition. The line <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if (empty? xs)</code></a> opens the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>, so it comes before both of its branches. That leaves <code>total</code> between the test and the recursive call, as the branch <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> returns when the list is empty.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=1042s">Lecture 1B, from 17:22</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>

@@ -16,7 +16,7 @@ Building lists with cons and walking them with first and rest
 
 Published
 
-Last modified: 2026-12-22 18:04:47 (PST)
+Last modified: 2026-12-23 04:42:38 (PST)
 
 > **NOTE:**
 >
@@ -130,6 +130,40 @@ Racket’s [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%2
 > ```
 >
 > Racket’s built-in [`list-ref`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29 "list-ref in the Racket documentation") does the same job.
+
+> **NOTE:**
+>
+> **Exercise 2 (Ordering a recursion on a list)** Here, in shuffled order, are the lines of a definition of `(count-evens L)`, a function that returns how many elements of the list of [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) `L` are even:
+>
+> Show code
+>
+> ``` racket
+>         [else (count-evens (rest L))]))
+>   (cond [(empty? L) 0]
+> (define (count-evens L)
+>         [(even? (first L)) (+ 1 (count-evens (rest L)))]
+> ```
+>
+> Give an order of these lines that makes `(count-evens (list 1 2 3 4))` return 2.
+
+> **NOTE:**
+>
+> *Solution 2*. Put the header first, then the test for an empty list, then the case where the first element is even, then the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") case. Racket then returns 2:
+>
+> Show code
+>
+> ``` racket
+> (define (count-evens L)
+>   (cond [(empty? L) 0]
+>         [(even? (first L)) (+ 1 (count-evens (rest L)))]
+>         [else (count-evens (rest L))]))
+> (count-evens (list 1 2 3 4))
+> ; 2
+> ```
+
+> **NOTE:**
+>
+> *Remark 1* (The order of the lines is unique). In [Solution 2](#sol-count-evens-parsons), no other order works. The line that opens [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") also holds the empty-list test, so that test comes first. The [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line has to come last, since it closes the [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") and the definition, and since [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") takes the first test that holds, and [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") always holds.
 
 # References
 
