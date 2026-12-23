@@ -1,0 +1,49 @@
+::: {#exm-list-depth}
+
+Let’s compute the depth of a list, where the depth of the list is
+equal to the largest number of open left parentheses. The problem statement views a list
+as an ordered tree, where nested lists are viewed as sub-trees. Where there’s a tree,
+there’s a clear metaphor for depth. Let’s listen in to see what depth has to say:
+
+```scheme
+   #|kawa:2|# (depth '("this" "list" "is" "shallow"))
+   1
+   #|kawa:3|# (depth '(this (list (has (substance)))))
+   4
+   #|kawa:4|# (depth '(1 (2 3 (4)) (((6) 7 ((((8 9)) 10) (11)))) '(4)))
+   7
+   #|kawa:5|# (depth '())
+   0
+   #|kawa:6|# (depth 4)
+   0
+```
+
+We could write this using cdr-cdr recursion, but there’s a lovely implementation using
+map and apply. Let’s say it in English first.
+
+The depth of a tree is zero if it’s the empty tree, or if it’s a primitive. This explains the
+last two of the five sample outputs above. Otherwise, the depth of a tree is one more
+than the deepest of any nested sub-tree. We can compute the depth of all of the top-level
+elements (some of which are primitives, some of which are lists), take the largest one,
+and add one to it. There’s a built-in function called max which takes one or more
+numbers as arguments and returns the largest one. We use it below:
+
+```scheme
+   ;;
+   ;; Function: depth
+   ;; ---------------
+   ;; Computes the depth of a list, where depth is understood
+   ;; to be the largest number of open left parentheses to the left
+   ;; of some primitive. We assume that () doesn't appear anywhere
+   ;; in the overall list.
+   ;;
+
+   (define (depth tree)
+     (if (or (not (list? tree)) (null? tree)) 0
+         (+ 1 (apply max (map depth tree)))))
+```
+
+We’re mapping a recursive function over the tree so that it’s applied to every single sub-
+tree. Recursion doesn’t get any more beautiful than this.
+
+:::

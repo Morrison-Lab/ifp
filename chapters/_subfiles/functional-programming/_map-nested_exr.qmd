@@ -1,0 +1,20 @@
+::: {#exr-map-nested}
+
+b) Now write a function called map-everywhere, which traverses a heterogeneous list (of integers, strings,
+doubles, and/or nested heterogeneous lists), and evaluates to the same exact structure, where every atom
+has been transformed by the specified function. You may assume that there are no empty lists anywhere,
+and that the initial argument to map-everywhere is always a list.
+
+```scheme
+    > (map-everywhere (lambda (x) (+ x 1)) '(1 (2 (3) 4 (5 (6))) (8 9)))
+    (2 (3 (4) 5 (6 (7))) (9 10))
+    > (map-everywhere list '("a" ("b" ("c" ("d" "e" "f" "g")))))
+    ((a) ((b) ((c) ((d) (e) (f) (g)))))
+    > (map-everywhere factorial '(4 ((5)) (6 (7))))
+    (24 ((120)) (720 (5040)))
+
+    (define (map-everywhere func structure)
+       (
+```
+
+:::

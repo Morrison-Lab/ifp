@@ -1,0 +1,11 @@
+::: {#sol-map-nested}
+
+```scheme
+     (define (map-everywhere func structure)
+        (map (lambda (elem)
+               (if (list? elem) (map-everywhere func elem)
+                   (func elem)))
+             structure))
+```
+
+:::
