@@ -1,6 +1,7 @@
 ::: {#sol-list-depth}
 
-`list-depth` follows @def-list-depth, and @fig-list-depth shows what it returns for each list in `nested`:
+`list-depth` follows @def-list-depth,
+and @fig-list-depth shows what it returns for each list in `nested`:
 
 :::: {.columns}
 

@@ -32,7 +32,8 @@ a function that recurs on the elements, and on their elements in turn, walks the
 
 # Nested lists as trees {#sec-nested-lists}
 
-@fig-nested-list draws a list that holds another list, which holds a third.
+@fig-nested-list draws a list that holds another list,
+which holds a third.
 
 {{< slidebreak >}}
 

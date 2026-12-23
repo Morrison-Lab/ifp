@@ -1,11 +1,14 @@
 ::: {#rem-map-nested-stops}
 #### Stopping without a written base case
 
-`map-nested` has no test for an empty list, yet its recursion stops.
+`map-nested` has no test for an empty list,
+yet its recursion stops.
 Each recursive call takes a list that sits inside the list before it,
 so the calls reach a list that holds no lists,
 and `map` makes no calls of `map-nested` there.
-An empty list is one such list: `map` returns it unchanged, as this call with `add1`, which adds 1 to a number, shows:
+An empty list is one such list:
+`map` returns it unchanged,
+as this call with `add1`, which adds 1 to a number, shows:
 
 ```{racket}
 #| code-fold: show

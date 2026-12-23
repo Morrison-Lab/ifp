@@ -4,7 +4,8 @@
 The list `nested` from @exm-nested-list has [depth](#def-list-depth) 3.
 
 `(apply max L)` returns the largest number in a nonempty list `L`,
-and `(apply max 0 L)` puts 0 in front of the numbers first, so it works for an empty `L` too.
+and `(apply max 0 L)` puts 0 in front of the numbers first,
+so it works for an empty `L` too.
 
 Define a Racket function `(list-depth x)` that returns the depth of `x`, using `map`, `apply`, and `max`.
 
