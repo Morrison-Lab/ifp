@@ -1,5 +1,5 @@
 ::: {#rem-count-evens-parsons-order}
-#### Why only one order works
+#### The order of the lines is unique
 
 In @sol-count-evens-parsons, no other order works.
 The line that opens `cond` also holds the empty-list test,
