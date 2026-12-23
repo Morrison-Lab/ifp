@@ -17,10 +17,4 @@ The recursive call is a [tail call](#def-tail-call):
 it adds the first element to `total` before the call,
 so the base case returns the whole sum.
 
-No other order works.
-The recursive call has to come last,
-since its closing parentheses end the `if` and the definition,
-and `total` has to come right after the test,
-since `if` returns its first branch when the test holds.
-
 :::

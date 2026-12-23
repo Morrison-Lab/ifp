@@ -55,6 +55,10 @@ Racket's `list` and R's `list` hold values of any type in order.
 
 {{< include _subfiles/functional-programming/_count-evens-parsons_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_count-evens-parsons_rem.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
