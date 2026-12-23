@@ -1,6 +1,6 @@
 ::: {#sol-count-evens-parsons}
 
-A working order puts the header first, then the test for an empty list,
+The order puts the header first, then the test for an empty list,
 then the case where the first element is even, then the `else` case.
 Racket then returns 2:
 
@@ -13,8 +13,12 @@ Racket then returns 2:
 (count-evens (list 1 2 3 4))
 ```
 
+No other order works.
+The line that opens `cond` also holds the empty-list test,
+so that test comes first.
 The `else` line has to come last,
-since `cond` takes the first test that holds,
+since it closes the `cond` and the definition,
+and since `cond` takes the first test that holds,
 and `else` always holds.
 
 :::

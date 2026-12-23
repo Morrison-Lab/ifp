@@ -2,7 +2,7 @@
 #### Ordering a recursion on a list
 
 Here, in shuffled order, are the lines of a definition of `(count-evens L)`,
-a function that returns how many elements of the list of whole numbers `L` are even:
+a function that returns how many elements of the list of [integers](@mcs:def-integers) `L` are even:
 
 ```{racket}
 #| eval: false
