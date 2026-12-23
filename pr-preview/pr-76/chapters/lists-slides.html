@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 20:03:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 20:42:04 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -495,7 +495,7 @@ Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def
 <p>Racket’s built-in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29" class="racket-doc-link" title="list-ref in the Racket documentation"><code>list-ref</code></a> does the same job.</p>
 </div>
 </section><section class="slide level2"><div id="exr-count-evens-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Ordering a recursion on a list)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(count-evens L)</code>, a function that returns how many elements of the list of whole numbers <code>L</code> are even:</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Ordering a recursion on a list)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(count-evens L)</code>, a function that returns how many elements of the list of <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers" class="cross-site-xref">integers</a> <code>L</code> are even:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="op">(</span>count-evens <span class="op">(</span>rest L<span class="op">))]))</span></span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(</span>empty? L<span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
@@ -506,7 +506,7 @@ Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def
 <p>Give an order of these lines that makes <code>(count-evens (list 1 2 3 4))</code> return 2.</p>
 </div>
 </section><section class="slide level2"><div id="sol-count-evens-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>A working order puts the header first, then the test for an empty list, then the case where the first element is even, then the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> case. Racket then returns 2:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Put the header first, then the test for an empty list, then the case where the first element is even, then the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> case. Racket then returns 2:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>count-evens L<span class="op">)</span></span>
 <span id="cb7-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(</span>empty? L<span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
@@ -516,7 +516,7 @@ Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def
 <span id="cb7-6"><a aria-label="6"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line has to come last, since <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> takes the first test that holds, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> always holds.</p>
+<p>No other order works. The line that opens <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> also holds the empty-list test, so that test comes first. The <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line has to come last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the definition, and since <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> takes the first test that holds, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> always holds.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
