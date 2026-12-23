@@ -33,9 +33,7 @@ Authoritative style guides:
   update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
   Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
-- `mds/` --- git submodule of [`Morrison-Lab/mds`](https://github.com/Morrison-Lab/mds), for `mds/references.bib` in the bibliography and as the `cross-page-refs: fallbacks:` site;
-  the pages link to mcs content with `@mcs:` references, which `cross-site-xrefs.lua` resolves from mcs's published `anchor-index.json`, so mcs is not a submodule;
-  excluded from the render (`!mds/`)
+- the pages link to mcs content with `@mcs:` references, which `cross-site-xrefs.lua` resolves from mcs's published `anchor-index.json`, so no notes site is a submodule
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
   grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
   A module with one page is a direct link in the sidebar and the menu, not a section holding one page
@@ -125,7 +123,7 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Don't edit generated files**: `_site/` and `_freeze/` are build outputs.
   `README.md` is written by hand (there is no `README.Rmd`).
 - **Local preview**: `quarto preview` (live reload). Full build: `quarto render`. When verifying a single edited page, render just that page (`quarto render <file>.qmd --to html`) rather than the whole site --- the `/render` command is for the full build.
-- **Submodules**: `latex-macros/` and `mds/` are the git submodules (see `.gitmodules`).
+- **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`).
   Run `git submodule update --init --recursive` after cloning.
 - **Racket**: rendering a chapter with `{racket}` chunks needs `racket` on `PATH`
   (Debian/Ubuntu: `apt-get install racket`;
