@@ -1,0 +1,10 @@
+::: {#rem-stars-questions}
+#### The three questions, answered for `stars`
+
+The [three questions for writing a recursive function](@mcs:rem-racket-recursion) remark applies to `stars` in @sol-stars:
+
+- the base case answers `""` for the input 0;
+- the recursive call is `(stars (- n 1))`, on an input one smaller;
+- the combination joins one star to the front of the result of the recursive call.
+
+:::

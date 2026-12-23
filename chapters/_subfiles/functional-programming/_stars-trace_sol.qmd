@@ -1,0 +1,23 @@
+::: {#sol-stars-trace}
+
+```text
+(stars 3)
+= (string-append "*" (stars 2))
+= (string-append "*" (string-append "*" (stars 1)))
+= (string-append "*" (string-append "*" (string-append "*" (stars 0))))
+= (string-append "*" (string-append "*" (string-append "*" "")))
+= (string-append "*" (string-append "*" "*"))
+= (string-append "*" "**")
+= "***"
+```
+
+The calls of `string-append` wait until the call `(stars 0)` returns `""`,
+so the [expression](@mcs:def-expression) holds three of them at its longest.
+Racket agrees with the last line:
+
+```{racket}
+#| code-fold: show
+(stars 3)
+```
+
+:::

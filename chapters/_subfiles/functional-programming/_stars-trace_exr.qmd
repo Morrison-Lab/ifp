@@ -1,0 +1,10 @@
+::: {#exr-stars-trace}
+#### The steps of `(stars 3)`
+
+@exm-factorial-process shows the steps that Racket takes to compute `(fact 4)`,
+replacing one call of `fact` or doing one multiplication in each step.
+
+List the steps that Racket takes to compute `(stars 3)` with the function `stars` from @sol-stars,
+replacing one call of `stars` or joining two strings in each step.
+
+:::
