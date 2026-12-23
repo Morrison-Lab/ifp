@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2026-12-22 20:42:04 (PST)
+Last modified: 2026-12-22 20:49:26 (PST)
 
 > **NOTE:**
 >
@@ -125,7 +125,7 @@ An accumulator is a parameter that carries the answer so far, as `acc` does in [
 
 > **NOTE:**
 >
-> *Solution 1*. A working order puts the header first, then the test, then the value for an empty list, then the recursive call. Racket then returns 6:
+> *Solution 1*. Put the header first, then the test for an empty list, then the value `total` for that case, then the recursive call. Racket then returns 6:
 >
 > Show code
 >
@@ -139,6 +139,8 @@ An accumulator is a parameter that carries the answer so far, as `acc` does in [
 > ```
 >
 > The recursive call is a [tail call](#def-tail-call): it adds the first element to `total` before the call, so the base case returns the whole sum.
+>
+> No other order works. The recursive call has to come last, since its closing parentheses end the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and the definition, and `total` has to come right after the test, since [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns its first branch when the test holds.
 
 > **NOTE:**
 >
