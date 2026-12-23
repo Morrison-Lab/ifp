@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2026-12-22 20:49:26 (PST)
+Last modified: 2026-12-22 21:02:52 (PST)
 
 > **NOTE:**
 >
@@ -139,8 +139,10 @@ An accumulator is a parameter that carries the answer so far, as `acc` does in [
 > ```
 >
 > The recursive call is a [tail call](#def-tail-call): it adds the first element to `total` before the call, so the base case returns the whole sum.
+
+> **NOTE:**
 >
-> No other order works. The recursive call has to come last, since its closing parentheses end the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and the definition, and `total` has to come right after the test, since [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns its first branch when the test holds.
+> *Remark 2* (The order of the lines is unique). In [Solution 1](#sol-sum-list-acc-parsons), no other order works. The recursive call has to come last, since its closing parentheses end the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and the definition. The line [`(if (empty? xs)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") opens the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"), so it comes before both of its branches. That leaves `total` between the test and the recursive call, as the branch [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns when the list is empty.
 
 > **NOTE:**
 >

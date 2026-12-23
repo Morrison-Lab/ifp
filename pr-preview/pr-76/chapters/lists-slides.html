@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 20:49:26 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 21:02:52 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -516,7 +516,9 @@ Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def
 <span id="cb7-6"><a aria-label="6"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>No other order works. The line that opens <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> also holds the empty-list test, so that test comes first. The <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line has to come last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the definition, and since <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> takes the first test that holds, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> always holds.</p>
+</div>
+</section><section class="slide level2"><div id="rem-count-evens-parsons-order" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The order of the lines is unique). </span>In <a href="#/sol-count-evens-parsons" class="quarto-xref">Solution&nbsp;2</a>, no other order works. The line that opens <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> also holds the empty-list test, so that test comes first. The <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line has to come last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the definition, and since <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> takes the first test that holds, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> always holds.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
