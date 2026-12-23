@@ -1,6 +1,7 @@
 ::: {#sol-sum-list-acc-parsons}
 
-A working order puts the header first, then the test, then the value for an empty list, then the recursive call.
+Put the header first, then the test for an empty list,
+then the value `total` for that case, then the recursive call.
 Racket then returns 6:
 
 ```{racket}
@@ -15,5 +16,11 @@ Racket then returns 6:
 The recursive call is a [tail call](#def-tail-call):
 it adds the first element to `total` before the call,
 so the base case returns the whole sum.
+
+No other order works.
+The recursive call has to come last,
+since its closing parentheses end the `if` and the definition,
+and `total` has to come right after the test,
+since `if` returns its first branch when the test holds.
 
 :::
