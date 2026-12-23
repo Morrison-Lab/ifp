@@ -28,15 +28,15 @@ The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.ht
 
 A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
 
-{{< include _subfiles/functional-programming/_sum-to_exr.qmd >}}
+{{< include _subfiles/functional-programming/_stars_exr.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_sum-to_sol.qmd >}}
+{{< include _subfiles/functional-programming/_stars_sol.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_sum-to-questions_rem.qmd >}}
+{{< include _subfiles/functional-programming/_stars-questions_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -52,11 +52,11 @@ A recursive function has base cases, which it answers directly, and recursive ca
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_sum-to-trace_exr.qmd >}}
+{{< include _subfiles/functional-programming/_stars-trace_exr.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_sum-to-trace_sol.qmd >}}
+{{< include _subfiles/functional-programming/_stars-trace_sol.qmd >}}
 
 {{< slidebreak >}}
 

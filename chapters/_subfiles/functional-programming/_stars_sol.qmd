@@ -1,0 +1,21 @@
+::: {#sol-stars}
+
+The two facts in @exr-stars become the two branches of an `if`:
+
+```{racket}
+#| code-fold: show
+(define (stars n)
+  (if (= n 0)
+      ""
+      (string-append "*" (stars (- n 1)))))
+```
+
+Racket gives rows of 4 and of 10 stars:
+
+```{racket}
+#| code-fold: show
+(stars 4)
+(stars 10)
+```
+
+:::

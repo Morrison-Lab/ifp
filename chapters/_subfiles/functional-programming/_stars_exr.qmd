@@ -1,0 +1,14 @@
+::: {#exr-stars}
+#### Building a string of stars
+
+A row of `n` stars, for a positive integer `n`,
+is one star followed by a row of `n - 1` stars.
+A row of no stars, for `n` equal to 0, is the empty string `""`.
+
+Racket's `string-append` joins two strings into one:
+`(string-append "ab" "c")` returns `"abc"`.
+
+Define a Racket function `(stars n)` that returns a string of `n` stars, such as `"***"` for `n` equal to 3,
+by calling itself on `n - 1`.
+
+:::
