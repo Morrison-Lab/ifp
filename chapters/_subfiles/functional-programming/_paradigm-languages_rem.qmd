@@ -2,7 +2,7 @@
 #### A language is not a paradigm
 
 Most programming languages support more than one [paradigm](#def-programming-paradigm) [@wikipedia_programming_paradigm].
-The four [programs](#def-program) in @tbl-paradigms are all written in Racket.
+The four [programs](#def-program) that @tbl-paradigms describes are all written in Racket.
 R also supports several:
 
 - a `for`{.r} loop that changes a variable is [imperative](#def-imperative-programming);

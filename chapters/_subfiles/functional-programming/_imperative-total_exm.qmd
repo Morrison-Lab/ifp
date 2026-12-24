@@ -2,7 +2,8 @@
 #### Adding a list by changing a variable
 
 This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in `(list 3 1 4)`.
-It starts `total` at 0, and `set!` changes `total` once for each number.
+It starts `total` at 0,
+and `set!` changes `total` once for each number.
 @fig-imperative-total shows the values that `total` takes.
 
 :::: {.columns}

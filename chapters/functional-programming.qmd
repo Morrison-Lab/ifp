@@ -68,7 +68,8 @@ one of several styles in which to write a [program](#def-program).
 
 Each of the next four [programs](#def-program) adds the numbers 3, 1, and 4.
 Compare what the programs are made of.
-The details of their code can wait, since later pages teach the Racket in the first one.
+The details of their code can wait,
+since later pages teach the Racket in the first one.
 
 {{< include _subfiles/functional-programming/_programming-paradigm_def.qmd >}}
 
