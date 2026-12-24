@@ -3,7 +3,8 @@
 
 <!-- def-prose-ok: a style of programming has no mathematical form -->
 
-**Logic programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a set of facts and rules, written as sentences of logic.
+**Logic programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a set of facts and rules,
+written as sentences of logic [@wiktionary_logic_programming].
 Running the program answers a question by deducing the answer from the facts and rules [@wikipedia_logic_programming].
 
 :::
