@@ -7,7 +7,7 @@
 
 ::: {.column width="45%"}
 
-This [logic](#def-logic-programming) [program](#def-program) uses Racket's library Racklog
+This [logic](#def-logic-programming) [program](#def-program) uses Racket's library [Racklog](https://docs.racket-lang.org/racklog/)
 to state a fact and a rule:
 
 - The total of the empty list is 0.
@@ -32,7 +32,7 @@ to state a fact and a rule:
 ```
 
 The last line asks which `t` is the total of `(list 3 1 4)`,
-and the answer pairs `t` with 8.
+and the answer says that `t` is 8.
 
 :::
 

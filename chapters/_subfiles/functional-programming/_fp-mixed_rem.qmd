@@ -1,9 +1,12 @@
 ::: {#rem-fp-mixed}
 #### Most programs mix the two styles
 
+<!-- one-point-remark-ok: every paragraph is about mixing functional and imperative code -->
+
 Few languages force one style.
 Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html),
-which this course uses only to [show what a pure function avoids](#exm-program-function).
+which these notes use to show [imperative programming](#def-imperative-programming)
+and [what a pure function avoids](#exm-program-function).
 Most mainstream languages, in turn, have borrowed the main tools of functional programming:
 
 - Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html),
