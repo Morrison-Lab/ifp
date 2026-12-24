@@ -1,0 +1,17 @@
+::: {#exm-program}
+#### A program, and a text that is not one
+
+<!-- no-figure: a short program has no data or structure to draw -->
+
+This [program](#def-program), written in Racket, prints the product of 3 and 4.
+In a file, the line `#lang racket` goes above it.
+
+```{racket}
+#| code-fold: show
+(* 3 4)
+```
+
+A bread recipe in English lists instructions too,
+but no computer can run it, so it is not a program.
+
+:::

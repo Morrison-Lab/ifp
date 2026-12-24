@@ -2,9 +2,9 @@
 #### The ideas behind functional programming
 
 [Functional programming](#def-functional-programming) rests on four ideas.
-The first two are about programs and functions:
+The first two are about [programs](#def-program) and functions:
 
-- A program is an expression to evaluate.
+- A [program](#def-program) is an [expression](#def-racket-expression) to evaluate. <!-- check-forward-crossrefs: allow: a preview; the Writing functions page defines expressions -->
   Running a program computes the value of an [expression](#def-racket-expression),
   the way a calculation computes the value of a formula,
   rather than carrying out a list of commands one after another.
