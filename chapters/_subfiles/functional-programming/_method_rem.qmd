@@ -1,7 +1,7 @@
 ::: {#rem-method}
 #### Methods
 
-In object-oriented programming, a **method** [@wikipedia_method_programming]
+In [object-oriented programming](#def-object-oriented-programming), a **method** [@wikipedia_method_programming]
 is a [function in a program](#def-program-function) that belongs to a class of objects.
 In R, calling a generic function such as `print` or `summary` on an object
 runs the method for that object's class:

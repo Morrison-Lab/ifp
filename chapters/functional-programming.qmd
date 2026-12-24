@@ -69,6 +69,58 @@ once the notes have taught the ideas that the comparison uses.
 
 {{< slidebreak >}}
 
+# Comparing functional programming with other paradigms {#sec-paradigms}
+
+{{< include _subfiles/functional-programming/_programming-paradigm_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_imperative-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_imperative-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+[Imperative programming](#def-imperative-programming) is the style that [Backus argued against](#rem-backus-critique).
+
+{{< include _subfiles/functional-programming/_object-oriented-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_object-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-overlap_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_logic-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_logic-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-comparison_tbl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-languages_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-critique_rem.qmd >}}
+
+{{< slidebreak >}}
+
 # Navigating the modules {#how-these-notes-are-organized}
 
 Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of

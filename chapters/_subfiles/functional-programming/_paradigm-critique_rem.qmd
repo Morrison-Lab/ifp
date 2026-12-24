@@ -1,0 +1,9 @@
+::: {#rem-paradigm-critique}
+#### Sorting programs, not languages
+
+@krishnamurthi2008teaching argues that courses should stop sorting languages into [paradigms](#def-programming-paradigm),
+because the designers of modern languages do not respect the categories.
+In these notes, a paradigm describes how a [program](#def-program), or one part of it, is written.
+The remark [Most programs mix the two styles](#rem-fp-mixed) names tools of [functional programming](#def-functional-programming) in other languages. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+
+:::

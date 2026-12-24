@@ -1,0 +1,49 @@
+::: {#exm-imperative-total}
+#### Adding a list by changing a variable
+
+This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in `(list 3 1 4)`.
+It starts `total` at 0, and `set!` changes `total` once for each number.
+@fig-imperative-total shows the values that `total` takes.
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+```{racket}
+#| code-fold: show
+(define total 0)
+(for ([number (list 3 1 4)])
+  (set! total (+ total number)))
+total
+```
+
+:::
+
+::: {.column width="45%"}
+
+::::: {#fig-imperative-total}
+
+```{r}
+#| label: imperative-total-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   Bar chart of total after each step of the imperative program:
+#|   total is 0 at the start, 3 after adding 3, 4 after adding 1,
+#|   and 8 after adding 4.
+steps <- c("start", "add 3", "add 1", "add 4")
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(cumsum(c(0, 3, 1, 4)), names.arg = steps, xlab = "step", ylab = "total")
+par(old_par)
+```
+
+The value of `total` at the start and after each number is added.
+
+:::::
+
+:::
+
+::::
+
+:::

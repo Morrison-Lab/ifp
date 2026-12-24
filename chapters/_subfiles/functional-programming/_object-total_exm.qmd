@@ -1,0 +1,24 @@
+::: {#exm-object-total}
+#### Adding a list with an object
+
+<!-- no-figure: the example shows how code is grouped into an object, which is not data to plot -->
+
+In this [object-oriented](#def-object-oriented-programming) [program](#def-program), the object `adder` holds a total.
+Its method `add` changes the total, and `get-total` returns it.
+
+```{racket}
+#| code-fold: show
+(define adder%
+  (class object%
+    (super-new)
+    (define total 0)
+    (define/public (add number)
+      (set! total (+ total number)))
+    (define/public (get-total) total)))
+(define adder (new adder%))
+(for ([number (list 3 1 4)])
+  (send adder add number))
+(send adder get-total)
+```
+
+:::

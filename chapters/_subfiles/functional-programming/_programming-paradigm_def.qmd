@@ -1,0 +1,9 @@
+::: {#def-programming-paradigm}
+#### Programming paradigm
+
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+
+A **programming paradigm** is a style of writing [programs](#def-program),
+described by what its programs are built from and what running one of them does [@wikipedia_programming_paradigm].
+
+:::

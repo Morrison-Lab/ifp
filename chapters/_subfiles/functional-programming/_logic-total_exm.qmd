@@ -1,0 +1,41 @@
+::: {#exm-logic-total}
+#### Adding a list by asking a question
+
+<!-- no-figure: the example is two logical statements and a question, with nothing to plot -->
+
+:::: {.columns}
+
+::: {.column width="45%"}
+
+This [logic](#def-logic-programming) [program](#def-program) uses Racket's library Racklog
+to state a fact and a rule:
+
+- The total of the empty list is 0.
+- If the total of the list `xs` is `r`,
+  then the total of `x` followed by `xs` is `x + r`.
+
+:::
+
+::: {.column width="55%"}
+
+```{racket}
+#| code-fold: show
+(require racklog)
+(define %total
+  (%rel (x xs r t)
+    [((list) 0)]
+    [((cons x xs) t)
+     (%total xs r)
+     (%is t (+ x r))]))
+(%which (t)
+  (%total (list 3 1 4) t))
+```
+
+The last line asks which `t` is the total of `(list 3 1 4)`,
+and the answer pairs `t` with 8.
+
+:::
+
+::::
+
+:::
