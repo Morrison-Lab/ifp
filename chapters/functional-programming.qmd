@@ -13,6 +13,8 @@ format:
 
 {{< include ../latex-macros/macros.qmd >}}
 
+{{< include _subfiles/_racket-setup.qmd >}}
+
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
@@ -29,9 +31,12 @@ The two remarks on Backus draw on @backus1978liberated.
 
 # Previewing functional programming {#what-functional-programming-is}
 
-This section previews the whole style.
-Its terms, such as pure and higher-order functions, are defined on later pages of the notes,
-and each term links ahead to its definition.
+{{< include _subfiles/functional-programming/_program_def.qmd >}}
+
+{{< include _subfiles/functional-programming/_program_exm.qmd >}}
+
+[Functional programming](#def-functional-programming) is a style of programming, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines -->
+one of several ways to write a [program](#def-program).
 
 {{< slidebreak >}}
 

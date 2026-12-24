@@ -1,0 +1,10 @@
+::: {#def-program}
+#### Program
+
+<!-- def-prose-ok: a program is a text, not a mathematical object with a formula -->
+
+A **program** is a text,
+written in a [programming language](https://en.wikipedia.org/wiki/Programming_language),
+that a computer can run [@wiktionary_program].
+
+:::

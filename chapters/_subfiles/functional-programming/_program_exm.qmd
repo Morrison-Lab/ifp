@@ -1,0 +1,13 @@
+::: {#exm-program}
+#### A one-line program
+
+<!-- no-figure: a one-line program has no data or structure to draw -->
+
+This [program](#def-program), written in Racket, prints the product of 3 and 4:
+
+```{racket}
+#| code-fold: show
+(* 3 4)
+```
+
+:::
