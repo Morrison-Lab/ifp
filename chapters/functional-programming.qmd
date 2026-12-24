@@ -35,6 +35,8 @@ The two remarks on Backus draw on @backus1978liberated.
 
 {{< include _subfiles/functional-programming/_program_exm.qmd >}}
 
+{{< slidebreak >}}
+
 [Functional programming](#def-functional-programming) is a style of programming, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines -->
 one of several ways to write a [program](#def-program).
 
