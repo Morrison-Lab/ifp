@@ -114,7 +114,10 @@ div.csl-indent {
 <script src="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.js"></script>
 <link href="../site_libs/quarto-contrib/callouty-theorem-1.4.2/callouty-theorem.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/xref-previews-1.0.0/xref-previews.js"></script>
-<link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -202,16 +205,20 @@ div.csl-indent {
 })();
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+<script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","class":"https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._class%29%29","cons":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","define/public":"https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._define%2Fpublic%29%29","empty?":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29","first":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29","for":"https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","new":"https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._new%29%29","object%":"https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29","require":"https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29","send":"https://docs.racket-lang.org/reference/ivaraccess.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._send%29%29","set!":"https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29","super-new":"https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._super-new%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-reading.callout {
+  border-left-color: #00695C;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -223,25 +230,15 @@ div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-def.callout {
   border-left-color: #1B5E20;
@@ -253,35 +250,15 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -303,6 +280,46 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -315,20 +332,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-weight: 900;
   font-style: normal;
   content: '\f144' !important;
-  background-image: none;
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
   background-image: none;
 }
 </style>
@@ -1085,8 +1088,9 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
    
   <ul>
 <li><a href="#what-functional-programming-is" id="toc-what-functional-programming-is" class="nav-link active" data-scroll-target="#what-functional-programming-is"><span class="header-section-number">1</span> Previewing functional programming</a></li>
-  <li><a href="#how-these-notes-are-organized" id="toc-how-these-notes-are-organized" class="nav-link" data-scroll-target="#how-these-notes-are-organized"><span class="header-section-number">2</span> Navigating the modules</a></li>
-  <li><a href="#racket" id="toc-racket" class="nav-link" data-scroll-target="#racket"><span class="header-section-number">3</span> Racket</a></li>
+  <li><a href="#sec-paradigms" id="toc-sec-paradigms" class="nav-link" data-scroll-target="#sec-paradigms"><span class="header-section-number">2</span> Comparing functional programming with other paradigms</a></li>
+  <li><a href="#how-these-notes-are-organized" id="toc-how-these-notes-are-organized" class="nav-link" data-scroll-target="#how-these-notes-are-organized"><span class="header-section-number">3</span> Navigating the modules</a></li>
+  <li><a href="#racket" id="toc-racket" class="nav-link" data-scroll-target="#racket"><span class="header-section-number">4</span> Racket</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/ifp/edit/main/chapters/functional-programming.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/ifp/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/ifp/blob/main/chapters/functional-programming.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="functional-programming-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="functional-programming-handout.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="functional-programming.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
@@ -1105,7 +1109,7 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-24 09:09:35 (PST)</p>
+      <p class="date">Last modified: 2026-12-24 12:40:04 (PST)</p>
     </div>
   </div>
   
@@ -1168,7 +1172,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> is a style of programming, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --> one of several ways to write a <a href="#def-program">program</a>.</p>
+<p><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> is a <a href="#def-programming-paradigm">programming paradigm</a>, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --> one of several styles in which to write a <a href="#def-program">program</a>.</p>
 <div class="callout callout-style-simple callout-remark no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1255,9 +1259,300 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p>What the style does well and what it does less well are compared in <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, once the notes have taught the ideas that the comparison uses.</p>
-</section><section id="how-these-notes-are-organized" class="level1" data-number="2"><h1 data-number="2">
-<span class="header-section-number">2</span> Navigating the modules</h1>
+</section><section id="sec-paradigms" class="level1" data-number="2"><h1 data-number="2">
+<span class="header-section-number">2</span> Comparing functional programming with other paradigms</h1>
+<p>Each of the next four <a href="#def-program">programs</a> adds the numbers 3, 1, and 4. Compare what the programs are made of. The details of their code can wait, since later pages teach the Racket in the first one.</p>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-programming-paradigm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Programming paradigm)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p>A <strong>programming paradigm</strong> is a style of writing <a href="#def-program">programs</a>, described by what its programs are built from and what running one of them does <span class="citation" data-cites="wikipedia_programming_paradigm"><a href="#ref-wikipedia_programming_paradigm" role="doc-biblioref">[8]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-functional-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Adding a list by evaluating an expression)</strong></span> In this <a href="../chapters/pure-functions.html#def-functional-programming">functional</a> <a href="#def-program">program</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> <code>add-all</code> adds the first number of a list to the total of the rest. No variable changes. <a href="#fig-functional-total" class="quarto-xref">Figure&nbsp;1</a> shows the sum that the call works out.</p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-all numbers<span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? numbers<span class="op">)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>      <span class="dv">0</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>      <span class="op">(+</span> <span class="op">(</span>first numbers<span class="op">)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>         <span class="op">(</span>add-all <span class="op">(</span>rest numbers<span class="op">)))))</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>add-all <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">))</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div><div class="column" style="width:40%;">
+<div id="fig-functional-total" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-functional-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 3 (+ 1 (+ 4 0)))</code></a>, with the value of each sum. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</figcaption><div aria-describedby="fig-functional-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="functional-programming_files/figure-html/functional-total-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The expression (+ 3 (+ 1 (+ 4 0))), with the value of each sum. "><img src="functional-programming_files/figure-html/functional-total-plot-1.png" class="img-fluid figure-img" alt="Parse tree of the expression (+ 3 (+ 1 (+ 4 0))). The root is a plus sign with value 8, and its children are 3 and a plus sign with value 5. The children of that plus sign are 1 and a plus sign with value 4, whose children are 4 and 0." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><a href="#rem-backus-critique">Backus argued against</a> the von Neumann style, in which programs change the memory one word at a time. Such programs are <a href="#def-imperative-programming">imperative</a>.</p>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-imperative-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Imperative programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Imperative programming</strong> is a <a href="#def-programming-paradigm">programming paradigm</a> in which a <a href="#def-program">program</a> is a sequence of statements, which are commands such as “add 3 to the total” <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#ref-wiktionary_imperative_programming" role="doc-biblioref">[9]</a></span>. Running the program carries out the statements in order, and each statement can change the values of variables.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-imperative-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Adding a list by changing a variable)</strong></span> This <a href="#def-imperative-programming">imperative</a> <a href="#def-program">program</a> adds the numbers in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 3 1 4)</code></a>. It starts <code>total</code> at 0, and <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes <code>total</code> once for each number. <a href="#fig-imperative-total" class="quarto-xref">Figure&nbsp;2</a> shows the values that <code>total</code> takes.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>total</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div><div class="column" style="width:45%;">
+<div id="fig-imperative-total" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-imperative-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The value of <code>total</code> at the start and after each number is added.
+</figcaption><div aria-describedby="fig-imperative-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="functional-programming_files/figure-html/imperative-total-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The value of total at the start and after each number is added."><img src="functional-programming_files/figure-html/imperative-total-plot-1.png" class="img-fluid figure-img" alt="Bar chart of total after each step of the imperative program: total is 0 at the start, 3 after adding 3, 4 after adding 1, and 8 after adding 4." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-object-oriented-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Object-oriented programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Object-oriented programming</strong> is a <a href="#def-programming-paradigm">programming paradigm</a> in which a <a href="#def-program">program</a> is built from objects <span class="citation" data-cites="wiktionary_object_oriented_programming"><a href="#ref-wiktionary_object_oriented_programming" role="doc-biblioref">[10]</a></span>. Each object holds some data and has methods, which are functions that use the data <span class="citation" data-cites="wikipedia_object_oriented_programming"><a href="#ref-wikipedia_object_oriented_programming" role="doc-biblioref">[11]</a></span>. Running the program creates objects and calls their methods.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-object-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Adding a list with an object)</strong></span> &nbsp;</p>
+<!-- no-figure: the example shows how code is grouped into an object, which is not data to plot -->
+<p>In this <a href="#def-object-oriented-programming">object-oriented</a> <a href="#def-program">program</a>, the object <code>tally</code> belongs to the class <code>tally%</code>. Its methods <code>add</code> and <code>get-total</code> change and return the total that it holds.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> tally%</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>class object%</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span>super-new<span class="op">)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span>define/public <span class="op">(</span>add number<span class="op">)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>      <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span>define/public <span class="op">(</span>get-total<span class="op">)</span> total<span class="op">)))</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> tally </span><span class="op">(</span>new tally%<span class="op">))</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>send tally add number<span class="op">))</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>send tally get-total<span class="op">)</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-paradigm-overlap" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Paradigms can overlap). </span>The <a href="#def-program">program</a> in <a href="#exm-object-total" class="quarto-xref">Example&nbsp;4</a> is <a href="#def-object-oriented-programming">object-oriented</a>, and also <a href="#def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the variable <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the program in <a href="#exm-imperative-total" class="quarto-xref">Example&nbsp;3</a> can change its <code>total</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-logic-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Logic programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Logic programming</strong> is a <a href="#def-programming-paradigm">programming paradigm</a> in which a <a href="#def-program">program</a> is a set of facts and rules, written as sentences of logic <span class="citation" data-cites="wiktionary_logic_programming"><a href="#ref-wiktionary_logic_programming" role="doc-biblioref">[12]</a></span>. Running the program answers a question by deducing the answer from the facts and rules <span class="citation" data-cites="wikipedia_logic_programming"><a href="#ref-wikipedia_logic_programming" role="doc-biblioref">[13]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-logic-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Adding a list by asking a question)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two logical statements and a question, with nothing to plot -->
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>This <a href="#def-logic-programming">logic</a> <a href="#def-program">program</a> uses Racket’s library <a href="https://docs.racket-lang.org/racklog/">Racklog</a> to state a fact and a rule:</p>
+<ul>
+<li>The total of the empty list is 0.</li>
+<li>If the total of the list <code>xs</code> is <code>r</code>, then the total of <code>x</code> followed by <code>xs</code> is <code>x + r</code>.</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">require</span> racklog<span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> %total</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>%rel <span class="op">(</span>x xs r t<span class="op">)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">[((</span><span class="kw">list</span><span class="op">)</span> <span class="dv">0</span><span class="op">)]</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">[((</span><span class="kw">cons</span> x xs<span class="op">)</span> t<span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>     <span class="op">(</span>%total xs r<span class="op">)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>     <span class="op">(</span>%is t <span class="op">(+</span> x r<span class="op">))]))</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>%which <span class="op">(</span>t<span class="op">)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>%total <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)</span> t<span class="op">))</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">; '((t . 8))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The last line asks which <code>t</code> is the total of <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 3 1 4)</code></a>, and the answer says that <code>t</code> is 8.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="tbl-paradigms" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: How four paradigms add the numbers in a list.
+</figcaption><div aria-describedby="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: left;"><a href="#def-programming-paradigm">Paradigm</a></th>
+<th style="text-align: left;">A <a href="#def-program">program</a> consists of</th>
+<th style="text-align: left;">To find the total, the program</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="../chapters/pure-functions.html#def-functional-programming">Functional</a> <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</td>
+<td style="text-align: left;">functions, and an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</td>
+<td style="text-align: left;">evaluates the expression</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#def-imperative-programming">Imperative</a></td>
+<td style="text-align: left;">statements</td>
+<td style="text-align: left;">changes a variable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#def-object-oriented-programming">Object-oriented</a></td>
+<td style="text-align: left;">classes, and commands</td>
+<td style="text-align: left;">changes an object’s data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#def-logic-programming">Logic</a></td>
+<td style="text-align: left;">facts, rules, and a question</td>
+<td style="text-align: left;">deduces the answer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-paradigm-languages" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (A language is not a paradigm). </span>Most programming languages support more than one <a href="#def-programming-paradigm">paradigm</a> <span class="citation" data-cites="wikipedia_programming_paradigm"><a href="#ref-wikipedia_programming_paradigm" role="doc-biblioref">[8]</a></span>. The four <a href="#def-program">programs</a> that <a href="#tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> describes are all written in Racket. R also supports several:</p>
+<ul>
+<li>a <code class="sourceCode r"><span class="cf">for</span></code> loop that changes a variable is <a href="#def-imperative-programming">imperative</a>;</li>
+<li>
+<a href="../chapters/writing-functions.html#rem-method">calling a method through a generic function</a> is <a href="#def-object-oriented-programming">object-oriented</a>; <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
+<li>passing a function to <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> is <a href="../chapters/pure-functions.html#def-functional-programming">functional</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-paradigm-critique" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Teaching languages by paradigm). </span><span class="citation" data-cites="krishnamurthi2008teaching">Krishnamurthi <a href="#ref-krishnamurthi2008teaching" role="doc-biblioref">[14]</a></span> argues that courses should stop teaching languages by <a href="#def-programming-paradigm">paradigm</a>, because the designers of modern languages do not respect the categories. The comparison in <a href="#tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> sorts <a href="#def-program">programs</a>, not languages.</p>
+</div>
+</div>
+</div>
+</div>
+<p>What <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> does well and what it does less well are compared in the section <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> once the notes have taught the ideas that the comparison uses.</p>
+</section><section id="how-these-notes-are-organized" class="level1" data-number="3"><h1 data-number="3">
+<span class="header-section-number">3</span> Navigating the modules</h1>
 <p>Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#ref-abelson1996structure" role="doc-biblioref">[1]</a></span>, free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#ref-mailund2023functional" role="doc-biblioref">[2]</a></span>, which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
 <ol type="1">
 <li>Introduction (this page)</li>
@@ -1282,8 +1577,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>More from functional programming in R: <a href="../chapters/named-default-parameters.html">named and default parameters</a>, <a href="../chapters/rest-parameters.html">any number of arguments</a>, <a href="../chapters/vectorized-functions.html">vectorized functions</a>, <a href="../chapters/infix-operators.html">infix operators</a>, <a href="../chapters/replacement-functions.html">replacement functions</a>, <a href="../chapters/recursion-as-loops.html">recursion as loops</a>, <a href="../chapters/scope-lazy-defaults.html">scope, lazy evaluation and defaults</a>, <a href="../chapters/outer-scope.html">reaching outside the innermost scope</a>, <a href="../chapters/continuation-passing-style.html">continuation-passing style</a>, <a href="../chapters/apply-family.html">the apply family</a>, <a href="../chapters/purrr.html">purrr</a>, <a href="../chapters/pipelines.html">pipelines</a>
 </li>
 <li><a href="../chapters/conclusions.html">Conclusions</a></li>
-</ol></section><section id="racket" class="level1" data-number="3"><h1 data-number="3">
-<span class="header-section-number">3</span> Racket</h1>
+</ol></section><section id="racket" class="level1" data-number="4"><h1 data-number="4">
+<span class="header-section-number">4</span> Racket</h1>
 <div class="callout callout-style-simple callout-remark no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1291,7 +1586,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="rem-running-racket" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
 </div>
 </div>
 </div>
@@ -1309,7 +1604,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#ref-flatt2014htdplight" role="doc-biblioref">[8]</a></span>.</p>
+<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#ref-flatt2014htdplight" role="doc-biblioref">[15]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1321,7 +1616,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="rem-scheme-racket" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos"><a href="#ref-cain2008cs107videos" role="doc-biblioref">[9]</a></span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
+<p><span class="proof-title"><em>Remark 10</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos"><a href="#ref-cain2008cs107videos" role="doc-biblioref">[16]</a></span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
 <ul>
 <li>Scheme’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29" class="racket-doc-link" title="car in the Racket documentation"><code>car</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29" class="racket-doc-link" title="cdr in the Racket documentation"><code>cdr</code></a> return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>.</li>
 <li>A Scheme file needs no first line. A Racket file starts with <code>#lang racket</code>.</li>
@@ -1337,7 +1632,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="rem-scheme-racket-tools" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Scheme brackets and tools). </span>Besides the differences in the <a href="#rem-scheme-racket">Scheme and Racket</a> remark, these matter when following the CS 107 lectures in Racket:</p>
+<p><span class="proof-title"><em>Remark 11</em> (Scheme brackets and tools). </span>Besides the differences in the <a href="#rem-scheme-racket">Scheme and Racket</a> remark, these matter when following the CS 107 lectures in Racket:</p>
 <ul>
 <li>Racket writes the cases of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> in square brackets, <code>[test a]</code>, where Scheme uses parentheses. Racket accepts both.</li>
 <li>CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.</li>
@@ -1359,7 +1654,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#ref-cain2008cs107videos" role="doc-biblioref">[9]</a></span>.</p>
+<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#ref-cain2008cs107videos" role="doc-biblioref">[16]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1407,6 +1702,10 @@ flowchart TB
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
 <li><a href="#def-program"><span class="quarto-xref">Definition&nbsp;1</span> (Program)</a></li>
+<li><a href="#def-programming-paradigm"><span class="quarto-xref">Definition&nbsp;2</span> (Programming paradigm)</a></li>
+<li><a href="#def-imperative-programming"><span class="quarto-xref">Definition&nbsp;3</span> (Imperative programming)</a></li>
+<li><a href="#def-object-oriented-programming"><span class="quarto-xref">Definition&nbsp;4</span> (Object-oriented programming)</a></li>
+<li><a href="#def-logic-programming"><span class="quarto-xref">Definition&nbsp;5</span> (Logic programming)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
@@ -1440,13 +1739,47 @@ flowchart TB
 <div class="csl-right-inline">The Functional Craft of Programming, <span>“Racket and functional programming videos.”</span> YouTube, 2025. Available: <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>
 </div>
 </div>
-<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_programming_paradigm" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Programming paradigm — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Programming_paradigm">https://en.wikipedia.org/wiki/Programming_paradigm</a>
+</div>
+</div>
+<div id="ref-wiktionary_imperative_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Imperative programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/imperative_programming">https://en.wiktionary.org/wiki/imperative_programming</a>
+</div>
+</div>
+<div id="ref-wiktionary_object_oriented_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Object-oriented programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/object-oriented_programming">https://en.wiktionary.org/wiki/object-oriented_programming</a>
+</div>
+</div>
+<div id="ref-wikipedia_object_oriented_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Object-oriented programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">https://en.wikipedia.org/wiki/Object-oriented_programming</a>
+</div>
+</div>
+<div id="ref-wiktionary_logic_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Logic programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/logic_programming">https://en.wiktionary.org/wiki/logic_programming</a>
+</div>
+</div>
+<div id="ref-wikipedia_logic_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Logic programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logic_programming">https://en.wikipedia.org/wiki/Logic_programming</a>
+</div>
+</div>
+<div id="ref-krishnamurthi2008teaching" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">S. Krishnamurthi, <span>“Teaching programming languages in a post-<span>Linnaean</span> age,”</span> <em>ACM SIGPLAN Notices</em>, vol. 43, no. 11, pp. 81–83, 2008, doi: <a href="https://doi.org/10.1145/1480828.1480846">10.1145/1480828.1480846</a>.</div>
+</div>
+<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">M. Flatt, <span>“How to design programs <span>‘light’</span> videos.”</span> University of Utah, 2014. Available: <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a>
 </div>
 </div>
 <div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">J. Cain, <span>“Programming paradigms (<span>Stanford</span> <span>CS107</span>), lectures 19–23.”</span> Stanford Engineering Everywhere, 2008. Available: <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>
 </div>
 </div>
@@ -1455,7 +1788,7 @@ flowchart TB
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-program":"chapters/_subfiles/functional-programming/_program_def.qmd","exm-program":"chapters/_subfiles/functional-programming/_program_exm.qmd","rem-backus-alternative":"chapters/_subfiles/functional-programming/_backus-alternative_rem.qmd","rem-backus-critique":"chapters/_subfiles/functional-programming/_backus-critique_rem.qmd","rem-fp-ideas":"chapters/_subfiles/functional-programming/_fp-ideas_rem.qmd","rem-fp-ideas-values":"chapters/_subfiles/functional-programming/_fp-ideas-values_rem.qmd","rem-fp-origins":"chapters/_subfiles/functional-programming/_fp-origins_rem.qmd","rem-running-racket":"chapters/_subfiles/functional-programming/_running-racket_rem.qmd","rem-scheme-racket":"chapters/_subfiles/functional-programming/_scheme-racket_rem.qmd","rem-scheme-racket-tools":"chapters/_subfiles/functional-programming/_scheme-racket-tools_rem.qmd"},"page":"chapters/functional-programming.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-imperative-programming":"chapters/_subfiles/functional-programming/_imperative-programming_def.qmd","def-logic-programming":"chapters/_subfiles/functional-programming/_logic-programming_def.qmd","def-object-oriented-programming":"chapters/_subfiles/functional-programming/_object-oriented-programming_def.qmd","def-program":"chapters/_subfiles/functional-programming/_program_def.qmd","def-programming-paradigm":"chapters/_subfiles/functional-programming/_programming-paradigm_def.qmd","exm-functional-total":"chapters/_subfiles/functional-programming/_functional-total_exm.qmd","exm-imperative-total":"chapters/_subfiles/functional-programming/_imperative-total_exm.qmd","exm-logic-total":"chapters/_subfiles/functional-programming/_logic-total_exm.qmd","exm-object-total":"chapters/_subfiles/functional-programming/_object-total_exm.qmd","exm-program":"chapters/_subfiles/functional-programming/_program_exm.qmd","rem-backus-alternative":"chapters/_subfiles/functional-programming/_backus-alternative_rem.qmd","rem-backus-critique":"chapters/_subfiles/functional-programming/_backus-critique_rem.qmd","rem-fp-ideas":"chapters/_subfiles/functional-programming/_fp-ideas_rem.qmd","rem-fp-ideas-values":"chapters/_subfiles/functional-programming/_fp-ideas-values_rem.qmd","rem-fp-origins":"chapters/_subfiles/functional-programming/_fp-origins_rem.qmd","rem-paradigm-critique":"chapters/_subfiles/functional-programming/_paradigm-critique_rem.qmd","rem-paradigm-languages":"chapters/_subfiles/functional-programming/_paradigm-languages_rem.qmd","rem-paradigm-overlap":"chapters/_subfiles/functional-programming/_paradigm-overlap_rem.qmd","rem-running-racket":"chapters/_subfiles/functional-programming/_running-racket_rem.qmd","rem-scheme-racket":"chapters/_subfiles/functional-programming/_scheme-racket_rem.qmd","rem-scheme-racket-tools":"chapters/_subfiles/functional-programming/_scheme-racket-tools_rem.qmd","tbl-paradigms":"chapters/_subfiles/functional-programming/_paradigm-comparison_tbl.qmd"},"page":"chapters/functional-programming.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -2765,131 +3098,188 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Introduction"</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Functional programming in Racket and R"</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: functional-programming-slides.html</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: functional-programming-handout.pdf</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: functional-programming.docx</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/_racket-setup.qmd &gt;}}</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance='simple' collapse=true}</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to <span class="co">[</span><span class="ot">functional programming</span><span class="co">](#def-functional-programming)</span>.</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>These notes, their examples, and their exercises are new.</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>which teaches functional programming in Scheme, the language Racket grew from.</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>Module 9 follows the sections of @mailund2023functional,</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>which teaches functional programming in R, that have no counterpart in @abelson1996structure.</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>The notes teach each idea in Racket first, and add R beside it.</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>The history in "Where the ideas came from" draws on @church1936unsolvable and @mccarthy1960recursive.</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>The two remarks on Backus draw on @backus1978liberated.</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="fu"># Previewing functional programming {#what-functional-programming-is}</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program_def.qmd &gt;}}</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program_exm.qmd &gt;}}</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Functional programming</span><span class="co">](#def-functional-programming)</span> is a style of programming, <span class="co">&lt;!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --&gt;</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>one of several ways to write a <span class="co">[</span><span class="ot">program</span><span class="co">](#def-program)</span>.</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-ideas_rem.qmd &gt;}}</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-ideas-values_rem.qmd &gt;}}</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-origins_rem.qmd &gt;}}</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_backus-critique_rem.qmd &gt;}}</span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_backus-alternative_rem.qmd &gt;}}</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-ideas_videos.qmd &gt;}}</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>What the style does well and what it does less well are compared in <span class="co">[</span><span class="ot">Why functional programming?</span><span class="co">](conclusions.qmd#sec-why-functional-programming)</span>,</span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>once the notes have taught the ideas that the comparison uses.</span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="fu"># Navigating the modules {#how-these-notes-are-organized}</span></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of</span>
-<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Structure and Interpretation of Computer Programs*</span><span class="co">](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html)</span> <span class="co">[</span><span class="ot">@abelson1996structure</span><span class="co">]</span>,</span>
-<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>free online.</span>
-<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>Each module is one or two sections of that book,</span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>and each page is one of its subsections or part of one;</span>
-<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>a page's **Source** note names the subsection.</span>
-<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">Racket labs</span><span class="co">](https://morrison-lab.github.io/csci201/chapters/labs.html)</span> take these ideas in a similar order:</span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>expressions, functions and recursion on numbers first,</span>
-<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>then lists, sets and trees.</span>
-<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>Module 9 holds the sections of @mailund2023functional, which teaches functional programming in R,</span>
-<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>that have no counterpart in the Scheme book.</span>
-<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>A page marked "Planned page" has no notes yet.</span>
-<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Introduction (this page)</span>
-<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The elements of programming (section 1.1): <span class="co">[</span><span class="ot">writing functions</span><span class="co">](writing-functions.qmd)</span>, <span class="co">[</span><span class="ot">writing pure functions</span><span class="co">](pure-functions.qmd)</span>, <span class="co">[</span><span class="ot">nested functions</span><span class="co">](nested-functions.qmd)</span></span>
-<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Procedures and the processes they generate (section 1.2): <span class="co">[</span><span class="ot">the structure of a recursive function</span><span class="co">](recursive-functions.qmd)</span>, <span class="co">[</span><span class="ot">tail recursion</span><span class="co">](tail-recursion.qmd)</span>, <span class="co">[</span><span class="ot">tree recursion</span><span class="co">](tree-recursion.qmd)</span>, <span class="co">[</span><span class="ot">runtime of recursion</span><span class="co">](recursion-runtime.qmd)</span></span>
-<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Higher-order functions (section 1.3): <span class="co">[</span><span class="ot">functions as values</span><span class="co">](higher-order-functions.qmd)</span>, <span class="co">[</span><span class="ot">functions without names</span><span class="co">](anonymous-functions.qmd)</span>, <span class="co">[</span><span class="ot">environments and functions</span><span class="co">](environments.qmd)</span>, <span class="co">[</span><span class="ot">closures</span><span class="co">](closures.qmd)</span>, <span class="co">[</span><span class="ot">currying</span><span class="co">](currying.qmd)</span>, <span class="co">[</span><span class="ot">binding parameters</span><span class="co">](parameter-binding.qmd)</span>, <span class="co">[</span><span class="ot">function composition</span><span class="co">](function-composition.qmd)</span></span>
-<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Lists and sequences (section 2.2): <span class="co">[</span><span class="ot">lists</span><span class="co">](lists.qmd)</span>, <span class="co">[</span><span class="ot">mapping</span><span class="co">](mapping.qmd)</span>, <span class="co">[</span><span class="ot">lists of lists</span><span class="co">](hierarchical-data.qmd)</span>, <span class="co">[</span><span class="ot">filtering</span><span class="co">](filtering.qmd)</span>, <span class="co">[</span><span class="ot">reducing</span><span class="co">](reducing.qmd)</span>, <span class="co">[</span><span class="ot">all three together</span><span class="co">](filter-map-reduce.qmd)</span></span>
-<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Symbolic data (section 2.3): <span class="co">[</span><span class="ot">quotation and symbols</span><span class="co">](quotation.qmd)</span>, <span class="co">[</span><span class="ot">sets as lists and trees</span><span class="co">](representing-sets.qmd)</span></span>
-<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Local state and the environment model (sections 3.1 and 3.2): <span class="co">[</span><span class="ot">local state</span><span class="co">](local-state.qmd)</span>, <span class="co">[</span><span class="ot">environment chains</span><span class="co">](environment-chains.qmd)</span>, <span class="co">[</span><span class="ot">lexical and dynamic scope</span><span class="co">](lexical-dynamic-scope.qmd)</span></span>
-<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>Streams and delayed evaluation (section 3.5): <span class="co">[</span><span class="ot">lazy evaluation</span><span class="co">](lazy-evaluation.qmd)</span>, <span class="co">[</span><span class="ot">thunks and trampolines</span><span class="co">](thunks-trampolines.qmd)</span></span>
-<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>More from functional programming in R: <span class="co">[</span><span class="ot">named and default parameters</span><span class="co">](named-default-parameters.qmd)</span>, <span class="co">[</span><span class="ot">any number of arguments</span><span class="co">](rest-parameters.qmd)</span>, <span class="co">[</span><span class="ot">vectorized functions</span><span class="co">](vectorized-functions.qmd)</span>, <span class="co">[</span><span class="ot">infix operators</span><span class="co">](infix-operators.qmd)</span>, <span class="co">[</span><span class="ot">replacement functions</span><span class="co">](replacement-functions.qmd)</span>, <span class="co">[</span><span class="ot">recursion as loops</span><span class="co">](recursion-as-loops.qmd)</span>, <span class="co">[</span><span class="ot">scope, lazy evaluation and defaults</span><span class="co">](scope-lazy-defaults.qmd)</span>, <span class="co">[</span><span class="ot">reaching outside the innermost scope</span><span class="co">](outer-scope.qmd)</span>, <span class="co">[</span><span class="ot">continuation-passing style</span><span class="co">](continuation-passing-style.qmd)</span>, <span class="co">[</span><span class="ot">the apply family</span><span class="co">](apply-family.qmd)</span>, <span class="co">[</span><span class="ot">purrr</span><span class="co">](purrr.qmd)</span>, <span class="co">[</span><span class="ot">pipelines</span><span class="co">](pipelines.qmd)</span></span>
-<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span><span class="co">[</span><span class="ot">Conclusions</span><span class="co">](conclusions.qmd)</span></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="fu"># Racket</span></span>
-<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_running-racket_rem.qmd &gt;}}</span>
-<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_running-racket_videos.qmd &gt;}}</span>
-<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scheme-racket_rem.qmd &gt;}}</span>
-<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scheme-racket-tools_rem.qmd &gt;}}</span>
-<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scheme-racket_videos.qmd &gt;}}</span>
-<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Introduction"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Functional programming in Racket and R"</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: functional-programming-slides.html</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf:</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: functional-programming-handout.pdf</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: functional-programming.docx</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>{{&lt; include ../latex-macros/macros.qmd &gt;}}</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/_racket-setup.qmd &gt;}}</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>::: {.callout-note appearance='simple' collapse=true}</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Source</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to <span class="co">[</span><span class="ot">functional programming</span><span class="co">](#def-functional-programming)</span>.</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>These notes, their examples, and their exercises are new.</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>which teaches functional programming in Scheme, the language Racket grew from.</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>Module 9 follows the sections of @mailund2023functional,</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>which teaches functional programming in R, that have no counterpart in @abelson1996structure.</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>The notes teach each idea in Racket first, and add R beside it.</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>The history in "Where the ideas came from" draws on @church1936unsolvable and @mccarthy1960recursive.</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>The two remarks on Backus draw on @backus1978liberated.</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="fu"># Previewing functional programming {#what-functional-programming-is}</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program_def.qmd &gt;}}</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program_exm.qmd &gt;}}</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Functional programming</span><span class="co">](#def-functional-programming)</span> is a <span class="co">[</span><span class="ot">programming paradigm</span><span class="co">](#def-programming-paradigm)</span>, <span class="co">&lt;!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --&gt;</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>one of several styles in which to write a <span class="co">[</span><span class="ot">program</span><span class="co">](#def-program)</span>.</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-ideas_rem.qmd &gt;}}</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-ideas-values_rem.qmd &gt;}}</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-origins_rem.qmd &gt;}}</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_backus-critique_rem.qmd &gt;}}</span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_backus-alternative_rem.qmd &gt;}}</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-ideas_videos.qmd &gt;}}</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a><span class="fu"># Comparing functional programming with other paradigms {#sec-paradigms}</span></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>Each of the next four <span class="co">[</span><span class="ot">programs</span><span class="co">](#def-program)</span> adds the numbers 3, 1, and 4.</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>Compare what the programs are made of.</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>The details of their code can wait,</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>since later pages teach the Racket in the first one.</span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_programming-paradigm_def.qmd &gt;}}</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-total_exm.qmd &gt;}}</span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Backus argued against</span><span class="co">](#rem-backus-critique)</span> the von Neumann style,</span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1"></a>in which programs change the memory one word at a time.</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1"></a>Such programs are <span class="co">[</span><span class="ot">imperative</span><span class="co">](#def-imperative-programming)</span>.</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_imperative-programming_def.qmd &gt;}}</span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_imperative-total_exm.qmd &gt;}}</span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_object-oriented-programming_def.qmd &gt;}}</span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_object-total_exm.qmd &gt;}}</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_paradigm-overlap_rem.qmd &gt;}}</span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_logic-programming_def.qmd &gt;}}</span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_logic-total_exm.qmd &gt;}}</span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_paradigm-comparison_tbl.qmd &gt;}}</span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_paradigm-languages_rem.qmd &gt;}}</span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_paradigm-critique_rem.qmd &gt;}}</span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1"></a>What <span class="co">[</span><span class="ot">functional programming</span><span class="co">](#def-functional-programming)</span> does well and what it does less well are compared in the section <span class="co">[</span><span class="ot">Why functional programming?</span><span class="co">](conclusions.qmd#sec-why-functional-programming)</span>, <span class="co">&lt;!-- check-forward-crossrefs: allow: a preview; a later page defines it --&gt;</span></span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1"></a>once the notes have taught the ideas that the comparison uses.</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1"></a><span class="fu"># Navigating the modules {#how-these-notes-are-organized}</span></span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1"></a>Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">*Structure and Interpretation of Computer Programs*</span><span class="co">](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html)</span> <span class="co">[</span><span class="ot">@abelson1996structure</span><span class="co">]</span>,</span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1"></a>free online.</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1"></a>Each module is one or two sections of that book,</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1"></a>and each page is one of its subsections or part of one;</span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1"></a>a page's **Source** note names the subsection.</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">Racket labs</span><span class="co">](https://morrison-lab.github.io/csci201/chapters/labs.html)</span> take these ideas in a similar order:</span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1"></a>expressions, functions and recursion on numbers first,</span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1"></a>then lists, sets and trees.</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1"></a>Module 9 holds the sections of @mailund2023functional, which teaches functional programming in R,</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1"></a>that have no counterpart in the Scheme book.</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1"></a>A page marked "Planned page" has no notes yet.</span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Introduction (this page)</span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>The elements of programming (section 1.1): <span class="co">[</span><span class="ot">writing functions</span><span class="co">](writing-functions.qmd)</span>, <span class="co">[</span><span class="ot">writing pure functions</span><span class="co">](pure-functions.qmd)</span>, <span class="co">[</span><span class="ot">nested functions</span><span class="co">](nested-functions.qmd)</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Procedures and the processes they generate (section 1.2): <span class="co">[</span><span class="ot">the structure of a recursive function</span><span class="co">](recursive-functions.qmd)</span>, <span class="co">[</span><span class="ot">tail recursion</span><span class="co">](tail-recursion.qmd)</span>, <span class="co">[</span><span class="ot">tree recursion</span><span class="co">](tree-recursion.qmd)</span>, <span class="co">[</span><span class="ot">runtime of recursion</span><span class="co">](recursion-runtime.qmd)</span></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Higher-order functions (section 1.3): <span class="co">[</span><span class="ot">functions as values</span><span class="co">](higher-order-functions.qmd)</span>, <span class="co">[</span><span class="ot">functions without names</span><span class="co">](anonymous-functions.qmd)</span>, <span class="co">[</span><span class="ot">environments and functions</span><span class="co">](environments.qmd)</span>, <span class="co">[</span><span class="ot">closures</span><span class="co">](closures.qmd)</span>, <span class="co">[</span><span class="ot">currying</span><span class="co">](currying.qmd)</span>, <span class="co">[</span><span class="ot">binding parameters</span><span class="co">](parameter-binding.qmd)</span>, <span class="co">[</span><span class="ot">function composition</span><span class="co">](function-composition.qmd)</span></span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Lists and sequences (section 2.2): <span class="co">[</span><span class="ot">lists</span><span class="co">](lists.qmd)</span>, <span class="co">[</span><span class="ot">mapping</span><span class="co">](mapping.qmd)</span>, <span class="co">[</span><span class="ot">lists of lists</span><span class="co">](hierarchical-data.qmd)</span>, <span class="co">[</span><span class="ot">filtering</span><span class="co">](filtering.qmd)</span>, <span class="co">[</span><span class="ot">reducing</span><span class="co">](reducing.qmd)</span>, <span class="co">[</span><span class="ot">all three together</span><span class="co">](filter-map-reduce.qmd)</span></span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>Symbolic data (section 2.3): <span class="co">[</span><span class="ot">quotation and symbols</span><span class="co">](quotation.qmd)</span>, <span class="co">[</span><span class="ot">sets as lists and trees</span><span class="co">](representing-sets.qmd)</span></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>Local state and the environment model (sections 3.1 and 3.2): <span class="co">[</span><span class="ot">local state</span><span class="co">](local-state.qmd)</span>, <span class="co">[</span><span class="ot">environment chains</span><span class="co">](environment-chains.qmd)</span>, <span class="co">[</span><span class="ot">lexical and dynamic scope</span><span class="co">](lexical-dynamic-scope.qmd)</span></span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a><span class="ss">8. </span>Streams and delayed evaluation (section 3.5): <span class="co">[</span><span class="ot">lazy evaluation</span><span class="co">](lazy-evaluation.qmd)</span>, <span class="co">[</span><span class="ot">thunks and trampolines</span><span class="co">](thunks-trampolines.qmd)</span></span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a><span class="ss">9. </span>More from functional programming in R: <span class="co">[</span><span class="ot">named and default parameters</span><span class="co">](named-default-parameters.qmd)</span>, <span class="co">[</span><span class="ot">any number of arguments</span><span class="co">](rest-parameters.qmd)</span>, <span class="co">[</span><span class="ot">vectorized functions</span><span class="co">](vectorized-functions.qmd)</span>, <span class="co">[</span><span class="ot">infix operators</span><span class="co">](infix-operators.qmd)</span>, <span class="co">[</span><span class="ot">replacement functions</span><span class="co">](replacement-functions.qmd)</span>, <span class="co">[</span><span class="ot">recursion as loops</span><span class="co">](recursion-as-loops.qmd)</span>, <span class="co">[</span><span class="ot">scope, lazy evaluation and defaults</span><span class="co">](scope-lazy-defaults.qmd)</span>, <span class="co">[</span><span class="ot">reaching outside the innermost scope</span><span class="co">](outer-scope.qmd)</span>, <span class="co">[</span><span class="ot">continuation-passing style</span><span class="co">](continuation-passing-style.qmd)</span>, <span class="co">[</span><span class="ot">the apply family</span><span class="co">](apply-family.qmd)</span>, <span class="co">[</span><span class="ot">purrr</span><span class="co">](purrr.qmd)</span>, <span class="co">[</span><span class="ot">pipelines</span><span class="co">](pipelines.qmd)</span></span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a><span class="ss">10. </span><span class="co">[</span><span class="ot">Conclusions</span><span class="co">](conclusions.qmd)</span></span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a><span class="fu"># Racket</span></span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_running-racket_rem.qmd &gt;}}</span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_running-racket_videos.qmd &gt;}}</span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scheme-racket_rem.qmd &gt;}}</span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scheme-racket-tools_rem.qmd &gt;}}</span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scheme-racket_videos.qmd &gt;}}</span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
@@ -2913,7 +3303,38 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 </ul>
 </div>
   </div>
-</footer>
+</footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 <script src="../site_libs/quarto-contrib/quarto-diagram/mermaid-init.js"></script>

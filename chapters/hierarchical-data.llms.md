@@ -16,7 +16,7 @@ Nested lists as trees, and functions that walk them
 
 Published
 
-Last modified: 2026-12-24 09:09:35 (PST)
+Last modified: 2026-12-24 12:40:04 (PST)
 
 > **NOTE:**
 >

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:09:35 (PST)
+Last modified: 2026-12-24 12:40:04 (PST)
 
 > **NOTE:**
 >
@@ -98,7 +98,9 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 
 > **NOTE:**
 >
-> *Remark 3* (Most programs mix the two styles). Few languages force one style. Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html), which this course uses only to [show what a pure function avoids](../chapters/writing-functions.llms.md#exm-program-function). Most mainstream languages, in turn, have borrowed the main tools of functional programming:
+> *Remark 3* (Most programs mix the two styles).
+>
+> Few languages force one style. Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html), as in [imperative programming](../chapters/functional-programming.llms.md#def-imperative-programming) and [impure functions](../chapters/writing-functions.llms.md#exm-program-function). Most mainstream languages, in turn, have borrowed the main tools of functional programming:
 >
 > - Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html), and its standard library has a chapter of [functional programming modules](https://docs.python.org/3/library/functional.html): `itertools`, `functools` and `operator`.
 > - In [Julia](https://julialang.org/), functions are values too: the manual covers [anonymous functions](https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions), [composition and piping](https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping) with `∘` and `|>`, and [applying a function to each element](https://docs.julialang.org/en/v1/manual/functions/#man-vectorized) with a dot, as in `f.(xs)`. Julia also [marks a function that changes its arguments](https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing) with a name ending in `!`, such as `sort!`, so a reader can tell at the call which functions are not pure.
@@ -112,7 +114,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 
 > **NOTE:**
 >
-> The Functional Craft of Programming discusses languages that mix functional and object-oriented programming, such as TypeScript, in [More on Functional Programming, from 10:40](https://www.youtube.com/watch?v=k8X2nGGiut4&t=640s) [\[8\]](#ref-functionalcraft2025racket).
+> The Functional Craft of Programming discusses languages that mix functional and [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), such as TypeScript, in [More on Functional Programming, from 10:40](https://www.youtube.com/watch?v=k8X2nGGiut4&t=640s) [\[8\]](#ref-functionalcraft2025racket).
 
 > **NOTE:**
 >

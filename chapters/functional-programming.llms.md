@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-24 09:09:35 (PST)
+Last modified: 2026-12-24 12:40:04 (PST)
 
 > **NOTE:**
 >
@@ -45,7 +45,7 @@ Last modified: 2026-12-24 09:09:35 (PST)
 >
 > A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.
 
-[Functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is a style of programming, one of several ways to write a [program](#def-program).
+[Functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is a [programming paradigm](#def-programming-paradigm), one of several styles in which to write a [program](#def-program).
 
 > **NOTE:**
 >
@@ -77,9 +77,151 @@ Last modified: 2026-12-24 09:09:35 (PST)
 >
 > The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) [\[7\]](#ref-functionalcraft2025racket).
 
-What the style does well and what it does less well are compared in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
+# 2 Comparing functional programming with other paradigms
 
-# 2 Navigating the modules
+Each of the next four [programs](#def-program) adds the numbers 3, 1, and 4. Compare what the programs are made of. The details of their code can wait, since later pages teach the Racket in the first one.
+
+> **NOTE:**
+>
+> **Definition 2 (Programming paradigm)**  
+>
+> A **programming paradigm** is a style of writing [programs](#def-program), described by what its programs are built from and what running one of them does [\[8\]](#ref-wikipedia_programming_paradigm).
+
+> **NOTE:**
+>
+> **Example 2 (Adding a list by evaluating an expression)** In this [functional](../chapters/pure-functions.llms.md#def-functional-programming) [program](#def-program), `add-all` adds the first number of a list to the total of the rest. No variable changes. [Figure 1](#fig-functional-total) shows the sum that the call works out.
+>
+> Show code
+>
+> ``` racket
+> (define (add-all numbers)
+>   (if (empty? numbers)
+>       0
+>       (+ (first numbers)
+>          (add-all (rest numbers)))))
+> (add-all (list 3 1 4))
+> ; 8
+> ```
+>
+> [![Parse tree of the expression (+ 3 (+ 1 (+ 4 0))). The root is a plus sign with value 8, and its children are 3 and a plus sign with value 5. The children of that plus sign are 1 and a plus sign with value 4, whose children are 4 and 0.](functional-programming_files/figure-html/functional-total-plot-1.png)](functional-programming_files/figure-html/functional-total-plot-1.png "Figure 1: The expression (+ 3 (+ 1 (+ 4 0))), with the value of each sum. ")
+>
+> Figure 1: The [expression](../chapters/writing-functions.llms.md#def-racket-expression) [`(+ 3 (+ 1 (+ 4 0)))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation"), with the value of each sum.
+
+[Backus argued against](#rem-backus-critique) the von Neumann style, in which programs change the memory one word at a time. Such programs are [imperative](#def-imperative-programming).
+
+> **NOTE:**
+>
+> **Definition 3 (Imperative programming)**  
+>
+> **Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of statements, which are commands such as “add 3 to the total” [\[9\]](#ref-wiktionary_imperative_programming). Running the program carries out the statements in order, and each statement can change the values of variables.
+
+> **NOTE:**
+>
+> **Example 3 (Adding a list by changing a variable)** This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in [`(list 3 1 4)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation"). It starts `total` at 0, and [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes `total` once for each number. [Figure 2](#fig-imperative-total) shows the values that `total` takes.
+>
+> Show code
+>
+> ``` racket
+> (define total 0)
+> (for ([number (list 3 1 4)])
+>   (set! total (+ total number)))
+> total
+> ; 8
+> ```
+>
+> [![Bar chart of total after each step of the imperative program: total is 0 at the start, 3 after adding 3, 4 after adding 1, and 8 after adding 4.](functional-programming_files/figure-html/imperative-total-plot-1.png)](functional-programming_files/figure-html/imperative-total-plot-1.png "Figure 2: The value of total at the start and after each number is added.")
+>
+> Figure 2: The value of `total` at the start and after each number is added.
+
+> **NOTE:**
+>
+> **Definition 4 (Object-oriented programming)**  
+>
+> **Object-oriented programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is built from objects [\[10\]](#ref-wiktionary_object_oriented_programming). Each object holds some data and has methods, which are functions that use the data [\[11\]](#ref-wikipedia_object_oriented_programming). Running the program creates objects and calls their methods.
+
+> **NOTE:**
+>
+> **Example 4 (Adding a list with an object)**  
+>
+> In this [object-oriented](#def-object-oriented-programming) [program](#def-program), the object `tally` belongs to the class `tally%`. Its methods `add` and `get-total` change and return the total that it holds.
+>
+> Show code
+>
+> ``` racket
+> (define tally%
+>   (class object%
+>     (super-new)
+>     (define total 0)
+>     (define/public (add number)
+>       (set! total (+ total number)))
+>     (define/public (get-total) total)))
+> (define tally (new tally%))
+> (for ([number (list 3 1 4)])
+>   (send tally add number))
+> (send tally get-total)
+> ; 8
+> ```
+
+> **NOTE:**
+>
+> *Remark 6* (Paradigms can overlap). The [program](#def-program) in [Example 4](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the program in [Example 3](#exm-imperative-total) can change its `total`.
+
+> **NOTE:**
+>
+> **Definition 5 (Logic programming)**  
+>
+> **Logic programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a set of facts and rules, written as sentences of logic [\[12\]](#ref-wiktionary_logic_programming). Running the program answers a question by deducing the answer from the facts and rules [\[13\]](#ref-wikipedia_logic_programming).
+
+> **NOTE:**
+>
+> **Example 5 (Adding a list by asking a question)**  
+>
+> This [logic](#def-logic-programming) [program](#def-program) uses Racket’s library [Racklog](https://docs.racket-lang.org/racklog/) to state a fact and a rule:
+>
+> - The total of the empty list is 0.
+> - If the total of the list `xs` is `r`, then the total of `x` followed by `xs` is `x + r`.
+>
+> Show code
+>
+> ``` racket
+> (require racklog)
+> (define %total
+>   (%rel (x xs r t)
+>     [((list) 0)]
+>     [((cons x xs) t)
+>      (%total xs r)
+>      (%is t (+ x r))]))
+> (%which (t)
+>   (%total (list 3 1 4) t))
+> ; '((t . 8))
+> ```
+>
+> The last line asks which `t` is the total of [`(list 3 1 4)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation"), and the answer says that `t` is 8.
+
+| [Paradigm](#def-programming-paradigm) | A [program](#def-program) consists of | To find the total, the program |
+|:---|:---|:---|
+| [Functional](../chapters/pure-functions.llms.md#def-functional-programming) | functions, and an [expression](../chapters/writing-functions.llms.md#def-racket-expression) | evaluates the expression |
+| [Imperative](#def-imperative-programming) | statements | changes a variable |
+| [Object-oriented](#def-object-oriented-programming) | classes, and commands | changes an object’s data |
+| [Logic](#def-logic-programming) | facts, rules, and a question | deduces the answer |
+
+Table 1: How four paradigms add the numbers in a list.
+
+> **NOTE:**
+>
+> *Remark 7* (A language is not a paradigm). Most programming languages support more than one [paradigm](#def-programming-paradigm) [\[8\]](#ref-wikipedia_programming_paradigm). The four [programs](#def-program) that [Table 1](#tbl-paradigms) describes are all written in Racket. R also supports several:
+>
+> - a `for` loop that changes a variable is [imperative](#def-imperative-programming);
+> - [calling a method through a generic function](../chapters/writing-functions.llms.md#rem-method) is [object-oriented](#def-object-oriented-programming);
+> - passing a function to [`lapply()`](https://rdrr.io/r/base/lapply.html) is [functional](../chapters/pure-functions.llms.md#def-functional-programming).
+
+> **NOTE:**
+>
+> *Remark 8* (Teaching languages by paradigm). Krishnamurthi [\[14\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) sorts [programs](#def-program), not languages.
+
+What [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
+
+# 3 Navigating the modules
 
 Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
@@ -100,33 +242,33 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 9.  More from functional programming in R: [named and default parameters](../chapters/named-default-parameters.llms.md), [any number of arguments](../chapters/rest-parameters.llms.md), [vectorized functions](../chapters/vectorized-functions.llms.md), [infix operators](../chapters/infix-operators.llms.md), [replacement functions](../chapters/replacement-functions.llms.md), [recursion as loops](../chapters/recursion-as-loops.llms.md), [scope, lazy evaluation and defaults](../chapters/scope-lazy-defaults.llms.md), [reaching outside the innermost scope](../chapters/outer-scope.llms.md), [continuation-passing style](../chapters/continuation-passing-style.llms.md), [the apply family](../chapters/apply-family.llms.md), [purrr](../chapters/purrr.llms.md), [pipelines](../chapters/pipelines.llms.md)
 10. [Conclusions](../chapters/conclusions.llms.md)
 
-# 3 Racket
+# 4 Racket
 
 > **NOTE:**
 >
-> *Remark 6* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
+> *Remark 9* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
 
 > **NOTE:**
 >
-> Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[8\]](#ref-flatt2014htdplight).
+> Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[15\]](#ref-flatt2014htdplight).
 
 > **NOTE:**
 >
-> *Remark 7* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch [\[9\]](#ref-cain2008cs107videos). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
+> *Remark 10* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch [\[16\]](#ref-cain2008cs107videos). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
 >
 > - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
 
 > **NOTE:**
 >
-> *Remark 8* (Scheme brackets and tools). Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark, these matter when following the CS 107 lectures in Racket:
+> *Remark 11* (Scheme brackets and tools). Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark, these matter when following the CS 107 lectures in Racket:
 >
 > - Racket writes the cases of a [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
 > - CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.
 
 > **NOTE:**
 >
-> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[9\]](#ref-cain2008cs107videos).
+> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[16\]](#ref-cain2008cs107videos).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science, green for Introduction to Functional Programming, and orange for Discrete Structures for Computing. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -155,6 +297,10 @@ flowchart TB
 # Definitions on this page
 
 - [Definition 1 (Program)](#def-program)
+- [Definition 2 (Programming paradigm)](#def-programming-paradigm)
+- [Definition 3 (Imperative programming)](#def-imperative-programming)
+- [Definition 4 (Object-oriented programming)](#def-object-oriented-programming)
+- [Definition 5 (Logic programming)](#def-logic-programming)
 
 # References
 
@@ -188,9 +334,37 @@ The Functional Craft of Programming, “Racket and functional programming videos
 
 \[8\]
 
-M. Flatt, “How to design programs ‘light’ videos.” University of Utah, 2014. Available: <https://users.cs.utah.edu/~mflatt/htdp-lite/>
+Wikipedia contributors, “Programming paradigm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Programming_paradigm>
 
 \[9\]
+
+Wiktionary contributors, “Imperative programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/imperative_programming>
+
+\[10\]
+
+Wiktionary contributors, “Object-oriented programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/object-oriented_programming>
+
+\[11\]
+
+Wikipedia contributors, “Object-oriented programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Object-oriented_programming>
+
+\[12\]
+
+Wiktionary contributors, “Logic programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logic_programming>
+
+\[13\]
+
+Wikipedia contributors, “Logic programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logic_programming>
+
+\[14\]
+
+S. Krishnamurthi, “Teaching programming languages in a post-Linnaean age,” *ACM SIGPLAN Notices*, vol. 43, no. 11, pp. 81–83, 2008, doi: [10.1145/1480828.1480846](https://doi.org/10.1145/1480828.1480846).
+
+\[15\]
+
+M. Flatt, “How to design programs ‘light’ videos.” University of Utah, 2014. Available: <https://users.cs.utah.edu/~mflatt/htdp-lite/>
+
+\[16\]
 
 J. Cain, “Programming paradigms (Stanford CS107), lectures 19–23.” Stanford Engineering Everywhere, 2008. Available: <https://see.stanford.edu/Course/CS107>
 

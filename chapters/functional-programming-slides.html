@@ -12,7 +12,10 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
 <link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Introduction to Functional Programming – Introduction</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -326,7 +329,7 @@
   })();
   </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
-<script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29"}}</script>
+<script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","class":"https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._class%29%29","cons":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","define/public":"https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._define%2Fpublic%29%29","empty?":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29","first":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29","for":"https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","new":"https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._new%29%29","object%":"https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29","require":"https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29","send":"https://docs.racket-lang.org/reference/ivaraccess.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._send%29%29","set!":"https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29","super-new":"https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._super-new%29%29"}}</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -338,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 09:09:35 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 12:40:04 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -373,7 +376,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <p>A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.</p>
 </div>
-</section><section class="slide level2"><p><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> is a style of programming, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --> one of several ways to write a <a href="#/def-program">program</a>.</p>
+</section><section class="slide level2"><p><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> is a <a href="#/def-programming-paradigm">programming paradigm</a>, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --> one of several styles in which to write a <a href="#/def-program">program</a>.</p>
 </section><section class="slide level2"><div id="rem-fp-ideas" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The ideas behind functional programming). </span><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> rests on four ideas. The first two are about <a href="#/def-program">programs</a> and functions:</p>
 <ul>
@@ -400,9 +403,199 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <div class="videos">
 <p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
-</section><section class="slide level2"><p>What the style does well and what it does less well are compared in <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, once the notes have taught the ideas that the comparison uses.</p>
-</section><section class="slide level2"></section></section><section><section id="how-these-notes-are-organized" class="title-slide slide level1 center" data-number="2"><h1>
-<span class="header-section-number">2</span> Navigating the modules</h1>
+</section><section class="slide level2"></section></section><section><section id="sec-paradigms" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Comparing functional programming with other paradigms</h1>
+
+</section><section class="slide level2"><p>Each of the next four <a href="#/def-program">programs</a> adds the numbers 3, 1, and 4. Compare what the programs are made of. The details of their code can wait, since later pages teach the Racket in the first one.</p>
+<div id="def-programming-paradigm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Programming paradigm)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p>A <strong>programming paradigm</strong> is a style of writing <a href="#/def-program">programs</a>, described by what its programs are built from and what running one of them does <span class="citation" data-cites="wikipedia_programming_paradigm"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-functional-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Adding a list by evaluating an expression)</strong></span> In this <a href="../chapters/pure-functions.html#def-functional-programming">functional</a> <a href="#/def-program">program</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> <code>add-all</code> adds the first number of a list to the total of the rest. No variable changes. <a href="#/fig-functional-total" class="quarto-xref">Figure&nbsp;1</a> shows the sum that the call works out.</p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-all numbers<span class="op">)</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? numbers<span class="op">)</span></span>
+<span id="cb2-3"><a aria-label="3"></a>      <span class="dv">0</span></span>
+<span id="cb2-4"><a aria-label="4"></a>      <span class="op">(+</span> <span class="op">(</span>first numbers<span class="op">)</span></span>
+<span id="cb2-5"><a aria-label="5"></a>         <span class="op">(</span>add-all <span class="op">(</span>rest numbers<span class="op">)))))</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="op">(</span>add-all <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">))</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div><div class="column" style="width:40%;">
+<div id="fig-functional-total" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-functional-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 3 (+ 1 (+ 4 0)))</code></a>, with the value of each sum. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</figcaption><div aria-describedby="fig-functional-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="functional-programming_files/figure-html/functional-total-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The expression (+ 3 (+ 1 (+ 4 0))), with the value of each sum. "><img data-src="functional-programming_files/figure-html/functional-total-plot-1.png" alt="Parse tree of the expression (+ 3 (+ 1 (+ 4 0))). The root is a plus sign with value 8, and its children are 3 and a plus sign with value 5. The children of that plus sign are 1 and a plus sign with value 4, whose children are 4 and 0." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
+</div>
+</section><section class="slide level2"><p><a href="#/rem-backus-critique">Backus argued against</a> the von Neumann style, in which programs change the memory one word at a time. Such programs are <a href="#/def-imperative-programming">imperative</a>.</p>
+<div id="def-imperative-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Imperative programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Imperative programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a sequence of statements, which are commands such as “add 3 to the total” <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. Running the program carries out the statements in order, and each statement can change the values of variables.</p>
+</div>
+</section><section class="slide level2"><div id="exm-imperative-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Adding a list by changing a variable)</strong></span> This <a href="#/def-imperative-programming">imperative</a> <a href="#/def-program">program</a> adds the numbers in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 3 1 4)</code></a>. It starts <code>total</code> at 0, and <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes <code>total</code> once for each number. <a href="#/fig-imperative-total" class="quarto-xref">Figure&nbsp;2</a> shows the values that <code>total</code> takes.</p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb3-4"><a aria-label="4"></a>total</span>
+<span id="cb3-5"><a aria-label="5"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div><div class="column" style="width:45%;">
+<div id="fig-imperative-total" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-imperative-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The value of <code>total</code> at the start and after each number is added.
+</figcaption><div aria-describedby="fig-imperative-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="functional-programming_files/figure-html/imperative-total-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The value of total at the start and after each number is added."><img data-src="functional-programming_files/figure-html/imperative-total-plot-1.png" alt="Bar chart of total after each step of the imperative program: total is 0 at the start, 3 after adding 3, 4 after adding 1, and 8 after adding 4." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
+</div>
+</section><section class="slide level2"><div id="def-object-oriented-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Object-oriented programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Object-oriented programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is built from objects <span class="citation" data-cites="wiktionary_object_oriented_programming"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. Each object holds some data and has methods, which are functions that use the data <span class="citation" data-cites="wikipedia_object_oriented_programming"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>. Running the program creates objects and calls their methods.</p>
+</div>
+</section><section class="slide level2"><div id="exm-object-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Adding a list with an object)</strong></span> &nbsp;</p>
+<!-- no-figure: the example shows how code is grouped into an object, which is not data to plot -->
+<p>In this <a href="#/def-object-oriented-programming">object-oriented</a> <a href="#/def-program">program</a>, the object <code>tally</code> belongs to the class <code>tally%</code>. Its methods <code>add</code> and <code>get-total</code> change and return the total that it holds.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> tally%</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="op">(</span>class object%</span>
+<span id="cb4-3"><a aria-label="3"></a>    <span class="op">(</span>super-new<span class="op">)</span></span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb4-5"><a aria-label="5"></a>    <span class="op">(</span>define/public <span class="op">(</span>add number<span class="op">)</span></span>
+<span id="cb4-6"><a aria-label="6"></a>      <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb4-7"><a aria-label="7"></a>    <span class="op">(</span>define/public <span class="op">(</span>get-total<span class="op">)</span> total<span class="op">)))</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> tally </span><span class="op">(</span>new tally%<span class="op">))</span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span></span>
+<span id="cb4-10"><a aria-label="10"></a>  <span class="op">(</span>send tally add number<span class="op">))</span></span>
+<span id="cb4-11"><a aria-label="11"></a><span class="op">(</span>send tally get-total<span class="op">)</span></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-paradigm-overlap" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Paradigms can overlap). </span>The <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;4</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the variable <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;3</a> can change its <code>total</code>.</p>
+</div>
+</section><section class="slide level2"><div id="def-logic-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Logic programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Logic programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a set of facts and rules, written as sentences of logic <span class="citation" data-cites="wiktionary_logic_programming"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>. Running the program answers a question by deducing the answer from the facts and rules <span class="citation" data-cites="wikipedia_logic_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-logic-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Adding a list by asking a question)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two logical statements and a question, with nothing to plot -->
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>This <a href="#/def-logic-programming">logic</a> <a href="#/def-program">program</a> uses Racket’s library <a href="https://docs.racket-lang.org/racklog/">Racklog</a> to state a fact and a rule:</p>
+<ul>
+<li>The total of the empty list is 0.</li>
+<li>If the total of the list <code>xs</code> is <code>r</code>, then the total of <code>x</code> followed by <code>xs</code> is <code>x + r</code>.</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">require</span> racklog<span class="op">)</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> %total</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="op">(</span>%rel <span class="op">(</span>x xs r t<span class="op">)</span></span>
+<span id="cb5-4"><a aria-label="4"></a>    <span class="op">[((</span><span class="kw">list</span><span class="op">)</span> <span class="dv">0</span><span class="op">)]</span></span>
+<span id="cb5-5"><a aria-label="5"></a>    <span class="op">[((</span><span class="kw">cons</span> x xs<span class="op">)</span> t<span class="op">)</span></span>
+<span id="cb5-6"><a aria-label="6"></a>     <span class="op">(</span>%total xs r<span class="op">)</span></span>
+<span id="cb5-7"><a aria-label="7"></a>     <span class="op">(</span>%is t <span class="op">(+</span> x r<span class="op">))]))</span></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="op">(</span>%which <span class="op">(</span>t<span class="op">)</span></span>
+<span id="cb5-9"><a aria-label="9"></a>  <span class="op">(</span>%total <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)</span> t<span class="op">))</span></span>
+<span id="cb5-10"><a aria-label="10"></a><span class="co">; '((t . 8))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The last line asks which <code>t</code> is the total of <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 3 1 4)</code></a>, and the answer says that <code>t</code> is 8.</p>
+</div></div>
+</div>
+</section><section class="slide level2"><div id="tbl-paradigms" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: How four paradigms add the numbers in a list.
+</figcaption><div aria-describedby="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;"><a href="#/def-programming-paradigm">Paradigm</a></th>
+<th style="text-align: left;">A <a href="#/def-program">program</a> consists of</th>
+<th style="text-align: left;">To find the total, the program</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="../chapters/pure-functions.html#def-functional-programming">Functional</a> <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</td>
+<td style="text-align: left;">functions, and an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</td>
+<td style="text-align: left;">evaluates the expression</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-imperative-programming">Imperative</a></td>
+<td style="text-align: left;">statements</td>
+<td style="text-align: left;">changes a variable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/def-object-oriented-programming">Object-oriented</a></td>
+<td style="text-align: left;">classes, and commands</td>
+<td style="text-align: left;">changes an object’s data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-logic-programming">Logic</a></td>
+<td style="text-align: left;">facts, rules, and a question</td>
+<td style="text-align: left;">deduces the answer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><div id="rem-paradigm-languages" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (A language is not a paradigm). </span>Most programming languages support more than one <a href="#/def-programming-paradigm">paradigm</a> <span class="citation" data-cites="wikipedia_programming_paradigm"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. The four <a href="#/def-program">programs</a> that <a href="#/tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> describes are all written in Racket. R also supports several:</p>
+<ul>
+<li>a <code class="sourceCode r"><span class="cf">for</span></code> loop that changes a variable is <a href="#/def-imperative-programming">imperative</a>;</li>
+<li>
+<a href="../chapters/writing-functions.html#rem-method">calling a method through a generic function</a> is <a href="#/def-object-oriented-programming">object-oriented</a>; <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
+<li>passing a function to <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> is <a href="../chapters/pure-functions.html#def-functional-programming">functional</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-paradigm-critique" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Teaching languages by paradigm). </span><span class="citation" data-cites="krishnamurthi2008teaching">Krishnamurthi <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> argues that courses should stop teaching languages by <a href="#/def-programming-paradigm">paradigm</a>, because the designers of modern languages do not respect the categories. The comparison in <a href="#/tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> sorts <a href="#/def-program">programs</a>, not languages.</p>
+</div>
+<p>What <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> does well and what it does less well are compared in the section <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> once the notes have taught the ideas that the comparison uses.</p>
+</section><section class="slide level2"></section></section><section><section id="how-these-notes-are-organized" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Navigating the modules</h1>
 
 </section><section class="slide level2"><p>Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
 </section><section class="slide level2 scrollable"><ol type="1">
@@ -426,31 +619,31 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>More from functional programming in R: <a href="../chapters/named-default-parameters.html">named and default parameters</a>, <a href="../chapters/rest-parameters.html">any number of arguments</a>, <a href="../chapters/vectorized-functions.html">vectorized functions</a>, <a href="../chapters/infix-operators.html">infix operators</a>, <a href="../chapters/replacement-functions.html">replacement functions</a>, <a href="../chapters/recursion-as-loops.html">recursion as loops</a>, <a href="../chapters/scope-lazy-defaults.html">scope, lazy evaluation and defaults</a>, <a href="../chapters/outer-scope.html">reaching outside the innermost scope</a>, <a href="../chapters/continuation-passing-style.html">continuation-passing style</a>, <a href="../chapters/apply-family.html">the apply family</a>, <a href="../chapters/purrr.html">purrr</a>, <a href="../chapters/pipelines.html">pipelines</a>
 </li>
 <li><a href="../chapters/conclusions.html">Conclusions</a></li>
-</ol></section></section><section><section id="racket" class="title-slide slide level1 center" data-number="3"><h1>
-<span class="header-section-number">3</span> Racket</h1>
+</ol></section></section><section><section id="racket" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Racket</h1>
 
 </section><section class="slide level2"><div id="rem-running-racket" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
 </div>
 <div class="videos">
-<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-scheme-racket" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
+<p><span class="proof-title"><em>Remark 10</em> (Scheme and Racket). </span>Stanford’s CS 107, <em>Programming Paradigms</em>, taught Scheme in its Spring 2008 offering, and its lectures are free to watch <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>. Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:</p>
 <ul>
 <li>Scheme’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29" class="racket-doc-link" title="car in the Racket documentation"><code>car</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29" class="racket-doc-link" title="cdr in the Racket documentation"><code>cdr</code></a> return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>.</li>
 <li>A Scheme file needs no first line. A Racket file starts with <code>#lang racket</code>.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-scheme-racket-tools" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Scheme brackets and tools). </span>Besides the differences in the <a href="#/rem-scheme-racket">Scheme and Racket</a> remark, these matter when following the CS 107 lectures in Racket:</p>
+<p><span class="proof-title"><em>Remark 11</em> (Scheme brackets and tools). </span>Besides the differences in the <a href="#/rem-scheme-racket">Scheme and Racket</a> remark, these matter when following the CS 107 lectures in Racket:</p>
 <ul>
 <li>Racket writes the cases of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> in square brackets, <code>[test a]</code>, where Scheme uses parentheses. Racket accepts both.</li>
 <li>CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.</li>
 </ul>
 </div>
 <div class="videos">
-<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
@@ -486,13 +679,47 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <div class="csl-right-inline">The Functional Craft of Programming, <span>“Racket and functional programming videos.”</span> YouTube, 2025. Available: <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>
 </div>
 </div>
-<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_programming_paradigm" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Programming paradigm — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Programming_paradigm">https://en.wikipedia.org/wiki/Programming_paradigm</a>
+</div>
+</div>
+<div id="ref-wiktionary_imperative_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Imperative programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/imperative_programming">https://en.wiktionary.org/wiki/imperative_programming</a>
+</div>
+</div>
+<div id="ref-wiktionary_object_oriented_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Object-oriented programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/object-oriented_programming">https://en.wiktionary.org/wiki/object-oriented_programming</a>
+</div>
+</div>
+<div id="ref-wikipedia_object_oriented_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Object-oriented programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">https://en.wikipedia.org/wiki/Object-oriented_programming</a>
+</div>
+</div>
+<div id="ref-wiktionary_logic_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Logic programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/logic_programming">https://en.wiktionary.org/wiki/logic_programming</a>
+</div>
+</div>
+<div id="ref-wikipedia_logic_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Logic programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logic_programming">https://en.wikipedia.org/wiki/Logic_programming</a>
+</div>
+</div>
+<div id="ref-krishnamurthi2008teaching" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">S. Krishnamurthi, <span>“Teaching programming languages in a post-<span>Linnaean</span> age,”</span> <em>ACM SIGPLAN Notices</em>, vol. 43, no. 11, pp. 81–83, 2008, doi: <a href="https://doi.org/10.1145/1480828.1480846">10.1145/1480828.1480846</a>.</div>
+</div>
+<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">M. Flatt, <span>“How to design programs <span>‘light’</span> videos.”</span> University of Utah, 2014. Available: <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a>
 </div>
 </div>
 <div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">J. Cain, <span>“Programming paradigms (<span>Stanford</span> <span>CS107</span>), lectures 19–23.”</span> Stanford Engineering Everywhere, 2008. Available: <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>
 </div>
 </div>
@@ -1158,7 +1385,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 <script src="../site_libs/quarto-contrib/racket-doc-links-0.2.2/racket-doc-links-racket.js"></script>

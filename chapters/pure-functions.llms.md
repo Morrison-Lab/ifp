@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:09:35 (PST)
+Last modified: 2026-12-24 12:40:04 (PST)
 
 > **NOTE:**
 >
@@ -54,7 +54,7 @@ Last modified: 2026-12-24 09:09:35 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** [\[4\]](#ref-wikipedia_functional_programming) is a style of programming in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
+> **Definition 3 (Functional programming)** **[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** [\[4\]](#ref-wikipedia_functional_programming) is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
 
 > **NOTE:**
 >
