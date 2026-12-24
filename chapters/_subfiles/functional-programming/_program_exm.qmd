@@ -3,7 +3,8 @@
 
 <!-- no-figure: a one-line program has no data or structure to draw -->
 
-This [program](#def-program), written in Racket, prints the product of 3 and 4:
+This [program](#def-program), written in Racket, prints the product of 3 and 4.
+In a file, the line `#lang racket` goes above it.
 
 ```{racket}
 #| code-fold: show
