@@ -2,11 +2,21 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-23 13:51:42 (PST)
+Last modified: 2026-12-24 09:09:35 (PST)
 
 > **NOTE:**
 >
@@ -14,13 +24,34 @@ Last modified: 2026-12-23 13:51:42 (PST)
 
 # 1 Previewing functional programming
 
-This section previews the whole style. Its terms, such as pure and higher-order functions, are defined on later pages of the notes, and each term links ahead to its definition.
+> **NOTE:**
+>
+> **Definition 1 (Program)**  
+>
+> A **program** is a text, written in a [programming language](https://en.wikipedia.org/wiki/Programming_language), that a computer can run [\[6\]](#ref-wiktionary_program).
 
 > **NOTE:**
 >
-> *Remark 1* (The ideas behind functional programming). [Functional programming](../chapters/pure-functions.llms.md#def-functional-programming) rests on four ideas. The first two are about programs and functions:
+> **Example 1 (A program, and a text that is not one)**  
 >
-> - A program is an expression to evaluate. Running a program computes the value of an [expression](../chapters/writing-functions.llms.md#def-racket-expression), the way a calculation computes the value of a formula, rather than carrying out a list of commands one after another.
+> This [program](#def-program), written in Racket, prints the product of 3 and 4. In a file, the line `#lang racket` goes above it.
+>
+> Show code
+>
+> ``` racket
+> (* 3 4)
+> ; 12
+> ```
+>
+> A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.
+
+[Functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is a style of programming, one of several ways to write a [program](#def-program).
+
+> **NOTE:**
+>
+> *Remark 1* (The ideas behind functional programming). [Functional programming](../chapters/pure-functions.llms.md#def-functional-programming) rests on four ideas. The first two are about [programs](#def-program) and functions:
+>
+> - A [program](#def-program) is an [expression](../chapters/writing-functions.llms.md#def-racket-expression) to evaluate. Running a program computes the value of an [expression](../chapters/writing-functions.llms.md#def-racket-expression), the way a calculation computes the value of a formula, rather than carrying out a list of commands one after another.
 > - Functions are values. A function can be passed to another function, returned from one, or stored in a list, like a number can; a function that takes or returns a function is [higher-order](../chapters/higher-order-functions.llms.md#def-higher-order).
 
 > **NOTE:**
@@ -44,7 +75,7 @@ This section previews the whole style. Its terms, such as pure and higher-order 
 
 > **NOTE:**
 >
-> The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) [\[6\]](#ref-functionalcraft2025racket).
+> The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in [Functional Programming: Essentials, from 0:49](https://www.youtube.com/watch?v=D1MiMtoC7y0&t=49s) [\[7\]](#ref-functionalcraft2025racket).
 
 What the style does well and what it does less well are compared in [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
@@ -77,11 +108,11 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 
 > **NOTE:**
 >
-> Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[7\]](#ref-flatt2014htdplight).
+> Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[8\]](#ref-flatt2014htdplight).
 
 > **NOTE:**
 >
-> *Remark 7* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch [\[8\]](#ref-cain2008cs107videos). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
+> *Remark 7* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch [\[9\]](#ref-cain2008cs107videos). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
 >
 > - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
@@ -95,7 +126,7 @@ Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and 
 
 > **NOTE:**
 >
-> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[8\]](#ref-cain2008cs107videos).
+> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[9\]](#ref-cain2008cs107videos).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science, green for Introduction to Functional Programming, and orange for Discrete Structures for Computing. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -121,6 +152,10 @@ flowchart TB
 >
 > Each link opens the course's catalog entry. The topic-by-topic links are on [Where CSCI 201 Fits](https://morrison-lab.github.io/csci201/chapters/course-connections.html).
 
+# Definitions on this page
+
+- [Definition 1 (Program)](#def-program)
+
 # References
 
 \[1\]
@@ -145,13 +180,17 @@ J. Backus, “Can programming be liberated from the von Neumann style? A functio
 
 \[6\]
 
-The Functional Craft of Programming, “Racket and functional programming videos.” YouTube, 2025. Available: <https://www.youtube.com/@stumblingtosomething>
+Wiktionary contributors, “Program — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/program>
 
 \[7\]
 
-M. Flatt, “How to design programs ‘light’ videos.” University of Utah, 2014. Available: <https://users.cs.utah.edu/~mflatt/htdp-lite/>
+The Functional Craft of Programming, “Racket and functional programming videos.” YouTube, 2025. Available: <https://www.youtube.com/@stumblingtosomething>
 
 \[8\]
+
+M. Flatt, “How to design programs ‘light’ videos.” University of Utah, 2014. Available: <https://users.cs.utah.edu/~mflatt/htdp-lite/>
+
+\[9\]
 
 J. Cain, “Programming paradigms (Stanford CS107), lectures 19–23.” Stanford Engineering Everywhere, 2008. Available: <https://see.stanford.edu/Course/CS107>
 
