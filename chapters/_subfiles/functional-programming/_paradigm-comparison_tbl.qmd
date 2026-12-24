@@ -1,0 +1,12 @@
+::: {#tbl-paradigms}
+
+| [Paradigm](#def-programming-paradigm) | A [program](#def-program) consists of | To find the total, the program |
+|:--|:--|:--|
+| [Functional](#def-functional-programming) <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> | functions, and an [expression](#def-racket-expression) <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> | evaluates the expression |
+| [Imperative](#def-imperative-programming) | statements | changes a variable |
+| [Object-oriented](#def-object-oriented-programming) | classes, and commands | changes an object's data |
+| [Logic](#def-logic-programming) | facts, rules, and a question | deduces the answer |
+
+How four paradigms add the numbers in a list.
+
+:::

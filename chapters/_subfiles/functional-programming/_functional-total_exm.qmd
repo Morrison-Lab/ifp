@@ -1,0 +1,57 @@
+::: {#exm-functional-total}
+#### Adding a list by evaluating an expression
+
+In this [functional](#def-functional-programming) [program](#def-program), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+`add-all` adds the first number of a list to the total of the rest.
+No variable changes.
+@fig-functional-total shows the sum that the call works out.
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+```{racket}
+#| code-fold: show
+(define (add-all numbers)
+  (if (empty? numbers)
+      0
+      (+ (first numbers)
+         (add-all (rest numbers)))))
+(add-all (list 3 1 4))
+```
+
+:::
+
+::: {.column width="40%"}
+
+::::: {#fig-functional-total}
+
+```{r}
+#| label: functional-total-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   Parse tree of the expression (+ 3 (+ 1 (+ 4 0))).
+#|   The root is a plus sign with value 8,
+#|   and its children are 3 and a plus sign with value 5.
+#|   The children of that plus sign are 1 and a plus sign with value 4,
+#|   whose children are 4 and 0.
+source(file.path("..", "R", "layout_parse_tree.R"))
+source(file.path("..", "R", "plot_parse_tree.R"))
+plot_parse_tree(
+  list("+", "3", list("+", "1", list("+", "4", "0"))),
+  values = c("8", "5", "4"),
+  value_name = "="
+)
+```
+
+The [expression](#def-racket-expression) `(+ 3 (+ 1 (+ 4 0)))`, with the value of each sum. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+
+:::::
+
+:::
+
+::::
+
+:::

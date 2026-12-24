@@ -1,0 +1,10 @@
+::: {#rem-paradigm-overlap}
+#### Paradigms can overlap
+
+The [program](#def-program) in @exm-object-total is [object-oriented](#def-object-oriented-programming),
+and also [imperative](#def-imperative-programming),
+because `set!` changes the variable `total`.
+Only the methods of `tally` can reach that variable,
+while any later line of the program in @exm-imperative-total can change its `total`.
+
+:::

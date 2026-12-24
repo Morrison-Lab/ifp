@@ -1,0 +1,12 @@
+::: {#def-object-oriented-programming}
+#### Object-oriented programming
+
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+
+**Object-oriented programming** is a [programming paradigm](#def-programming-paradigm)
+in which a [program](#def-program) is built from objects [@wiktionary_object_oriented_programming].
+Each object holds some data and has methods,
+which are functions that use the data [@wikipedia_object_oriented_programming].
+Running the program creates objects and calls their methods.
+
+:::

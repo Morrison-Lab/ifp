@@ -1,0 +1,8 @@
+::: {#rem-paradigm-critique}
+#### Teaching languages by paradigm
+
+@krishnamurthi2008teaching argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm),
+because the designers of modern languages do not respect the categories.
+The comparison in @tbl-paradigms sorts [programs](#def-program), not languages.
+
+:::

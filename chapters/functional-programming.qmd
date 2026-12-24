@@ -37,8 +37,8 @@ The two remarks on Backus draw on @backus1978liberated.
 
 {{< slidebreak >}}
 
-[Functional programming](#def-functional-programming) is a style of programming, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines -->
-one of several ways to write a [program](#def-program).
+[Functional programming](#def-functional-programming) is a [programming paradigm](#def-programming-paradigm), <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines -->
+one of several styles in which to write a [program](#def-program).
 
 {{< slidebreak >}}
 
@@ -64,7 +64,64 @@ one of several ways to write a [program](#def-program).
 
 {{< slidebreak >}}
 
-What the style does well and what it does less well are compared in [Why functional programming?](conclusions.qmd#sec-why-functional-programming),
+# Comparing functional programming with other paradigms {#sec-paradigms}
+
+Each of the next four [programs](#def-program) adds the numbers 3, 1, and 4.
+Compare what the programs are made of.
+The details of their code can wait,
+since later pages teach the Racket in the first one.
+
+{{< include _subfiles/functional-programming/_programming-paradigm_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+[Backus argued against](#rem-backus-critique) the von Neumann style,
+in which programs change the memory one word at a time.
+Such programs are [imperative](#def-imperative-programming).
+
+{{< include _subfiles/functional-programming/_imperative-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_imperative-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_object-oriented-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_object-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-overlap_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_logic-programming_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_logic-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-comparison_tbl.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-languages_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_paradigm-critique_rem.qmd >}}
+
+What [functional programming](#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](conclusions.qmd#sec-why-functional-programming), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 once the notes have taught the ideas that the comparison uses.
 
 {{< slidebreak >}}
