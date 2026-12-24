@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 09:42:18 (PST)
+Last modified: 2026-12-24 10:04:22 (PST)
 
 > **NOTE:**
 >
@@ -100,7 +100,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 >
 > *Remark 3* (Most programs mix the two styles).
 >
-> Few languages force one style. Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html), which these notes use to show [imperative programming](../chapters/functional-programming.llms.md#def-imperative-programming) and [what a pure function avoids](../chapters/writing-functions.llms.md#exm-program-function). Most mainstream languages, in turn, have borrowed the main tools of functional programming:
+> Few languages force one style. Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html), as in [imperative programming](../chapters/functional-programming.llms.md#def-imperative-programming) and [impure functions](../chapters/writing-functions.llms.md#exm-program-function). Most mainstream languages, in turn, have borrowed the main tools of functional programming:
 >
 > - Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html), and its standard library has a chapter of [functional programming modules](https://docs.python.org/3/library/functional.html): `itertools`, `functools` and `operator`.
 > - In [Julia](https://julialang.org/), functions are values too: the manual covers [anonymous functions](https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions), [composition and piping](https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping) with `∘` and `|>`, and [applying a function to each element](https://docs.julialang.org/en/v1/manual/functions/#man-vectorized) with a dot, as in `f.(xs)`. Julia also [marks a function that changes its arguments](https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing) with a name ending in `!`, such as `sort!`, so a reader can tell at the call which functions are not pure.

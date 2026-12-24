@@ -337,7 +337,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 09:42:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 10:04:22 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -446,7 +446,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="rem-fp-mixed" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Most programs mix the two styles). </span></p>
 <!-- one-point-remark-ok: every paragraph is about mixing functional and imperative code -->
-<p>Few languages force one style. Racket allows changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, which these notes use to show <a href="../chapters/functional-programming.html#def-imperative-programming">imperative programming</a> and <a href="../chapters/writing-functions.html#exm-program-function">what a pure function avoids</a>. Most mainstream languages, in turn, have borrowed the main tools of functional programming:</p>
+<p>Few languages force one style. Racket allows changing a variable with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, as in <a href="../chapters/functional-programming.html#def-imperative-programming">imperative programming</a> and <a href="../chapters/writing-functions.html#exm-program-function">impure functions</a>. Most mainstream languages, in turn, have borrowed the main tools of functional programming:</p>
 <ul>
 <li>Python has <a href="https://docs.python.org/3/howto/functional.html"><code>lambda</code>, <code>map()</code>, <code>filter()</code> and <code>functools.reduce()</code></a>, and its standard library has a chapter of <a href="https://docs.python.org/3/library/functional.html">functional programming modules</a>: <code>itertools</code>, <code>functools</code> and <code>operator</code>.</li>
 <li>In <a href="https://julialang.org/">Julia</a>, functions are values too: the manual covers <a href="https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions">anonymous functions</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping">composition and piping</a> with <code>∘</code> and <code>|&gt;</code>, and <a href="https://docs.julialang.org/en/v1/manual/functions/#man-vectorized">applying a function to each element</a> with a dot, as in <code>f.(xs)</code>. Julia also <a href="https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing">marks a function that changes its arguments</a> with a name ending in <code>!</code>, such as <code>sort!</code>, so a reader can tell at the call which functions are not pure.</li>
