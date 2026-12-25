@@ -1,5 +1,5 @@
 ::: {#rem-power-step-size}
-#### When a multiplication is not one step
+#### Multiplying long integers takes more than one step
 
 Racket's integers can have any number of digits,
 and multiplying long integers takes longer than multiplying short ones.

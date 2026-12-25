@@ -1,36 +1,33 @@
 ::: {#thm-fast-power-bound}
-#### A bound on the multiplications of `fast-power`
+#### `fast-power` does at most $2 \floor{\log_2 n} + 1$ multiplications
 
 Let $M(n)$ be the number of multiplications that `(fast-power b n)` of @exm-fast-power does.
-For every integer $n \ge 1$,
+For every integer $n \ge 1$, `fast-power` does at most $2 \floor{\log_2 n} + 1$ multiplications,
+where $\floor{x}$ is the [floor](@mcs:def-floor) of $x$ and $\log_2$ is the [logarithm](@mcs:def-logarithm) with base 2:
 
 $$
-M(n) \le 2 \floor{\log_2 n} + 1,
+M(n) \le 2 \floor{\log_2 n} + 1.
 $$ {#eq-fast-power-bound}
 
-where $\floor{x}$ is the [floor](@mcs:def-floor) of $x$ and $\log_2$ is the [logarithm](@mcs:def-logarithm) with base 2.
-
 :::
-
-::: {.content-hidden when-format="revealjs"}
 
 {{< slidebreak >}}
 
 ::: proof
 
-The code gives $M(0) = 0$,
+By the definition of `fast-power` in @exm-fast-power, $M(0) = 0$,
 $M(n) = M(n/2) + 1$ when $n \ge 2$ is even,
 and $M(n) = M(n - 1) + 1$ when $n$ is odd.
 
 We use [strong induction](@mcs:def-strong-induction).
 Let $n \ge 1$ be an integer,
-and suppose @eq-fast-power-bound holds for every integer $m$ with $1 \le m < n$.
+and suppose @eq-fast-power-bound holds for every integer $m \in \set{1, \ldots, n - 1}$.
 
 **Case $n = 1$.**
 $M(1) = M(0) + 1 = 1$, and $2 \floor{\log_2 1} + 1 = 2 \cdot 0 + 1 = 1$.
 
 **Case $n$ even.**
-Then $1 \le n/2 < n$, so
+Then $n/2 \in \set{1, \ldots, n - 1}$, so
 
 $$
 \ba
@@ -47,8 +44,8 @@ M(n)
 $$ {#eq-fast-power-even}
 
 **Case $n$ odd and $n \ge 3$.**
-Then $k = (n - 1)/2$ is an integer with $1 \le k < n$,
-and $n - 1 = 2k$ is even, so
+Let $k = (n - 1)/2$.
+Then $k \in \set{1, \ldots, n - 1}$ and $n - 1 = 2k$ is even, so
 
 $$
 \ba
@@ -68,7 +65,5 @@ $$ {#eq-fast-power-odd}
 
 In every case @eq-fast-power-bound holds for $n$,
 so by strong induction it holds for every integer $n \ge 1$.
-
-:::
 
 :::

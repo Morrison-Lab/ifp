@@ -1,6 +1,6 @@
 ::: {#sol-double-exponent}
 
-It does 16.
+`(fast-power 2 2000)` does 16 multiplications.
 Since 2000 is even, the first call squares the value of `(fast-power 2 1000)`.
 That adds one multiplication to the 15.
 

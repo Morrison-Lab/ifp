@@ -1,9 +1,9 @@
 ::: {#exm-power-costs}
 #### Time and memory of the three functions
 
-@tbl-power-costs compares `power` (@exm-power), `power-iter` (@sol-power-iter) and `fast-power` (@exm-fast-power).
+@tbl-power-costs compares `power` (@exm-recursive-power), `power-iter` (@sol-power-iter), and `fast-power` (@exm-fast-power).
 Every multiplication of `power` and of `fast-power` waits for the base case,
-as @exm-fast-power-steps shows for `fast-power`.
+as @fig-fast-power-waiting shows for `fast-power`.
 So for those two functions, the two counts are the same.
 
 ::: {#tbl-power-costs}

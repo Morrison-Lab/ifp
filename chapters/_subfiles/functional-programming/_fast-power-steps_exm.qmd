@@ -1,7 +1,12 @@
 ::: {#exm-fast-power-steps}
 #### The steps of `(fast-power 2 10)`
 
-Replacing each call of `fast-power` from @exm-fast-power with its body gives these steps:
+Replacing each call of `fast-power` from @exm-fast-power with its body gives these steps.
+@fig-fast-power-waiting counts the multiplications waiting at each one.
+
+:::: {.columns}
+
+::: {.column width="60%"}
 
 ```text
 (fast-power 2 10)
@@ -18,10 +23,43 @@ Replacing each call of `fast-power` from @exm-fast-power with its body gives the
 = 1024
 ```
 
+:::
+
+::: {.column width="40%"}
+
+::::: {#fig-fast-power-waiting}
+
+```{r}
+#| label: fast-power-waiting-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.8
+#| fig-alt: >-
+#|   Bar chart of waiting multiplications against step number
+#|   for (fast-power 2 10).
+#|   The bars rise from 0 at step 1 to 5 at steps 6 and 7,
+#|   then fall to 0 at step 12.
+waiting <- c(0:5, 5:0)
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(
+  waiting,
+  names.arg = seq_along(waiting),
+  xlab = "Step",
+  ylab = "Waiting"
+)
+par(old_par)
+```
+
+Multiplications waiting at each step of `(fast-power 2 10)`.
+
+:::::
+
+:::
+
+::::
+
 Each `square` is one multiplication,
 so `(fast-power 2 10)` does 5 multiplications.
-`(power 2 10)` from @exm-power does 10.
-
-<!-- no-figure: @fig-power-counts plots the counts for each n up to 64 -->
+`(power 2 10)` from @exm-recursive-power does 10.
 
 :::

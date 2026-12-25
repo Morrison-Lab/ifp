@@ -1,7 +1,7 @@
 ::: {#exm-power-counts}
 #### Comparing the two counts
 
-@fig-power-counts plots the number of multiplications that `power` (@exm-power) and `fast-power` (@exm-fast-power) do, for $n$ from 0 to 64.
+@fig-power-counts plots the number of multiplications that `power` (@exm-recursive-power) and `fast-power` (@exm-fast-power) do, for $n$ from 0 to 64.
 At $n = 64$ they do 64 and 7.
 
 ::: {#fig-power-counts}

@@ -1,6 +1,6 @@
 ::: {#sol-fast-power-count}
 
-It does 6 multiplications.
+`(fast-power 2 13)` does 6 multiplications.
 Follow the second argument from call to call:
 
 $$
@@ -8,7 +8,7 @@ $$
 $$ {#eq-fast-power-thirteen}
 
 Each arrow in @eq-fast-power-thirteen is one multiplication.
-An odd number loses 1, at the cost of a multiplication by $b$.
-An even number is halved, at the cost of a squaring.
+An odd number loses 1, and the call multiplies by 2.
+An even number is halved, and the call squares.
 
 :::

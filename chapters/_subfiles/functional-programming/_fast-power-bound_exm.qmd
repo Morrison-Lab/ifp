@@ -1,0 +1,45 @@
+::: {#exm-fast-power-bound}
+#### Comparing the bound with the counts
+
+@fig-fast-power-bound plots the number of multiplications that `fast-power` does with the bound of @thm-fast-power-bound.
+The count equals the bound at 1, 3, 7, 15, 31, and 63.
+From each of those numbers, every call with $n \ge 2$ leads to an odd number after one squaring.
+
+::: {#fig-fast-power-bound}
+
+```{r}
+#| label: fast-power-bound-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Multiplications against n for n from 1 to 64.
+#|   The bound is a staircase that rises by 2 at each power of 2,
+#|   from 1 to 13.
+#|   The counts for fast-power are never above it,
+#|   and touch it at 1, 3, 7, 15, 31, and 63.
+exponents <- 1:64
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+plot(
+  exponents, 2 * floor(log2(exponents)) + 1,
+  type = "s", ylim = c(0, 14), col = "#0072B2",
+  xlab = "n", ylab = "Multiplications"
+)
+points(
+  exponents, vapply(exponents, count_fast, numeric(1)),
+  pch = 17, cex = 0.7, col = "#D55E00"
+)
+legend(
+  "bottomright",
+  legend = c("bound", "fast-power"), horiz = TRUE,
+  pch = c(NA, 17), lty = c(1, NA),
+  col = c("#0072B2", "#D55E00"), bty = "n"
+)
+par(old_par)
+```
+
+The multiplications that `fast-power` does, and the bound on them.
+
+:::
+
+:::

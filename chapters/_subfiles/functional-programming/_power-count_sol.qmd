@@ -1,6 +1,6 @@
 ::: {#sol-power-count}
 
-It does 1000 multiplications.
+`(power 2 1000)` does 1000 multiplications.
 The steps of `(power 2 3)` show why:
 
 ```text

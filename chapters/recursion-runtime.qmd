@@ -22,7 +22,7 @@ format:
 and powers by squaring in section 1.2.4.
 The function `fast-power` here uses the same method as `fast-expt` there.
 @mailund2023functional covers running times in the section "Runtime Considerations" of chapter 3.
-The code, exercises and proof here were written for this course, not taken from either book.
+The code, exercises, and proof here were written for this course, not taken from either book.
 :::
 
 # Counting steps {#sec-counting-steps}
@@ -30,7 +30,7 @@ The code, exercises and proof here were written for this course, not taken from 
 Two functions can return the same value and take very different amounts of time.
 To compare them, count how many times each one does its main operation.
 
-{{< include _subfiles/functional-programming/_power_exm.qmd >}}
+{{< include _subfiles/functional-programming/_recursive-power_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -60,6 +60,10 @@ for the operations that wait until a call returns.
 A function that halves its input reaches the base case in far fewer steps
 than one that subtracts 1.
 
+{{< include _subfiles/functional-programming/_squaring-powers_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fast-power_exm.qmd >}}
 
 {{< slidebreak >}}
@@ -88,13 +92,25 @@ than one that subtracts 1.
 
 # Comparing orders of growth {#sec-comparing-growth}
 
-A plot, a bound and a table compare the ways to find a power.
+A plot, a bound, and a table compare the ways to find a power.
 
 {{< include _subfiles/functional-programming/_power-counts_exm.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_fast-power-bound_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-bound_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fast-power-bound_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-bound_exm.qmd >}}
 
 {{< slidebreak >}}
 
