@@ -70,7 +70,7 @@ text(1.4, 1.4, "price", adj = 0, family = "mono")
 par(old_par)
 ```
 
-The names whose scope is each body.
+The names defined in each body of `two-item-total`.
 The inner body can use the names in both boxes.
 
 :::::

@@ -18,14 +18,14 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-This page follows section 1.1.8, "Procedures as Black-Box Abstractions", of @abelson1996structure,
-and section "Nested Functions and Scopes" of chapter 4, "Scope and Closures", of @mailund2023functional.
-Its examples and exercises were written for this course, not taken from either book.
+The notes on [nested functions](#def-nested-function) and [scope](#def-scope) follow
+section 1.1.8 of @abelson1996structure and chapter 4 of @mailund2023functional.
+The examples and exercises were written for this course, not taken from either book.
 :::
 
 # Nested functions {#sec-nested-functions}
 
-A function often needs a helper that no other part of the program uses.
+A function can need a helper that no other function uses.
 
 {{< include _subfiles/functional-programming/_nested-function_def.qmd >}}
 
@@ -39,7 +39,7 @@ A function often needs a helper that no other part of the program uses.
 
 # Scope {#sec-scope}
 
-A nested function can use the names of the function around it.
+A [nested function](#def-nested-function) can use the names of the function around it.
 
 {{< include _subfiles/functional-programming/_scope_def.qmd >}}
 
@@ -61,7 +61,7 @@ A nested function can use the names of the function around it.
 
 # Names defined twice {#sec-shadowing}
 
-A nested function can reuse a name that the function around it already uses.
+A [nested function](#def-nested-function) can reuse a name that the function around it already uses.
 
 {{< include _subfiles/functional-programming/_same-name_exr.qmd >}}
 
@@ -72,6 +72,10 @@ A nested function can reuse a name that the function around it already uses.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_shadowing_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_shadowing_exm.qmd >}}
 
 {{< slidebreak >}}
 

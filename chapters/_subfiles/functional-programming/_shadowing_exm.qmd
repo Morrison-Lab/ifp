@@ -1,0 +1,40 @@
+::: {#exm-shadowing}
+#### The parameter `x` of `g`
+
+In @exr-same-name, the parameter `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`.
+@fig-shadowing shows which parameter `x` stands for in each part of `f`.
+
+::: {#fig-shadowing}
+
+```{r}
+#| label: shadowing-plot
+#| echo: false
+#| fig-width: 5
+#| fig-height: 2.4
+#| out-width: 60%
+#| fig-alt: >-
+#|   Two boxes, one inside the other.
+#|   The outer box is the body of f, where x is the parameter of f.
+#|   It holds the line (+ x (g 2)).
+#|   The inner box is the body of g, where x is the parameter of g.
+#|   It holds the line (* 10 x).
+old_par <- par(mar = rep(0.2, 4))
+plot(
+  NULL,
+  xlim = c(0, 10), ylim = c(0, 6),
+  axes = FALSE, xlab = "", ylab = ""
+)
+rect(0.1, 0.1, 9.9, 5.9, col = "#deebf7")
+rect(1, 2, 9, 4.7, col = "#fdd0a2")
+text(0.5, 5.3, "body of f: x is the parameter of f", adj = 0, font = 2)
+text(1.4, 4, "body of g: x is the parameter of g", adj = 0, font = 2)
+text(1.4, 2.8, "(* 10 x)", adj = 0, family = "mono")
+text(0.5, 1, "(+ x (g 2))", adj = 0, family = "mono")
+par(old_par)
+```
+
+What `x` stands for in each part of `f`.
+
+:::
+
+:::

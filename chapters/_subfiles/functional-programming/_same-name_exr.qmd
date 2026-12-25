@@ -1,7 +1,7 @@
 ::: {#exr-same-name}
 #### Two parameters with the same name
 
-In this code, the outer function and the nested function each have a parameter named `x`:
+In this code, the outer function and the [nested function](#def-nested-function) each have a parameter named `x`:
 
 :::: {.panel-tabset group="language"}
 

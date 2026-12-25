@@ -2,7 +2,7 @@
 #### Choosing where to define a helper
 
 A [nested function](#def-nested-function) fits a helper that only one function uses,
-as `circle-area` in @exm-ring-area does.
+as `with-tax` in @exm-two-item-total does.
 A helper that several functions use has to be defined outside them.
 Defining a helper outside also lets you test it by itself,
 since code outside the function cannot call a nested one.

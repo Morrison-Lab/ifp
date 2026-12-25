@@ -1,5 +1,7 @@
 ::: {#rem-circle-area-hidden}
-#### The rest of the program cannot see a nested function
+#### Code outside a function cannot call its nested functions
+
+<!-- one-point-remark-ok: the error shows the point, and the last sentence says why it helps -->
 
 Calling `circle-area` from @exm-ring-area outside `ring-area` stops with an error:
 
@@ -23,7 +25,7 @@ circle_area(3)
 
 ::::
 
-So another part of the program can use the name `circle-area` for something else,
+So another part of the [program](#def-program) can use the name `circle-area` for something else,
 and the two do not interfere.
 
 :::
