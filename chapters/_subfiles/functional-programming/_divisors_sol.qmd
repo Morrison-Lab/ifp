@@ -1,0 +1,70 @@
+::: {#sol-divisors}
+
+A positive integer `d` [divides](@mcs:def-divides) `n` exactly when dividing `n` by `d` leaves the remainder 0.
+So `filter` keeps each `d` that passes that test,
+and @fig-divisors shows which ones it keeps for `n` equal to 12:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (divisors n)
+  (filter (lambda (d) (= (remainder n d) 0))
+          (range 1 (+ n 1))))
+(divisors 12)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+divisors <- function(n) {
+  Filter(function(d) n %% d == 0, seq_len(n))
+}
+divisors(12)
+```
+
+:::
+
+:::: {#fig-divisors}
+
+```{r}
+#| label: divisors-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 1.3
+#| fig-alt: >-
+#|   A row of twelve squares numbered 1 to 12.
+#|   The squares 1, 2, 3, 4, 6, and 12 are blue, for kept,
+#|   and the other six are pale orange, for dropped.
+candidates <- data.frame(d = seq_len(12))
+candidates$result <- factor(
+  ifelse(candidates$d %in% divisors(12), "kept", "dropped"),
+  levels = c("kept", "dropped")
+)
+ggplot2::ggplot(
+  candidates,
+  ggplot2::aes(x = .data$d, y = 0, fill = .data$result)
+) +
+  ggplot2::geom_tile(width = 0.9, height = 0.9, colour = "grey50") +
+  ggplot2::geom_text(ggplot2::aes(label = .data$d), size = 5) +
+  ggplot2::scale_fill_manual(
+    values = c(kept = "#9ECAE9", dropped = "#FBEADB")
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(fill = NULL) +
+  ggplot2::theme_void() +
+  # An opaque background keeps the black text readable in dark mode.
+  ggplot2::theme(
+    legend.position = "bottom",
+    plot.background = ggplot2::element_rect(fill = "white", colour = NA)
+  )
+```
+
+The integers from 1 to 12, and the ones that `(divisors 12)` keeps.
+
+::::
+
+:::

@@ -1,0 +1,50 @@
+::: {#sol-quicksort-repeats}
+
+It would return the sorted [list](@mcs:def-list) with one 3 missing.
+The first 3 is the [pivot](#def-pivot),
+and the other 3 is neither less than 3 nor greater than 3,
+so both filters drop it:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (quicksort-strict L)
+  (if (<= (length L) 1)
+      L
+      (let ([p (first L)]
+            [others (rest L)])
+        (append (quicksort-strict (filter (lambda (x) (< x p)) others))
+                (list p)
+                (quicksort-strict (filter (lambda (x) (> x p)) others))))))
+(quicksort-strict (list 3 1 3 2))
+(quicksort (list 3 1 3 2))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+quicksort_strict <- function(x) {
+  if (length(x) <= 1) {
+    return(x)
+  }
+  p <- x[1]
+  others <- x[-1]
+  c(
+    quicksort_strict(Filter(function(y) y < p, others)),
+    p,
+    quicksort_strict(Filter(function(y) y > p, others))
+  )
+}
+quicksort_strict(c(3, 1, 3, 2))
+quicksort(c(3, 1, 3, 2))
+```
+
+:::
+
+With `>=`, every other element passes exactly one of the two tests, so none is lost.
+
+:::

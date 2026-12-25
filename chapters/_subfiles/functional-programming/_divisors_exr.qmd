@@ -1,0 +1,10 @@
+::: {#exr-divisors}
+#### Listing the divisors of a number
+
+Every positive integer that [divides](@mcs:def-divides) a positive integer `n` is between 1 and `n`,
+and `(range 1 (+ n 1))` returns the [list](@mcs:def-list) of the integers from 1 to `n`.
+
+Use `filter` to define a Racket function `(divisors n)`
+that returns the list of the positive integers that divide `n`.
+
+:::

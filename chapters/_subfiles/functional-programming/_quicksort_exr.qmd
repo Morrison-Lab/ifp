@@ -1,20 +1,9 @@
 ::: {#exr-quicksort}
+#### Writing quicksort with two filters
 
-Of course, now that we can partition a sequence around a specific pivot, we can
-implement quicksort without much fuss:
-
-```scheme
-   ;;
-   ;; Function: quicksort
-   ;; -------------------
-   ;; Implements the quicksort algorithm to sort lists of numbers from
-   ;; high to low. If a list is of length 0 or 1, then it is trivially
-   ;; sorted. Otherwise, we partition to cdr of the list around the car
-   ;; to generate two lists: those in the cdr that are smaller than the car,
-   ;; and those in the cdr that are greater than or equal to the car.
-   ;; We then recursively quicksort the two lists, and then splice everything
-   ;; together in the proper order.
-   ;;
-```
+Define a Racket function `(quicksort L)`
+that sorts a [list](@mcs:def-list) of numbers `L` from least to greatest by [quicksort](#def-quicksort),
+with the first element of `L` as the [pivot](#def-pivot).
+Use `filter` for the split and `append` to join the results.
 
 :::

@@ -1,29 +1,15 @@
 ::: {#exr-pivot-split}
+#### Splitting a list around its first element
 
-Let’s write a function called partition, which distributes the specified list across two
-smaller lists—one containing all those elements smaller than the specified pivot, and
-another with everything else.
+The [list](@mcs:def-list) `scores` starts with 4:
 
-```scheme
-   ;;
-   ;; Function: partition
-   ;; -------------------
-   ;; Takes a pivot and a list and produces a pair two lists.
-   ;; The first of the two lists contains all of those element less than the
-   ;; pivot, and the second contains everything else. Notice that
-   ;; the first list pair every produced is (() ()), and as the
-   ;; recursion unwinds exactly one of the two lists gets a new element
-   ;; cons'ed to the front of it.
-   ;;
-
-   (define (partition pivot num-list)
-     (if (null? num-list) '(() ())
-         (let ((split-of-rest (partition pivot (cdr num-list))))
-           (if (< (car num-list) pivot)
-               (list (cons (car num-list) (car split-of-rest))
-                     (cadr split-of-rest))
-               (list (car split-of-rest) (cons (car num-list)
-                     (car (cdr split-of-rest))))))))
+```{racket}
+#| code-fold: show
+(define scores (list 4 1 5 3 8 7 0 12))
 ```
+
+Sorting `scores` from least to greatest puts some of its other elements before that 4.
+
+Write an expression with `filter` that returns the list of those elements.
 
 :::

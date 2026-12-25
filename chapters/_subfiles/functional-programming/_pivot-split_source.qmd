@@ -1,0 +1,13 @@
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+@exr-pivot-split and its solution are adapted from `partition`
+in "Defining Scheme Functions" (Handout 30),
+by Jerry Cain, Ben Newman, and David Hall,
+for Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Spring 2008),
+used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
+and shared under the same license.
+The original returns both lists from one recursive function;
+here each list comes from its own `filter`.
+The wording and the R version are new.
+:::

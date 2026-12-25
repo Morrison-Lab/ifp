@@ -1,0 +1,14 @@
+::: {#def-quicksort}
+#### Quicksort
+<!-- def-prose-ok: quicksort is an algorithm, so its steps define it -->
+
+**[Quicksort](https://en.wiktionary.org/wiki/quicksort)** is the [recursive algorithm](@mcs:def-recursive-algorithm)
+that sorts a [list](@mcs:def-list) of numbers from least to greatest by these steps [@hoare1962quicksort]:
+
+1. If the list has no elements or one element, return it.
+2. Otherwise, choose a [pivot](#def-pivot),
+   and split the other elements into the ones less than the pivot and the rest.
+3. Sort each of those two lists by quicksort.
+4. Join the first sorted list, the pivot, and the second sorted list, in that order.
+
+:::
