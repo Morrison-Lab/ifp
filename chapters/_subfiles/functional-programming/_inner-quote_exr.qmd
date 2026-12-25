@@ -1,0 +1,11 @@
+::: {#exr-inner-quote}
+#### A second quote mark inside a quotation
+
+Inside a [quotation](#def-quotation),
+a second quote mark is not evaluated either.
+There, `'e` is short for the list `(quote e)`,
+whose first element is the [symbol](#def-symbol) `quote`.
+
+How many elements does the first element of `'('(1 2 5) 3)` have?
+
+:::

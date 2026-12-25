@@ -1,0 +1,8 @@
+::: {#rem-power-step-size}
+#### Multiplying long integers takes more than one step
+
+Racket's integers can have any number of digits,
+and multiplying long integers takes longer than multiplying short ones.
+So the count of multiplications describes the time well only while the numbers stay short.
+
+:::

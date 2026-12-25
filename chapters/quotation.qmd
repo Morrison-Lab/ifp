@@ -1,20 +1,85 @@
 ---
 title: "Quotation and symbols"
+subtitle: "Code as data that a program can take apart"
 format:
   html: default
+  revealjs:
+    output-file: quotation-slides.html
+  pdf:
+    output-file: quotation-handout.pdf
+  docx:
+    output-file: quotation.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 2.3.1, "Quotation", of @abelson1996structure,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+The notes on [symbols](#def-symbol) and [quotation](#def-quotation) follow section 2.3.1, "Quotation", of @abelson1996structure.
+The [exercise on a second quote mark](#exr-inner-quote) asks about the same idea as exercise 2.55 there.
+The section on [expressions as data](#sec-expressions-as-data) stores an expression as a quoted list,
+as section 2.3.2, "Example: Symbolic Differentiation", does.
+The examples, the exercises, and the figure were written for this course.
 :::
 
-Quoting an expression, as in `'(+ 1 2)`, makes it data rather than code:
-a list of the symbol `+` and two numbers, which a program can take apart and inspect.
+# Symbols {#sec-symbols}
 
+A name in a [program](#def-program) usually stands for a value.
+A program can also work with the name itself.
+
+{{< include _subfiles/functional-programming/_symbol_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_symbol-price_exm.qmd >}}
+
+# Quoting a list {#sec-quoting-a-list}
+
+A quote mark in front of a list keeps everything inside it as data.
+
+{{< include _subfiles/functional-programming/_quotation_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quoted-list_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quoted-sum_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quoted-sum_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_inner-quote_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_inner-quote_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_one-quote_tip.qmd >}}
+
+# Expressions as data {#sec-expressions-as-data}
+
+The value of a quoted application is a list,
+so the functions that work on lists work on it too.
+
+{{< include _subfiles/functional-programming/_expression-data_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_count-operations_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_count-operations_sol.qmd >}}
 
 # References {.unnumbered}
 

@@ -1,0 +1,95 @@
+::: {#exm-fast-power}
+#### Powers by squaring
+
+<!-- check-example-placement: allow: the example introduces the method that the section studies -->
+
+Each of the two facts about $b^n$ for $n \ge 1$ in @rem-squaring-powers becomes a branch of `fast-power`.
+Racket's `(even? n)` returns true when $n$ is even.
+In R, `n %% 2` is the remainder of `n` divided by 2,
+which is 0 when `n` is even.
+
+:::: {.columns}
+
+::: {.column width="60%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (square x) (* x x))
+(define (fast-power b n)
+  (cond [(= n 0) 1]
+        [(even? n)
+         (square (fast-power b (/ n 2)))]
+        [else (* b (fast-power b (- n 1)))]))
+(fast-power 2 10)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+square <- function(x) x * x
+fast_power <- function(b, n) {
+  if (n == 0) {
+    1
+  } else if (n %% 2 == 0) {
+    square(fast_power(b, n / 2))
+  } else {
+    b * fast_power(b, n - 1)
+  }
+}
+fast_power(2, 10)
+```
+
+:::::
+
+:::
+
+::: {.column width="40%"}
+
+::::: {#fig-power-arguments}
+
+```{r}
+#| label: power-arguments-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   The argument n against the call number, starting from n = 10.
+#|   For power, n falls by 1 each time and reaches 0 at call 11.
+#|   For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6.
+power_args <- 10:0
+fast_args <- c(10, 5, 4, 2, 1, 0)
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+plot(
+  seq_along(power_args), power_args,
+  type = "b", pch = 19, col = "#0072B2",
+  xlab = "Call", ylab = "n"
+)
+lines(
+  seq_along(fast_args), fast_args,
+  type = "b", pch = 17, lty = 2, col = "#D55E00"
+)
+legend(
+  "topright",
+  legend = c("power", "fast-power"),
+  pch = c(19, 17), lty = c(1, 2),
+  col = c("#0072B2", "#D55E00"), bty = "n"
+)
+par(old_par)
+```
+
+The exponent in each call, starting from $n = 10$.
+
+:::::
+
+:::
+
+::::
+
+@fig-power-arguments shows that `fast-power` reaches the base case in fewer calls than `power`.
+
+:::

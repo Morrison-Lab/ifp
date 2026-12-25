@@ -1,0 +1,38 @@
+::: {#sol-power-iter}
+
+Multiply `acc` by `b` before the recursive call,
+so that nothing is left to do after it:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (power-iter b n acc)
+  (if (= n 0)
+      acc
+      (power-iter b (- n 1) (* acc b))))
+(power-iter 2 10 1)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+power_iter <- function(b, n, acc) {
+  force(acc)
+  if (n == 0) {
+    acc
+  } else {
+    Tailcall(power_iter, b, n - 1, acc * b)
+  }
+}
+power_iter(2, 10, 1)
+```
+
+::::
+
+With 1 for `acc`, the call returns $b^n$ itself.
+
+:::
