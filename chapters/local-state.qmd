@@ -18,7 +18,7 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-The notes on [local state variables](#def-local-state) follow section 3.1.1, "Local State Variables", of @abelson1996structure.
+The notes on [local state variables](#def-local-state) follow section 3.1.1 of @abelson1996structure.
 The examples, the exercises, and the figure were written for this course.
 :::
 

@@ -22,6 +22,8 @@ Each call replaces it with the larger of itself and the new number:
 
 ## R
 
+<!-- # nolint start: assignment_linter. The example teaches this operator. -->
+
 ```{r}
 #| code-fold: show
 make_largest <- function(start) {
@@ -36,6 +38,8 @@ warmest(12)
 warmest(9)
 warmest(15)
 ```
+
+<!-- # nolint end -->
 
 ::::
 

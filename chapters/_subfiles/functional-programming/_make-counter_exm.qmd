@@ -1,6 +1,8 @@
 ::: {#exm-make-counter}
 #### A function that counts its own calls
 
+<!-- no-figure: the counts are drawn in the next example, which compares two counters -->
+
 `make-counter` takes no arguments.
 It names a variable `count`,
 and it returns a [`lambda`](#def-lambda) that changes `count`:
@@ -23,10 +25,12 @@ and it returns a [`lambda`](#def-lambda) that changes `count`:
 ```
 
 `(set! count (+ count 1))` changes `count` to the value of `(+ count 1)`.
-A function whose body holds several expressions evaluates them in order,
+A function whose body holds several [expressions](#def-racket-expression) evaluates them in order,
 and returns the value of the last one.
 
 ## R
+
+<!-- # nolint start: assignment_linter. The example teaches this operator. -->
 
 ```{r}
 #| code-fold: show
@@ -42,6 +46,8 @@ ticket()
 ticket()
 ticket()
 ```
+
+<!-- # nolint end -->
 
 `count <<- count + 1` changes the `count` that already exists outside the inner function.
 With `<-` in its place,

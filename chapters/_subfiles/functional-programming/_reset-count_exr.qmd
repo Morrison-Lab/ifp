@@ -1,7 +1,7 @@
 ::: {#exr-reset-count}
 #### A counter that does not count
 
-The author of this code wanted each call of `stuck` to return the next number:
+Each call of `stuck` was meant to return the next number, starting from 1:
 
 :::: {.panel-tabset group="language"}
 
