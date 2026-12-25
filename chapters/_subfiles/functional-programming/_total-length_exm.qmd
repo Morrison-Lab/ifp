@@ -5,7 +5,7 @@
 How many characters do the words of more than three letters in a [list](@mcs:def-list) have in total?
 `filter` keeps those words,
 `map` replaces each one with its length,
-and `apply` with `+` adds the lengths:
+and `apply` with `+` is the reduction, which adds the lengths:
 
 ::: {.panel-tabset group="language"}
 

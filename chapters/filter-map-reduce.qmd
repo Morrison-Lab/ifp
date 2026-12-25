@@ -1,6 +1,6 @@
 ---
 title: "Filter, map and reduce together"
-subtitle: "Pipelines on lists, and a map inside a map"
+subtitle: "Chaining steps on lists, and a map inside a map"
 format:
   html: default
   revealjs:
@@ -20,15 +20,16 @@ format:
 
 @abelson1996structure covers these steps in section 2.2.3, "Sequences as Conventional Interfaces".
 @mailund2023functional covers them in chapter 6, in the section "Bringing the Functions Together".
-The exercises on permutations and their solutions are adapted from Jerry Cain's
+The section on mapping inside a map is adapted from Jerry Cain's
 [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Stanford, Spring 2008),
 used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license,
-and the adaptations are shared under the same license.
-The note after the last solution says what changed.
+and the adaptation is shared under the same license.
+The notes in that section say what changed.
 The rest of this page was written for this course.
 :::
 
-Many computations on a list are a filter, then a map, then a reduction.
+Many computations on a list are a filter, then a map, then a reduction,
+which combines the elements of a list into one value.
 
 # Chaining the three steps {#sec-filter-map-reduce}
 
@@ -52,7 +53,15 @@ and a reduction with `append` joins them into one list.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_permutations-by-last_source.qmd >}}
+
+{{< slidebreak >}}
+
 The next step is to have Racket do the grouping, as @exr-all-permutations asks.
+Two built-in functions help:
+`(remove x L)` returns `L` without its first element equal to `x`,
+and `append` joins any number of lists into one, in order,
+so `(append (list 1) (list 2 3) (list 4))` returns `'(1 2 3 4)`.
 
 {{< slidebreak >}}
 
@@ -64,11 +73,11 @@ The next step is to have Racket do the grouping, as @exr-all-permutations asks.
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_all-permutations_source.qmd >}}
+{{< include _subfiles/functional-programming/_append-groups_rem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_append-groups_rem.qmd >}}
+{{< include _subfiles/functional-programming/_all-permutations_source.qmd >}}
 
 {{< slidebreak >}}
 

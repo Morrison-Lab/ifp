@@ -1,11 +1,13 @@
 ::: {.callout-note appearance='simple' collapse=true}
 ##### Source
 
-@exr-permutations-by-last, @exr-all-permutations, and their solutions are adapted from `permutations`,
+@exr-all-permutations, its solution, and @rem-append-groups are adapted from the first version of `permutations`
 in Jerry Cain's "Advanced Mapping, Apply, and Lambda" (Handout 32)
 for Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Spring 2008),
 used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
 and shared under the same license.
-The original groups the permutations by their first element, and defines its own `remove`.
-The wording, the figure, and the R version are new.
+The function is renamed,
+puts each element last instead of first,
+and uses the built-in `remove` instead of its own.
+The wording and the R version are new.
 :::

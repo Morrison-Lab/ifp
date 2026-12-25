@@ -9,9 +9,6 @@ so `(all-permutations (list))` returns `'(())`.
 For any other list,
 map over `L` a function that returns the group of permutations ending in one element,
 and then join the groups with `apply` and `append`.
-Two built-in functions help:
-`(remove x L)` returns `L` without its first element equal to `x`,
-and `(append L M)` returns one list with the elements of `L` and then those of `M`.
 
 Define `all-permutations` in Racket.
 
