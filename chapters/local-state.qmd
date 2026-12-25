@@ -1,20 +1,53 @@
 ---
 title: "Local state"
+subtitle: "Functions that remember earlier calls"
 format:
   html: default
+  revealjs:
+    output-file: local-state-slides.html
+  pdf:
+    output-file: local-state-handout.pdf
+  docx:
+    output-file: local-state.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 3.1.1, "Local State Variables", of @abelson1996structure,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+The notes on [local state variables](#def-local-state) follow section 3.1.1 of @abelson1996structure.
+@exm-make-counter and @exm-two-counters use the counter from Lecture 5A of @abelson1986sicpvideos, with new code.
+The other example, the exercises, and the figure were written for this course.
 :::
 
-A [closure](closures.qmd) that changes a variable it captured, with Racket's `set!` or R's `<<-`,
-remembers values between calls, as an object does;
-the function is then no longer [pure](pure-functions.qmd).
+::: {.callout-note}
+## Optional page
+
+CSCI 201 does not use `set!`,
+so you do not need this page for that course.
+:::
+
+# Remembering between calls {#sec-remembering-between-calls}
+
+The function that `(adder 3)` returns in @exm-adder still knows `d` after `adder` has returned.
+Such a function is called a [closure](closures.qmd).
+If it also changes the variable, with Racket's `set!` or R's `<<-`,
+it remembers values between calls, as an object does.
+
+{{< include _subfiles/functional-programming/_make-counter_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_local-state_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_two-counters_exm.qmd >}}
+
+{{< slidebreak >}}
 
 ::: {.videos}
 Gerald Jay Sussman writes `make-counter`,
@@ -23,6 +56,36 @@ and draws its environments,
 in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) [@abelson1986sicpvideos].
 :::
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_reset-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_reset-count_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_largest-so-far_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_largest-so-far_sol.qmd >}}
+
+# Calls whose order matters {#sec-calls-whose-order-matters}
+
+A function with a [local state variable](#def-local-state) is not [pure](#def-pure-function),
+because changing the variable is a [side effect](#def-side-effect).
+
+{{< include _subfiles/functional-programming/_state-order_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_state-as-argument_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_state-as-argument_sol.qmd >}}
 
 # References {.unnumbered}
 

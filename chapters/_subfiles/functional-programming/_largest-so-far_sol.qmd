@@ -1,0 +1,49 @@
+::: {#sol-largest-so-far}
+
+The [local state variable](#def-local-state) `largest` starts at `start`.
+Each call replaces it with the larger of itself and the new number:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (make-largest start)
+  (let ([largest start])
+    (lambda (x)
+      (set! largest (max largest x))
+      largest)))
+(define wettest (make-largest 0))
+(wettest 12)
+(wettest 9)
+(wettest 15)
+```
+
+## R
+
+<!-- # nolint start: assignment_linter. The example teaches this operator. -->
+
+```{r}
+#| code-fold: show
+make_largest <- function(start) {
+  largest <- start
+  function(x) {
+    largest <<- max(largest, x)
+    largest
+  }
+}
+wettest <- make_largest(0)
+wettest(12)
+wettest(9)
+wettest(15)
+```
+
+<!-- # nolint end -->
+
+::::
+
+The function does not keep the numbers themselves.
+The largest one so far is all that the next call needs.
+
+:::

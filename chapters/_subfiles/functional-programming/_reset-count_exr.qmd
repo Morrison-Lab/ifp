@@ -1,0 +1,36 @@
+::: {#exr-reset-count}
+#### A counter that does not count
+
+Each call of `stuck` was meant to return the next number, starting from 1:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| eval: false
+#| code-fold: show
+(define stuck
+  (lambda ()
+    (let ([count 0])
+      (set! count (+ count 1))
+      count)))
+```
+
+## R
+
+```{r}
+#| eval: false
+#| code-fold: show
+stuck <- function() {
+  count <- 0
+  count <- count + 1
+  count
+}
+```
+
+::::
+
+Explain what the first three calls of `stuck` return.
+
+:::
