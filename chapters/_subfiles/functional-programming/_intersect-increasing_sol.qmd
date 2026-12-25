@@ -1,7 +1,9 @@
 ::: {#sol-intersect-increasing}
 
-When the first elements are equal, that number is in the intersection.
-Otherwise, the smaller of the two is not, and the function drops it:
+When the first elements are equal,
+that number is in the intersection.
+Otherwise, the smaller of the two is not,
+and the function drops it:
 
 ::: {.panel-tabset group="language"}
 

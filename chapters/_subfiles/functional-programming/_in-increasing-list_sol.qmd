@@ -1,7 +1,9 @@
 ::: {#sol-in-increasing-list}
 
-While `x` is larger than the first element, it can only be in the rest of the list.
-Once it is not larger, it is smaller than every later element,
+While `x` is larger than the first element,
+it can only be in the rest of the list.
+Once it is not larger,
+it is smaller than every later element,
 so it is in the set exactly when it equals the first element:
 
 ::: {.panel-tabset group="language"}

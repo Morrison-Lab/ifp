@@ -89,7 +89,9 @@ The average number of comparisons depends on whether the number is in the set:
 
 : The average number of comparisons in each search. {#tbl-search-counts}
 
-So the increasing order helps with the numbers that are not in the set,
-and one extra comparison is the price for those that are.
+When the number is in the set,
+`in-increasing?` makes `r round(mean_looks("in-increasing?", "in the set") - mean_looks("in-set?", "in the set"), 1)` more comparison on average.
+When it is not,
+`in-increasing?` makes `r round(mean_looks("in-set?", "not in the set") - mean_looks("in-increasing?", "not in the set"), 1)` fewer.
 
 :::

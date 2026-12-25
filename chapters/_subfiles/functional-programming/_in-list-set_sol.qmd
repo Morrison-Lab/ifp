@@ -1,7 +1,9 @@
 ::: {#sol-in-list-set}
 
 No number is in the empty set.
-Otherwise, `x` is in the set when it is the first element of the list or is in the rest of the list:
+Otherwise, `x` is in the set
+when it is the first element of the list
+or is in the rest of the list:
 
 ::: {.panel-tabset group="language"}
 

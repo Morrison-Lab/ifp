@@ -1,7 +1,10 @@
 ::: {#rem-search-tree-shape}
 #### The shape of the tree matters
 
-The same seven numbers also fit in a [binary search tree](#def-search-tree) with 1 at the top and each larger number to the right below the one before it.
-A search for 12 there looks at all 7 numbers, as in the increasing list.
+The set $\set{1, 3, 4, 6, 8, 9, 12}$ of @exm-search-tree has other [binary search trees](#def-search-tree).
+One of them has 1 at the top,
+and each larger number to the right below the one before it.
+A search for 12 in that tree looks at all 7 numbers,
+as a search of the increasing list does.
 
 :::

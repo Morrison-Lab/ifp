@@ -1,6 +1,7 @@
 ::: {#sol-same-set}
 
-Two lists that [represent](#def-set-as-list) the same set differ only in the order of their elements.
+Two lists that [represent](#def-set-as-list) the same set
+differ only in the order of their elements.
 Sorting removes that difference:
 
 ::: {.panel-tabset group="language"}
@@ -28,6 +29,7 @@ same_set(c(1, 2, 3), c(3, 1, 4))
 
 :::
 
-In Racket, `(equal? 1 1.0)` is false, so this version needs both lists to write a number the same way.
+In Racket, `(equal? 1 1.0)` is false,
+so this version needs both lists to write a number the same way.
 
 :::
