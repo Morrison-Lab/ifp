@@ -1,0 +1,40 @@
+::: {#sol-power-count}
+
+`(power 2 1000)` does 1000 multiplications.
+The steps of `(power 2 3)` show why:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```text
+(power 2 3)
+= (* 2 (power 2 2))
+= (* 2 (* 2 (power 2 1)))
+= (* 2 (* 2 (* 2 (power 2 0))))
+= (* 2 (* 2 (* 2 1)))
+= (* 2 (* 2 2))
+= (* 2 4)
+= 8
+```
+
+## R
+
+```text
+power(2, 3)
+= 2 * power(2, 2)
+= 2 * (2 * power(2, 1))
+= 2 * (2 * (2 * power(2, 0)))
+= 2 * (2 * (2 * 1))
+= 2 * (2 * 2)
+= 2 * 4
+= 8
+```
+
+::::
+
+Each call with $n \ge 1$ does one multiplication and lowers $n$ by 1.
+The call with $n = 0$ does none.
+So `(power b n)` does $n$ multiplications.
+
+:::

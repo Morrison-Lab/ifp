@@ -1,0 +1,14 @@
+::: {#exr-fast-power-bound}
+#### Bounding the multiplications of `fast-power`
+
+In @exm-fast-power, a call with an odd $n$ multiplies by $b$ and passes on an even number.
+A call with an even $n \ge 2$ squares and passes on half of $n$.
+Halving an integer $n \ge 1$ again and again, and rounding down each time,
+reaches 1 after $\floor{\log_2 n}$ steps,
+where $\floor{x}$ is the [floor](@mcs:def-floor) of $x$
+and $\log_2$ is the [logarithm](@mcs:def-logarithm) with base 2.
+
+For $n \ge 1$, what is the largest number of multiplications that `(fast-power b n)` can do,
+in terms of $\floor{\log_2 n}$?
+
+:::

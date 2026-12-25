@@ -1,0 +1,11 @@
+::: {#rem-power-iter-memory}
+#### The same time, less memory
+
+`power-iter` in @sol-power-iter does $n$ multiplications,
+as `power` in @exm-recursive-power does.
+It has none waiting at any step,
+so Racket runs it in the same amount of [stack](https://en.wikipedia.org/wiki/Call_stack) memory for every $n$.
+A [tail call](#def-tail-call) saves memory here, not multiplications.
+Doing fewer multiplications takes a different way to find the power.
+
+:::
