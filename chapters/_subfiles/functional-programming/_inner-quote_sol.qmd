@@ -14,9 +14,9 @@ which has 3 elements:
 ```
 
 In R, `quote` inside `quote` is kept as data too.
-So `quote(quote(x))` also has 2 parts:
-the symbol `quote`,
-and the symbol `x`:
+So the value of `quote(quote(x))` is the call `quote(x)`,
+which has 2 parts,
+the symbols `quote` and `x`:
 
 ```{r}
 #| code-fold: show
