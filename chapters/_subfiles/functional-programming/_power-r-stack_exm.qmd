@@ -1,0 +1,32 @@
+::: {#exm-power-r-stack}
+#### A recursion too deep for R
+
+<!-- check-example-placement: allow: it illustrates the remark on memory just before it -->
+
+In R, `power(1, 100000)` needs 100000 calls open at once.
+R stops with an error before it reaches the base case,
+since it limits how deep calls can nest:
+
+```{r}
+#| code-fold: show
+#| eval: false
+power(1, 100000)
+```
+
+```{r}
+#| echo: false
+error_text <- tryCatch(power(1, 100000), error = conditionMessage)
+writeLines(strwrap(paste("Error:", error_text), width = 60))
+```
+
+`power_iter` from @sol-power-iter does the same number of multiplications,
+and `Tailcall()` replaces each call instead of nesting a new one:
+
+```{r}
+#| code-fold: show
+power_iter(1, 100000, 1)
+```
+
+<!-- no-figure: the example is one error message and one number -->
+
+:::

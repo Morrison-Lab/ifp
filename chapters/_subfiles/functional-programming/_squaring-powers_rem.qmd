@@ -4,6 +4,6 @@
 When $n$ is even, $b^n = (b^{n/2})^2$.
 So one multiplication, a squaring, takes $b^{n/2}$ to $b^n$.
 When $n$ is odd, $b^n = b \cdot b^{n-1}$, and $n - 1$ is even.
-So the exponent can be halved at every other step or sooner.
+So at least every second step halves the exponent.
 
 :::

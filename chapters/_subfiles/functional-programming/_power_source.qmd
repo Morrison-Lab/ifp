@@ -1,0 +1,10 @@
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+`power` and `power-iter` are adapted from `expt` and `expt-iter`
+in section 1.2.4, "Exponentiation", of @abelson1996structure,
+by Harold Abelson and Gerald Jay Sussman with Julie Sussman,
+used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license
+and shared under the same license.
+The functions have new names, and the wording, the exercises, the figure, and the R versions are new.
+:::

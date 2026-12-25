@@ -18,11 +18,11 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-@abelson1996structure covers orders of growth in section 1.2.3
-and powers by squaring in section 1.2.4.
-The function `fast-power` here uses the same method as `fast-expt` there.
+@abelson1996structure covers orders of growth in section 1.2.3 and powers in section 1.2.4.
+The functions on this page are adapted from section 1.2.4,
+as the source notes beside them say.
 @mailund2023functional covers running times in the section "Runtime Considerations" of chapter 3.
-The code, exercises, and proof here were written for this course, not taken from either book.
+The figures, the proof, and the other examples and exercises were written for this course.
 :::
 
 # Counting steps {#sec-counting-steps}
@@ -51,9 +51,15 @@ for the operations that wait until a call returns.
 
 {{< include _subfiles/functional-programming/_power-iter_sol.qmd >}}
 
+{{< include _subfiles/functional-programming/_power_source.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_power-iter-memory_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-r-stack_exm.qmd >}}
 
 # Halving the problem {#sec-halving-the-problem}
 
@@ -85,6 +91,8 @@ than one that subtracts 1.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_double-exponent_sol.qmd >}}
+
+{{< include _subfiles/functional-programming/_fast-power_source.qmd >}}
 
 {{< slidebreak >}}
 

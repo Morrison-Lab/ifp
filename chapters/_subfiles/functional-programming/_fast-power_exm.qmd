@@ -90,6 +90,5 @@ The exponent in each call, starting from $n = 10$.
 ::::
 
 @fig-power-arguments shows that `fast-power` reaches the base case in fewer calls than `power`.
-@abelson1996structure uses this method in section 1.2.4.
 
 :::

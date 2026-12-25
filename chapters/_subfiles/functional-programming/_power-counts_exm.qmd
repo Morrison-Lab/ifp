@@ -2,7 +2,6 @@
 #### Comparing the two counts
 
 @fig-power-counts plots the number of multiplications that `power` (@exm-recursive-power) and `fast-power` (@exm-fast-power) do, for $n$ from 0 to 64.
-At $n = 64$ they do 64 and 7.
 
 ::: {#fig-power-counts}
 
@@ -47,5 +46,7 @@ par(old_par)
 Multiplications that `power` and `fast-power` do to find $b^n$.
 
 :::
+
+At $n = 64$ they do 64 and `r count_fast(64)`.
 
 :::

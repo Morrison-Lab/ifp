@@ -1,6 +1,7 @@
 ::: {#rem-power-growth}
 #### Orders of growth
 
+An order of growth says how fast a running time grows as $n$ grows.
 Count each multiplication as one step.
 Then the [running time](@mcs:def-running-time) of `power` is [$\Theta(n)$](@mcs:def-big-theta),
 by @sol-power-count.

@@ -15,9 +15,11 @@ $$ {#eq-fast-power-bound}
 
 ::: proof
 
-By the definition of `fast-power` in @exm-fast-power, $M(0) = 0$,
-$M(n) = M(n/2) + 1$ when $n \ge 2$ is even,
-and $M(n) = M(n - 1) + 1$ when $n$ is odd.
+@exm-fast-power gives an initial value and a [recurrence relation](@mcs:def-recurrence-relation) for $M$:
+
+- $M(0) = 0$;
+- $M(n) = M(n/2) + 1$ when $n \ge 2$ is even;
+- $M(n) = M(n - 1) + 1$ when $n$ is odd.
 
 We use [strong induction](@mcs:def-strong-induction).
 Let $n \ge 1$ be an integer,
@@ -33,11 +35,14 @@ $$
 \ba
 M(n)
 &= M(n/2) + 1
+&& \text{(recurrence relation, $n$ even)}
 \\&\le \paren{2 \floor{\log_2 (n/2)} + 1} + 1
 && \text{(strong induction hypothesis)}
 \\&= 2 \floor{\log_2 (n/2)} + 2
 \\&= 2 \floor{\log_2 n - 1} + 2
+&& \text{(since $\log_2 (n/2) = \log_2 n - \log_2 2$)}
 \\&= 2 \paren{\floor{\log_2 n} - 1} + 2
+&& \text{(subtracting 1 lowers the floor by 1)}
 \\&= 2 \floor{\log_2 n}
 \\&< 2 \floor{\log_2 n} + 1.
 \ea
@@ -51,15 +56,20 @@ $$
 \ba
 M(n)
 &= M(n - 1) + 1
+&& \text{(recurrence relation, $n$ odd)}
 \\&= \paren{M(k) + 1} + 1
+&& \text{(recurrence relation, $n - 1$ even)}
 \\&= M(k) + 2
 \\&\le \paren{2 \floor{\log_2 k} + 1} + 2
 && \text{(strong induction hypothesis)}
 \\&= 2 \paren{\floor{\log_2 k} + 1} + 1
 \\&= 2 \floor{\log_2 k + 1} + 1
+&& \text{(adding 1 raises the floor by 1)}
 \\&= 2 \floor{\log_2 (2k)} + 1
+&& \text{(since $\log_2 (2k) = \log_2 2 + \log_2 k$)}
 \\&= 2 \floor{\log_2 (n - 1)} + 1
-\\&\le 2 \floor{\log_2 n} + 1.
+\\&\le 2 \floor{\log_2 n} + 1
+&& \text{(since $n - 1 < n$)}.
 \ea
 $$ {#eq-fast-power-odd}
 
