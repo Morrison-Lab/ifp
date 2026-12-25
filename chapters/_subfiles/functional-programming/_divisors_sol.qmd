@@ -1,0 +1,31 @@
+::: {#sol-divisors}
+
+No divisor of `n` is greater than `n`,
+so it is enough to test the integers from 1 to `n`.
+The test asks whether the remainder is 0:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (divisors n)
+  (filter (lambda (d) (= (remainder n d) 0))
+          (range 1 (+ n 1))))
+(divisors 28)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+divisors <- function(n) {
+  Filter(function(d) n %% d == 0, seq_len(n))
+}
+divisors(28)
+```
+
+:::
+
+:::

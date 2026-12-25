@@ -1,30 +1,44 @@
 ::: {#sol-quicksort}
 
-Of course, now that we can partition a sequence around a specific pivot, we can
-implement quicksort without much fuss:
+Each `filter` makes one of the two shorter lists,
+and `append` puts the first element between their sorted versions:
 
-```scheme
-   ;;
-   ;; Function: quicksort
-   ;; -------------------
-   ;; Implements the quicksort algorithm to sort lists of numbers from
-   ;; high to low. If a list is of length 0 or 1, then it is trivially
-   ;; sorted. Otherwise, we partition to cdr of the list around the car
-   ;; to generate two lists: those in the cdr that are smaller than the car,
-   ;; and those in the cdr that are greater than or equal to the car.
-   ;; We then recursively quicksort the two lists, and then splice everything
-   ;; together in the proper order.
-   ;;
+::: {.panel-tabset group="language"}
 
-   (define (quicksort num-list)
-     (if (<= (length num-list) 1) num-list
-         (let ((split (partition (car num-list) (cdr num-list))))
-           (append (quicksort (car split)) ;; recursively sort first half
-                   (list (car num-list))   ;; package pivot as a list
-                   (quicksort (cadr split)))))) ;; recursively sort second half
+## Racket
 
-   #|kawa:12|# (quicksort '(4 1 5 3 8 7 0 12))
-   (0 1 3 4 5 7 8 12)
+```{racket}
+#| code-fold: show
+(define (quicksort L)
+  (if (empty? L)
+      L
+      (let ([p (first L)])
+        (append
+         (quicksort (filter (lambda (x) (< x p)) (rest L)))
+         (list p)
+         (quicksort (filter (lambda (x) (>= x p)) (rest L)))))))
+(quicksort (list 5 2 8 1 9 3))
 ```
+
+## R
+
+```{r}
+#| code-fold: show
+quicksort <- function(x) {
+  if (length(x) == 0) {
+    return(x)
+  }
+  p <- x[1]
+  others <- x[-1]
+  c(
+    quicksort(others[others < p]),
+    p,
+    quicksort(others[others >= p])
+  )
+}
+quicksort(c(5, 2, 8, 1, 9, 3))
+```
+
+:::
 
 :::

@@ -1,0 +1,11 @@
+::: {#rem-quicksort-stops}
+#### Reaching the empty list
+
+Both recursive calls of `quicksort` take their elements from `(rest L)`,
+which is shorter than `L`.
+So every chain of calls reaches the empty list and stops.
+The same fact is what a proof that `quicksort` sorts every list needs:
+a [strong induction](@mcs:def-strong-induction) on the length of `L`
+can assume that both calls sort their shorter lists.
+
+:::

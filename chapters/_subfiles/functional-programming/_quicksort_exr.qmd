@@ -1,11 +1,9 @@
 ::: {#exr-quicksort}
+#### Quicksort
 
-Let’s see how Scheme stacks up to other languages when it comes to sorting. Let’s stick
-with numeric sequences and see how much work it is to sort it from low to high.
-Quicksort seems to be the Holy Grail of sorting algorithms, so let’s work on that.
+`(append L (list p) M)` returns one list with the elements of `L`, then `p`, then the elements of `M`.
 
-Let’s write a function called partition, which distributes the specified list across two
-smaller lists—one containing all those elements smaller than the specified pivot, and
-another with everything else.
+Define a Racket function `(quicksort L)` that returns the numbers in the list `L` in order from least to greatest,
+using `filter` twice, `append`, and two recursive calls.
 
 :::

@@ -1,0 +1,10 @@
+::: {#exr-divisors}
+#### Filtering for divisors
+
+`(range a b)` returns the list of the [integers](@mcs:def-integers) from `a` up to `b - 1`,
+and `(remainder n d)` is the remainder when `n` is divided by `d`.
+
+Define a Racket function `(divisors n)` that uses `filter` to return the list of the positive integers
+that [divide](@mcs:def-divides) the positive integer `n`.
+
+:::
