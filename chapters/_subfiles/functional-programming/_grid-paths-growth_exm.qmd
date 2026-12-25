@@ -61,6 +61,7 @@ The calls that evaluate `(paths n n)`, and how many are different.
 
 For `n` equal to 8,
 `paths` makes only `r call_counts$count[16]` different calls,
-but it repeats them until there are `r format(call_counts$count[8], big.mark = ",")` calls in all.
+but it repeats them
+until there are `r format(call_counts$count[8], big.mark = ",")` calls in all.
 
 :::

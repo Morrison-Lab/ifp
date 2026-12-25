@@ -1,6 +1,7 @@
 ::: {#def-tree-recursive-process}
 #### Tree-recursive process
 
+<!-- wiktionary-link: no-entry: tree-recursive -->
 <!-- def-prose-ok: a computation's shape is described in words, as for a linear recursive process -->
 
 A **tree-recursive process** is a computation

@@ -20,7 +20,8 @@ where both are whole numbers that are at least 0.
 
 No path starts both ways,
 so the answer is the sum of the two numbers.
-In R, `||` means "or", as `or` does in Racket:
+In R, `||` means "or",
+as `or` does in Racket:
 
 :::: {.panel-tabset group="language"}
 
