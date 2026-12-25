@@ -1,6 +1,8 @@
 ::: {#exm-grid-paths-table}
 #### Working out each answer once
 
+<!-- no-figure: the point is how each number comes from two others, which a table shows and a plot would hide -->
+
 @tbl-grid-paths holds `(paths right down)` from @exm-grid-paths
 for each `right` and `down` from 0 to 3.
 The first row and the first column are the base cases.
@@ -10,7 +12,9 @@ which are the two calls that `paths` makes.
 ```{r}
 #| label: tbl-grid-paths
 #| echo: false
-#| tbl-cap: "The number of paths across each grid, by its width `right` and its height `down`."
+#| tbl-cap: >-
+#|   The number of paths across each grid,
+#|   by its width `right` and its height `down`.
 path_table <- outer(0:3, 0:3, Vectorize(function(down, right) {
   paths(right, down)
 }))

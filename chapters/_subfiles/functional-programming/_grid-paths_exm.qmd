@@ -1,7 +1,10 @@
 ::: {#exm-grid-paths}
 #### Counting the paths across a grid
 
-A path starts at the top left corner of a grid of squares and ends at the bottom right corner.
+<!-- check-example-placement: allow: the example comes first, so that the definition after it can point to a function the reader knows -->
+
+A path starts at the top left corner of a grid of squares
+and ends at the bottom right corner.
 Each of its steps goes one square to the right or one square down.
 @fig-grid-paths shows every path across a grid that is two squares wide and two squares high.
 

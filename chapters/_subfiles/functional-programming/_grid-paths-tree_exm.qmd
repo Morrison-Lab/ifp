@@ -40,6 +40,7 @@ plot_parse_tree(
   call_tree,
   kinds = c("makes two more calls", "base case, returns 1")
 ) +
+  ggplot2::expand_limits(x = -0.3) +
   ggplot2::geom_label(
     data = calls[calls$label == "(paths 1 1)", ],
     ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),

@@ -1,9 +1,10 @@
 ::: {#sol-grid-paths-repeats}
 
-It calls `(paths 1 1)` 6 times.
+Evaluating `(paths 3 3)` calls `(paths 1 1)` 6 times.
 
 Each step down the tree of calls lowers `right` by 1 or lowers `down` by 1.
-Going from `(paths 3 3)` to `(paths 1 1)` takes two steps of each kind, in any order.
+Going from `(paths 3 3)` to `(paths 1 1)` takes two steps of each kind,
+in any order.
 No base case stops the calls on the way,
 because both numbers stay at least 1.
 So there is one such call for each order of the four steps.

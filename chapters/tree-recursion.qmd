@@ -18,7 +18,7 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-The page follows section 1.2.2, "Tree Recursion", of @abelson1996structure,
+[Calls that branch](#sec-calls-that-branch) and the two sections after it follow section 1.2.2, "Tree Recursion", of @abelson1996structure,
 and one function is adapted from it,
 as the note beside that function says.
 The other examples, the exercises, and the figures were written for this course.
