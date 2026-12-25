@@ -37,7 +37,8 @@ splits(5, 3)
 
 ::::
 
-The calls end,
-because each one lowers `largest` or lowers `n`.
+Each call lowers `largest` or `n` by at least 1.
+So after finitely many calls, `largest` is 0 or `n` is at most 0,
+and a base case gives the answer.
 
 :::

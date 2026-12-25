@@ -2,6 +2,7 @@
 #### Calls and different calls
 
 @fig-grid-paths-growth counts the calls that evaluate `(paths n n)` from @exm-grid-paths,
+counting `(paths n n)` itself,
 and how many of those calls are different from each other.
 The vertical axis is logarithmic,
 so that both the small and the large counts can be read.

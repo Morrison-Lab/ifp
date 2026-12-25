@@ -8,16 +8,19 @@ and ends at the bottom right corner.
 Each of its steps goes one square to the right or one square down.
 @fig-grid-paths shows every path across a grid that is two squares wide and two squares high.
 
-Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high.
+Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high,
+where both are whole numbers that are at least 0.
 
 - When `right` is 0 or `down` is 0,
-  there is one path, a straight line.
+  there is one path:
+  a straight line, or no steps at all when both are 0.
 - Otherwise, the first step goes right or down.
   A step right leaves `(paths (- right 1) down)` ways to finish,
   and a step down leaves `(paths right (- down 1))`.
 
 No path starts both ways,
-so the answer is the sum of the two numbers:
+so the answer is the sum of the two numbers.
+In R, `||` means "or", as `or` does in Racket:
 
 :::: {.panel-tabset group="language"}
 

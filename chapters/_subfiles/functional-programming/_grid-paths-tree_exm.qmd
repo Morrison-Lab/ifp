@@ -44,9 +44,10 @@ plot_parse_tree(
   ggplot2::geom_label(
     data = calls[calls$label == "(paths 1 1)", ],
     ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),
-    size = 5, fill = "#CCE5F6", colour = "#B35806",
-    fontface = "bold", linewidth = 1.2
-  )
+    size = 5, fill = "#CCE5F6", text.colour = "black",
+    border.colour = "#B35806", linewidth = 1.2
+  ) +
+  ggplot2::theme(legend.text = ggplot2::element_text(size = 13))
 ```
 
 The calls that evaluate `(paths 2 2)`, with the repeated call outlined.

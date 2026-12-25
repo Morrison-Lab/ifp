@@ -6,8 +6,9 @@
 @tbl-grid-paths holds `(paths right down)` from @exm-grid-paths
 for each `right` and `down` from 0 to 3.
 The first row and the first column are the base cases.
-Each other entry is the sum of the entry above it and the entry to its left,
-which are the two calls that `paths` makes.
+Each other entry is the sum of the entry above it and the entry to its left.
+The entry above is the answer to `(paths right (- down 1))`,
+and the entry to the left is the answer to `(paths (- right 1) down)`.
 
 ```{r}
 #| label: tbl-grid-paths
@@ -24,6 +25,8 @@ knitr::kable(path_table)
 
 Filling in the table takes 9 additions,
 one for each entry that is not a base case.
+No entry is worked out twice,
+unlike the calls in @fig-grid-paths-tree.
 Its last entry says that `(paths 3 3)` is `r paths(3, 3)`.
 
 :::

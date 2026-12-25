@@ -9,6 +9,6 @@ No base case stops the calls on the way,
 because both numbers stay at least 1.
 So there is one such call for each order of the four steps.
 Those orders are the paths across a grid that is two squares wide and two squares high,
-and @fig-grid-paths shows 6 of them.
+and @fig-grid-paths shows all 6 of them.
 
 :::
