@@ -349,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 22:52:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:11:32 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -518,22 +518,28 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 </ul>
 <div class="tab-content" data-group="language">
 <div id="tabset-3-1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> stuck</span></span>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> stuck</span></span>
 <span id="cb5-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">()</span></span>
 <span id="cb5-3"><a aria-label="3"></a>    <span class="op">(</span><span class="kw">let</span> <span class="op">([</span>count <span class="dv">0</span><span class="op">])</span></span>
 <span id="cb5-4"><a aria-label="4"></a>      <span class="op">(</span><span class="kw">set!</span> count <span class="op">(+</span> count <span class="dv">1</span><span class="op">))</span></span>
 <span id="cb5-5"><a aria-label="5"></a>      count<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </div>
 <div id="tabset-3-2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>stuck <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>stuck <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
 <span id="cb6-2"><a aria-label="2"></a>  count <span class="ot">&lt;-</span> <span class="dv">0</span></span>
 <span id="cb6-3"><a aria-label="3"></a>  count <span class="ot">&lt;-</span> count <span class="sc">+</span> <span class="dv">1</span></span>
 <span id="cb6-4"><a aria-label="4"></a>  count</span>
 <span id="cb6-5"><a aria-label="5"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </div>
 </div>
-<p>What do the first three calls of <code>stuck</code> return, and why?</p>
+</div>
+<p>Explain what the first three calls of <code>stuck</code> return.</p>
 </div>
 </section><section class="slide level2"><div id="sol-reset-count" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Every call returns 1:</p>
@@ -625,14 +631,14 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 </div>
 <p>The function does not keep the numbers themselves. The largest one so far is all that the next call needs.</p>
 </div>
-</section></section><section><section id="sec-cost-of-changing" class="title-slide slide level1 center" data-number="2"><h1>
-<span class="header-section-number">2</span> The cost of changing a variable</h1>
+</section></section><section><section id="sec-calls-whose-order-matters" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Calls whose order matters</h1>
 
 </section><section class="slide level2"><p>A function with a <a href="#/def-local-state">local state variable</a> is not <a href="../chapters/pure-functions.html#def-pure-function">pure</a>, because changing the variable is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>.</p>
 <div id="exm-state-order" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The same call with different values)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the values of two short expressions -->
-<p>For a number <span class="math inline">\(x\)</span>, <span class="math inline">\(x - x = 0\)</span>. Here <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> is a counter from <code>make-counter</code> in <a href="#/exm-make-counter" class="quarto-xref">Example&nbsp;1</a>. It can return different values each time it is called, so the difference of two calls of <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> need not be 0:</p>
+<p>For a number <span class="math inline">\(x\)</span>, <span class="math inline">\(x - x = 0\)</span>. Here <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> (<code>next_count</code> in R) is a counter from <code>make-counter</code> in <a href="#/exm-make-counter" class="quarto-xref">Example&nbsp;1</a>. It can return different values each time it is called, so the difference of two calls of <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> need not be 0:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-6" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-6-1">Racket</a></li>
@@ -699,7 +705,7 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 </div>
 </div>
 </div>
-<p>The <a href="https://morrison-lab.github.io/mcs/#def-recursive-function" class="cross-site-xref">recursive</a> call has a larger or equal <code>start</code>, and one number fewer to look at. The function changes no variable, and its value depends only on its arguments, so it is <a href="../chapters/pure-functions.html#def-pure-function">pure</a>.</p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursive</a> call has a larger or equal <code>start</code>, and one number fewer to look at. The function changes no variable, and its value depends only on its arguments, so it is <a href="../chapters/pure-functions.html#def-pure-function">pure</a>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

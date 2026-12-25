@@ -16,7 +16,7 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2026-12-24 22:52:40 (PST)
+Last modified: 2026-12-24 23:11:32 (PST)
 
 > **NOTE:**
 >
@@ -150,6 +150,8 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > ## Racket
 >
+> Show code
+>
 > ``` racket
 > (define stuck
 >   (lambda ()
@@ -160,6 +162,8 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > ## R
 >
+> Show code
+>
 > ``` downlit
 > stuck <- function() {
 >   count <- 0
@@ -168,7 +172,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 > }
 > ```
 >
-> What do the first three calls of `stuck` return, and why?
+> Explain what the first three calls of `stuck` return.
 
 > **NOTE:**
 >
@@ -256,7 +260,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > The function does not keep the numbers themselves. The largest one so far is all that the next call needs.
 
-# 2 The cost of changing a variable
+# 2 Calls whose order matters
 
 A function with a [local state variable](#def-local-state) is not [pure](../chapters/pure-functions.llms.md#def-pure-function), because changing the variable is a [side effect](../chapters/pure-functions.llms.md#def-side-effect).
 
@@ -264,7 +268,7 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 >
 > **Example 3 (The same call with different values)**  
 >
-> For a number $x$, $x - x = 0$. Here [`next`](https://rdrr.io/r/base/Control.html) is a counter from `make-counter` in [Example 1](#exm-make-counter). It can return different values each time it is called, so the difference of two calls of [`next`](https://rdrr.io/r/base/Control.html) need not be 0:
+> For a number $x$, $x - x = 0$. Here [`next`](https://rdrr.io/r/base/Control.html) (`next_count` in R) is a counter from `make-counter` in [Example 1](#exm-make-counter). It can return different values each time it is called, so the difference of two calls of [`next`](https://rdrr.io/r/base/Control.html) need not be 0:
 >
 > ## Racket
 >
@@ -328,7 +332,7 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 > #> [1] 15
 > ```
 >
-> The [recursive](https://morrison-lab.github.io/mcs/#def-recursive-function) call has a larger or equal `start`, and one number fewer to look at. The function changes no variable, and its value depends only on its arguments, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> The [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) call has a larger or equal `start`, and one number fewer to look at. The function changes no variable, and its value depends only on its arguments, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
 
 # Definitions on this page
 
