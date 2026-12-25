@@ -1,0 +1,39 @@
+::: {#sol-uncurry-two}
+
+The function that @exr-uncurry-two asks for takes a function `g`.
+It returns a function that takes `x` and `y` together
+and passes them to `g` one at a time:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (uncurry-two g)
+  (lambda (x y)
+    ((g x) y)))
+((uncurry-two curried-area) 3 5)
+((uncurry-two (curry-two area)) 3 5)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+uncurry_two <- function(g) {
+  function(x, y) g(x)(y)
+}
+uncurry_two(curried_area)(3, 5)
+uncurry_two(curry_two(area))(3, 5)
+```
+
+::::
+
+The last line [curries](#def-currying) `area`,
+and then undoes the currying.
+The result returns the same values as `area`,
+because `((uncurry-two (curry-two f)) x y)` is `(((curry-two f) x) y)`,
+which is `(f x y)`.
+
+:::

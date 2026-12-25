@@ -1,0 +1,10 @@
+::: {#exr-curry-two}
+#### Currying any function of two arguments
+
+In @exm-curried-area, `curried-area` was written out by hand.
+One function can do the same for every function of two arguments.
+
+Define `(curry-two f)`,
+which returns the [curried](#def-currying) form of a function `f` of two arguments.
+
+:::

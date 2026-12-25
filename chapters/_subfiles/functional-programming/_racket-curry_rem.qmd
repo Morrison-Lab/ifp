@@ -1,0 +1,18 @@
+::: {#rem-racket-curry}
+#### Racket's own `curry`
+
+<!-- one-point-remark-ok: the remark makes one point, about one built-in function -->
+
+Racket has a built-in function `curry`.
+For a function that takes exactly two arguments, as `area` does,
+it does what `curry-two` from @sol-curry-two does.
+It also accepts both arguments in one call,
+which the [curried](#def-currying) form does not:
+
+```{racket}
+#| code-fold: show
+(((curry area) 3) 5)
+((curry area) 3 5)
+```
+
+:::

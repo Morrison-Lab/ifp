@@ -1,20 +1,41 @@
 ---
 title: "Currying"
+subtitle: "Taking arguments one at a time"
 format:
   html: default
+  revealjs:
+    output-file: currying-slides.html
+  pdf:
+    output-file: currying-handout.pdf
+  docx:
+    output-file: currying.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 1.3.4, "Procedures as Returned Values", of @abelson1996structure,
-and section "Currying" of chapter 5, "Higher-Order Functions", of @mailund2023functional,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+The notes on [currying](#def-currying) follow the section "Currying" of chapter 5, "[Higher-Order Functions](#def-higher-order)", of @mailund2023functional.
+Section 1.3.4 of @abelson1996structure covers functions that return functions.
+The function `curry-two` is the usual one for this job,
+and the examples, the exercises, and the figure were written for this course.
 :::
 
-Currying turns a function of two arguments into a function of the first argument that returns a function of the second;
-`adder` (@exm-adder) is a curried addition.
+# One argument at a time {#sec-one-argument-at-a-time}
+
+Some functions take one argument,
+and return a function that takes the next one.
+
+{{< include _subfiles/functional-programming/_currying_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_curried-area_exm.qmd >}}
+
+{{< slidebreak >}}
 
 ::: {.videos}
 Graham Hutton explains curried functions,
@@ -22,6 +43,51 @@ which take their arguments one at a time,
 in [Curried Functions](https://www.youtube.com/watch?v=psmu_VAuiag) (10 min) [@hutton2020curried].
 :::
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_number-of-arguments_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_number-of-arguments_sol.qmd >}}
+
+# Currying a function and undoing it {#sec-currying-and-undoing}
+
+One function can [curry](#def-currying) any function of two arguments,
+and another can undo the currying.
+
+{{< include _subfiles/functional-programming/_curry-two_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_curry-two_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_uncurry-two_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_uncurry-two_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_racket-curry_rem.qmd >}}
+
+# Curried functions as arguments {#sec-curried-arguments}
+
+A [curried](#def-currying) function helps
+when another function needs a function of one argument.
+
+{{< include _subfiles/functional-programming/_curried-map_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_curried-minus_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_curried-minus_sol.qmd >}}
 
 # References {.unnumbered}
 

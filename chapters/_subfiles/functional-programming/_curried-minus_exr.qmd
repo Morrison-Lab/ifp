@@ -1,0 +1,29 @@
+::: {#exr-curried-minus}
+#### Subtracting with a curried function
+
+The function `curried-minus` is the [curried](#def-currying) form of subtraction:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (curried-minus x)
+  (lambda (y) (- x y)))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+curried_minus <- function(x) {
+  function(y) x - y
+}
+```
+
+::::
+
+What does `(map (curried-minus 10) (list 1 2 3))` return?
+
+:::
