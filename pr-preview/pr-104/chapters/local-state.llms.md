@@ -16,7 +16,7 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2026-12-24 23:11:32 (PST)
+Last modified: 2026-12-24 23:27:43 (PST)
 
 > **NOTE:**
 >
@@ -268,15 +268,15 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 >
 > **Example 3 (The same call with different values)**  
 >
-> For a number $x$, $x - x = 0$. Here [`next`](https://rdrr.io/r/base/Control.html) (`next_count` in R) is a counter from `make-counter` in [Example 1](#exm-make-counter). It can return different values each time it is called, so the difference of two calls of [`next`](https://rdrr.io/r/base/Control.html) need not be 0:
+> For a number $x$, $x - x = 0$. Here `clicker` is a counter from `make-counter` in [Example 1](#exm-make-counter). It can return different values each time it is called, so the difference of two calls of `clicker` need not be 0:
 >
 > ## Racket
 >
 > Show code
 >
 > ``` racket
-> (define next (make-counter))
-> (- (next) (next))
+> (define clicker (make-counter))
+> (- (clicker) (clicker))
 > ; -1
 > ```
 >
@@ -285,8 +285,8 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 > Show code
 >
 > ``` downlit
-> next_count <- make_counter()
-> next_count() - next_count()
+> clicker <- make_counter()
+> clicker() - clicker()
 > #> [1] -1
 > ```
 >

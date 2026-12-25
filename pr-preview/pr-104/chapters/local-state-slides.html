@@ -349,7 +349,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-24 23:11:32 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 23:27:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -638,7 +638,7 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 <div id="exm-state-order" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The same call with different values)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the values of two short expressions -->
-<p>For a number <span class="math inline">\(x\)</span>, <span class="math inline">\(x - x = 0\)</span>. Here <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> (<code>next_count</code> in R) is a counter from <code>make-counter</code> in <a href="#/exm-make-counter" class="quarto-xref">Example&nbsp;1</a>. It can return different values each time it is called, so the difference of two calls of <code><a href="https://rdrr.io/r/base/Control.html">next</a></code> need not be 0:</p>
+<p>For a number <span class="math inline">\(x\)</span>, <span class="math inline">\(x - x = 0\)</span>. Here <code>clicker</code> is a counter from <code>make-counter</code> in <a href="#/exm-make-counter" class="quarto-xref">Example&nbsp;1</a>. It can return different values each time it is called, so the difference of two calls of <code>clicker</code> need not be 0:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-6" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-6-1">Racket</a></li>
@@ -647,16 +647,16 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 <div class="tab-content" data-group="language">
 <div id="tabset-6-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> next </span><span class="op">(</span>make-counter<span class="op">))</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="op">(-</span> <span class="op">(</span>next<span class="op">)</span> <span class="op">(</span>next<span class="op">))</span></span>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> clicker </span><span class="op">(</span>make-counter<span class="op">))</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="op">(-</span> <span class="op">(</span>clicker<span class="op">)</span> <span class="op">(</span>clicker<span class="op">))</span></span>
 <span id="cb11-3"><a aria-label="3"></a><span class="co">; -1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-6-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>next_count <span class="ot">&lt;-</span> <span class="fu">make_counter</span>()</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="fu">next_count</span>() <span class="sc">-</span> <span class="fu">next_count</span>()</span>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>clicker <span class="ot">&lt;-</span> <span class="fu">make_counter</span>()</span>
+<span id="cb12-2"><a aria-label="2"></a><span class="fu">clicker</span>() <span class="sc">-</span> <span class="fu">clicker</span>()</span>
 <span id="cb12-3"><a aria-label="3"></a><span class="co">#&gt; [1] -1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
