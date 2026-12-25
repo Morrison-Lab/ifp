@@ -1,6 +1,6 @@
 ::: {#sol-curried-minus}
 
-`(curried-minus 10)` is the function of `y` whose value is `(- 10 y)`.
+In @exr-curried-minus, `(curried-minus 10)` is the function of `y` whose value is `(- 10 y)`.
 So the call returns the list of 9, 8, and 7:
 
 :::: {.panel-tabset group="language"}

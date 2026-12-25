@@ -1,6 +1,7 @@
 ::: {#sol-uncurry-two}
 
-`uncurry-two` returns a function that takes `x` and `y` together
+The function that @exr-uncurry-two asks for takes a function `g`.
+It returns a function that takes `x` and `y` together
 and passes them to `g` one at a time:
 
 :::: {.panel-tabset group="language"}

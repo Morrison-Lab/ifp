@@ -1,5 +1,6 @@
 ::: {#sol-curry-two}
 
+In @exr-curry-two, `f` is a function of two arguments.
 By @eq-currying, the value of `(curry-two f)` takes an `x`
 and returns a function of `y`,
 whose value is `(f x y)`.
