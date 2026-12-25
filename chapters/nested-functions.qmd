@@ -79,7 +79,7 @@ A [nested function](#def-nested-function) can reuse a name that the function aro
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_when-to-nest_rem.qmd >}}
+{{< include _subfiles/functional-programming/_when-to-nest_tip.qmd >}}
 
 # References {.unnumbered}
 

@@ -49,6 +49,7 @@ two_item_total(10, 20, 1 / 10)
 #| echo: false
 #| fig-width: 4
 #| fig-height: 2.4
+#| out-width: 95%
 #| fig-alt: >-
 #|   Two boxes, one inside the other.
 #|   The outer box is the body of two-item-total,

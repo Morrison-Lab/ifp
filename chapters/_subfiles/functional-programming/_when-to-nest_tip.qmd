@@ -1,4 +1,4 @@
-::: {#rem-when-to-nest}
+::: {.callout-tip}
 #### Choosing where to define a helper
 
 A [nested function](#def-nested-function) fits a helper that only one function uses,

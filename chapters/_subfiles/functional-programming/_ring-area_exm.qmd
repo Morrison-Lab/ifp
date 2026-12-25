@@ -5,6 +5,8 @@ The ring in @fig-ring is the region between two circles with the same center.
 Its area is the area of the outer circle minus the area of the inner one.
 The [nested function](#def-nested-function) `circle-area` finds the area of a circle from its radius `r`.
 Racket and R both name the number $\pi$ `pi`.
+In R, `name <- function(parameters) { body }` defines a function,
+which returns the value of the last expression in its body.
 
 :::: {.columns}
 
@@ -50,6 +52,7 @@ ring_area(3, 1)
 #| echo: false
 #| fig-width: 3
 #| fig-height: 3
+#| out-width: 95%
 #| fig-alt: >-
 #|   A shaded ring between an outer circle of radius 3
 #|   and an inner circle of radius 1 with the same center.

@@ -10,11 +10,12 @@ In Racket, its definition comes before the [expression](@mcs:def-expression) tha
 ```racket
 (define (outer x1 ... xn)
   (define (inner y1 ... ym)
-    inner-body)
-  body)
+    inner-result)
+  outer-result)
 ```
 
-`body` can call `inner`.
+The body of `outer` is everything after its first line, so it includes the definition of `inner`.
+The expression `outer-result` can use the name `inner`.
 Code outside `outer` cannot.
 
 :::

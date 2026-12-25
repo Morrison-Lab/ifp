@@ -20,7 +20,10 @@ f(1)
 
 ::::
 
-Inside `g`, the name `x` stands for the [parameter](#def-racket-define) of `g`, so `(g 2)` is `(* 10 2)`, which is 20.
+Inside `g`, the name `x` stands for the [parameter](#def-racket-define) of `g`,
+so `(g 2)` is `(* 10 2)`, which is 20.
 In the last line of `f`, outside `g`, the name `x` stands for the parameter of `f`, which is 1.
+So replacing the parameter of `f` by 1 changes only that last line,
+and the sum is `(+ 1 20)`.
 
 :::

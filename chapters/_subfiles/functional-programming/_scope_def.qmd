@@ -8,9 +8,13 @@ where the name stands for what one definition gave it
 [@abelson1996structure, section 1.1.8; @wikipedia_scope].
 
 - The scope of a function's [parameter](#def-racket-define) is the body of that function.
-- The scope of a [nested function](#def-nested-function)'s name is the body of the function around it.
+- In Racket, the scope of a [nested function](#def-nested-function)'s name is the body of the function around it.
+  In R, it is the part of that body after the line that defines the nested function.
 
-The body of a function includes every function nested in it.
-So a nested function can use the parameters of the function around it.
+The body of a function includes every function nested in it,
+so a nested function can use the parameters of the function around it.
+There is one exception:
+when the nested function has a parameter with the same name,
+the name stands for that parameter inside the nested function.
 
 :::

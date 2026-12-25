@@ -1,5 +1,5 @@
 ::: {#rem-circle-area-hidden}
-#### Code outside a function cannot call its nested functions
+#### Code outside a function cannot use the names of its nested functions
 
 <!-- one-point-remark-ok: the error shows the point, and the last sentence says why it helps -->
 
