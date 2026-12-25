@@ -10,6 +10,6 @@ The [list](@mcs:def-list) `scores` starts with 4:
 
 Sorting `scores` from least to greatest puts some of its other elements before that 4.
 
-Give a Racket [expression](@mcs:def-expression) that uses `filter` to return the list of those elements.
+Give a [Racket expression](#def-racket-expression) that uses `filter` to return the list of those elements.
 
 :::

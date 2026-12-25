@@ -3,7 +3,8 @@
 <!-- def-prose-ok: quicksort is an algorithm, so its steps define it -->
 
 **Quicksort** is the [recursive algorithm](@mcs:def-recursive-algorithm)
-that sorts a [list](@mcs:def-list) of numbers from least to greatest by these steps [@hoare1962quicksort; @wikipedia_quicksort]:
+that sorts a [list](@mcs:def-list) of numbers from least to greatest by these steps
+[@hoare1962quicksort; @wikipedia_quicksort]:
 
 1. If the list has no elements or one element, return it.
 2. Otherwise, choose a [pivot](#def-pivot),
