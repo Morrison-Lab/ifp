@@ -1,0 +1,20 @@
+::: {#rem-append-groups}
+#### Joining the groups
+<!-- one-point-remark-ok: both paragraphs explain what apply and append do in all-permutations -->
+
+Without `apply` and `append`, the first `map` of @sol-all-permutations returns the groups themselves,
+which is a list of lists of lists:
+
+```{racket}
+#| code-fold: show
+(map (lambda (x)
+       (map (lambda (p) (append p (list x)))
+            (all-permutations (remove x (list 1 2 3)))))
+     (list 1 2 3))
+```
+
+`(apply append groups)` is a reduction:
+it combines all the groups into one list,
+as `(apply + lengths)` combines numbers into one number.
+
+:::

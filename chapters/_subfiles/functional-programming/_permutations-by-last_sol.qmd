@@ -1,0 +1,37 @@
+::: {#sol-permutations-by-last}
+
+Remove the last element from each [permutation](@mcs:def-permutation) in a group,
+and the permutations of the other two elements are left.
+So each group is the permutations of the other two elements,
+each with the group's element added at the end, as @fig-permutations-by-last draws.
+
+:::: {#fig-permutations-by-last}
+
+```{r}
+#| label: permutations-by-last-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   A tree whose root is labeled "1 2 3".
+#|   Its three children are labeled "ends in 1", "ends in 2", and "ends in 3".
+#|   Under "ends in 1" are 2 3 1 and 3 2 1, under "ends in 2" are
+#|   1 3 2 and 3 1 2, and under "ends in 3" are 1 2 3 and 2 1 3.
+source(file.path("..", "R", "layout_parse_tree.R"))
+source(file.path("..", "R", "plot_parse_tree.R"))
+plot_parse_tree(
+  list(
+    "1 2 3",
+    list("ends in 1", "2 3 1", "3 2 1"),
+    list("ends in 2", "1 3 2", "3 1 2"),
+    list("ends in 3", "1 2 3", "2 1 3")
+  ),
+  kinds = c("group", "permutation")
+)
+```
+
+The six permutations of 1, 2, and 3, grouped by their last element.
+
+::::
+
+:::
