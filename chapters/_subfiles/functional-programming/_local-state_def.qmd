@@ -10,9 +10,9 @@ A **local state variable** of a [function in a program](#def-program-function) i
 - is made by a `let` or by a call of another function around this one,
   so that code elsewhere cannot use its name
 
-[@abelson1996structure, section 3.1.1].
+[@abelson1996structure, section 3.1.1; @wiktionary_local; @wiktionary_state_variable].
 
-<!-- wiktionary-link: no-entry: local state variable -->
+<!-- wiktionary-link: wrong-sense: local state -->
 
 Changing the variable is a [side effect](#def-side-effect).
 
