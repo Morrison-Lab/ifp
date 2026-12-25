@@ -1,0 +1,87 @@
+::: {#exm-two-item-total}
+#### A nested function that uses an outer parameter
+
+`two-item-total` adds a sales tax to the prices of two items,
+and returns their total.
+Its [nested function](#def-nested-function) `with-tax` has only the [parameter](#def-racket-define) `price`.
+It also uses `tax-rate`, a parameter of `two-item-total`,
+whose [scope](#def-scope) includes the body of `with-tax`,
+as @fig-scope-boxes shows.
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (two-item-total a b tax-rate)
+  (define (with-tax price)
+    (* price (+ 1 tax-rate)))
+  (+ (with-tax a) (with-tax b)))
+(two-item-total 10 20 1/10)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+two_item_total <- function(a, b, tax_rate) {
+  with_tax <- function(price) {
+    price * (1 + tax_rate)
+  }
+  with_tax(a) + with_tax(b)
+}
+two_item_total(10, 20, 1 / 10)
+```
+
+:::::
+
+:::
+
+::: {.column width="45%"}
+
+::::: {#fig-scope-boxes}
+
+```{r}
+#| label: scope-boxes-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| out-width: 95%
+#| fig-alt: >-
+#|   Two boxes, one inside the other.
+#|   The outer box is the body of two-item-total,
+#|   where the names a, b, tax-rate and with-tax can be used.
+#|   The inner box is the body of with-tax,
+#|   where the name price can be used too.
+old_par <- par(mar = rep(0.2, 4))
+plot(
+  NULL,
+  xlim = c(0, 10), ylim = c(0, 6),
+  axes = FALSE, xlab = "", ylab = ""
+)
+rect(0.1, 0.1, 9.9, 5.9, col = "#deebf7")
+rect(1, 0.6, 9, 3.2, col = "#fdd0a2")
+text(0.5, 5.3, "body of two-item-total", adj = 0, font = 2)
+text(0.5, 4.2, "a, b, tax-rate, with-tax", adj = 0, family = "mono")
+text(1.4, 2.5, "body of with-tax", adj = 0, font = 2)
+text(1.4, 1.4, "price", adj = 0, family = "mono")
+par(old_par)
+```
+
+The names defined in each body of `two-item-total`.
+The inner body can use the names in both boxes.
+
+:::::
+
+:::
+
+::::
+
+In Racket, `1/10` is the exact fraction one tenth.
+
+:::

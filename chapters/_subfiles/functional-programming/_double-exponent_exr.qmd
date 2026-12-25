@@ -1,0 +1,8 @@
+::: {#exr-double-exponent}
+#### Doubling the exponent
+
+`(fast-power 2 1000)` from @exm-fast-power does 15 multiplications.
+
+How many multiplications does `(fast-power 2 2000)` do?
+
+:::
