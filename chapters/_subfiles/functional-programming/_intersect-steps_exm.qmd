@@ -69,7 +69,8 @@ The two lists in each call, and what happens to their first elements.
 Every call but the last drops at least one element from one of the lists.
 Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty,
 so at most 19 calls compare first elements.
-Each of them makes at most two comparisons, one with `=` and one with `<`,
+Each of them tests `=` first, and tests `<` only when the numbers differ.
+That is at most two comparisons in each call,
 for at most 38 in all.
 `intersect-sets` from @sol-set-intersection can make 100 comparisons:
 one with each of the ten numbers in the second list, for each of the ten in the first.
