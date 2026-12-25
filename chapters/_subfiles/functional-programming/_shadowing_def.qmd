@@ -6,5 +6,6 @@
 **Shadowing** is defining a name again inside the [scope](#def-scope) of an earlier definition of it [@wikipedia_shadowing].
 In the scope of the inner definition, the name stands for what that definition gave it,
 and the inner definition is said to shadow the outer one.
+So the scope of the outer definition leaves out the scope of the inner one.
 
 :::
