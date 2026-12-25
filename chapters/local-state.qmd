@@ -24,7 +24,7 @@ The other example, the exercises, and the figure were written for this course.
 :::
 
 ::: {.callout-note}
-## Beyond CSCI 201
+## Optional page
 
 CSCI 201 does not use `set!`,
 so you do not need this page for that course.
