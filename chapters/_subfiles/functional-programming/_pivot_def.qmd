@@ -1,0 +1,11 @@
+::: {#def-pivot}
+#### Pivot of a sort
+<!-- def-prose-ok: a pivot is named by the part it plays in a sort, so it has no formula -->
+
+In sorting a [list](@mcs:def-list),
+a **pivot** is an element of the list
+with which the other elements are compared,
+to split them into the ones that go before it and the ones that go after it
+[@wikipedia_quicksort].
+
+:::

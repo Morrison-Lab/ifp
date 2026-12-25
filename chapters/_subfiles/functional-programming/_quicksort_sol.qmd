@@ -1,0 +1,45 @@
+::: {#sol-quicksort}
+
+Each step of @def-quicksort becomes one part of the function.
+The [pivot](#def-pivot) `p` goes into a [list](@mcs:def-list) of its own,
+because `append` joins lists:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (quicksort L)
+  (if (<= (length L) 1)
+      L
+      (let ([p (first L)]
+            [others (rest L)])
+        (append (quicksort (filter (lambda (x) (< x p)) others))
+                (list p)
+                (quicksort (filter (lambda (x) (>= x p)) others))))))
+(quicksort scores)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+quicksort <- function(x) {
+  if (length(x) <= 1) {
+    return(x)
+  }
+  p <- x[1]
+  others <- x[-1]
+  c(
+    quicksort(Filter(function(y) y < p, others)),
+    p,
+    quicksort(Filter(function(y) y >= p, others))
+  )
+}
+quicksort(scores)
+```
+
+:::
+
+:::

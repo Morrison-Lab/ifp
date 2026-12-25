@@ -1,0 +1,34 @@
+::: {#sol-pivot-split}
+
+In sorted order, an element of `scores` goes before 4
+when it is less than 4,
+so the first `filter` below returns those elements.
+The second `filter`, with the opposite test, returns the elements that go after 4.
+Both filters read `(rest scores)`,
+which leaves out the first element, 4 itself:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(filter (lambda (x) (< x 4)) (rest scores))
+(filter (lambda (x) (>= x 4)) (rest scores))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+scores <- c(4, 1, 5, 3, 8, 7, 0, 12)
+Filter(function(x) x < 4, scores[-1])
+Filter(function(x) x >= 4, scores[-1])
+```
+
+:::
+
+Neither [list](@mcs:def-list) is sorted yet,
+because `filter` keeps the elements in the order it finds them.
+
+:::

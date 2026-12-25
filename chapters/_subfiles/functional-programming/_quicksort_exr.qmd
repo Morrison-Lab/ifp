@@ -1,0 +1,12 @@
+::: {#exr-quicksort}
+#### Writing quicksort with two filters
+
+`(quicksort L)` is to sort a [list](@mcs:def-list) of numbers `L` from least to greatest by [quicksort](#def-quicksort),
+with the first element of `L` as the [pivot](#def-pivot).
+
+`append` joins any number of lists into one, in order,
+so `(append (list 6 2) (list 9))` returns `'(6 2 9)`.
+
+Define `quicksort` in Racket, using `filter` to split the list and `append` to join the results.
+
+:::

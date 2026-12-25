@@ -1,0 +1,9 @@
+::: {#exm-pivot}
+#### The pivot 4
+<!-- no-figure: the split is two short lists, which the solution above it prints -->
+
+In @sol-pivot-split, the [pivot](#def-pivot) is 4.
+The elements 1, 3, and 0 go before it,
+and the elements 5, 8, 7, and 12 go after it.
+
+:::
