@@ -1,6 +1,6 @@
 ::: {#sol-quicksort-repeats}
 
-It would return the sorted [list](@mcs:def-list) with one 3 missing.
+`quicksort` would return the sorted [list](@mcs:def-list) with one 3 missing.
 The first 3 is the [pivot](#def-pivot),
 and the other 3 is neither less than 3 nor greater than 3,
 so both filters drop it:

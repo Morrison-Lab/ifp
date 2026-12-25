@@ -1,9 +1,9 @@
 ::: {#exr-quicksort}
 #### Writing quicksort with two filters
 
-Define a Racket function `(quicksort L)`
-that sorts a [list](@mcs:def-list) of numbers `L` from least to greatest by [quicksort](#def-quicksort),
+`(quicksort L)` is to sort a [list](@mcs:def-list) of numbers `L` from least to greatest by [quicksort](#def-quicksort),
 with the first element of `L` as the [pivot](#def-pivot).
-Use `filter` for the split and `append` to join the results.
+
+Define `quicksort` in Racket, using `filter` to split the list and `append` to join the results.
 
 :::

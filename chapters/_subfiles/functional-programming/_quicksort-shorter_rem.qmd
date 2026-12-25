@@ -1,5 +1,6 @@
 ::: {#rem-quicksort-shorter}
-#### Why the recursion stops
+#### Leaving out the pivot makes the recursion stop
+<!-- one-point-remark-ok: the second paragraph shows what happens without the first one's condition -->
 
 The two filters read `others`, which leaves out the [pivot](#def-pivot),
 so each recursive call gets a [list](@mcs:def-list) shorter than `L`.

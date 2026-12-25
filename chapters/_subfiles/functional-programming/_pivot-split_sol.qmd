@@ -1,7 +1,7 @@
 ::: {#sol-pivot-split}
 
-The elements that go before 4 are the ones less than 4.
-A second `filter`, with the opposite test, returns the elements that go after 4:
+In sorted order, an element of `scores` goes before 4 when it is less than 4.
+A second `filter`, with the opposite test, returns the rest of the elements:
 
 ::: {.panel-tabset group="language"}
 
