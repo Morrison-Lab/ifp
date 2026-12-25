@@ -1,0 +1,7 @@
+::: {.callout-tip}
+#### One quote mark for the whole list
+
+To write a list of lists as data,
+put one quote mark in front of the outermost parenthesis,
+and none inside, as in `'((1 2 3) (4 5))`.
+:::

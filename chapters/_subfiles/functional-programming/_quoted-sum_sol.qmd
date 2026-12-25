@@ -1,0 +1,39 @@
+::: {#sol-quoted-sum}
+
+`'(1 (+ 1 1))` has a list of two elements as its value:
+the number 1,
+and the list of the [symbol](#def-symbol) `+` and two 1s.
+The [quotation](#def-quotation) does not evaluate the sum:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(list 1 (+ 1 1))
+'(1 (+ 1 1))
+(length '(1 (+ 1 1)))
+(list 1 '(+ 1 1))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+computed <- list(1, 1 + 1)
+computed[[2]]
+quoted <- list(1, quote(1 + 1))
+quoted[[2]]
+```
+
+::::
+
+So one quote mark cannot build a list whose elements have to be computed,
+but `list` can.
+In both languages, `list` evaluates each of its arguments.
+To keep one argument as data,
+quote that argument,
+as in `(list 1 '(+ 1 1))` and `list(1, quote(1 + 1))`.
+
+:::

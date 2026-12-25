@@ -1,0 +1,15 @@
+::: {#def-symbol}
+#### Symbol
+
+<!-- def-prose-ok: a symbol is a kind of value, which has no equation -->
+<!-- wiktionary-link: wrong-sense: symbol -->
+<!-- wiktionary-link: no-entry: symbol -->
+
+A **symbol** is a value that is a name in a [program](#def-program),
+rather than what the name stands for
+[@abelson1996structure, section 2.3.1].
+In Racket, a quote mark in front of a name gives the symbol:
+`'price` is the symbol whose name is `price`.
+In R, `quote(price)` gives it.
+
+:::
