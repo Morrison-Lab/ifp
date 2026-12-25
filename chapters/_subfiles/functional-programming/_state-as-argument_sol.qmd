@@ -32,7 +32,7 @@ largest_from(0, c(12, 9, 15))
 
 ::::
 
-The [recursive](@mcs:def-recursive-function) call has a larger or equal `start`,
+The [recursive](@mcs:def-recursive-algorithm) call has a larger or equal `start`,
 and one number fewer to look at.
 The function changes no variable,
 and its value depends only on its arguments,

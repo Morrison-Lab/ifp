@@ -7,7 +7,9 @@ Each call of `stuck` was meant to return the next number, starting from 1:
 
 ## Racket
 
-```racket
+```{racket}
+#| eval: false
+#| code-fold: show
 (define stuck
   (lambda ()
     (let ([count 0])
@@ -17,7 +19,9 @@ Each call of `stuck` was meant to return the next number, starting from 1:
 
 ## R
 
-```r
+```{r}
+#| eval: false
+#| code-fold: show
 stuck <- function() {
   count <- 0
   count <- count + 1
@@ -27,6 +31,6 @@ stuck <- function() {
 
 ::::
 
-What do the first three calls of `stuck` return, and why?
+Explain what the first three calls of `stuck` return.
 
 :::

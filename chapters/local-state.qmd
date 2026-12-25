@@ -72,7 +72,7 @@ in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s)
 
 {{< include _subfiles/functional-programming/_largest-so-far_sol.qmd >}}
 
-# The cost of changing a variable {#sec-cost-of-changing}
+# Calls whose order matters {#sec-calls-whose-order-matters}
 
 A function with a [local state variable](#def-local-state) is not [pure](#def-pure-function),
 because changing the variable is a [side effect](#def-side-effect).
