@@ -1,10 +1,10 @@
 ::: {#exm-search-counts}
-#### Counting the elements that each search looks at
+#### Counting the comparisons in each search
 
 <!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
 
 Take the set of the ten even numbers from 2 to 20.
-@fig-search-counts counts the elements that each function looks at in a search for each number from 1 to 21:
+@fig-search-counts counts the comparisons of two numbers that each function makes in a search for each number from 1 to 21:
 `in-set?` from @sol-in-list-set on a list of them in no particular order,
 and `in-increasing?` from @sol-in-increasing-list on the list in increasing order.
 
@@ -18,11 +18,12 @@ and `in-increasing?` from @sol-in-increasing-list on the list in increasing orde
 #| fig-alt: >-
 #|   Two panels of points, one for each function.
 #|   Horizontal axis: the number searched for, from 1 to 21.
-#|   Vertical axis: the elements looked at, from 0 to 10.
+#|   Vertical axis: the comparisons made, from 0 to 11.
 #|   For in-set?, every odd number, which is not in the set, takes 10,
 #|   and the even numbers take from 1 to 10 in no order.
-#|   For in-increasing?, the count climbs in steps from 1 to 10
-#|   as the number searched for grows, for odd and even numbers alike.
+#|   For in-increasing?, the count climbs in steps from 2 to 11
+#|   as the number searched for grows, for odd and even numbers alike,
+#|   and 21 takes 10.
 unordered <- c(12, 4, 20, 8, 2, 16, 6, 18, 10, 14)
 increasing <- sort(unordered)
 targets <- 1:21
@@ -32,7 +33,11 @@ search_counts <- data.frame(
     match(targets, unordered, nomatch = length(unordered)),
     vapply(
       targets,
-      function(x) min(sum(increasing < x) + 1L, length(increasing)),
+      function(x) {
+        passed <- sum(increasing < x)
+        # The last two comparisons are the failed `>` and the `=`.
+        if (passed == length(increasing)) passed else passed + 2L
+      },
       integer(1)
     )
   ),
@@ -45,10 +50,11 @@ search_counts$search <- factor(
 search_counts$answer <- ifelse(
   search_counts$target %in% unordered, "in the set", "not in the set"
 )
-missing_looks <- search_counts$looks[
-  search_counts$answer == "not in the set" &
-    search_counts$search == "in-increasing?"
-]
+mean_looks <- function(function_name, group) {
+  chosen <- search_counts$search == function_name &
+    search_counts$answer == group
+  round(mean(search_counts$looks[chosen]), 1)
+}
 ggplot2::ggplot(
   search_counts,
   ggplot2::aes(
@@ -61,20 +67,29 @@ ggplot2::ggplot(
   ggplot2::scale_colour_manual(
     values = c("in the set" = "#1F77B4", "not in the set" = "#D55E00")
   ) +
-  ggplot2::scale_y_continuous(limits = c(0, 10)) +
+  ggplot2::scale_y_continuous(limits = c(0, 11), breaks = 0:11) +
   ggplot2::labs(
-    x = "Number searched for", y = "Elements looked at",
+    x = "Number searched for", y = "Comparisons",
     colour = NULL, shape = NULL
   ) +
   ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The elements that each search looks at in a set of ten numbers.
+The comparisons that each search makes in a set of ten numbers.
 
 ::::
 
-For a number that is not in the set, `in-set?` always looks at all 10 elements.
-`in-increasing?` looks at `r round(mean(missing_looks), 1)` on average over the `r length(missing_looks)` odd numbers.
+The average number of comparisons depends on whether the number is in the set:
+
+| Search | in the set | not in the set |
+|:--|--:|--:|
+| `in-set?` | `r mean_looks("in-set?", "in the set")` | `r mean_looks("in-set?", "not in the set")` |
+| `in-increasing?` | `r mean_looks("in-increasing?", "in the set")` | `r mean_looks("in-increasing?", "not in the set")` |
+
+: The average number of comparisons in each search. {#tbl-search-counts}
+
+So the increasing order helps with the numbers that are not in the set,
+and one extra comparison is the price for those that are.
 
 :::

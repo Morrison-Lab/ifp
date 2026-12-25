@@ -20,8 +20,10 @@ format:
 
 The [representation of a set as a list](#def-set-as-list) follows section 2.3.3 of @abelson1996structure,
 and three functions are adapted from that section,
-used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
+used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license and shared under the same license.
 The notes beside those functions say what changed.
+The section on [search trees](#sec-search-trees) follows its account of sets as binary trees,
+with different numbers and a new figure.
 The other examples and exercises were written for this course.
 :::
 
@@ -69,7 +71,7 @@ A [program](#def-program) can store a [set](@mcs:def-set) of numbers as a [list]
 
 # Sets as increasing lists {#sec-increasing-sets}
 
-Keeping the elements in increasing order lets some functions do less work.
+Keeping the elements in increasing order lets a search stop early and an intersection compare fewer pairs.
 
 {{< include _subfiles/functional-programming/_in-increasing-list_exr.qmd >}}
 

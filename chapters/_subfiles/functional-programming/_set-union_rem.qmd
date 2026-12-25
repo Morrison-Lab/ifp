@@ -3,7 +3,8 @@
 
 <!-- one-point-remark-ok: the output shows the repeats that the last sentence names -->
 
-A list for the [union](@mcs:def-union) of two sets has to hold every element of each list, but only once.
+A list for the [union](@mcs:def-union) of two sets has to hold every element of each list,
+but only once.
 Joining the two lists puts each shared element in twice:
 
 ::: {.panel-tabset group="language"}
@@ -24,6 +25,7 @@ c(c(7, 1, 4, 3), c(8, 3, 5, 7))
 
 :::
 
-Here 7 and 3 are repeated, so the joined list does not [represent](#def-set-as-list) a set.
+Here 7 and 3 are repeated,
+so the joined list does not [represent](#def-set-as-list) a set.
 
 :::

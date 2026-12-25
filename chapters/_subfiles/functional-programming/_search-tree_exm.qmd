@@ -3,8 +3,10 @@
 
 @fig-search-tree draws a [binary search tree](#def-search-tree) for the set $\set{1, 3, 4, 6, 8, 9, 12}$.
 A search for 4 starts at the top.
-Since 4 is less than 6, it can only be on the left, so the search goes to 3.
-Since 4 is greater than 3, the search goes right, and finds 4.
+Since 4 is less than 6, it can only be on the left,
+so the search goes to 3.
+Since 4 is greater than 3, the search goes right,
+and finds 4.
 
 :::: {#fig-search-tree}
 

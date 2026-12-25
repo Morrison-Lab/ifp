@@ -2,6 +2,7 @@
 ##### Source
 
 The function `in-set?` in @sol-in-list-set is adapted from `element-of-set?`
-in section 2.3.3 of @abelson1996structure (CC BY-SA 4.0).
+in section 2.3.3 of @abelson1996structure,
+used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license and shared under the same license.
 It is changed to Racket's list functions and to numbers, and translated to R.
 :::

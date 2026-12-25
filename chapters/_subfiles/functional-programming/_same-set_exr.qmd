@@ -21,7 +21,8 @@ identical(c(1, 2, 3), c(3, 1, 2))
 
 :::
 
-Both lists [represent](#def-set-as-list) the set $\set{1, 2, 3}$, but the test returns false.
+Both lists [represent](#def-set-as-list) the set $\set{1, 2, 3}$,
+but the test returns false.
 `(sort xs <)` in Racket and `sort(xs)` in R return the elements of `xs` in increasing order.
 
 Define a function `(same-set? xs ys)` that uses sorting to test whether two lists represent the same set of numbers.

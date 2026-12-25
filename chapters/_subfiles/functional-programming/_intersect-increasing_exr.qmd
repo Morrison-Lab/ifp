@@ -3,7 +3,8 @@
 
 The lists `xs` and `ys` [represent](#def-set-as-list) sets of numbers, and the elements of each are in increasing order.
 Suppose that the first element of `xs` is less than the first element of `ys`.
-Then it is less than every element of `ys`, so it is not in the intersection.
+Then it is less than every element of `ys`,
+so it is not in the intersection.
 
 Define a function `(intersect-increasing xs ys)` that uses this idea to return the [intersection](@mcs:def-intersection) as an increasing list,
 comparing only the first elements of the two lists in each call.

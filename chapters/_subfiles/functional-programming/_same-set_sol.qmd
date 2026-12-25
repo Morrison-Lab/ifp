@@ -28,4 +28,6 @@ same_set(c(1, 2, 3), c(3, 1, 4))
 
 :::
 
+In Racket, `(equal? 1 1.0)` is false, so this version needs both lists to write a number the same way.
+
 :::

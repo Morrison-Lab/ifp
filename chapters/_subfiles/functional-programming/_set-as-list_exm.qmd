@@ -3,7 +3,8 @@
 
 @fig-set-as-list shows four lists beside the set $\set{1, 2, 3}$.
 The first two [represent](#def-set-as-list) it.
-The third has 1 twice, and the last lacks 3, so neither of them represents it.
+The third has 1 twice, and the last lacks 3,
+so neither of them represents it.
 
 :::: {#fig-set-as-list}
 

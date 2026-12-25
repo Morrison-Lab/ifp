@@ -25,6 +25,7 @@ intersect_sets(c(7, 1, 4, 3), c(8, 3, 5, 7))
 
 :::
 
-No element of `xs` is there twice, so no element of the result is there twice.
+No element of `xs` is there twice,
+so no element of the result is there twice.
 
 :::
