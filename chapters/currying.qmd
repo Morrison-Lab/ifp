@@ -53,7 +53,7 @@ in [Curried Functions](https://www.youtube.com/watch?v=psmu_VAuiag) (10 min) [@h
 # Currying a function and undoing it {#sec-currying-and-undoing}
 
 One function can [curry](#def-currying) any function of two arguments,
-and another can undo that.
+and another can undo the currying.
 
 {{< include _subfiles/functional-programming/_curry-two_exr.qmd >}}
 

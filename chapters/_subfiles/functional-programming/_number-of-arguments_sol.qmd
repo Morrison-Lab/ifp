@@ -8,7 +8,11 @@
   so it cannot take the height in the same call.
 
 `(curried-area 3)` returns a function.
-Racket reports both errors:
+Racket and R report both errors:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
 
 ```{racket}
 #| code-fold: show
@@ -21,5 +25,16 @@ Racket reports both errors:
 #| error: true
 (curried-area 3 5)
 ```
+
+## R
+
+```{r}
+#| code-fold: show
+#| error: true
+area(3)
+curried_area(3, 5)
+```
+
+::::
 
 :::

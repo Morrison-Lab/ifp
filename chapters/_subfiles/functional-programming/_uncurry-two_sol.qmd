@@ -29,7 +29,7 @@ uncurry_two(curry_two(area))(3, 5)
 
 ::::
 
-The last line curries `area`,
+The last line [curries](#def-currying) `area`,
 and then undoes the currying.
 The result returns the same values as `area`,
 because `((uncurry-two (curry-two f)) x y)` is `(((curry-two f) x) y)`,
