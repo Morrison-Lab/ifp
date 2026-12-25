@@ -1,9 +1,9 @@
 ::: {#sol-quoted-sum}
 
-`'(1 (+ 1 1))` returns a list of two elements:
+The value of `'(1 (+ 1 1))` is a list of two elements:
 the number 1,
 and the list of the [symbol](#def-symbol) `+` and two 1s.
-[Quotation](#def-quotation) does not evaluate the sum:
+The [quotation](#def-quotation) does not evaluate the sum:
 
 :::: {.panel-tabset group="language"}
 
@@ -14,7 +14,7 @@ and the list of the [symbol](#def-symbol) `+` and two 1s.
 (list 1 (+ 1 1))
 '(1 (+ 1 1))
 (length '(1 (+ 1 1)))
-(first (rest '(1 (+ 1 1))))
+(list 1 '(+ 1 1))
 ```
 
 ## R
@@ -29,8 +29,11 @@ quoted[[2]]
 
 ::::
 
-So a list whose elements have to be computed needs `list` in Racket.
-R's `list` always evaluates,
-and `quote` marks each part to keep as it is.
+So one quote mark cannot build a list whose elements have to be computed,
+but `list` can.
+In both languages, `list` evaluates each of its arguments.
+To keep one argument as data,
+quote that argument,
+as the last line in each language does.
 
 :::

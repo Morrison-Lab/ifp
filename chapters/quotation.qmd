@@ -19,7 +19,10 @@ format:
 ## Source
 
 The notes on [symbols](#def-symbol) and [quotation](#def-quotation) follow section 2.3.1, "Quotation", of @abelson1996structure.
-The examples, exercises, and figure were written for this course.
+The [exercise on a second quote mark](#exr-inner-quote) asks about the same idea as exercise 2.55 there.
+The section on [expressions as data](#sec-expressions-as-data) stores an expression as a quoted list,
+as section 2.3.2, "Example: Symbolic Differentiation", does.
+The examples, the exercises, and the figure were written for this course.
 :::
 
 # Symbols {#sec-symbols}
@@ -65,7 +68,7 @@ A quote mark in front of a list keeps everything inside it as data.
 
 # Expressions as data {#sec-expressions-as-data}
 
-The [quotation](#def-quotation) of an application is a list,
+The value of a quoted application is a list,
 so the functions that work on lists work on it too.
 
 {{< include _subfiles/functional-programming/_expression-data_exm.qmd >}}

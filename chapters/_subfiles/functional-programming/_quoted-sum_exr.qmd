@@ -4,6 +4,6 @@
 `(list 1 (+ 1 1))` evaluates the sum,
 and returns the list of 1 and 2.
 
-What does the [quotation](#def-quotation) `'(1 (+ 1 1))` return?
+What is the value of the [quotation](#def-quotation) `'(1 (+ 1 1))`?
 
 :::

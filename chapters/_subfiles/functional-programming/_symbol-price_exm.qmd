@@ -4,8 +4,9 @@
 <!-- no-figure: the example compares three printed values, which leaves nothing to plot -->
 
 Suppose that the name `price` stands for 5.
-The [symbol](#def-symbol) for it is a value of its own,
-and `symbol?` tells the two apart:
+The [symbol](#def-symbol) `'price` is a different value from 5.
+`symbol?` in Racket and `is.symbol` in R return true for a symbol,
+and false for a number:
 
 :::: {.panel-tabset group="language"}
 

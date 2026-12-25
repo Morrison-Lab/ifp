@@ -1,11 +1,10 @@
 ::: {#exm-expression-data}
 #### Taking an expression apart
 
-The [quotation](#def-quotation) of `(+ 1 (* 2 3))` is a list,
+The value of the [quotation](#def-quotation) `'(+ 1 (* 2 3))` is a list,
 so `first` and `rest` take it apart.
 @fig-expression-data draws it as a tree.
-In R, `quote` keeps an [expression](@mcs:def-expression) as data,
-`[[ ]]` gives one part of it,
+In R, `[[ ]]` gives one part of a quoted [expression](@mcs:def-expression),
 and `as.list` gives the list of its parts,
 with the operation first:
 
@@ -18,7 +17,7 @@ with the operation first:
 (define sum '(+ 1 (* 2 3)))
 (length sum)
 (first sum)
-(first (rest (rest sum)))
+(rest sum)
 ```
 
 ## R

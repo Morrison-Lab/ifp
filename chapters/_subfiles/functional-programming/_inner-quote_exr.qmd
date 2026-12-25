@@ -1,9 +1,10 @@
 ::: {#exr-inner-quote}
 #### A second quote mark inside a quotation
 
-In a [quotation](#def-quotation), a second quote mark is quoted too.
-It stands for a list that starts with the [symbol](#def-symbol) `quote`,
-since `'e` is short for `(quote e)`.
+Inside a [quotation](#def-quotation),
+a second quote mark is not evaluated either.
+There, `'e` is short for the list `(quote e)`,
+whose first element is the [symbol](#def-symbol) `quote`.
 
 How many elements does the first element of `'('(1 2 5) 3)` have?
 

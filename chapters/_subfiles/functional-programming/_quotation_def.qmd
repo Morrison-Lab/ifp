@@ -5,15 +5,20 @@
 <!-- wiktionary-link: wrong-sense: quotation -->
 <!-- wiktionary-link: no-entry: quotation -->
 
-In Racket, the **quotation** of an [expression](#def-racket-expression) `e`, written `'e`,
-returns `e` itself as data
-and does not evaluate it
+In Racket, the **quotation** of a piece of code `e` is the [expression](#def-racket-expression) `'e`,
+which is short for `(quote e)`.
+Racket does not evaluate `e`.
+The value of `'e` is `e` itself, as data
 [@abelson1996structure, section 2.3.1]:
 
-- the quotation of a number is that number;
-- the quotation of a name is its [symbol](#def-symbol);
-- the quotation of `(e1 ... en)` is the [list](@mcs:def-list) of the quotations of `e1`, ..., `en`.
+- if `e` is a constant, such as a number, a string, `#t`, or `#f`,
+  the value of `'e` is that constant;
+- if `e` is a name,
+  the value of `'e` is its [symbol](#def-symbol);
+- if `e` is `(e1 ... en)`,
+  the value of `'e` is the [list](@mcs:def-list) of the values of `'e1`, ..., `'en`.
 
-`'e` is short for `(quote e)`.
+So the value of `'()` is the empty list.
+In R, `quote(e)` returns the expression `e` without evaluating it.
 
 :::
