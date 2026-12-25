@@ -1,0 +1,38 @@
+::: {#sol-scaled-volume}
+
+Define the helper inside `scaled-volume`.
+The nested helper does not need its own [parameter](#def-racket-define) for the factor,
+because its body is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (scaled-volume2 x y z factor)
+  (define (scale side)
+    (* side factor))
+  (* (scale x) (scale y) (scale z)))
+(scaled-volume2 1 2 3 2)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+scaled_volume2 <- function(x, y, z, factor) {
+  scale_side <- function(side) {
+    side * factor
+  }
+  scale_side(x) * scale_side(y) * scale_side(z)
+}
+scaled_volume2(1, 2, 3, 2)
+```
+
+::::
+
+The new version is named `scaled-volume2` here only
+because this page already defines `scaled-volume`.
+
+:::

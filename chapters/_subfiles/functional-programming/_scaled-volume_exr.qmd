@@ -1,0 +1,41 @@
+::: {#exr-scaled-volume}
+#### Moving a helper inside
+
+`(scaled-volume x y z factor)` multiplies each side of a box by `factor`,
+and returns the volume of the larger box:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (scale side factor)
+  (* side factor))
+(define (scaled-volume x y z factor)
+  (* (scale x factor)
+     (scale y factor)
+     (scale z factor)))
+(scaled-volume 1 2 3 2)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+scale_side <- function(side, factor) {
+  side * factor
+}
+scaled_volume <- function(x, y, z, factor) {
+  scale_side(x, factor) *
+    scale_side(y, factor) *
+    scale_side(z, factor)
+}
+scaled_volume(1, 2, 3, 2)
+```
+
+::::
+
+Rewrite `scaled-volume` so that the helper is a [nested function](#def-nested-function) with only one [parameter](#def-racket-define).
+
+:::
