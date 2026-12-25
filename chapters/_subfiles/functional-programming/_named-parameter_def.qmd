@@ -5,7 +5,7 @@
 
 A **named parameter** is a [parameter](#def-racket-define) whose argument a call can mark with a name,
 so that the place of the argument in the call does not matter
-[@wikipedia_named_parameter].
+[@wikipedia_named_parameter; @wiktionary_named_parameter].
 
 - In Racket, the name is a keyword, which starts with `#:`.
   The keyword goes before the parameter in the definition,
