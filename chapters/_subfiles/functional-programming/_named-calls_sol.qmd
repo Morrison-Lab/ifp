@@ -1,6 +1,7 @@
 ::: {#sol-named-calls}
 
-The call in @exr-named-calls names one argument, which makes `amount` 10.
+The call in @exr-named-calls names one argument,
+which makes `amount` 10.
 The 3 goes to the [parameter](#def-racket-define) that is left, `start`,
 although it is second in the call.
 So the call returns $3 - 10 = -7$:

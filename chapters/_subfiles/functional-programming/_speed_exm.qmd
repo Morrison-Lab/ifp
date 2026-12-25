@@ -22,7 +22,13 @@ and the two arguments can come in either order:
 
 In `#:time time`, the keyword `#:time` is what a call writes,
 and `time` is the [parameter](#def-racket-define) that the body uses.
-A call of this `speed` must write both keywords, so `(speed 10 2)` is an error.
+A call of this `speed` must write both keywords:
+
+```{racket}
+#| code-fold: show
+#| error: true
+(speed 10 2)
+```
 
 ## R
 
@@ -35,7 +41,8 @@ speed(distance = 10, time = 2)
 speed(time = 2, distance = 10)
 ```
 
-R also allows the call `speed(10, 2)`, which goes by order.
+R also allows the call `speed(10, 2)`,
+which goes by order.
 
 ::::
 

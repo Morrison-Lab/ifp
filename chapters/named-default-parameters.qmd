@@ -48,7 +48,8 @@ Many calls of a function use the same value for one of its arguments.
 
 # Naming an argument {#sec-naming-an-argument}
 
-When a function has several arguments, names make a call easier to read.
+When a function has several arguments,
+names make a call easier to read.
 
 {{< include _subfiles/functional-programming/_named-parameter_def.qmd >}}
 

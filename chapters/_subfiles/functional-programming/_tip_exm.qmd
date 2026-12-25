@@ -43,8 +43,8 @@ tip(50, 0.15)
 #| fig-alt: >-
 #|   Two straight lines through the origin,
 #|   tip in dollars against bill in dollars.
-#|   The line for (tip bill) reaches 20 at a bill of 100.
-#|   The line for (tip bill 0.15) reaches 15.
+#|   The dashed line for (tip bill) reaches 20 at a bill of 100.
+#|   The solid line for (tip bill 0.15) reaches 15.
 bills <- c(0, 100)
 tips <- data.frame(
   bill = rep(bills, 2),
@@ -60,14 +60,18 @@ ggplot2::ggplot(
     values = c("(tip bill)" = "#D55E00", "(tip bill 0.15)" = "#0072B2"),
     name = NULL
   ) +
-  ggplot2::scale_linetype_discrete(name = NULL) +
+  ggplot2::scale_linetype_manual(
+    values = c("(tip bill)" = "dashed", "(tip bill 0.15)" = "solid"),
+    name = NULL
+  ) +
   ggplot2::labs(x = "Bill (dollars)", y = "Tip (dollars)") +
   ggplot2::theme_bw(base_size = 14) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
 The tip that the function `tip` returns for each bill.
-The dashed line leaves out the rate, so `tip` uses its default, 0.2.
+The dashed line leaves out the rate,
+so `tip` uses its default, 0.2.
 The solid line gives the rate 0.15.
 
 ::::

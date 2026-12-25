@@ -1,6 +1,7 @@
 ::: {#sol-box-area}
 
-The [default argument](#def-default-argument) for the height is the width:
+In @exr-box-area, the area needs a width and a height.
+The width is a [default argument](#def-default-argument) for the height:
 
 :::: {.panel-tabset group="language"}
 
