@@ -67,7 +67,7 @@ ggplot2::ggplot(
   ggplot2::scale_colour_manual(
     values = c("in the set" = "#1F77B4", "not in the set" = "#D55E00")
   ) +
-  ggplot2::scale_y_continuous(limits = c(0, 12), n.breaks = 7) +
+  ggplot2::scale_y_continuous(limits = c(0, 15)) +
   ggplot2::labs(
     x = "Number searched for", y = "Comparisons",
     colour = NULL, shape = NULL
