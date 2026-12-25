@@ -1,0 +1,55 @@
+::: {#exm-grid-paths-tree}
+#### The tree of calls for a small grid
+
+Evaluating `(paths 2 2)` from @exm-grid-paths is a [tree-recursive process](#def-tree-recursive-process).
+@fig-grid-paths-tree draws its calls.
+Each call that is not a base case makes two more.
+The call `(paths 1 1)` appears twice,
+and each time its answer is worked out from the beginning.
+
+:::: {#fig-grid-paths-tree}
+
+```{r}
+#| label: grid-paths-tree-plot
+#| echo: false
+#| fig-width: 8.5
+#| fig-height: 3.8
+#| fig-alt: >-
+#|   A tree of calls whose root is paths 2 2.
+#|   Its children are paths 1 2 and paths 2 1.
+#|   The children of paths 1 2 are paths 0 2 and paths 1 1,
+#|   and the children of paths 2 1 are paths 1 1 and paths 2 0.
+#|   The children of each paths 1 1 are paths 0 1 and paths 1 0.
+#|   A thick orange outline marks the two calls paths 1 1.
+source(file.path("..", "R", "layout_parse_tree.R"))
+source(file.path("..", "R", "plot_parse_tree.R"))
+paths_tree <- function(right, down) {
+  label <- sprintf("(paths %d %d)", right, down)
+  if (right == 0 || down == 0) {
+    return(label)
+  }
+  list(
+    label,
+    paths_tree(right - 1, down),
+    paths_tree(right, down - 1)
+  )
+}
+call_tree <- paths_tree(2, 2)
+calls <- layout_parse_tree(call_tree)$nodes
+plot_parse_tree(
+  call_tree,
+  kinds = c("makes two more calls", "base case, returns 1")
+) +
+  ggplot2::geom_label(
+    data = calls[calls$label == "(paths 1 1)", ],
+    ggplot2::aes(x = .data$x, y = .data$y, label = .data$label),
+    size = 5, fill = "#CCE5F6", colour = "#B35806",
+    fontface = "bold", linewidth = 1.2
+  )
+```
+
+The calls that evaluate `(paths 2 2)`, with the repeated call outlined.
+
+::::
+
+:::
