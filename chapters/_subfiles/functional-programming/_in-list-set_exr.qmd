@@ -1,7 +1,7 @@
 ::: {#exr-in-list-set}
 #### Testing whether a number is in a set
 
-Suppose that `x` is a number and that the list `xs` [represents](#def-set-as-list) a set of numbers.
+Suppose that `x` is a number and that `xs` is a list that [represents](#def-set-as-list) a set of numbers.
 In R, `xs[1]` is the first element of `xs`, and `xs[-1]` is the rest.
 
 Define a recursive function `(in-set? x xs)` that returns true when `x` is in the set, and false when it is not.
