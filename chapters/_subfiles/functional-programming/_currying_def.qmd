@@ -12,7 +12,7 @@ $$g(x)(y) = f(x, y)$$ {#eq-currying}
 
 for every $x \in X$ and every $y \in Y$
 [@wikipedia_currying; @wiktionary_currying].
-The function $g$ is the **curried** form of $f$.
+The function $g$ is called the curried form of $f$.
 It is a [higher-order function](#def-higher-order),
 because its value is a function.
 

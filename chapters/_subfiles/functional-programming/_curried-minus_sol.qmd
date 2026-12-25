@@ -1,7 +1,7 @@
 ::: {#sol-curried-minus}
 
-`(curried-minus 10)` is the function that takes `y` and returns `(- 10 y)`,
-so the call returns the list of 9, 8 and 7:
+`(curried-minus 10)` is the function of `y` whose value is `(- 10 y)`.
+So the call returns the list of 9, 8, and 7:
 
 ```{racket}
 #| code-fold: show
@@ -10,7 +10,7 @@ so the call returns the list of 9, 8 and 7:
 
 It does not subtract 10 from each number.
 A [curried](#def-currying) function fixes its first argument first,
-so a function that subtracts 10 needs the two parameters in the other order:
+so a function that subtracts 10 needs the two [parameters](#def-racket-define) in the other order:
 
 ```{racket}
 #| code-fold: show

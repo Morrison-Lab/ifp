@@ -1,5 +1,5 @@
 ::: {#exr-curried-minus}
-#### Which argument comes first
+#### Subtracting with a curried function
 
 The function `curried-minus` is the [curried](#def-currying) form of subtraction:
 

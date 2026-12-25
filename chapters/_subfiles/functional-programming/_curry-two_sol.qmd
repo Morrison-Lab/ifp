@@ -1,8 +1,10 @@
 ::: {#sol-curry-two}
 
-By @eq-currying, the value of `(curry-two f)` takes an `x`,
-and returns a function that takes a `y` and returns `(f x y)`.
-Each "takes" is one [`lambda`](#def-lambda):
+By @eq-currying, the value of `(curry-two f)` takes an `x`
+and returns a function of `y`,
+whose value is `(f x y)`.
+So the definition has one [`lambda`](#def-lambda) for `x`,
+and another one inside it for `y`:
 
 :::: {.panel-tabset group="language"}
 

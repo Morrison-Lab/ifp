@@ -2,8 +2,8 @@
 #### The area of a rectangle, one side at a time
 
 `area` takes the width and the height of a rectangle together.
-Its [curried](#def-currying) form, `curried-area`, takes the width
-and returns a function that waits for the height:
+Its [curried](#def-currying) form, `curried-area`, takes only the width.
+It returns a function that takes the height:
 
 :::: {.panel-tabset group="language"}
 
@@ -66,9 +66,9 @@ nodes <- data.frame(
   )
 )
 arrows <- data.frame(
-  x = c(0.55, 3.05, 0.25, 3.5, 6.6, 5.6),
+  x = c(0.6, 3.1, 0.2, 3.5, 6.65, 5.6),
   y = c(3, 3, 1, 1, 1, 1.75),
-  xend = c(2.1, 7.1, 1.7, 4.6, 7.1, 5.6),
+  xend = c(2.15, 7.15, 1.65, 4.5, 7.15, 5.6),
   yend = c(3, 3, 1, 1, 1, 1.25)
 )
 ggplot2::ggplot(nodes, ggplot2::aes(x, y)) +
@@ -92,8 +92,8 @@ ggplot2::ggplot(nodes, ggplot2::aes(x, y)) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The calls `(area 3 5)`, above, and `((curried-area 3) 5)`, below.
-The second one makes a function on the way to the area.
+The calls `(area 3 5)` (first row) and `((curried-area 3) 5)` (second row).
+The second call makes a function on the way to the area.
 
 ::::
 

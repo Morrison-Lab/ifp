@@ -1,9 +1,10 @@
 ::: {#exr-number-of-arguments}
 #### Calls with the wrong number of arguments
 
-A function stops with an error
-when it gets more or fewer arguments than it has parameters.
-Use `area` and its [curried](#def-currying) form `curried-area` from @exm-curried-area.
+`area` and `curried-area` each stop with an error
+when they get more or fewer arguments than they have [parameters](#def-racket-define).
+Both functions are from @exm-curried-area,
+where `curried-area` is the [curried](#def-currying) form of `area`.
 
 Which of `(area 3)`, `(curried-area 3)`, and `(curried-area 3 5)` stop with an error?
 

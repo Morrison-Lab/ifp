@@ -3,10 +3,13 @@
 
 <!-- no-figure: the example compares two ways to write one call, and prints the same three numbers for both -->
 
-`map` from @exm-map-filter needs a function of one argument.
-`(curried-area 3)`, from the [curried](#def-currying) function in @exm-curried-area, is one,
-so it gives the areas of rectangles of width 3 and heights 1, 2 and 5.
-With `area`, the call needs a `lambda`:
+`(map f L)` applies `f` to each element of the list `L`,
+and returns the list of results,
+so `f` has to be a function of one argument.
+The [curried](#def-currying) function `curried-area` from @exm-curried-area makes one.
+`(curried-area 3)` gives the area of a rectangle of width 3,
+here for the heights 1, 2, and 5.
+With `area`, the same call needs a [`lambda`](#def-lambda):
 
 :::: {.panel-tabset group="language"}
 

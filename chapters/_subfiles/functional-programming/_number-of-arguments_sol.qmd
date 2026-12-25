@@ -2,13 +2,13 @@
 
 `(area 3)` and `(curried-area 3 5)` stop with an error:
 
-- `area` has two parameters,
+- `area` has two [parameters](#def-racket-define),
   so it needs both sides at once;
 - `curried-area` has only one parameter, `width`,
   so it cannot take the height in the same call.
 
 `(curried-area 3)` returns a function.
-Racket checks both errors:
+Racket reports both errors:
 
 ```{racket}
 #| code-fold: show
