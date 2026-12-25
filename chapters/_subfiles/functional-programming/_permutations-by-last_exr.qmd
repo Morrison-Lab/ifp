@@ -1,0 +1,13 @@
+::: {#exr-permutations-by-last}
+#### Grouping permutations by their last element
+
+A [permutation](@mcs:def-permutation) of the elements of the Racket list `(list 1 2 3)`
+is a list of 1, 2, and 3 in some order,
+such as `(list 2 3 1)`.
+The six permutations fall into three groups by their last element:
+the ones that end in 1, in 2, and in 3.
+
+What is left of each group
+when the last element is removed from each of its permutations?
+
+:::

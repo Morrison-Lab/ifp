@@ -1,0 +1,15 @@
+::: {#exr-all-permutations}
+#### Listing every permutation
+
+`(all-permutations L)` is to return a list of all the [permutations](@mcs:def-permutation) of a list `L`
+whose elements are all different.
+An empty list has one permutation, the empty list,
+so `(all-permutations (list))` returns `'(())`.
+
+For any other list,
+map over `L` a function that returns the group of permutations ending in one element,
+and then join the groups with `apply` and `append`.
+
+Define `all-permutations` in Racket.
+
+:::

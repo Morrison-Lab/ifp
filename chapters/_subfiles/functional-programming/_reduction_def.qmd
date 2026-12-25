@@ -1,0 +1,9 @@
+::: {#def-reduction}
+#### Reduction of a list
+<!-- def-prose-ok: a reduction is any computation of this kind, so it has no one formula -->
+
+A **[reduction](https://en.wiktionary.org/wiki/reduction)** of a [list](@mcs:def-list)
+is a computation that combines all the elements of the list into one value
+[@mailund2023functional, chapter 6].
+
+:::
