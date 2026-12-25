@@ -20,7 +20,8 @@ format:
 
 The notes on [nested functions](#def-nested-function) and [scope](#def-scope) follow
 section 1.1.8 of @abelson1996structure and chapter 4 of @mailund2023functional.
-The examples and exercises were written for this course, not taken from either book.
+The examples and exercises were written for this course,
+not taken from either book.
 :::
 
 # Nested functions {#sec-nested-functions}

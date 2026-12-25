@@ -1,10 +1,12 @@
 ::: {#exm-two-item-total}
 #### A nested function that uses an outer parameter
 
-`two-item-total` adds a sales tax to the prices of two items, and returns their total.
+`two-item-total` adds a sales tax to the prices of two items,
+and returns their total.
 Its [nested function](#def-nested-function) `with-tax` has only the [parameter](#def-racket-define) `price`.
 It also uses `tax-rate`, a parameter of `two-item-total`,
-whose [scope](#def-scope) includes the body of `with-tax`, as @fig-scope-boxes shows.
+whose [scope](#def-scope) includes the body of `with-tax`,
+as @fig-scope-boxes shows.
 
 :::: {.columns}
 

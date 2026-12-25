@@ -14,7 +14,8 @@ In Racket, its definition comes before the [expression](@mcs:def-expression) tha
   outer-result)
 ```
 
-The body of `outer` is everything after its first line, so it includes the definition of `inner`.
+The body of `outer` is everything after its first line,
+so it includes the definition of `inner`.
 The expression `outer-result` can use the name `inner`.
 Code outside `outer` cannot.
 

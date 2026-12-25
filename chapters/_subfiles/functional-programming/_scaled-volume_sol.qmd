@@ -32,6 +32,7 @@ scaled_volume2(1, 2, 3, 2)
 
 ::::
 
-The new version is named `scaled-volume2` here only because this page already defines `scaled-volume`.
+The new version is named `scaled-volume2` here only
+because this page already defines `scaled-volume`.
 
 :::
