@@ -1,0 +1,8 @@
+::: {#exr-fast-power-count}
+#### Counting multiplications in `fast-power`
+
+@exm-fast-power-steps counts the multiplications that `(fast-power 2 10)` does.
+
+How many multiplications does `(fast-power 2 13)` do?
+
+:::

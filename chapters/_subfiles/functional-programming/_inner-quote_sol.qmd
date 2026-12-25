@@ -1,0 +1,31 @@
+::: {#sol-inner-quote}
+
+`(first '('(1 2 5) 3))` has 2 elements:
+the [symbol](#def-symbol) `quote`,
+and the list `(1 2 5)`.
+With only the outer quote mark,
+the first element is the list `(1 2 5)` itself,
+which has 3 elements:
+
+```{racket}
+#| code-fold: show
+(length (first '('(1 2 5) 3)))
+(length (first '((1 2 5) 3)))
+```
+
+In R, `quote` inside `quote` is kept as data too.
+Applying the outer `quote` returns the call `quote(x)`,
+which has 2 parts of its own.
+The first is the symbol `quote`,
+and the second is the symbol `x`:
+
+```{r}
+#| code-fold: show
+inner <- quote(quote(x))
+inner
+length(inner)
+inner[[1]]
+inner[[2]]
+```
+
+:::

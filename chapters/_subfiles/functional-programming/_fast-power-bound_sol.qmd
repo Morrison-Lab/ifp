@@ -1,0 +1,11 @@
+::: {#sol-fast-power-bound}
+
+`(fast-power b n)` does at most $2 \floor{\log_2 n} + 1$ multiplications.
+
+- It squares $\floor{\log_2 n}$ times.
+  Subtracting 1 from an odd number and then halving is the same as halving and rounding down.
+- It multiplies by $b$ at most once before each squaring,
+  since the number after an odd one is even.
+- It multiplies by $b$ once more at the end, to go from 1 to 0.
+
+:::

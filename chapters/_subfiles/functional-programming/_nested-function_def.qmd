@@ -1,0 +1,22 @@
+::: {#def-nested-function}
+#### Nested function
+
+<!-- def-prose-ok: where a definition sits in a program has no mathematical form -->
+
+A **nested function** is a [function](#def-program-function)
+defined inside the body of another function [@wikipedia_nested_function].
+In Racket, its definition comes before the [expression](@mcs:def-expression) that gives the value of the outer function:
+
+```racket
+(define (outer x1 ... xn)
+  (define (inner y1 ... ym)
+    inner-result)
+  outer-result)
+```
+
+The body of `outer` is everything after its first line,
+so it includes the definition of `inner`.
+The expression `outer-result` can use the name `inner`.
+Code outside `outer` cannot.
+
+:::

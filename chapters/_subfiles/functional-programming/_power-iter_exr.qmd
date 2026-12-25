@@ -1,0 +1,10 @@
+::: {#exr-power-iter}
+#### Powers with an accumulator
+
+`(power 2 1000)` from @exm-recursive-power reaches its base case with 1000 multiplications waiting,
+since it is a [linear recursive process](#def-linear-recursive-process).
+
+Define a function `(power-iter b n acc)` that returns $b^n$ times `acc`,
+and whose recursive call is a [tail call](#def-tail-call).
+
+:::
