@@ -14,13 +14,18 @@ which has 3 elements:
 ```
 
 In R, `quote` inside `quote` is kept as data too.
-So the value of `quote(quote(x))` is the call `quote(x)`.
-Its 2 parts are the symbols `quote` and `x`:
+Applying the outer `quote` returns the call `quote(x)`,
+which has 2 parts of its own.
+The first is the symbol `quote`,
+and the second is the symbol `x`:
 
 ```{r}
 #| code-fold: show
-length(quote(quote(x)))
-as.list(quote(quote(x)))
+inner <- quote(quote(x))
+inner
+length(inner)
+inner[[1]]
+inner[[2]]
 ```
 
 :::
