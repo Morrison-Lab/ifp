@@ -1,0 +1,13 @@
+::: {#def-set-as-list}
+#### List that represents a set
+
+<!-- def-prose-ok: this relates a data structure to a set, and has no equation -->
+<!-- wiktionary-link: allow: names a relation between two linked terms, which has no entry of its own -->
+
+A [list](@mcs:def-list) **represents** a finite [set](@mcs:def-set)
+when the elements of the list are exactly the elements of the set,
+and no element is in the list twice [@abelson1996structure, section 2.3.3].
+
+The empty list represents the empty set.
+
+:::

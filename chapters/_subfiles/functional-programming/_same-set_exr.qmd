@@ -1,0 +1,29 @@
+::: {#exr-same-set}
+#### Different lists for the same set
+
+`equal?` in Racket and `identical()` in R test whether two lists have the same elements in the same order:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(equal? (list 1 2 3) (list 3 1 2))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+identical(c(1, 2, 3), c(3, 1, 2))
+```
+
+:::
+
+Both lists [represent](#def-set-as-list) the set $\set{1, 2, 3}$, but the test returns false.
+`(sort xs <)` in Racket and `sort(xs)` in R return the elements of `xs` in increasing order.
+
+Use sorting to define a function `same-set?` that tests whether two lists that represent sets of numbers represent the same set.
+
+:::

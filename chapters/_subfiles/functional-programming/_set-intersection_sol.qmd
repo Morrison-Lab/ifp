@@ -1,0 +1,30 @@
+::: {#sol-set-intersection}
+
+The intersection holds the elements of the first set that are also in the second:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (intersect-sets xs ys)
+  (filter (lambda (x) (in-set? x ys)) xs))
+(intersect-sets (list 7 1 4 3) (list 8 3 5 7))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+intersect_sets <- function(xs, ys) {
+  Filter(function(x) in_set(x, ys), xs)
+}
+intersect_sets(c(7, 1, 4, 3), c(8, 3, 5, 7))
+```
+
+:::
+
+No element of `xs` is there twice, so no element of the result is there twice.
+
+:::

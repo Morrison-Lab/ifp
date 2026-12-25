@@ -1,0 +1,12 @@
+::: {#def-search-tree}
+#### Binary search tree
+
+<!-- def-prose-ok: a condition on every vertex of a tree, stated in words for this page -->
+
+A **binary search tree** is a [binary tree](@dsc:def-binary-tree) with a number at each vertex,
+where, for each vertex:
+
+- every number to the left below it is smaller than its own number, and
+- every number to the right below it is larger [@wikipedia_binary_search_tree].
+
+:::

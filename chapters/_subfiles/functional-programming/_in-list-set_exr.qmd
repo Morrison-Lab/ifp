@@ -1,0 +1,8 @@
+::: {#exr-in-list-set}
+#### Testing whether a number is in a set
+
+Define a function `in-set?` with two [parameters](#def-racket-define), a number `x` and a list of numbers `xs` that [represents](#def-set-as-list) a set.
+It returns true when `x` is in the set, and false when it is not.
+Take the list apart with `first` and `rest` (in R, `xs[1]` and `xs[-1]`) and a recursive call.
+
+:::

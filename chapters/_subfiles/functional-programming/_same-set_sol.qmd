@@ -1,0 +1,31 @@
+::: {#sol-same-set}
+
+Two lists that [represent](#def-set-as-list) the same set differ only in the order of their elements.
+Sorting removes that difference:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (same-set? xs ys)
+  (equal? (sort xs <) (sort ys <)))
+(same-set? (list 1 2 3) (list 3 1 2))
+(same-set? (list 1 2 3) (list 3 1 4))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+same_set <- function(xs, ys) {
+  identical(sort(xs), sort(ys))
+}
+same_set(c(1, 2, 3), c(3, 1, 2))
+same_set(c(1, 2, 3), c(3, 1, 4))
+```
+
+:::
+
+:::

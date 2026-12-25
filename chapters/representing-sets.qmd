@@ -1,20 +1,115 @@
 ---
 title: "Sets as lists and trees"
+subtitle: "How the order of the elements changes the work of a search"
 format:
   html: default
+  revealjs:
+    output-file: representing-sets-slides.html
+  pdf:
+    output-file: representing-sets-handout.pdf
+  docx:
+    output-file: representing-sets.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 2.3.3, "Example: Representing Sets", of @abelson1996structure,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+The [representation of a set as a list](#def-set-as-list) follows section 2.3.3 of @abelson1996structure,
+and three functions are adapted from that section,
+used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
+The notes beside those functions say what changed.
+The other examples and exercises were written for this course.
 :::
 
-A program can store a finite [set](https://morrison-lab.github.io/mcs/chapters/sets.html) as an unordered list, an ordered list or a binary search tree;
-each choice makes some set operations faster and others slower.
+# Sets as unordered lists {#sec-unordered-sets}
 
+A program can store a [set](@mcs:def-set) of numbers as a [list](@mcs:def-list) of its elements.
+
+{{< include _subfiles/functional-programming/_set-as-list_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_set-as-list_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_in-list-set_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_in-list-set_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_in-list-set_source.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_set-intersection_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_set-intersection_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_set-union_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_same-set_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_same-set_sol.qmd >}}
+
+# Sets as increasing lists {#sec-increasing-sets}
+
+Keeping the elements in increasing order lets some functions do less work.
+
+{{< include _subfiles/functional-programming/_in-increasing-list_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_in-increasing-list_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_search-counts_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_intersect-increasing_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_intersect-increasing_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_intersect-increasing_source.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_intersect-steps_exm.qmd >}}
+
+# Sets as search trees {#sec-search-trees}
+
+A [tree](@dsc:def-tree) can let a search leave out about half of the remaining numbers at each step.
+
+{{< include _subfiles/functional-programming/_search-tree_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_search-tree_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_search-tree-shape_rem.qmd >}}
 
 # References {.unnumbered}
 
