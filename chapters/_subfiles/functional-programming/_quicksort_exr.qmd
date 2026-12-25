@@ -1,0 +1,11 @@
+::: {#exr-quicksort}
+
+Let’s see how Scheme stacks up to other languages when it comes to sorting. Let’s stick
+with numeric sequences and see how much work it is to sort it from low to high.
+Quicksort seems to be the Holy Grail of sorting algorithms, so let’s work on that.
+
+Let’s write a function called partition, which distributes the specified list across two
+smaller lists—one containing all those elements smaller than the specified pivot, and
+another with everything else.
+
+:::
