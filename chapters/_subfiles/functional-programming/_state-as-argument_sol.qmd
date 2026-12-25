@@ -1,6 +1,6 @@
 ::: {#sol-state-as-argument}
 
-What `make-largest` keeps in a variable, `largest-from` passes to its next call as an argument:
+What `wettest` keeps in a variable, `largest-from` passes to its next call as an argument:
 
 :::: {.panel-tabset group="language"}
 
@@ -13,7 +13,6 @@ What `make-largest` keeps in a variable, `largest-from` passes to its next call 
       start
       (largest-from (max start (first numbers))
                     (rest numbers))))
-(largest-from 0 (list 12 9 15))
 (largest-from 0 (list 12 9 15))
 ```
 
@@ -29,13 +28,14 @@ largest_from <- function(start, numbers) {
   }
 }
 largest_from(0, c(12, 9, 15))
-largest_from(0, c(12, 9, 15))
 ```
 
 ::::
 
 The [recursive](@mcs:def-recursive-function) call has a larger or equal `start`,
 and one number fewer to look at.
-Calling the function twice with the same arguments returns the same value twice.
+The function changes no variable,
+and its value depends only on its arguments,
+so it is [pure](#def-pure-function).
 
 :::

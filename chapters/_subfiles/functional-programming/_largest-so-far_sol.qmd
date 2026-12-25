@@ -14,10 +14,10 @@ Each call replaces it with the larger of itself and the new number:
     (lambda (x)
       (set! largest (max largest x))
       largest)))
-(define warmest (make-largest 0))
-(warmest 12)
-(warmest 9)
-(warmest 15)
+(define wettest (make-largest 0))
+(wettest 12)
+(wettest 9)
+(wettest 15)
 ```
 
 ## R
@@ -33,10 +33,10 @@ make_largest <- function(start) {
     largest
   }
 }
-warmest <- make_largest(0)
-warmest(12)
-warmest(9)
-warmest(15)
+wettest <- make_largest(0)
+wettest(12)
+wettest(9)
+wettest(15)
 ```
 
 <!-- # nolint end -->

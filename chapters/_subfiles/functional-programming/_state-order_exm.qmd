@@ -3,11 +3,10 @@
 
 <!-- no-figure: the example compares the values of two short expressions -->
 
-A function with a [local state variable](#def-local-state) can return different values when it is called with the same arguments.
-So it is not [pure](#def-pure-function),
-and algebra does not apply to its calls.
-For a number $x$, $x - x = 0$,
-but the difference of two calls of `next` is not 0:
+For a number $x$, $x - x = 0$.
+Here `next` is a counter from `make-counter` in @exm-make-counter.
+It can return different values each time it is called,
+so the difference of two calls of `next` need not be 0:
 
 :::: {.panel-tabset group="language"}
 
@@ -31,7 +30,7 @@ next_count() - next_count()
 
 The first call returns 1 and the second returns 2,
 so the difference is $1 - 2 = -1$.
-The value depends on the order of the two calls,
-and on every call made before them.
+Swapping the two calls would give $2 - 1 = 1$,
+so the difference depends on the order of the calls.
 
 :::

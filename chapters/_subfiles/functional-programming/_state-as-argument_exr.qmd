@@ -1,8 +1,8 @@
 ::: {#exr-state-as-argument}
-#### The same results without changing a variable
+#### The largest number without changing a variable
 
-`(make-largest 0)` from @exr-largest-so-far changes a variable at every call.
-A [pure function](#def-pure-function) can do the same job,
+The function `wettest` from @exr-largest-so-far changes a variable at every call.
+A [pure function](#def-pure-function) can find the last value that `wettest` returns,
 if the [program](#def-program) gives it all the numbers at once as a [list](@mcs:def-list).
 `(first numbers)` returns the first element of a list,
 and `(rest numbers)` returns the list of the other elements.
