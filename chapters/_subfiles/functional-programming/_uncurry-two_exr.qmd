@@ -2,9 +2,8 @@
 #### Undoing currying
 
 [Currying](#def-currying) can be undone.
+Suppose that `g` is the curried form of some function of two arguments.
 
-Define `(uncurry-two g)`,
-where `g` is the [curried](#def-currying) form of some function of two arguments.
-It should return that function.
+Define `(uncurry-two g)`, which returns that function of two arguments.
 
 :::
