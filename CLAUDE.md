@@ -114,6 +114,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **R style**: respect `.lintr.R`. Run `lintr::lint_dir()` before declaring R changes done.
 - **Navigation**: `_quarto-website.yml` defines a docked sidebar because `page-navigation: true` builds its previous/next links from the sidebar.
   Add each new page to both the navbar and the sidebar, in the same order.
+  `check-nav-sync.yml` fails a PR whose navbar menus and sidebar sections disagree on pages, order, or module names;
+  a header item in the Modules menu counts as that module's name.
   Keep Home as the first sidebar entry and keep `page-navigation.html` included,
   which fixes the navbar highlighting that entry would otherwise break (see the comments in `_quarto-website.yml` and `page-navigation.html`).
 - **Quarto chunks**: prefer chunk options as YAML-style `#|` directives, not as inline `r, opt = val` arguments.
