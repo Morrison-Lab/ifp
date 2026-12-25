@@ -1,0 +1,19 @@
+# This site keeps its modules and pages in two lists: the navbar menus and the
+# sidebar sections of _quarto-website.yml. Fails when one list lacks a page,
+# puts it in another order, or names a module differently (gha#2800).
+# It does not compare a page that is in no menu or section, such as Home,
+# so keep those in step by hand.
+# It needs only contents: read, granted on the job.
+name: Check that the navbar and sidebar agree
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-nav-sync.yml@v3
