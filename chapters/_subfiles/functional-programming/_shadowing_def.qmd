@@ -3,8 +3,10 @@
 
 <!-- def-prose-ok: a relation between parts of a program has no mathematical form -->
 <!-- wiktionary-link: wrong-sense: shadowing -->
+<!-- wiktionary-link: no-entry: shadowing -->
 
-**Shadowing** is defining a name again inside the [scope](#def-scope) of an earlier definition of it [@wikipedia_shadowing; @wiktionary_shadow].
+**Shadowing** is defining a name again inside the [scope](#def-scope) of an earlier definition of it
+[@wikipedia_shadowing; @wiktionary_shadow].
 Listing a [parameter](#def-racket-define) counts as defining its name.
 In the scope of the inner definition, the name stands for what that definition gave it,
 and the inner definition is said to shadow the outer one.
