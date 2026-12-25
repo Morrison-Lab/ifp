@@ -1,7 +1,7 @@
 ::: {#sol-label-price}
 
 In @exr-label-price, most sales have a count of 1 and a discount of 0,
-so those are the [default arguments](#def-default-argument):
+so 1 and 0 are the [default arguments](#def-default-argument):
 
 :::: {.panel-tabset group="language"}
 
