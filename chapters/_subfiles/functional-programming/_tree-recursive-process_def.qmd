@@ -1,0 +1,20 @@
+::: {#def-tree-recursive-process}
+#### Tree-recursive process
+
+<!-- wiktionary-link: no-entry: tree-recursive -->
+<!-- def-prose-ok: a computation's shape is described in words, as for a linear recursive process -->
+
+A **tree-recursive process** is a computation
+in which some calls of a function each make two or more further calls of it
+[@abelson1996structure, section 1.2.2;
+@wiktionary_tree; @wiktionary_recursive; @wiktionary_process].
+
+Its calls form a [rooted tree](@dsc:def-rooted-tree):
+the first call is the root,
+and the children of each call are the calls that it makes.
+
+In a [linear recursive process](#def-linear-recursive-process),
+each call makes at most one further call,
+so the calls form a chain.
+
+:::

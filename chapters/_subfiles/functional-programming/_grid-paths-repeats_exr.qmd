@@ -1,0 +1,9 @@
+::: {#exr-grid-paths-repeats}
+#### Counting a repeated call
+
+In @fig-grid-paths-tree, `(paths 2 2)` leads to `(paths 1 1)` twice.
+A larger grid repeats more calls.
+
+How many times does evaluating `(paths 3 3)` call `(paths 1 1)`?
+
+:::

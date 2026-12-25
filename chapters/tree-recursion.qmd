@@ -1,26 +1,86 @@
 ---
 title: "Tree recursion"
+subtitle: "Functions that call themselves more than once"
 format:
   html: default
+  revealjs:
+    output-file: tree-recursion-slides.html
+  pdf:
+    output-file: tree-recursion-handout.pdf
+  docx:
+    output-file: tree-recursion.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 1.2.2, "Tree Recursion", of @abelson1996structure,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+The notes on [tree-recursive processes](#def-tree-recursive-process) follow section 1.2.2, "Tree Recursion", of @abelson1996structure,
+and one exercise and its solution are adapted from it,
+as the note after them says.
+The other exercise, the examples, and the figures were written for this course.
 :::
 
-A function that calls itself more than once on each input, as the usual definition of the Fibonacci numbers does,
-builds a tree of calls rather than a chain,
-and the size of that tree sets how long the function takes.
+# Calls that branch {#sec-calls-that-branch}
+
+A function that calls itself more than once in its recursive case builds a tree of calls rather than a chain.
+
+{{< include _subfiles/functional-programming/_grid-paths_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_tree-recursive-process_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-tree_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_tree-recursion-memory_rem.qmd >}}
+
+{{< slidebreak >}}
 
 ::: {.videos}
 Gerald Jay Sussman traces the tree of calls that the recursive Fibonacci function makes,
 in [Lecture 1B, from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s) [@abelson1986sicpvideos].
 :::
 
+# Repeated calls {#sec-repeated-calls}
+
+The branches of the tree can make the same call many times.
+
+{{< include _subfiles/functional-programming/_grid-paths-repeats_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-repeats_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-growth_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-table_exm.qmd >}}
+
+# Counting by cases {#sec-counting-by-cases}
+
+Tree recursion fits a count that splits into cases,
+where each case is a smaller count of the same kind.
+
+{{< include _subfiles/functional-programming/_splits_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_splits_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_splits_source.qmd >}}
 
 # References {.unnumbered}
 

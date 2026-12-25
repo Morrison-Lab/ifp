@@ -1,0 +1,67 @@
+::: {#exm-grid-paths-growth}
+#### Calls and different calls
+
+@fig-grid-paths-growth counts the calls that evaluate `(paths n n)` from @exm-grid-paths,
+counting `(paths n n)` itself,
+and how many of those calls are different from each other.
+The vertical axis is logarithmic,
+so that both the small and the large counts can be read.
+
+:::: {#fig-grid-paths-growth}
+
+```{r}
+#| label: grid-paths-growth-plot
+#| echo: false
+#| fig-width: 6
+#| fig-height: 3
+#| fig-alt: >-
+#|   Two curves against n, from 1 to 8, on a logarithmic vertical axis.
+#|   The number of calls rises along a nearly straight line,
+#|   from 3 to more than 20000.
+#|   The number of different calls rises much more slowly, from 3 to 80.
+list_calls <- function(right, down) {
+  me <- paste(right, down)
+  if (right == 0 || down == 0) {
+    return(me)
+  }
+  c(me, list_calls(right - 1, down), list_calls(right, down - 1))
+}
+sizes <- 1:8
+all_calls <- lapply(sizes, function(n) list_calls(n, n))
+kinds_of_count <- c("calls", "different calls")
+call_counts <- data.frame(
+  n = rep(sizes, 2),
+  count = c(
+    lengths(all_calls),
+    vapply(all_calls, function(x) length(unique(x)), integer(1))
+  ),
+  kind = factor(rep(kinds_of_count, each = length(sizes)), kinds_of_count)
+)
+ggplot2::ggplot(
+  call_counts,
+  ggplot2::aes(
+    x = .data$n, y = .data$count,
+    colour = .data$kind, shape = .data$kind
+  )
+) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_colour_manual(
+    values = c("calls" = "#D55E00", "different calls" = "#1F77B4")
+  ) +
+  ggplot2::labs(x = "Grid size, n", y = "Count", colour = NULL, shape = NULL) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The calls that evaluate `(paths n n)`, and how many are different.
+
+::::
+
+For `n` equal to 8,
+`paths` makes only `r call_counts$count[16]` different calls,
+but it repeats them
+until there are `r format(call_counts$count[8], big.mark = ",")` calls in all.
+
+:::

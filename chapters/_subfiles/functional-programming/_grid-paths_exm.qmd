@@ -1,0 +1,110 @@
+::: {#exm-grid-paths}
+#### Counting the paths across a grid
+
+<!-- check-example-placement: allow: the example comes first, so that the definition after it can point to a function the reader knows -->
+
+A path starts at the top left corner of a grid of squares
+and ends at the bottom right corner.
+Each of its steps goes one square to the right or one square down.
+@fig-grid-paths shows every path across a grid that is two squares wide and two squares high.
+
+Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high,
+where both are whole numbers that are at least 0.
+
+- When `right` is 0 or `down` is 0,
+  there is one path:
+  a straight line, or no steps at all when both are 0.
+- Otherwise, the first step goes right or down.
+  A step right leaves `(paths (- right 1) down)` ways to finish,
+  and a step down leaves `(paths right (- down 1))`.
+
+No path starts both ways,
+so the answer is the sum of the two numbers.
+In R, `||` means "or",
+as `or` does in Racket:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (paths right down)
+  (if (or (= right 0) (= down 0))
+      1
+      (+ (paths (- right 1) down)
+         (paths right (- down 1)))))
+(paths 2 2)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+paths <- function(right, down) {
+  if (right == 0 || down == 0) {
+    1
+  } else {
+    paths(right - 1, down) + paths(right, down - 1)
+  }
+}
+paths(2, 2)
+```
+
+::::
+
+:::: {#fig-grid-paths}
+
+```{r}
+#| label: grid-paths-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 1.5
+#| fig-alt: >-
+#|   Six copies of a grid that is two squares wide and two squares high.
+#|   Each has one path from the top left corner to the bottom right corner:
+#|   right right down down, right down right down, right down down right,
+#|   down right right down, down right down right, and down down right right.
+right_steps <- utils::combn(4, 2)
+walks <- do.call(rbind, lapply(seq_len(ncol(right_steps)), function(i) {
+  goes_right <- seq_len(4) %in% right_steps[, i]
+  data.frame(
+    walk = i,
+    x = c(0, cumsum(goes_right)),
+    y = -c(0, cumsum(!goes_right))
+  )
+}))
+grid_lines <- data.frame(
+  x = c(0, 1, 2, 0, 0, 0), xend = c(0, 1, 2, 2, 2, 2),
+  y = c(0, 0, 0, 0, -1, -2), yend = c(-2, -2, -2, 0, -1, -2)
+)
+ggplot2::ggplot() +
+  ggplot2::geom_segment(
+    data = grid_lines,
+    ggplot2::aes(
+      x = .data$x, y = .data$y, xend = .data$xend, yend = .data$yend
+    ),
+    colour = "grey65"
+  ) +
+  ggplot2::geom_path(
+    data = walks,
+    ggplot2::aes(x = .data$x, y = .data$y),
+    colour = "#1F77B4", linewidth = 1.6,
+    arrow = grid::arrow(length = grid::unit(0.09, "inches"))
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(.data$walk), nrow = 1) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_void() +
+  ggplot2::theme(
+    strip.text = ggplot2::element_blank(),
+    panel.spacing = grid::unit(0.25, "inches"),
+    plot.margin = ggplot2::margin(6, 6, 6, 6),
+    plot.background = ggplot2::element_rect(fill = "white", colour = NA)
+  )
+```
+
+The six paths across a grid that is two squares wide and two squares high.
+
+::::
+
+:::

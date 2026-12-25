@@ -1,0 +1,11 @@
+::: {#rem-tree-recursion-memory}
+#### Time follows the whole tree, and memory follows one branch
+
+A [tree-recursive process](#def-tree-recursive-process) takes time for every call in its tree.
+It does not need memory for all of them at once.
+When a call returns,
+the computer keeps only its value.
+So the calls that are open at any moment lie on one branch,
+from the root down to the call being evaluated [@abelson1996structure, section 1.2.2].
+
+:::

@@ -1,0 +1,10 @@
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+@exr-splits and the function `splits` in @sol-splits are adapted from the counting change example and its function `cc`,
+in section 1.2.2 of @abelson1996structure,
+used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license
+and shared under the same license.
+The function uses every whole number up to `largest` in place of the values of coins,
+and it is translated to R.
+:::
