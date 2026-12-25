@@ -4,7 +4,8 @@
 <!-- check-example-placement: allow: it illustrates the remark on memory just before it -->
 
 In R, `power(1, 100000)` needs 100000 calls open at once.
-R stops with an error before it reaches the base case,
+R stops with an error
+before it reaches the base case,
 since it limits how deep calls can nest:
 
 ```{r}

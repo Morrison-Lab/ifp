@@ -43,7 +43,8 @@ The multiplications that `fast-power` does, and the bound on them.
 :::
 
 The count equals the bound at `r knitr::combine_words(exponents[counts == bound])`.
-Halving any of these numbers and rounding down gives an odd number until it reaches 1,
+Halving any of these numbers and rounding down gives an odd number
+until it reaches 1,
 so `fast-power` multiplies by $b$ before every squaring.
 
 :::

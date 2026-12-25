@@ -3,7 +3,8 @@
 
 Let $M(n)$ be the number of multiplications that `(fast-power b n)` of @exm-fast-power does.
 For every integer $n \ge 1$, `fast-power` does at most $2 \floor{\log_2 n} + 1$ multiplications,
-where $\floor{x}$ is the [floor](@mcs:def-floor) of $x$ and $\log_2$ is the [logarithm](@mcs:def-logarithm) with base 2:
+where $\floor{x}$ is the [floor](@mcs:def-floor) of $x$
+and $\log_2$ is the [logarithm](@mcs:def-logarithm) with base 2:
 
 $$
 M(n) \le 2 \floor{\log_2 n} + 1.

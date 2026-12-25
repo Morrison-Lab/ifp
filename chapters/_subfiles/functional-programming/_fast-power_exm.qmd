@@ -5,7 +5,8 @@
 
 Each of the two facts about $b^n$ for $n \ge 1$ in @rem-squaring-powers becomes a branch of `fast-power`.
 Racket's `(even? n)` returns true when $n$ is even.
-In R, `n %% 2` is the remainder of `n` divided by 2, which is 0 when `n` is even.
+In R, `n %% 2` is the remainder of `n` divided by 2,
+which is 0 when `n` is even.
 
 :::: {.columns}
 
