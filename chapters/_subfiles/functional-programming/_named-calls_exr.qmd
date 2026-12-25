@@ -1,0 +1,21 @@
+::: {#exr-named-calls}
+#### Arguments with and without names in R
+
+An R call can name some arguments and not others.
+R first gives each named argument to its parameter.
+Then it gives the other arguments, in order, to the parameters that are left.
+The function `take_away` has two parameters:
+
+```r
+take_away <- function(start, amount) {
+  start - amount
+}
+```
+
+What does each call return?
+
+1. `take_away(10, 3)`
+2. `take_away(amount = 10, start = 3)`
+3. `take_away(amount = 3, 10)`
+
+:::

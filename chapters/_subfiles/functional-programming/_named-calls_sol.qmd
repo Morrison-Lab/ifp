@@ -1,0 +1,18 @@
+::: {#sol-named-calls}
+
+```{r}
+#| code-fold: show
+take_away <- function(start, amount) {
+  start - amount
+}
+take_away(10, 3)
+take_away(amount = 10, start = 3)
+take_away(amount = 3, 10)
+```
+
+1. No argument is named, so `start` is 10 and `amount` is 3.
+2. Both arguments are named, so `start` is 3 and `amount` is 10.
+3. The named argument makes `amount` 3.
+   The 10 goes to the parameter that is left, `start`.
+
+:::

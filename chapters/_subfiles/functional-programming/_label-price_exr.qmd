@@ -1,0 +1,12 @@
+::: {#exr-label-price}
+#### A named parameter with a default
+
+A keyword can also come before a parameter that has a [default argument](#def-default-argument),
+as in `(define (f x #:name [y e]) body)`.
+A shop sells most items one at a time, and with no discount.
+For three items at 8 dollars each and 4 dollars off the total,
+`(total 8 #:count 3 #:discount 4)` is to return 20.
+
+Define `total` in Racket so that `(total 8)` returns 8, and `(total 8 #:discount 1)` returns 7.
+
+:::

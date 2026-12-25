@@ -1,0 +1,37 @@
+::: {#sol-label-price}
+
+The usual count is 1 and the usual discount is 0,
+so they are the [default arguments](#def-default-argument):
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (total price #:count [count 1] #:discount [discount 0])
+  (- (* count price) discount))
+(total 8)
+(total 8 #:discount 1)
+(total 8 #:count 3 #:discount 4)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+total <- function(price, count = 1, discount = 0) {
+  count * price - discount
+}
+total(8)
+total(8, discount = 1)
+total(8, count = 3, discount = 4)
+```
+
+::::
+
+The [named parameters](#def-named-parameter) let a call give the discount and leave out the count.
+With arguments told apart only by their order,
+a call that gives the third argument must give the second one too.
+
+:::

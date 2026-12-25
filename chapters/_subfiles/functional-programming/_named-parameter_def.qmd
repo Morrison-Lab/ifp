@@ -1,0 +1,14 @@
+::: {#def-named-parameter}
+#### Named parameter
+
+A **named parameter** is a [parameter](#def-racket-define) whose argument a call can mark with the parameter's name,
+so that the place of the argument in the call does not matter
+[@wikipedia_named_parameter].
+
+- In Racket, a named parameter is written with a keyword,
+  a name that starts with `#:`,
+  both in the definition and in each call.
+- In R, every parameter `y` written before any `...` is a named parameter,
+  and a call marks its argument as `y = 5`.
+
+:::

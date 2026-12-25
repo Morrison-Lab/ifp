@@ -1,0 +1,30 @@
+::: {#sol-box-area}
+
+The [default argument](#def-default-argument) for the height is the width:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (box-area width [height width])
+  (* width height))
+(box-area 3 5)
+(box-area 3)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+box_area <- function(width, height = width) {
+  width * height
+}
+box_area(3, 5)
+box_area(3)
+```
+
+::::
+
+:::

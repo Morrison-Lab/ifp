@@ -1,0 +1,38 @@
+::: {#exm-speed}
+#### Which number is the time?
+
+<!-- no-figure: the example is about how a call is written, and its values are two equal numbers -->
+
+A reader of `(speed 10 2)` cannot tell which number is the distance.
+With [named parameters](#def-named-parameter), the call says so,
+and the two arguments can come in either order:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (speed #:distance distance #:time time)
+  (/ distance time))
+(speed #:distance 10 #:time 2)
+(speed #:time 2 #:distance 10)
+```
+
+In `#:time time`, the keyword `#:time` is what a call writes,
+and `time` is the parameter that the body uses.
+
+## R
+
+```{r}
+#| code-fold: show
+speed <- function(distance, time) {
+  distance / time
+}
+speed(distance = 10, time = 2)
+speed(time = 2, distance = 10)
+```
+
+::::
+
+:::
