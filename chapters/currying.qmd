@@ -20,7 +20,8 @@ format:
 
 The notes on [currying](#def-currying) follow the section "Currying" of chapter 5, "[Higher-Order Functions](#def-higher-order)", of @mailund2023functional.
 Section 1.3.4 of @abelson1996structure covers functions that return functions.
-The examples, exercises, and figure were written for this course.
+The function `curry-two` is the usual one for this job,
+and the examples, the exercises, and the figure were written for this course.
 :::
 
 # One argument at a time {#sec-one-argument-at-a-time}

@@ -36,8 +36,8 @@ curried_area(3)(5)
 ::::
 
 @fig-curried-area shows the two calls.
-`(curried-area 3)` is a [closure](closures.qmd):
-it remembers that the width is 3.
+`(curried-area 3)` remembers that the width is 3,
+as `(adder 3)` in @exm-adder remembers that `d` is 3.
 
 :::: {#fig-curried-area}
 
@@ -66,9 +66,9 @@ nodes <- data.frame(
   )
 )
 arrows <- data.frame(
-  x = c(0.6, 3.1, 0.2, 3.5, 6.65, 5.6),
+  x = c(0.6, 3.0, 0.2, 3.5, 6.7, 5.6),
   y = c(3, 3, 1, 1, 1, 1.75),
-  xend = c(2.15, 7.15, 1.65, 4.5, 7.15, 5.6),
+  xend = c(2.15, 7.15, 1.65, 4.3, 7.15, 5.6),
   yend = c(3, 3, 1, 1, 1, 1.25)
 )
 ggplot2::ggplot(nodes, ggplot2::aes(x, y)) +
@@ -92,8 +92,12 @@ ggplot2::ggplot(nodes, ggplot2::aes(x, y)) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The calls `(area 3 5)` (first row) and `((curried-area 3) 5)` (second row).
-The second call makes a function on the way to the area.
+Two ways to find the area of a rectangle of width 3 and height 5.
+Arrows lead from arguments to functions,
+and from functions to what they return.
+`(area 3 5)` (first row) takes both sides at once.
+`((curried-area 3) 5)` (second row) first makes the function `(curried-area 3)`,
+which then takes the 5.
 
 ::::
 

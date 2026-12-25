@@ -4,7 +4,7 @@
 [Currying](#def-currying) can be undone.
 
 Define `(uncurry-two g)`,
-which takes a [curried](#def-currying) function `g`
-and returns the function of two arguments whose curried form is `g`.
+where `g` is the [curried](#def-currying) form of some function of two arguments.
+It should return that function.
 
 :::

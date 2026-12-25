@@ -9,7 +9,9 @@ so `f` has to be a function of one argument.
 The [curried](#def-currying) function `curried-area` from @exm-curried-area makes one.
 `(curried-area 3)` gives the area of a rectangle of width 3,
 here for the heights 1, 2, and 5.
-With `area`, the same call needs a [`lambda`](#def-lambda):
+`area` itself takes two arguments,
+so it cannot be `f` here.
+A [`lambda`](#def-lambda) that fixes the width gives the same result:
 
 :::: {.panel-tabset group="language"}
 

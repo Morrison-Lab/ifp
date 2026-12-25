@@ -1,7 +1,7 @@
 ::: {#sol-uncurry-two}
 
 `uncurry-two` returns a function that takes `x` and `y` together
-and passes them to the [curried](#def-currying) function `g` one at a time:
+and passes them to `g` one at a time:
 
 :::: {.panel-tabset group="language"}
 

@@ -3,14 +3,32 @@
 `(curried-minus 10)` is the function of `y` whose value is `(- 10 y)`.
 So the call returns the list of 9, 8, and 7:
 
+:::: {.panel-tabset group="language"}
+
+## Racket
+
 ```{racket}
 #| code-fold: show
 (map (curried-minus 10) (list 1 2 3))
 ```
 
-It does not subtract 10 from each number.
+## R
+
+```{r}
+#| code-fold: show
+vapply(c(1, 2, 3), curried_minus(10), numeric(1))
+```
+
+::::
+
+The function `(curried-minus 10)` subtracts its argument from 10,
+not 10 from its argument.
 A [curried](#def-currying) function fixes its first argument first,
 so a function that subtracts 10 needs the two [parameters](#def-racket-define) in the other order:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
 
 ```{racket}
 #| code-fold: show
@@ -18,5 +36,17 @@ so a function that subtracts 10 needs the two [parameters](#def-racket-define) i
   (lambda (x) (- x y)))
 (map (subtract-by 10) (list 11 12 13))
 ```
+
+## R
+
+```{r}
+#| code-fold: show
+subtract_by <- function(y) {
+  function(x) x - y
+}
+vapply(c(11, 12, 13), subtract_by(10), numeric(1))
+```
+
+::::
 
 :::

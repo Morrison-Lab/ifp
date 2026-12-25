@@ -35,6 +35,7 @@ curry_two(`+`)(1)(2)
 
 ::::
 
-In R, backquotes turn the operator `+` into the name of a function.
+In R, `+` is a function too.
+Backquotes around its name let it be passed as an argument.
 
 :::
