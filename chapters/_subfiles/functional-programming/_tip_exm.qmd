@@ -67,7 +67,7 @@ ggplot2::ggplot(
 ```
 
 The tip that the function `tip` returns for each bill.
-The dashed line leaves out the rate, so `tip` uses its default argument, 0.2.
+The dashed line leaves out the rate, so `tip` uses its default, 0.2.
 The solid line gives the rate 0.15.
 
 ::::
