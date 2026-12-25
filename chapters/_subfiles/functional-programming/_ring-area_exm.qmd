@@ -6,7 +6,7 @@ Its area is the area of the outer circle minus the area of the inner one.
 The [nested function](#def-nested-function) `circle-area` finds the area of a circle from its radius `r`.
 Racket and R both name the number $\pi$ `pi`.
 In R, `name <- function(parameters) { body }` defines a function,
-which returns the value of the last expression in its body.
+which returns the value of the last [expression](@mcs:def-expression) in its body.
 
 :::: {.columns}
 
