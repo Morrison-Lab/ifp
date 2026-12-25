@@ -1,0 +1,18 @@
+::: {#def-local-state}
+#### Local state variable
+
+<!-- def-prose-ok: the definition is about which code can use a variable, which an equation does not show -->
+
+A **local state variable** of a [function](@mcs:def-function) in a [program](#def-program) is a variable that
+
+- the function changes when it is applied,
+- keeps its value from one call to the next, and
+- code outside the function cannot name
+
+[@abelson1996structure, section 3.1.1].
+
+<!-- wiktionary-link: no-entry: local state variable -->
+
+Changing the variable is a [side effect](#def-side-effect).
+
+:::

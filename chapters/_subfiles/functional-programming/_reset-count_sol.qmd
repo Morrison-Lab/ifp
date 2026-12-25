@@ -1,0 +1,40 @@
+::: {#sol-reset-count}
+
+Every call returns 1:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define stuck
+  (lambda ()
+    (let ([count 0])
+      (set! count (+ count 1))
+      count)))
+(list (stuck) (stuck) (stuck))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+stuck <- function() {
+  count <- 0
+  count <- count + 1
+  count
+}
+c(stuck(), stuck(), stuck())
+```
+
+::::
+
+Here `count` is made inside the function that is called again and again.
+So each call makes a new `count`,
+starts it at 0,
+and adds 1.
+In @exm-make-counter, `count` is made once,
+by the call of `make-counter`.
+
+:::

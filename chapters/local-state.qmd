@@ -1,20 +1,43 @@
 ---
 title: "Local state"
+subtitle: "Functions that remember earlier calls"
 format:
   html: default
+  revealjs:
+    output-file: local-state-slides.html
+  pdf:
+    output-file: local-state-handout.pdf
+  docx:
+    output-file: local-state.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 3.1.1, "Local State Variables", of @abelson1996structure,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+The notes on [local state variables](#def-local-state) follow section 3.1.1, "Local State Variables", of @abelson1996structure.
+The examples, the exercises, and the figure were written for this course.
 :::
 
+# Remembering between calls {#sec-remembering-between-calls}
+
 A [closure](closures.qmd) that changes a variable it captured, with Racket's `set!` or R's `<<-`,
-remembers values between calls, as an object does;
-the function is then no longer [pure](pure-functions.qmd).
+remembers values between calls, as an object does.
+
+{{< include _subfiles/functional-programming/_make-counter_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_local-state_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_two-counters_exm.qmd >}}
+
+{{< slidebreak >}}
 
 ::: {.videos}
 Gerald Jay Sussman writes `make-counter`,
@@ -23,6 +46,35 @@ and draws its environments,
 in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) [@abelson1986sicpvideos].
 :::
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_reset-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_reset-count_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_largest-so-far_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_largest-so-far_sol.qmd >}}
+
+# The cost of changing a variable {#sec-cost-of-changing}
+
+A function with a [local state variable](#def-local-state) is no longer [pure](pure-functions.qmd).
+
+{{< include _subfiles/functional-programming/_state-order_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_state-as-argument_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_state-as-argument_sol.qmd >}}
 
 # References {.unnumbered}
 

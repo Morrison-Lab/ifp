@@ -1,0 +1,56 @@
+::: {#exm-make-counter}
+#### A function that counts its own calls
+
+`make-counter` takes no arguments.
+It names a variable `count`,
+and it returns a [`lambda`](#def-lambda) that changes `count`:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (make-counter)
+  (let ([count 0])
+    (lambda ()
+      (set! count (+ count 1))
+      count)))
+(define ticket (make-counter))
+(ticket)
+(ticket)
+(ticket)
+```
+
+`(set! count (+ count 1))` changes `count` to the value of `(+ count 1)`.
+A function whose body holds several expressions evaluates them in order,
+and returns the value of the last one.
+
+## R
+
+```{r}
+#| code-fold: show
+make_counter <- function() {
+  count <- 0
+  function() {
+    count <<- count + 1
+    count
+  }
+}
+ticket <- make_counter()
+ticket()
+ticket()
+ticket()
+```
+
+`count <<- count + 1` changes the `count` that already exists outside the inner function.
+With `<-` in its place,
+the inner function would make a new variable `count` of its own.
+
+::::
+
+The call of `make-counter` is over before the first call of `ticket`.
+Still, `ticket` keeps the variable `count`,
+as `(adder 3)` in @exm-adder keeps `d`.
+
+:::

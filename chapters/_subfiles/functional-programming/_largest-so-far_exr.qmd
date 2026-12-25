@@ -1,0 +1,13 @@
+::: {#exr-largest-so-far}
+#### Remembering the largest number
+
+A program reads temperatures one at a time,
+and wants the largest one so far after each reading.
+Suppose that `warmest` is the value of `(make-largest 0)`.
+Then `(warmest 12)`, `(warmest 9)`, and `(warmest 15)`, called in that order, return 12, 12, and 15.
+`(max a b)` returns the larger of two numbers.
+
+Define `(make-largest start)`, which returns a function of one number.
+That function returns the largest of `start` and all the numbers it has been given so far.
+
+:::

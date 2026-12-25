@@ -1,0 +1,41 @@
+::: {#sol-state-as-argument}
+
+What `make-largest` keeps in a variable, `largest-from` passes to its next call as an argument:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (largest-from start numbers)
+  (if (empty? numbers)
+      start
+      (largest-from (max start (first numbers))
+                    (rest numbers))))
+(largest-from 0 (list 12 9 15))
+(largest-from 0 (list 12 9 15))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+largest_from <- function(start, numbers) {
+  if (length(numbers) == 0) {
+    start
+  } else {
+    largest_from(max(start, numbers[1]), numbers[-1])
+  }
+}
+largest_from(0, c(12, 9, 15))
+largest_from(0, c(12, 9, 15))
+```
+
+::::
+
+The [recursive](@mcs:def-recursive-function) call has a larger or equal `start`,
+and one number fewer to look at.
+Calling the function twice with the same arguments returns the same value twice.
+
+:::

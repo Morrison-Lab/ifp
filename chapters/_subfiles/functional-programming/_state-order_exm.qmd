@@ -1,0 +1,37 @@
+::: {#exm-state-order}
+#### The same call with different values
+
+<!-- no-figure: the example compares the values of two short expressions -->
+
+A function with a [local state variable](#def-local-state) can return different values when it is called with the same arguments.
+So it is not [pure](#def-pure-function),
+and algebra does not apply to its calls.
+For a number $x$, $x - x = 0$,
+but the difference of two calls of `next` is not 0:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define next (make-counter))
+(- (next) (next))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+next_count <- make_counter()
+next_count() - next_count()
+```
+
+::::
+
+The first call returns 1 and the second returns 2,
+so the difference is $1 - 2 = -1$.
+The value depends on the order of the two calls,
+and on every call made before them.
+
+:::
