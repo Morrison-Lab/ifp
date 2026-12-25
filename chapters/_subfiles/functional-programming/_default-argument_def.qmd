@@ -8,6 +8,6 @@ when a call leaves out the argument for it
 [@wikipedia_default_argument].
 
 - In Racket, `(define (f x [y e]) body)` gives `y` the value of `e` as its default argument.
-- In R, `f <- function(x, y = e) body` does the same.
+- In R, `f <- function(x, y = e) body` gives `y` a default argument too.
 
 :::

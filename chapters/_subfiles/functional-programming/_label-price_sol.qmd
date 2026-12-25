@@ -31,7 +31,9 @@ total(8, count = 3, discount = 4)
 ::::
 
 The [named parameters](#def-named-parameter) let a call give the discount and leave out the count.
-With arguments told apart only by their order,
-a call that gives the third argument must give the second one too.
+If the Racket definition had no keywords,
+as in `(define (total price [count 1] [discount 0]) ...)`,
+then a call that gives the discount would have to give the count too,
+as in `(total 8 1 1)`.
 
 :::

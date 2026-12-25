@@ -3,7 +3,8 @@
 
 <!-- no-figure: the example is about how a call is written, and its values are two equal numbers -->
 
-A reader of `(speed 10 2)` cannot tell which number is the distance.
+If `speed` told its two arguments apart by their order,
+a reader of `(speed 10 2)` could not tell which number is the distance.
 With [named parameters](#def-named-parameter), the call says so,
 and the two arguments can come in either order:
 
@@ -21,6 +22,7 @@ and the two arguments can come in either order:
 
 In `#:time time`, the keyword `#:time` is what a call writes,
 and `time` is the [parameter](#def-racket-define) that the body uses.
+A call of this `speed` must write both keywords, so `(speed 10 2)` is an error.
 
 ## R
 
@@ -32,6 +34,8 @@ speed <- function(distance, time) {
 speed(distance = 10, time = 2)
 speed(time = 2, distance = 10)
 ```
+
+R also allows the call `speed(10, 2)`, which goes by order.
 
 ::::
 

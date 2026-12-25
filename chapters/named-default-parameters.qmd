@@ -24,7 +24,9 @@ The examples, the exercises, and the figure were written for this course.
 :::
 
 A function can let its caller name an argument, or leave it out and get a default value.
-Racket does this with keyword and optional arguments in `define`, and R with `name = value` in `function`.
+In Racket, the definition of the function says which arguments can be left out, and which have names.
+In R, `name = value` in a definition gives a default value,
+and `name = value` in a call names an argument.
 
 # Leaving an argument out {#sec-leaving-an-argument-out}
 

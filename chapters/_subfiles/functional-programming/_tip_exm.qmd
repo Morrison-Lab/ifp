@@ -66,9 +66,9 @@ ggplot2::ggplot(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The tip that the function `tip` returns for a bill,
-when the call leaves out the rate, so that it is 0.2,
-and when the call gives the rate 0.15.
+The tip that the function `tip` returns for each bill.
+The dashed line leaves out the rate, so `tip` uses its default argument, 0.2.
+The solid line gives the rate 0.15.
 
 ::::
 
