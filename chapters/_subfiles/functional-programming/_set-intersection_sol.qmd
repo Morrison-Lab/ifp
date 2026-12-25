@@ -15,6 +15,8 @@ The [intersection](@mcs:def-intersection) holds the elements of the first set th
 
 ## R
 
+<!-- `in_set` is defined in another file: # nolint start: object_usage_linter. -->
+
 ```{r}
 #| code-fold: show
 intersect_sets <- function(xs, ys) {
@@ -22,6 +24,8 @@ intersect_sets <- function(xs, ys) {
 }
 intersect_sets(c(7, 1, 4, 3), c(8, 3, 5, 7))
 ```
+
+<!-- # nolint end -->
 
 :::
 

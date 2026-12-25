@@ -14,7 +14,8 @@ for the lists `(list 1 3 4 7)` and `(list 3 5 7 8)`.
 #| fig-width: 6
 #| fig-height: 3
 #| fig-alt: >-
-#|   A table with one row for each call, and columns Call, xs, ys, and First elements.
+#|   A table with one row for each call,
+#|   and columns Call, xs, ys, and First elements.
 #|   Call 1: 1 3 4 7 and 3 5 7 8, drop 1.
 #|   Call 2: 3 4 7 and 3 5 7 8, keep 3.
 #|   Call 3: 4 7 and 5 7 8, drop 4.
