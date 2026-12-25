@@ -8,7 +8,7 @@ A **local state variable** of a [function in a program](#def-program-function) i
 - the function changes when it is applied,
 - keeps its value from one call to the next, and
 - is made by a `let` or by a call of another function around this one,
-  so that code elsewhere in the program cannot use its name
+  so that code elsewhere cannot use its name
 
 [@abelson1996structure, section 3.1.1].
 

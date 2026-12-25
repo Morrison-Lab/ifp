@@ -23,6 +23,13 @@ The notes on [local state variables](#def-local-state) follow section 3.1.1 of @
 The other example, the exercises, and the figure were written for this course.
 :::
 
+::: {.callout-note}
+## Beyond CSCI 201
+
+CSCI 201 does not use `set!`,
+so you do not need this page for that course.
+:::
+
 # Remembering between calls {#sec-remembering-between-calls}
 
 The function that `(adder 3)` returns in @exm-adder still knows `d` after `adder` has returned.
