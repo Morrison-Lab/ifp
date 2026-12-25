@@ -28,10 +28,13 @@ The notes in that section say what changed.
 The rest of this page was written for this course.
 :::
 
-Many computations on a list are a filter, then a map, then a reduction,
-which combines the elements of a list into one value.
+Many computations on a list are a filter, then a map, then a [reduction](#def-reduction).
 
 # Chaining the three steps {#sec-filter-map-reduce}
+
+{{< include _subfiles/functional-programming/_reduction_def.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_total-length_exm.qmd >}}
 
@@ -41,7 +44,7 @@ which combines the elements of a list into one value.
 One `map` handles each element of a list.
 When the work for one element is itself a `map`,
 the result is a list of lists,
-and a reduction with `append` joins them into one list.
+and a [reduction](#def-reduction) with `append` joins them into one list.
 
 {{< slidebreak >}}
 

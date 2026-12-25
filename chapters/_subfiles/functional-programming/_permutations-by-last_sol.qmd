@@ -3,7 +3,8 @@
 Remove the last element from each [permutation](@mcs:def-permutation) in a group,
 and the permutations of the other two elements are left.
 So each group is the permutations of the other two elements,
-each with the group's element added at the end, as @fig-permutations-by-last draws.
+each with the group's element added at the end,
+as @fig-permutations-by-last draws.
 
 :::: {#fig-permutations-by-last}
 

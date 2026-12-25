@@ -2,8 +2,7 @@
 #### Joining the groups
 <!-- one-point-remark-ok: both paragraphs explain what apply and append do in all-permutations -->
 
-Without `(apply append ...)` around it,
-the first `map` of @sol-all-permutations returns the groups themselves,
+On its own, the first `map` of @sol-all-permutations returns the groups themselves,
 which is a list of lists of lists:
 
 ```{racket}
@@ -16,7 +15,7 @@ which is a list of lists of lists:
 groups
 ```
 
-`(apply append groups)` is a reduction:
+`(apply append groups)` is a [reduction](#def-reduction):
 it combines all the groups into one list.
 
 :::
