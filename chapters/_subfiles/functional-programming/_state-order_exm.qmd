@@ -4,9 +4,9 @@
 <!-- no-figure: the example compares the values of two short expressions -->
 
 For a number $x$, $x - x = 0$.
-Here `next` (`next_count` in R) is a counter from `make-counter` in @exm-make-counter.
+Here `clicker` is a counter from `make-counter` in @exm-make-counter.
 It can return different values each time it is called,
-so the difference of two calls of `next` need not be 0:
+so the difference of two calls of `clicker` need not be 0:
 
 :::: {.panel-tabset group="language"}
 
@@ -14,16 +14,16 @@ so the difference of two calls of `next` need not be 0:
 
 ```{racket}
 #| code-fold: show
-(define next (make-counter))
-(- (next) (next))
+(define clicker (make-counter))
+(- (clicker) (clicker))
 ```
 
 ## R
 
 ```{r}
 #| code-fold: show
-next_count <- make_counter()
-next_count() - next_count()
+clicker <- make_counter()
+clicker() - clicker()
 ```
 
 ::::
