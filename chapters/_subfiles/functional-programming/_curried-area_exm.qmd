@@ -1,0 +1,100 @@
+::: {#exm-curried-area}
+#### The area of a rectangle, one side at a time
+
+`area` takes the width and the height of a rectangle together.
+Its [curried](#def-currying) form, `curried-area`, takes the width
+and returns a function that waits for the height:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (area width height)
+  (* width height))
+(define (curried-area width)
+  (lambda (height) (* width height)))
+(area 3 5)
+((curried-area 3) 5)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+area <- function(width, height) {
+  width * height
+}
+curried_area <- function(width) {
+  function(height) width * height
+}
+area(3, 5)
+curried_area(3)(5)
+```
+
+::::
+
+@fig-curried-area shows the two calls.
+`(curried-area 3)` is a [closure](closures.qmd):
+it remembers that the width is 3.
+
+:::: {#fig-curried-area}
+
+```{r}
+#| label: curried-area-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.6
+#| fig-alt: >-
+#|   Two rows of boxes joined by arrows.
+#|   In the top row, 3 and 5 enter the box area together,
+#|   and 15 comes out.
+#|   In the bottom row, 3 enters the box curried-area,
+#|   which returns a second box, the function (curried-area 3).
+#|   Then 5 enters that box, and 15 comes out.
+nodes <- data.frame(
+  x = c(0, 2.6, 7.4, 0, 2.6, 5.6, 7.4, 5.6),
+  y = c(3, 3, 3, 1, 1, 1, 1, 2),
+  label = c(
+    "3 and 5", "area", "15",
+    "3", "curried-area", "(curried-area 3)", "15", "5"
+  ),
+  kind = c(
+    "number", "function", "number",
+    "number", "function", "function", "number", "number"
+  )
+)
+arrows <- data.frame(
+  x = c(0.55, 3.05, 0.25, 3.5, 6.6, 5.6),
+  y = c(3, 3, 1, 1, 1, 1.75),
+  xend = c(2.1, 7.1, 1.7, 4.6, 7.1, 5.6),
+  yend = c(3, 3, 1, 1, 1, 1.25)
+)
+ggplot2::ggplot(nodes, ggplot2::aes(x, y)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = xend, yend = yend),
+    data = arrows,
+    arrow = ggplot2::arrow(length = ggplot2::unit(0.1, "inches"))
+  ) +
+  ggplot2::geom_label(
+    ggplot2::aes(label = label, fill = kind),
+    family = "mono", size = 4.5
+  ) +
+  ggplot2::scale_fill_manual(
+    values = c("function" = "#CCE5F6", "number" = "#FBDDBF"), name = NULL
+  ) +
+  ggplot2::guides(
+    fill = ggplot2::guide_legend(override.aes = list(label = ""))
+  ) +
+  ggplot2::coord_cartesian(xlim = c(-0.6, 7.8), ylim = c(0.7, 3.3)) +
+  ggplot2::theme_void(base_size = 14) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The calls `(area 3 5)`, above, and `((curried-area 3) 5)`, below.
+The second one makes a function on the way to the area.
+
+::::
+
+:::

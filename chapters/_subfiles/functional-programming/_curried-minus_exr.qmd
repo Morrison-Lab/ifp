@@ -1,0 +1,14 @@
+::: {#exr-curried-minus}
+#### Which argument comes first
+
+The function `curried-minus` is the [curried](#def-currying) form of subtraction:
+
+```{racket}
+#| code-fold: show
+(define (curried-minus x)
+  (lambda (y) (- x y)))
+```
+
+What does `(map (curried-minus 10) (list 1 2 3))` return?
+
+:::

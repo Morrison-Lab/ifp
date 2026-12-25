@@ -1,0 +1,38 @@
+::: {#sol-curry-two}
+
+By @eq-currying, the value of `(curry-two f)` takes an `x`,
+and returns a function that takes a `y` and returns `(f x y)`.
+Each "takes" is one [`lambda`](#def-lambda):
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (curry-two f)
+  (lambda (x)
+    (lambda (y)
+      (f x y))))
+(((curry-two area) 3) 5)
+(((curry-two +) 1) 2)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+curry_two <- function(f) {
+  function(x) {
+    function(y) f(x, y)
+  }
+}
+curry_two(area)(3)(5)
+curry_two(`+`)(1)(2)
+```
+
+::::
+
+In R, backquotes turn the operator `+` into the name of a function.
+
+:::

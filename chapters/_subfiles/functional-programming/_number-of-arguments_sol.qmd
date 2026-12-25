@@ -1,0 +1,25 @@
+::: {#sol-number-of-arguments}
+
+`(area 3)` and `(curried-area 3 5)` stop with an error:
+
+- `area` has two parameters,
+  so it needs both sides at once;
+- `curried-area` has only one parameter, `width`,
+  so it cannot take the height in the same call.
+
+`(curried-area 3)` returns a function.
+Racket checks both errors:
+
+```{racket}
+#| code-fold: show
+#| error: true
+(area 3)
+```
+
+```{racket}
+#| code-fold: show
+#| error: true
+(curried-area 3 5)
+```
+
+:::

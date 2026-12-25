@@ -1,0 +1,10 @@
+::: {#exr-uncurry-two}
+#### Undoing currying
+
+[Currying](#def-currying) can be undone.
+
+Define `(uncurry-two g)`,
+which takes a curried function `g`
+and returns the function of two arguments whose curried form is `g`.
+
+:::

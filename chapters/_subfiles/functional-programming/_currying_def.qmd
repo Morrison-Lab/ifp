@@ -1,0 +1,19 @@
+::: {#def-currying}
+#### Currying
+
+Let $f$ be a [function](@mcs:def-function) of two arguments,
+one from a set $X$ and one from a set $Y$.
+**Currying** $f$ is making the function $g$
+that takes an $x \in X$
+and returns a function of $y \in Y$,
+where
+
+$$g(x)(y) = f(x, y)$$ {#eq-currying}
+
+for every $x \in X$ and every $y \in Y$
+[@wikipedia_currying; @wiktionary_currying].
+The function $g$ is the **curried** form of $f$.
+It is a [higher-order function](#def-higher-order),
+because its value is a function.
+
+:::

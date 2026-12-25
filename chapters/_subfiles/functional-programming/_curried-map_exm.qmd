@@ -1,0 +1,34 @@
+::: {#exm-curried-map}
+#### The areas of several rectangles
+
+<!-- no-figure: the example compares two ways to write one call, and prints the same three numbers for both -->
+
+`map` from @exm-map-filter needs a function of one argument.
+`(curried-area 3)`, from the [curried](#def-currying) function in @exm-curried-area, is one,
+so it gives the areas of rectangles of width 3 and heights 1, 2 and 5.
+With `area`, the call needs a `lambda`:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(map (curried-area 3) (list 1 2 5))
+(map (lambda (height) (area 3 height)) (list 1 2 5))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+vapply(c(1, 2, 5), curried_area(3), numeric(1))
+vapply(c(1, 2, 5), function(height) area(3, height), numeric(1))
+```
+
+::::
+
+R's `vapply` applies a function to each element of a vector,
+and `numeric(1)` says that each result is one number.
+
+:::

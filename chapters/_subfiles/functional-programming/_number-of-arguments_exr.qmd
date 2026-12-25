@@ -1,0 +1,10 @@
+::: {#exr-number-of-arguments}
+#### Calls with the wrong number of arguments
+
+A function stops with an error
+when it gets more or fewer arguments than it has parameters.
+Use `area` and its [curried](#def-currying) form `curried-area` from @exm-curried-area.
+
+Which of `(area 3)`, `(curried-area 3)`, and `(curried-area 3 5)` stop with an error?
+
+:::
