@@ -24,7 +24,7 @@ The examples, exercises, and figure were written for this course.
 
 # Symbols {#sec-symbols}
 
-A name in a program usually stands for a value.
+A name in a [program](#def-program) usually stands for a value.
 A program can also work with the name itself.
 
 {{< include _subfiles/functional-programming/_symbol_def.qmd >}}
@@ -65,7 +65,7 @@ A quote mark in front of a list keeps everything inside it as data.
 
 # Expressions as data {#sec-expressions-as-data}
 
-A quoted expression is a list,
+The [quotation](#def-quotation) of an application is a list,
 so the functions that work on lists work on it too.
 
 {{< include _subfiles/functional-programming/_expression-data_exm.qmd >}}

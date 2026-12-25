@@ -6,7 +6,8 @@
 <!-- wiktionary-link: no-entry: quotation -->
 
 In Racket, the **quotation** of an [expression](#def-racket-expression) `e`, written `'e`,
-returns `e` itself as data and does not evaluate it
+returns `e` itself as data
+and does not evaluate it
 [@abelson1996structure, section 2.3.1]:
 
 - the quotation of a number is that number;

@@ -5,7 +5,8 @@ The [quotation](#def-quotation) of `(+ 1 (* 2 3))` is a list,
 so `first` and `rest` take it apart.
 @fig-expression-data draws it as a tree.
 In R, `quote` keeps an [expression](@mcs:def-expression) as data,
-and `[[ ]]` gives one part,
+`[[ ]]` gives one part of it,
+and `as.list` gives the list of its parts,
 with the operation first:
 
 :::: {.panel-tabset group="language"}
@@ -25,9 +26,8 @@ with the operation first:
 ```{r}
 #| code-fold: show
 total <- quote(1 + 2 * 3)
-length(total)
-total[[1]]
 total[[3]]
+as.list(total)
 ```
 
 ::::

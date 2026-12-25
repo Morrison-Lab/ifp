@@ -1,9 +1,10 @@
 ::: {#sol-inner-quote}
 
-The first element has 2 elements:
+`(first '('(1 2 5) 3))` has 2 elements:
 the [symbol](#def-symbol) `quote`,
 and the list `(1 2 5)`.
-With only the outer quote mark, the first element is the list `(1 2 5)` itself,
+With only the outer quote mark,
+the first element is the list `(1 2 5)` itself,
 which has 3 elements:
 
 ```{racket}

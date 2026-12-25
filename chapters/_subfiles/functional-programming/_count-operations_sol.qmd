@@ -37,8 +37,9 @@ operations(quote(1 + 2 * x))
 
 ::::
 
-In R, `is.call(e)` is true when `e` is an application.
-R also counts a pair of parentheses as an application, to one operand,
-so this version is only for expressions without them.
+In R, `is.call(e)` is true
+when `e` is an application.
+R also counts a pair of parentheses as an application to one operand,
+so this version is only for [expressions](@mcs:def-expression) without them.
 
 :::

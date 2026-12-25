@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares three printed values, which leaves nothing to plot -->
 
-The name `price` stands for 5 here.
+Suppose that the name `price` stands for 5.
 The [symbol](#def-symbol) for it is a value of its own,
 and `symbol?` tells the two apart:
 
