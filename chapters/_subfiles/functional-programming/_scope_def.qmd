@@ -1,0 +1,20 @@
+::: {#def-scope}
+#### Scope
+
+<!-- def-prose-ok: a region of program text has no mathematical form -->
+
+The **scope** of a name is the part of a [program](#def-program)
+where the name stands for what one definition gave it
+[@abelson1996structure, section 1.1.8; @wikipedia_scope; @wiktionary_scope].
+
+- The scope of a function's [parameter](#def-racket-define) is the body of that function.
+- In Racket, the scope of a [nested function](#def-nested-function)'s name is the body of the function around it.
+  In R, it is the part of that body after the line that defines the nested function.
+
+The body of a function includes every function nested in it,
+so a nested function can use the parameters of the function around it.
+There is one exception:
+when the nested function has a parameter with the same name,
+the name stands for that parameter inside the nested function.
+
+:::

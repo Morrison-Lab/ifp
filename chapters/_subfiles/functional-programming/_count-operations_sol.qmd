@@ -1,0 +1,49 @@
+::: {#sol-count-operations}
+
+A number or a name has no operations.
+An application has one,
+and those of its two operands:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (operations e)
+  (if (list? e)
+      (+ 1
+         (operations (second e))
+         (operations (third e)))
+      0))
+(operations 'x)
+(operations '(+ 1 (* 2 x)))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+operations <- function(e) {
+  if (is.call(e)) {
+    1 + operations(e[[2]]) + operations(e[[3]])
+  } else {
+    0
+  }
+}
+operations(quote(x))
+operations(quote(1 + 2 * x))
+```
+
+::::
+
+In R, `is.call(e)` is true
+when `e` is an application.
+R also counts grouping parentheses, as in `(1 + 2) * 3`,
+and a minus sign, as in `-1`,
+as applications to one operand.
+This version reads two operands from every application,
+so it stops with an error
+on an [expression](@mcs:def-expression) that has either one.
+
+:::

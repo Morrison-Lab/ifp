@@ -1,0 +1,77 @@
+::: {#exm-recursive-power}
+#### Powers by repeated multiplication
+
+For a number $b$ and a [non-negative integer](@mcs:def-nonnegative-integers) $n$,
+the power $b^n$ is 1 when $n = 0$,
+and $b \cdot b^{n-1}$ when $n \ge 1$.
+Each of those two facts becomes one branch of `power`,
+as in the [recursive factorial](#exm-fact).
+@fig-power-values shows some of its values.
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (power b n)
+  (if (= n 0)
+      1
+      (* b (power b (- n 1)))))
+(power 2 10)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+power <- function(b, n) {
+  if (n == 0) {
+    1
+  } else {
+    b * power(b, n - 1)
+  }
+}
+power(2, 10)
+```
+
+:::::
+
+:::
+
+::: {.column width="45%"}
+
+::::: {#fig-power-values}
+
+```{r}
+#| label: power-values-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   Bar chart of power(2, n) against n for n from 0 to 5,
+#|   with bar heights 1, 2, 4, 8, 16, and 32.
+exponents <- 0:5
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(
+  vapply(exponents, power, numeric(1), b = 2),
+  names.arg = exponents,
+  xlab = "n",
+  ylab = "power(2, n)"
+)
+par(old_par)
+```
+
+Powers of 2, computed by the R version of `power`.
+
+:::::
+
+:::
+
+::::
+
+:::
