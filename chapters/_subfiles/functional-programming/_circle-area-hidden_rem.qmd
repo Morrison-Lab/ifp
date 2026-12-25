@@ -2,6 +2,7 @@
 #### Code outside a function cannot use the names of its nested functions
 
 <!-- one-point-remark-ok: the error shows the point, and the last sentence says why it helps -->
+<!-- no-figure: circle-area is a function name here, and the remark claims nothing about circles -->
 
 Calling `circle-area` from @exm-ring-area outside `ring-area` stops with an error:
 
