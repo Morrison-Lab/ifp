@@ -1,0 +1,43 @@
+::: {#sol-in-list-set}
+
+No number is in the empty set.
+Otherwise, `x` is in the set
+when it is the first element of the list
+or is in the rest of the list:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (in-set? x xs)
+  (cond [(empty? xs) #f]
+        [(= x (first xs)) #t]
+        [else (in-set? x (rest xs))]))
+(in-set? 2 (list 3 1 2))
+(in-set? 5 (list 3 1 2))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+in_set <- function(x, xs) {
+  if (length(xs) == 0) {
+    FALSE
+  } else if (x == xs[1]) {
+    TRUE
+  } else {
+    in_set(x, xs[-1])
+  }
+}
+in_set(2, c(3, 1, 2))
+in_set(5, c(3, 1, 2))
+```
+
+:::
+
+R's built-in `x %in% xs` gives the same answers.
+
+:::

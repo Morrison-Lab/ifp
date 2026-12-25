@@ -1,0 +1,12 @@
+::: {.callout-note appearance='simple' collapse=true}
+##### Source
+
+The function `in-increasing?` in @sol-in-increasing-list is adapted from `element-of-set?` for ordered lists
+in section 2.3.3 of @abelson1996structure,
+used under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license
+and shared under the same license.
+It is changed to Racket's list functions,
+and translated to R.
+It also tests for a larger number first,
+which saves comparisons.
+:::
