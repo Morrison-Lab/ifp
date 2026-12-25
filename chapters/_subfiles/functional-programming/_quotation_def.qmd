@@ -1,0 +1,18 @@
+::: {#def-quotation}
+#### Quotation
+
+<!-- def-prose-ok: the rule is about how code is read, which has no equation -->
+<!-- wiktionary-link: wrong-sense: quotation -->
+<!-- wiktionary-link: no-entry: quotation -->
+
+In Racket, the **quotation** of an [expression](#def-racket-expression) `e`, written `'e`,
+returns `e` itself as data and does not evaluate it
+[@abelson1996structure, section 2.3.1]:
+
+- the quotation of a number is that number;
+- the quotation of a name is its [symbol](#def-symbol);
+- the quotation of `(e1 ... en)` is the [list](@mcs:def-list) of the quotations of `e1`, ..., `en`.
+
+`'e` is short for `(quote e)`.
+
+:::

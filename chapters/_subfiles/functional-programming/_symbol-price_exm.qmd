@@ -1,0 +1,40 @@
+::: {#exm-symbol-price}
+#### A name and its symbol
+
+<!-- no-figure: the example compares three printed values, which leaves nothing to plot -->
+
+The name `price` stands for 5 here.
+The [symbol](#def-symbol) for it is a value of its own,
+and `symbol?` tells the two apart:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define price 5)
+price
+'price
+(symbol? price)
+(symbol? 'price)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+price <- 5
+price
+quote(price)
+is.symbol(price)
+is.symbol(quote(price))
+```
+
+::::
+
+A symbol needs no definition.
+`'cost` is a symbol too,
+although this page never defines `cost`.
+
+:::

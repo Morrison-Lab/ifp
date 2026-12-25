@@ -1,0 +1,13 @@
+::: {#exr-count-operations}
+#### Counting the operations in an expression
+
+Suppose that `e` is the [quotation](#def-quotation) of a number,
+of a name,
+or of an application of an operation to two such expressions,
+as in `'(+ 1 (* 2 x))`.
+`(list? e)` is true only in the last case.
+`(second e)` and `(third e)` return the second and third elements of a list.
+
+Define a recursive function `(operations e)` that returns the number of operations in `e`.
+
+:::
