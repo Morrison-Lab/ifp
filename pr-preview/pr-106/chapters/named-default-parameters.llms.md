@@ -16,7 +16,7 @@ Calls that leave arguments out, or say which is which
 
 Published
 
-Last modified: 2026-12-24 23:11:54 (PST)
+Last modified: 2026-12-24 23:25:31 (PST)
 
 > **NOTE:**
 >
@@ -70,19 +70,19 @@ Many calls of a function use the same value for one of its arguments.
 >
 > [Figure 1](#fig-tip) shows both ways to call it, for bills from 0 to 100 dollars.
 >
-> [![Two straight lines through the origin, tip in dollars against bill in dollars. The line for (tip bill) reaches 20 at a bill of 100. The line for (tip bill 0.15) reaches 15.](named-default-parameters_files/figure-html/tip-plot-1.png)](named-default-parameters_files/figure-html/tip-plot-1.png "Figure 1: The tip that the function tip returns for each bill. The dashed line leaves out the rate, so tip uses its default, 0.2. The solid line gives the rate 0.15.")
+> [![Two straight lines through the origin, tip in dollars against bill in dollars. The dashed line for (tip bill) reaches 20 at a bill of 100. The solid line for (tip bill 0.15) reaches 15.](named-default-parameters_files/figure-html/tip-plot-1.png)](named-default-parameters_files/figure-html/tip-plot-1.png "Figure 1: The tip that the function tip returns for each bill. The dashed line leaves out the rate, so tip uses its default, 0.2. The solid line gives the rate 0.15.")
 >
 > Figure 1: The tip that the function `tip` returns for each bill. The dashed line leaves out the rate, so `tip` uses its default, 0.2. The solid line gives the rate 0.15.
 
 > **NOTE:**
 >
-> **Exercise 1 (A default that depends on another argument)** A [default argument](#def-default-argument) can use the [parameters](../chapters/writing-functions.llms.md#def-racket-define) written before it. For a rectangle, `(box-area 3 5)` is to return the area 15. For a square, one side is enough, so `(box-area 3)` is to return 9.
+> **Exercise 1 (A default that depends on another argument)** A [default argument](#def-default-argument) can use the [parameters](../chapters/writing-functions.llms.md#def-racket-define) written before it. For a rectangle of width 3 and height 5, `(box-area 3 5)` is to return the area, 15. For a square, the width is enough, so `(box-area 3)` is to return 9.
 >
 > Define `box-area` in Racket with one [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"), and without [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") or [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation").
 
 > **NOTE:**
 >
-> *Solution 1*. The [default argument](#def-default-argument) for the height is the width:
+> *Solution 1*. In [Exercise 1](#exr-box-area), the area needs a width and a height. The width is a [default argument](#def-default-argument) for the height:
 >
 > ## Racket
 >
@@ -119,7 +119,7 @@ When a function has several arguments, names make a call easier to read.
 >
 > **Definition 2 (Named parameter)**  
 >
-> A **named parameter** is a [parameter](../chapters/writing-functions.llms.md#def-racket-define) whose argument a call can mark with a name, so that the place of the argument in the call does not matter [\[3\]](#ref-wikipedia_named_parameter).
+> A **named parameter** is a [parameter](../chapters/writing-functions.llms.md#def-racket-define) whose argument a call can mark with a name, so that the place of the argument in the call does not matter [\[3\]](#ref-wikipedia_named_parameter), [\[4\]](#ref-wiktionary_named_parameter).
 >
 > - In Racket, the name is a keyword, which starts with `#:`. The keyword goes before the parameter in the definition, and before its argument in a call.
 > - In R, the name is the parameter’s own name. A call of a function like the ones on this page can name any of its parameters: `y = 5` gives the argument 5 to the parameter `y`.
@@ -143,7 +143,20 @@ When a function has several arguments, names make a call easier to read.
 > ; 5
 > ```
 >
-> In `#:time time`, the keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-racket-define) that the body uses. A call of this `speed` must write both keywords, so `(speed 10 2)` is an error.
+> In `#:time time`, the keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-racket-define) that the body uses. A call of this `speed` must write both keywords:
+>
+> Show code
+>
+> ``` racket
+> (speed 10 2)
+> ; speed: arity mismatch;
+> ;  the expected number of arguments does not match the given number
+> ;   expected: 0 plus arguments with keywords #:distance and #:time
+> ;   given: 2
+> ;   arguments...:
+> ;    10
+> ;    2
+> ```
 >
 > ## R
 >
@@ -254,5 +267,9 @@ Wikipedia contributors, “Default argument — Wikipedia, the free encyclopedia
 \[3\]
 
 Wikipedia contributors, “Named parameter — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Named_parameter>
+
+\[4\]
+
+Wiktionary contributors, “Named parameter — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/named_parameter>
 
 Back to top
