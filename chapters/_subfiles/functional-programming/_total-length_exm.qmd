@@ -1,0 +1,36 @@
+::: {#exm-total-length}
+#### Adding up the lengths of the long words
+<!-- no-figure: the example is a chain of three short lists, which the code prints; there is nothing to plot -->
+
+How many characters do the words of more than three letters in a [list](@mcs:def-list) have in total?
+`filter` keeps those words,
+`map` replaces each one with its length,
+and `apply` with `+` is the [reduction](#def-reduction),
+which adds the lengths:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define words (list "a" "proof" "is" "never" "too" "long"))
+(define long-words
+  (filter (lambda (w) (> (string-length w) 3)) words))
+(map string-length long-words)
+(apply + (map string-length long-words))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+words <- list("a", "proof", "is", "never", "too", "long")
+long_words <- Filter(function(w) nchar(w) > 3, words)
+word_lengths <- Map(nchar, long_words)
+Reduce(`+`, word_lengths)
+```
+
+:::
+
+:::

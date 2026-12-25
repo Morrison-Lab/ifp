@@ -1,0 +1,41 @@
+::: {#sol-all-permutations}
+
+One `map` makes a group for each element `x` of `L`.
+A second `map`, inside the first, puts `x` at the end of each [permutation](@mcs:def-permutation) of the other elements:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (all-permutations L)
+  (if (empty? L)
+      (list (list))
+      (apply append
+             (map (lambda (x)
+                    (map (lambda (p) (append p (list x)))
+                         (all-permutations (remove x L))))
+                  L))))
+(all-permutations (list 1 2 3))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+all_permutations <- function(x) {
+  if (length(x) == 0) {
+    return(list(x))
+  }
+  groups <- lapply(seq_along(x), function(i) {
+    lapply(all_permutations(x[-i]), function(p) c(p, x[i]))
+  })
+  do.call(c, groups)
+}
+vapply(all_permutations(1:3), paste, character(1), collapse = " ")
+```
+
+:::
+
+:::

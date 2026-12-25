@@ -1,0 +1,14 @@
+::: {#rem-permutations-check}
+#### Checking the count
+
+By @mcs:thm-permutations-count,
+a set of 4 elements has $\factorial{4} = 24$ [permutations](@mcs:def-permutation).
+Both `all-permutations` and Racket's built-in `permutations` return that many:
+
+```{racket}
+#| code-fold: show
+(length (all-permutations (list 1 2 3 4)))
+(length (permutations (list 1 2 3 4)))
+```
+
+:::

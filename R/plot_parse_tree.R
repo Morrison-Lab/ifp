@@ -9,11 +9,8 @@
 #' as in mcs's parse-tree figure
 #' (`_subfiles/expressions-algorithms/_parse-trees_fig.qmd` in mcs).
 #'
-#' The Introduction, Writing Functions and Lists of lists pages
-#' source this file
-#' (see `chapters/_subfiles/functional-programming/_racket-parse-tree_exm.qmd`,
-#' `_functional-total_exm.qmd`, `_nested-list_exm.qmd`,
-#' and `_list-depth_sol.qmd`).
+#' Several pages source this file;
+#' `git grep plot_parse_tree chapters` lists them.
 #'
 #' @param tree A nested list: a leaf is a string,
 #'   and an application is a list whose first element is its operation
