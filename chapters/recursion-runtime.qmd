@@ -1,27 +1,116 @@
 ---
 title: "Runtime of recursion"
+subtitle: "Counting the steps and the memory of a recursive function"
 format:
   html: default
+  revealjs:
+    output-file: recursion-runtime-slides.html
+  pdf:
+    output-file: recursion-runtime-handout.pdf
+  docx:
+    output-file: recursion-runtime.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 1.2.3, "Orders of Growth", of @abelson1996structure,
-and section "Runtime Considerations" of chapter 3, "Pure Functional Programming", of @mailund2023functional,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+@abelson1996structure covers orders of growth in section 1.2.3
+and powers by squaring in section 1.2.4.
+The function `fast-power` here uses the same method as `fast-expt` there.
+@mailund2023functional covers running times in the section "Runtime Considerations" of chapter 3.
+The code, exercises and proof here were written for this course, not taken from either book.
 :::
 
-This page will compare the time and memory a recursive function and a loop use for the same task.
+# Counting steps {#sec-counting-steps}
 
-::: {.videos}
-Gerald Jay Sussman measures the time and space a process takes by the size of its substitution steps,
-in [Lecture 1B, from 26:01](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1561s) [@abelson1986sicpvideos].
+Two functions can return the same value and take very different amounts of time.
+To compare them, count how many times each one does its main operation.
 
-Brian Harvey gives CS 61A's [lecture on orders of growth](https://archive.org/details/ucberkeley_webcast_32L5j10rrK0) (53 min) [@harvey2011cs61avideos].
-:::
+{{< include _subfiles/functional-programming/_power_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-count_sol.qmd >}}
+
+# Time and memory {#sec-time-and-memory}
+
+A recursive function also uses memory,
+for the operations that wait until a call returns.
+
+{{< include _subfiles/functional-programming/_power-iter_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-iter_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-iter-memory_rem.qmd >}}
+
+# Halving the problem {#sec-halving-the-problem}
+
+A function that halves its input reaches the base case in far fewer steps
+than one that subtracts 1.
+
+{{< include _subfiles/functional-programming/_fast-power_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-steps_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-count_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-count_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_double-exponent_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_double-exponent_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_double-exponent_rem.qmd >}}
+
+# Comparing orders of growth {#sec-comparing-growth}
+
+A plot, a bound and a table compare the ways to find a power.
+
+{{< include _subfiles/functional-programming/_power-counts_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-bound_thm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-growth_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-costs_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-step-size_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_recursion-runtime_videos.qmd >}}
 
 # References {.unnumbered}
 

@@ -1,0 +1,9 @@
+::: {#rem-double-exponent}
+#### Doubling the exponent adds one step or $n$ steps
+
+As in @sol-double-exponent,
+doubling a positive $n$ adds one multiplication to the work of `fast-power`.
+It adds $n$ multiplications to the work of `power` from @exm-power:
+`(power 2 2000)` does 1000 more than `(power 2 1000)`.
+
+:::

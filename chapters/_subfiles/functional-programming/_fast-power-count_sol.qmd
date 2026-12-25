@@ -1,0 +1,14 @@
+::: {#sol-fast-power-count}
+
+It does 6 multiplications.
+Follow the second argument from call to call:
+
+$$
+13 \to 12 \to 6 \to 3 \to 2 \to 1 \to 0.
+$$ {#eq-fast-power-thirteen}
+
+Each arrow in @eq-fast-power-thirteen is one multiplication.
+An odd number loses 1, at the cost of a multiplication by $b$.
+An even number is halved, at the cost of a squaring.
+
+:::

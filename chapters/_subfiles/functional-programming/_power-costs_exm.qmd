@@ -1,0 +1,23 @@
+::: {#exm-power-costs}
+#### Time and memory of the three functions
+
+@tbl-power-costs compares `power` (@exm-power), `power-iter` (@sol-power-iter) and `fast-power` (@exm-fast-power).
+Every multiplication of `power` and of `fast-power` waits for the base case,
+as @exm-fast-power-steps shows for `fast-power`.
+So for those two functions, the two counts are the same.
+
+::: {#tbl-power-costs}
+
+| Function | Multiplications | Most waiting at one step |
+|:--|:--|:--|
+| `power` | $n$ | $n$ |
+| `power-iter` | $n$ | 0 |
+| `fast-power` | at most $2 \floor{\log_2 n} + 1$ | at most $2 \floor{\log_2 n} + 1$ |
+
+The work and the waiting work of three ways to find $b^n$, for $n \ge 1$.
+
+:::
+
+<!-- no-figure: the table is the comparison -->
+
+:::

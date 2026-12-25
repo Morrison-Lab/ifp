@@ -1,0 +1,9 @@
+::: {#exr-power-count}
+#### Counting multiplications in `power`
+
+@exm-power defines `power`.
+Replacing each call of `power` with its body shows the multiplications that `(power 2 3)` does.
+
+How many multiplications does `(power 2 1000)` do?
+
+:::
