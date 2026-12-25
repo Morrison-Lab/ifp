@@ -15,8 +15,14 @@ One quote mark covers the lists inside a list as well:
 
 When an element is a name,
 the two differ,
-because `list` evaluates the name and the quote mark does not.
+because `list` evaluates the name
+and the quote mark does not.
+In R, `quote` keeps a name as data in the same way.
 Here `price` is defined as 5:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
 
 ```{racket}
 #| code-fold: show
@@ -24,5 +30,15 @@ Here `price` is defined as 5:
 '(price)
 (equal? '(price) (list 'price))
 ```
+
+## R
+
+```{r}
+#| code-fold: show
+list(price)
+list(quote(price))
+```
+
+::::
 
 :::

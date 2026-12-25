@@ -13,4 +13,15 @@ which has 3 elements:
 (length (first '((1 2 5) 3)))
 ```
 
+In R, `quote` inside `quote` is kept as data too.
+So `quote(quote(x))` also has 2 parts:
+the symbol `quote`,
+and the symbol `x`:
+
+```{r}
+#| code-fold: show
+length(quote(quote(x)))
+as.list(quote(quote(x)))
+```
+
 :::
