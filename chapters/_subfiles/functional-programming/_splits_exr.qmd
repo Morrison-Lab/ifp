@@ -11,7 +11,8 @@ when the order of the parts does not matter:
 - 1 + 1 + 1 + 1 + 1
 
 Let `(splits n largest)` be the number of ways to split `n` into positive whole parts that are at most `largest`.
-There is one way to split 0, with no parts.
+There is one way to split 0,
+with no parts.
 There is no way to split a negative number,
 or to split a positive number when `largest` is 0.
 

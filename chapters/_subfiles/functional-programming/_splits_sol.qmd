@@ -1,7 +1,8 @@
 ::: {#sol-splits}
 
 A way with no part equal to `largest` has parts that are at most `(- largest 1)`.
-A way with at least one such part leaves `(- n largest)` to split when that part is taken away,
+A way with at least one such part leaves `(- n largest)` to split
+when that part is taken away,
 and the parts left are still at most `largest`:
 
 :::: {.panel-tabset group="language"}
