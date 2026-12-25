@@ -1,0 +1,63 @@
+::: {#exm-expression-data}
+#### Taking an expression apart
+
+The value of the [quotation](#def-quotation) `'(+ 1 (* 2 3))` is a list,
+so `first` and `rest` take it apart.
+@fig-expression-data draws it as a tree.
+In R, `[[ ]]` gives one part of a quoted [expression](@mcs:def-expression),
+and `as.list` gives the list of its parts,
+with the operation first:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define sum '(+ 1 (* 2 3)))
+(length sum)
+(first sum)
+(rest sum)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+total <- quote(1 + 2 * 3)
+total[[3]]
+as.list(total)
+```
+
+::::
+
+:::: {#fig-expression-data}
+
+```{r}
+#| label: expression-data-plot
+#| echo: false
+#| fig-width: 5
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   A tree with a node labeled list at the root.
+#|   Its children are the symbol +, the number 1,
+#|   and a second node labeled list,
+#|   whose children are the symbol * and the numbers 2 and 3.
+source(file.path("..", "R", "layout_parse_tree.R"))
+source(file.path("..", "R", "plot_parse_tree.R"))
+plot_parse_tree(
+  list("list", "+", "1", list("list", "*", "2", "3")),
+  kinds = c("list", "symbol or number")
+) +
+  ggplot2::theme(legend.text = ggplot2::element_text(size = 11))
+```
+
+The list `'(+ 1 (* 2 3))`, with the elements of each list below it.
+
+::::
+
+In the [parse tree](#exm-racket-parse-tree) of the same expression,
+each operation labels a node.
+In the list, the operation is the first element.
+
+:::

@@ -1,0 +1,32 @@
+::: {#rem-circle-area-hidden}
+#### Code outside a function cannot use the names of its nested functions
+
+<!-- one-point-remark-ok: the error shows the point, and the last sentence says why it helps -->
+<!-- no-figure: circle-area is a function name here, and the remark claims nothing about circles -->
+
+Calling `circle-area` from @exm-ring-area outside `ring-area` stops with an error:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+#| error: true
+(circle-area 3)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+#| error: true
+circle_area(3)
+```
+
+::::
+
+So another part of the [program](#def-program) can use the name `circle-area` for something else,
+and the two do not interfere.
+
+:::
