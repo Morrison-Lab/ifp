@@ -1,6 +1,7 @@
 ::: {#sol-divisors}
 
-A positive integer `d` [divides](@mcs:def-divides) `n` exactly when dividing `n` by `d` leaves the remainder 0.
+A positive integer `d` [divides](@mcs:def-divides) `n`
+exactly when dividing `n` by `d` leaves the remainder 0.
 So `filter` keeps each `d` that passes that test,
 and @fig-divisors shows which ones it keeps for `n` equal to 12:
 

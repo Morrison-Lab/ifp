@@ -45,6 +45,7 @@ quicksort(c(3, 1, 3, 2))
 
 :::
 
-With `>=`, every other element passes exactly one of the two tests, so none is lost.
+With `>=`, every other element passes exactly one of the two tests,
+so none is lost.
 
 :::

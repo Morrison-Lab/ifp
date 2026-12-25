@@ -103,6 +103,10 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_quicksort-induction_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_quicksort-repeats_exr.qmd >}}
 
 {{< slidebreak >}}

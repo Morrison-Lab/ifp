@@ -1,0 +1,9 @@
+::: {#rem-quicksort-induction}
+#### Proving that quicksort sorts every list
+
+In @sol-quicksort, both recursive calls get lists shorter than `L`,
+so a proof that `quicksort` sorts every [list](@mcs:def-list) of numbers can use
+[strong induction](@mcs:def-strong-induction) on the length of the list:
+the proof for `L` may assume that both calls sort their lists.
+
+:::
