@@ -1,0 +1,10 @@
+::: {#def-shadowing}
+#### Shadowing
+
+A definition **[shadows](https://en.wiktionary.org/wiki/shadow)** another definition of the same name
+when its [scope](#def-scope) lies inside the scope of the other one.
+In the inner scope, the name stands for what the inner definition gave it.
+
+In @exr-same-name, the parameter `x` of `g` shadows the parameter `x` of `f`.
+
+:::

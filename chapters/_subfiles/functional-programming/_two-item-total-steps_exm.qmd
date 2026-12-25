@@ -1,0 +1,51 @@
+::: {#exm-two-item-total-steps}
+#### Replacing the outer parameters first
+
+Evaluating `(two-item-total 10 20 1/10)` from @exm-two-item-total starts as in @def-racket-define:
+each parameter in the body is replaced by its argument.
+The body includes the definition of `with-tax`, so its `tax-rate` becomes `1/10`:
+
+```racket
+(define (with-tax price)
+  (* price (+ 1 1/10)))
+(+ (with-tax 10) (with-tax 20))
+```
+
+@fig-two-item-total-steps shows the rest of the steps.
+
+::: {#fig-two-item-total-steps}
+
+```{r}
+#| label: two-item-total-steps-plot
+#| echo: false
+#| fig-width: 6
+#| fig-height: 2.8
+#| out-width: 60%
+#| fig-alt: >-
+#|   Four boxes from top to bottom, joined by arrows:
+#|   (+ (with-tax 10) (with-tax 20)),
+#|   (+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10))), (+ 11 22), and 33.
+#|   The arrows are labeled "replace price by 10 and by 20",
+#|   "do the arithmetic in each part", and "(+ 11 22) is 33".
+
+source(file.path("..", "R", "plot_reduction.R"))
+plot_reduction(
+  steps = c(
+    "(+ (with-tax 10) (with-tax 20))",
+    "(+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10)))",
+    "(+ 11 22)",
+    "33"
+  ),
+  rules = c(
+    "replace price by 10 and by 20",
+    "do the arithmetic in each part",
+    "(+ 11 22) is 33"
+  )
+)
+```
+
+The steps that evaluate the body of `two-item-total`.
+
+:::
+
+:::

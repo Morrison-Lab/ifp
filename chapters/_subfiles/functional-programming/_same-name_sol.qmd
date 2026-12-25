@@ -1,0 +1,26 @@
+::: {#sol-same-name}
+
+`(f 1)` returns 21:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(f 1)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+f(1)
+```
+
+::::
+
+Inside `g`, the name `x` stands for the parameter of `g`, so `(g 2)` is `(* 10 2)`, which is 20.
+In the last line of `f`, outside `g`, the name `x` stands for the parameter of `f`, which is 1.
+
+:::

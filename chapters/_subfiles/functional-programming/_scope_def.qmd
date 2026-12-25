@@ -1,0 +1,14 @@
+::: {#def-scope}
+#### Scope
+
+The **[scope](https://en.wiktionary.org/wiki/scope)** of a name is the part of a program
+where the name stands for what one definition gave it
+[@abelson1996structure, section 1.1.8].
+
+- The scope of a function's parameter is the body of that function.
+- The scope of a [nested function](#def-nested-function)'s name is the body of the function around it.
+
+The body of a function includes every function nested in it.
+So a nested function can use the parameters of the function around it.
+
+:::

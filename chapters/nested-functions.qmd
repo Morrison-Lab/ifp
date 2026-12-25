@@ -1,20 +1,81 @@
 ---
 title: "Nested functions and scope"
+subtitle: "Functions defined inside other functions"
 format:
   html: default
+  revealjs:
+    output-file: nested-functions-slides.html
+  pdf:
+    output-file: nested-functions-handout.pdf
+  docx:
+    output-file: nested-functions.docx
 ---
 
-::: {.callout-note}
-## Planned page
+{{< include ../latex-macros/macros.qmd >}}
 
-This page will follow section 1.1.8, "Procedures as Black-Box Abstractions", of @abelson1996structure,
-and section "Nested Functions and Scopes" of chapter 4, "Scope and Closures", of @mailund2023functional,
-with examples in Racket and R.
-It has no notes yet.
+{{< include _subfiles/_racket-setup.qmd >}}
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+This page follows section 1.1.8, "Procedures as Black-Box Abstractions", of @abelson1996structure,
+and section "Nested Functions and Scopes" of chapter 4, "Scope and Closures", of @mailund2023functional.
+Its examples and exercises were written for this course, not taken from either book.
 :::
 
-A function defined inside another function can use the outer function's parameters and local names.
+# Nested functions {#sec-nested-functions}
 
+A function often needs a helper that no other part of the program uses.
+
+{{< include _subfiles/functional-programming/_nested-function_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_ring-area_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_circle-area-hidden_rem.qmd >}}
+
+# Scope {#sec-scope}
+
+A nested function can use the names of the function around it.
+
+{{< include _subfiles/functional-programming/_scope_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_two-item-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_two-item-total-steps_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_scaled-volume_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_scaled-volume_sol.qmd >}}
+
+# Names defined twice {#sec-shadowing}
+
+A nested function can reuse a name that the function around it already uses.
+
+{{< include _subfiles/functional-programming/_same-name_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_same-name_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_shadowing_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_when-to-nest_rem.qmd >}}
 
 # References {.unnumbered}
 

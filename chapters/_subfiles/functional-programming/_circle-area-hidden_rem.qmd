@@ -1,0 +1,29 @@
+::: {#rem-circle-area-hidden}
+#### The rest of the program cannot see a nested function
+
+Calling `circle-area` from @exm-ring-area outside `ring-area` stops with an error:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+#| error: true
+(circle-area 3)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+#| error: true
+circle_area(3)
+```
+
+::::
+
+So another part of the program can use the name `circle-area` for something else,
+and the two do not interfere.
+
+:::
