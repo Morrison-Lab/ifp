@@ -1,0 +1,17 @@
+::: {#def-named-parameter}
+#### Named parameter
+
+<!-- def-prose-ok: the definition is about how a call is written, which an equation does not show -->
+
+A **named parameter** is a [parameter](#def-racket-define) whose argument a call can mark with a name,
+so that the place of the argument in the call does not matter
+[@wikipedia_named_parameter; @wiktionary_named_parameter].
+
+- In Racket, the name is a keyword, which starts with `#:`.
+  The keyword goes before the parameter in the definition,
+  and before its argument in a call.
+- In R, the name is the parameter's own name.
+  A call of a function like the ones on this page can name any of its parameters:
+  `y = 5` gives the argument 5 to the parameter `y`.
+
+:::

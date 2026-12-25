@@ -1,0 +1,13 @@
+::: {#exr-box-area}
+#### A default that depends on another argument
+
+A [default argument](#def-default-argument) can use the [parameters](#def-racket-define) written before it.
+For a rectangle of width 3 and height 5,
+`(box-area 3 5)` is to return the area, 15.
+For a square, the width is enough,
+so `(box-area 3)` is to return 9.
+
+Define `box-area` in Racket with one `define`,
+and without `if` or `cond`.
+
+:::

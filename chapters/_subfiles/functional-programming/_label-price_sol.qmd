@@ -1,0 +1,39 @@
+::: {#sol-label-price}
+
+In @exr-label-price, most sales have a count of 1 and a discount of 0,
+so 1 and 0 are the [default arguments](#def-default-argument):
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (total price #:count [count 1] #:discount [discount 0])
+  (- (* count price) discount))
+(total 8)
+(total 8 #:discount 1)
+(total 8 #:count 3 #:discount 4)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+total <- function(price, count = 1, discount = 0) {
+  count * price - discount
+}
+total(8)
+total(8, discount = 1)
+total(8, count = 3, discount = 4)
+```
+
+::::
+
+The [named parameters](#def-named-parameter) let a call give the discount and leave out the count.
+If the Racket definition had no keywords,
+as in `(define (total price [count 1] [discount 0]) ...)`,
+then a call that gives the discount would have to give the count too,
+as in `(total 8 1 1)`.
+
+:::

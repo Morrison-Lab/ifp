@@ -1,0 +1,19 @@
+::: {#exr-named-calls}
+#### One argument with a name and one without
+
+An R call can name some arguments and not others.
+For a function like the one below, R first gives each named argument to its [parameter](#def-racket-define).
+Then it gives the other arguments, in order, to the parameters that are left.
+This function has two parameters:
+
+```{r}
+#| eval: false
+#| code-fold: show
+take_away <- function(start, amount) {
+  start - amount
+}
+```
+
+What does `take_away(amount = 10, 3)` return?
+
+:::

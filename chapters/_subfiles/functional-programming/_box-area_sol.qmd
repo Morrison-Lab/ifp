@@ -1,0 +1,31 @@
+::: {#sol-box-area}
+
+In @exr-box-area, the area needs a width and a height.
+The width is a [default argument](#def-default-argument) for the height:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (box-area width [height width])
+  (* width height))
+(box-area 3 5)
+(box-area 3)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+box_area <- function(width, height = width) {
+  width * height
+}
+box_area(3, 5)
+box_area(3)
+```
+
+::::
+
+:::

@@ -1,0 +1,79 @@
+::: {#exm-tip}
+#### A tip with a usual rate
+
+`tip` takes a restaurant bill and a rate,
+and returns the tip.
+Its [default argument](#def-default-argument) for the rate is 0.2,
+so a call can give the bill alone:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (tip bill [rate 0.2])
+  (* rate bill))
+(tip 50)
+(tip 50 0.15)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+tip <- function(bill, rate = 0.2) {
+  rate * bill
+}
+tip(50)
+tip(50, 0.15)
+```
+
+::::
+
+@fig-tip shows both ways to call it, for bills from 0 to 100 dollars.
+
+:::: {#fig-tip}
+
+```{r}
+#| label: tip-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: >-
+#|   Two straight lines through the origin,
+#|   tip in dollars against bill in dollars.
+#|   The dashed line for (tip bill) reaches 20 at a bill of 100.
+#|   The solid line for (tip bill 0.15) reaches 15.
+bills <- c(0, 100)
+tips <- data.frame(
+  bill = rep(bills, 2),
+  amount = c(tip(bills), tip(bills, 0.15)),
+  call = rep(c("(tip bill)", "(tip bill 0.15)"), each = 2)
+)
+ggplot2::ggplot(
+  tips,
+  ggplot2::aes(bill, amount, colour = call, linetype = call)
+) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_colour_manual(
+    values = c("(tip bill)" = "#D55E00", "(tip bill 0.15)" = "#0072B2"),
+    name = NULL
+  ) +
+  ggplot2::scale_linetype_manual(
+    values = c("(tip bill)" = "dashed", "(tip bill 0.15)" = "solid"),
+    name = NULL
+  ) +
+  ggplot2::labs(x = "Bill (dollars)", y = "Tip (dollars)") +
+  ggplot2::theme_bw(base_size = 14) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The tip that the function `tip` returns for each bill.
+The dashed line leaves out the rate,
+so `tip` uses its default, 0.2.
+The solid line gives the rate 0.15.
+
+::::
+
+:::

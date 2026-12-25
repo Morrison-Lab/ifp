@@ -1,0 +1,21 @@
+::: {#sol-named-calls}
+
+The call in @exr-named-calls names one argument,
+which makes `amount` 10.
+The 3 goes to the [parameter](#def-racket-define) that is left, `start`,
+although it is second in the call.
+So the call returns $3 - 10 = -7$:
+
+```{r}
+#| code-fold: show
+take_away <- function(start, amount) {
+  start - amount
+}
+take_away(amount = 10, 3)
+take_away(10, 3)
+```
+
+With no names, as in the second call,
+`start` is the first argument.
+
+:::
