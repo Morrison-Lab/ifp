@@ -8,7 +8,7 @@ for Stanford's [CS 107, Programming Paradigms](https://see.stanford.edu/Course/C
 used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license
 and shared under the same license.
 The list `scores` of @exr-pivot-split is that handout's first test of `quicksort`.
-The original splits the list with its own `partition` function,
+The original splits the list with its own `partition`{.scheme} function,
 which two calls of `filter` replace.
 The wording, the figure of the calls, and the R version are new.
 :::

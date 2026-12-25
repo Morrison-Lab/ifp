@@ -23,6 +23,7 @@ format:
 The section on sorting is adapted from
 [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Stanford, Spring 2008),
 taught by Jerry Cain,
+in a handout by Jerry Cain, Ben Newman, and David Hall,
 used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license,
 and the adaptation is shared under the same license.
 The notes in that section say what changed.
@@ -49,8 +50,8 @@ and keep the ones that pass.
 
 # Sorting with two filters {#sec-quicksort}
 
-One element of a list splits the others in two:
-the ones that go before it in sorted order, and the ones that go after it.
+Comparing the other elements of a list with one of them splits them in two:
+the ones that go before that one in sorted order, and the ones that go after it.
 
 {{< slidebreak >}}
 

@@ -3,8 +3,9 @@
 
 @fig-quicksort-calls draws every [list](@mcs:def-list) that [quicksort](#def-quicksort) sorts on the way to sorting `scores`,
 when each [pivot](#def-pivot) is the first element of its list.
-Under each list that it splits are the two lists from the split.
-A list with no elements or one element is not split again.
+Under each list that it splits are the two lists from the split,
+which leave out the pivot.
+A list with no elements or one element is not split.
 
 :::: {#fig-quicksort-calls}
 

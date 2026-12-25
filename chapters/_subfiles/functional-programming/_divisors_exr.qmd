@@ -3,6 +3,8 @@
 
 Every positive integer that [divides](@mcs:def-divides) a positive integer `n` is between 1 and `n`,
 and `(range 1 (+ n 1))` returns the [list](@mcs:def-list) of the integers from 1 to `n`.
+`(remainder n d)` returns the remainder when `n` is divided by `d`,
+so `(remainder 12 5)` returns 2.
 
 `(divisors n)` is to return the list of the positive integers that divide `n`.
 
