@@ -2,7 +2,7 @@
 #### Replacing the outer parameters first
 
 Evaluating `(two-item-total 10 20 1/10)` from @exm-two-item-total starts as in @def-racket-define:
-each parameter in the body is replaced by its argument.
+each [parameter](#def-racket-define) in the body is replaced by its argument.
 The body includes the definition of `with-tax`, so its `tax-rate` becomes `1/10`:
 
 ```racket

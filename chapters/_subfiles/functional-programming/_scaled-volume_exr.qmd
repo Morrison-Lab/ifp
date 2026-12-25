@@ -36,6 +36,6 @@ scaled_volume(1, 2, 3, 2)
 
 ::::
 
-Rewrite `scaled-volume` so that the helper is a [nested function](#def-nested-function) with only one parameter.
+Rewrite `scaled-volume` so that the helper is a [nested function](#def-nested-function) with only one [parameter](#def-racket-define).
 
 :::

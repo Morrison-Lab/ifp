@@ -1,7 +1,7 @@
 ::: {#sol-scaled-volume}
 
 Define the helper inside `scaled-volume`.
-It no longer needs `factor` as a parameter,
+It no longer needs `factor` as a [parameter](#def-racket-define),
 since it is in the [scope](#def-scope) of the outer one:
 
 :::: {.panel-tabset group="language"}

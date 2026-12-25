@@ -1,7 +1,7 @@
 ::: {#exm-shadowing}
 #### The parameter `x` of `g`
 
-In @exr-same-name, the parameter `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`.
+In @exr-same-name, the [parameter](#def-racket-define) `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`.
 @fig-shadowing shows which parameter `x` stands for in each part of `f`.
 
 ::: {#fig-shadowing}
