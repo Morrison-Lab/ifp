@@ -41,7 +41,7 @@ text(
 par(old_par)
 ```
 
-Which lists represent the set $\set{1, 2, 3}$.
+Which lists [represent](#def-set-as-list) the set $\set{1, 2, 3}$.
 
 ::::
 

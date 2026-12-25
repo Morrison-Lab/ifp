@@ -1,10 +1,10 @@
 ::: {#exr-set-intersection}
 #### The intersection of two sets
 
+Suppose that the lists `xs` and `ys` [represent](#def-set-as-list) sets of numbers.
 `(filter keep? xs)` returns the list of the elements of `xs` for which `keep?` returns true, as in @exm-map-filter.
 
-Use `filter` and `in-set?` from @sol-in-list-set to define a function `intersect-sets`
-that takes two lists that [represent](#def-set-as-list) sets of numbers,
-and returns a list that represents the [intersection](@mcs:def-intersection) of the two sets.
+Define a function `(intersect-sets xs ys)` that returns a list for the [intersection](@mcs:def-intersection) of the two sets,
+using `filter` and `in-set?` from @sol-in-list-set.
 
 :::

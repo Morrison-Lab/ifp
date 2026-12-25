@@ -1,7 +1,9 @@
 ::: {#exm-search-counts}
-#### How many elements each search looks at
+#### Counting the elements that each search looks at
 
-The ten even numbers from 2 to 20 form a set.
+<!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
+
+Take the set of the ten even numbers from 2 to 20.
 @fig-search-counts counts the elements that each function looks at in a search for each number from 1 to 21:
 `in-set?` from @sol-in-list-set on a list of them in no particular order,
 and `in-increasing?` from @sol-in-increasing-list on the list in increasing order.
@@ -59,7 +61,7 @@ ggplot2::ggplot(
   ggplot2::scale_colour_manual(
     values = c("in the set" = "#1F77B4", "not in the set" = "#D55E00")
   ) +
-  ggplot2::scale_y_continuous(limits = c(0, 10), breaks = seq(0, 10, 2)) +
+  ggplot2::scale_y_continuous(limits = c(0, 10)) +
   ggplot2::labs(
     x = "Number searched for", y = "Elements looked at",
     colour = NULL, shape = NULL

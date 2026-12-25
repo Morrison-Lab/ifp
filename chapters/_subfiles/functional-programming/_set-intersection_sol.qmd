@@ -1,6 +1,6 @@
 ::: {#sol-set-intersection}
 
-The intersection holds the elements of the first set that are also in the second:
+The [intersection](@mcs:def-intersection) holds the elements of the first set that are also in the second:
 
 ::: {.panel-tabset group="language"}
 

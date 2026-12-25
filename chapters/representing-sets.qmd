@@ -27,7 +27,7 @@ The other examples and exercises were written for this course.
 
 # Sets as unordered lists {#sec-unordered-sets}
 
-A program can store a [set](@mcs:def-set) of numbers as a [list](@mcs:def-list) of its elements.
+A [program](#def-program) can store a [set](@mcs:def-set) of numbers as a [list](@mcs:def-list) of its elements.
 
 {{< include _subfiles/functional-programming/_set-as-list_def.qmd >}}
 

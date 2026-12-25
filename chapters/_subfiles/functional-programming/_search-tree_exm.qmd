@@ -45,7 +45,7 @@ text(tree_nodes$x, tree_nodes$y, tree_nodes$number, cex = 1.2)
 par(old_par)
 ```
 
-A binary search tree for seven numbers, with the search for 4 in blue.
+A [binary search tree](#def-search-tree) for seven numbers, with the search for 4 in blue.
 
 ::::
 

@@ -1,6 +1,8 @@
 ::: {#rem-set-union}
 #### Joining two lists does not give the union
 
+<!-- one-point-remark-ok: the output shows the repeats that the last sentence names -->
+
 A list for the [union](@mcs:def-union) of two sets has to hold every element of each list, but only once.
 Joining the two lists puts each shared element in twice:
 
