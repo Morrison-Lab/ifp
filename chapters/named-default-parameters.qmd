@@ -18,7 +18,7 @@ format:
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-The section "Named Parameters and Default Parameters" of chapter 2, "Functions in R", of @mailund2023functional covers this topic for R.
+Chapter 2, "Functions in R", of @mailund2023functional covers this topic for R.
 The [Racket Guide](https://docs.racket-lang.org/guide/lambda.html) covers it for Racket.
 The examples, the exercises, and the figure were written for this course.
 :::

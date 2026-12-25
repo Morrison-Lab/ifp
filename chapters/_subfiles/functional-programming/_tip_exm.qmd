@@ -41,7 +41,8 @@ tip(50, 0.15)
 #| fig-width: 7
 #| fig-height: 3
 #| fig-alt: >-
-#|   Two straight lines through the origin, tip in dollars against bill in dollars.
+#|   Two straight lines through the origin,
+#|   tip in dollars against bill in dollars.
 #|   The line for (tip bill) reaches 20 at a bill of 100.
 #|   The line for (tip bill 0.15) reaches 15.
 bills <- c(0, 100)

@@ -1,5 +1,5 @@
 ::: {#exm-speed}
-#### Which number is the time?
+#### Naming the distance and the time
 
 <!-- no-figure: the example is about how a call is written, and its values are two equal numbers -->
 
@@ -20,7 +20,7 @@ and the two arguments can come in either order:
 ```
 
 In `#:time time`, the keyword `#:time` is what a call writes,
-and `time` is the parameter that the body uses.
+and `time` is the [parameter](#def-racket-define) that the body uses.
 
 ## R
 

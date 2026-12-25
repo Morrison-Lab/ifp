@@ -1,6 +1,8 @@
 ::: {#def-default-argument}
 #### Default argument
 
+<!-- def-prose-ok: the definition is about how a call is written, which an equation does not show -->
+
 A **default argument** is a value that a [parameter](#def-racket-define) of a function takes
 when a call leaves out the argument for it
 [@wikipedia_default_argument].
