@@ -17,6 +17,9 @@ checks:
   check-heading-siblings: false
   check-inline-examples: false
   check-joined-clauses: false
+  # Off, as in mcs and dsc: its fixes (\nobs, \predvar) name statistical roles,
+  # while these notes write n and b as a function's arguments.
+  check-literal-math-letters: false
   check-merge-drops: false
   check-nested-resource-callouts: false
   check-new-line-breaks: false
