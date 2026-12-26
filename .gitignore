@@ -9,6 +9,7 @@
 # Source HTML partials we intentionally track (not build output).
 !qwt-reveal-toggle.html
 !theme-picker.html
+!fit-slide-math.html
 !tabset-code-in-tabs.html
 !page-navigation.html
 !anchor-landing.html

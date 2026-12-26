@@ -24,6 +24,13 @@
       "source_url": "https://github.com/Morrison-Lab/qwt/blob/3978d2e621e4ba71e3f5b5115dd4a895a6d145b4/div-edit-links.html"
     },
     {
+      "path": "fit-slide-math.html",
+      "source_path": "fit-slide-math.html",
+      "commit": "83a0ac020f0bbbc77da838f81c9dff515d241c17",
+      "sha256": "7f64c038903f2e5b8fac6f9ef73900e368bde73d34f2119844e60ccc9984dcd5",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/83a0ac020f0bbbc77da838f81c9dff515d241c17/fit-slide-math.html"
+    },
+    {
       "path": ".github/ISSUE_TEMPLATE/report-an-error.yml",
       "source_path": ".github/ISSUE_TEMPLATE/report-an-error.yml",
       "commit": "0cfef5de551ce2671434ce083c3d26030ea98dcb",
