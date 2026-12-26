@@ -1,6 +1,8 @@
 [default.extend-words]
 # Quarto theorem crossref prefix (#thm-, @thm-), as in Morrison-Lab/lds's _typos.toml.
 thm = "thm"
+# The amsmath environment, in the vendored qwx filter fit-equations.lua.
+multline = "multline"
 
 [files]
 # The racket-doc-links extension's Python name table holds real API names
