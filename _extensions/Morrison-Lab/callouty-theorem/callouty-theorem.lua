@@ -1,4 +1,4 @@
----- some internal ultilities of Quarto's Lua filter
+---- some internal utilities of Quarto's Lua filter
 ---- can't be directly called, thus copied here
 
 -- copied from quarto-cli/src/resources/filters/common/refs.lua
@@ -105,15 +105,125 @@ end
 
 local callouty_meta = nil
 
+-- "#1B5E20" -> "27, 94, 32"; nil for anything but a six-digit hex color.
+local function hex_to_rgb(color)
+  local r, g, b = color:match('^#(%x%x)(%x%x)(%x%x)$')
+  if not r then return nil end
+  return string.format('%d, %d, %d', tonumber(r, 16), tonumber(g, 16), tonumber(b, 16))
+end
+
+-- Quarto draws the icon and the fold arrow of its own five callout types only.
+local BUILTIN_TYPES = { note = true, tip = true, warning = true, caution = true, important = true }
+
+-- From Bootstrap Icons (MIT): chevron-down, and the outline of
+-- exclamation-triangle without its "!", as coatless-quarto/custom-callout drew it.
+local CHEVRON_PATH = 'M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6'
+  .. 'a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'
+local TRIANGLE_PATH = 'M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057'
+  .. 'l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146'
+  .. 'a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073'
+  .. 'a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233'
+  .. 'c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z'
+
+local function svg_url(path, fill)
+  return string.format(
+    "url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\""
+      .. " fill=\"%s\" viewBox=\"0 0 16 16\"><path fill-rule=\"evenodd\" d=\"%s\"/></svg>')",
+    (fill:gsub('#', '%%23')), path)
+end
+
+-- The icon, in the type's color, and the fold arrow of a type Quarto does not
+-- know. The arrow is a mask over the text color, so it shows in light and dark
+-- themes alike.
+local function glyph_css(ctype, color)
+  local chevron = svg_url(CHEVRON_PATH, 'black')
+  return string.format(
+    'div.callout-%s.callout .callout-icon::before { background-image: %s; }\n',
+    ctype, svg_url(TRIANGLE_PATH, color))
+    .. string.format(
+      'div.callout-%s.callout > .callout-header .callout-toggle::before'
+        .. ' { background-image: none; background-color: currentColor;'
+        .. ' -webkit-mask: %s center / contain no-repeat; mask: %s center / contain no-repeat; }\n',
+      ctype, chevron, chevron)
+end
+
+-- A `color` under a type's `callout:` colors that callout type: its left border,
+-- and a tint of it behind the title bar. It is taken out of the callout table,
+-- since quarto.Callout has no such field. HTML and RevealJS only.
+local function take_callout_colors(cfg)
+  local css = {}
+  local seen = {}
+  for _, typ_cfg in pairs(cfg) do
+    local callout = type(typ_cfg) == 'table' and typ_cfg['callout'] or nil
+    if type(callout) == 'table' and callout.color ~= nil then
+      -- Lower-cased, so "#1565C0" and "#1565c0" count as one color below.
+      local color = pandoc.utils.stringify(callout.color):lower()
+      callout.color = nil
+      -- A type's `callout:` table replaces the filter's {type = "note"} default
+      -- wholesale. Quarto 1.11 still renders a typeless callout as a note, but
+      -- naming the type here keeps the color rule below and the callout in
+      -- step without relying on that.
+      if callout.type == nil then callout.type = 'note' end
+      local ctype = pandoc.utils.stringify(callout.type)
+      local rgb = hex_to_rgb(color)
+      if not rgb then
+        error('callouty-theorem: color "' .. color .. '" for callout type "' .. ctype
+          .. '" is not a six-digit hex color such as "#1B5E20"')
+      end
+      if seen[ctype] and seen[ctype] ~= color then
+        error('callouty-theorem: callout type "' .. ctype .. '" is given two colors, '
+          .. seen[ctype] .. ' and ' .. color)
+      end
+      if not seen[ctype] then
+        seen[ctype] = color
+        table.insert(css, string.format(
+          'div.callout-%s.callout { border-left-color: %s; }\n'
+          .. 'div.callout-%s.callout-style-default > .callout-header'
+          .. ' { background-color: rgba(%s, 0.13); }\n',
+          ctype, color, ctype, rgb))
+        if not BUILTIN_TYPES[ctype] then table.insert(css, glyph_css(ctype, color)) end
+        -- RevealJS puts the title in a .callout-title, and its own rules
+        -- (.reveal div.callout.callout-<type> ...) are more specific than the
+        -- two above, so slides get rules of their own. The doubled .callout
+        -- outranks Quarto's selectors wherever the stylesheets fall in <head>.
+        -- Quarto 1.6 marks its own types' slide border !important, so ours is too.
+        table.insert(css, string.format(
+          '.reveal div.callout.callout.callout-%s { border-left-color: %s !important; }\n'
+          .. '.reveal div.callout.callout.callout-%s.callout-style-default > .callout-body > .callout-title'
+          .. ' { background-color: rgba(%s, 0.13); }\n',
+          ctype, color, ctype, rgb))
+      end
+    end
+  end
+  table.sort(css)
+  return table.concat(css)
+end
+
+-- The version in _extension.yml, so that a release changes it in one place.
+local function extension_version()
+  local path = quarto.utils.resolve_path('_extension.yml')
+  local file = assert(io.open(path, 'r'))
+  local text = file:read('a')
+  file:close()
+  local version = ('\n' .. text):match('\nversion:%s*["\']?([%d%.]+)')
+  return assert(version, 'callouty-theorem: no version in ' .. path)
+end
+
 -- reads the metadata
 local function read_meta(meta)
   callouty_meta = stringify_meta(meta['callouty-theorem'])
   quarto.doc.add_html_dependency({
     name = 'callouty-theorem',
-    version = '1.4.2',
+    version = extension_version(),
     stylesheets = {'callouty-theorem.css'},
     scripts = {'callouty-theorem.js'}
   })
+  if type(callouty_meta) == 'table' then
+    local css = take_callout_colors(callouty_meta)
+    if css ~= '' and quarto.doc.is_format('html') then
+      quarto.doc.include_text('in-header', '<style>\n' .. css .. '</style>')
+    end
+  end
 end
 
 ---- main logic
@@ -310,6 +420,15 @@ local function calloutify(el, is_proof)
     local attr = callout_tbl.attr or pandoc.Attr()
     attr.classes:insert('callouty-titled')
     callout_tbl.attr = attr
+    -- Quarto puts the body's title at the start of its first block when that block
+    -- is a paragraph. Otherwise (an HTML comment, a list, a code chunk) it adds a
+    -- paragraph holding only the title (and, for a theorem type, a no-break space),
+    -- and once the stylesheet hides the title, that paragraph shows as a blank first line. Give Quarto a
+    -- paragraph of our own to put the title in, which the stylesheet hides whole.
+    local blocks = (el.div and el.div.content) or el.content
+    if quarto.doc.is_format('html') and blocks and (#blocks == 0 or blocks[1].t ~= 'Para') then
+      blocks:insert(1, pandoc.Para({pandoc.Span({}, pandoc.Attr('', {'callouty-title-only'}))}))
+    end
   end
 
   mark_nested_floats((el.div and el.div.content) or el.content)
