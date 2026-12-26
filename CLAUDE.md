@@ -61,6 +61,9 @@ Authoritative style guides:
   It maps each id to the subfile whose first div fence holds it, so it relies on one div per subfile,
   and the script builds each URL from the page's "Edit this page" link.
   An id two subfiles define, or a subfile in a submodule, gets no link, and `div-edit-links: false` turns a page's links off
+- `fit-slide-math.html` --- revealjs include (`include-after-body`), vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit it here),
+  that shrinks a displayed formula wider than its slide,
+  because [a slide cuts off whatever runs past its right edge](https://github.com/Morrison-Lab/qwt/issues/273)
 - `topic-neighborhoods.lua` --- filter, vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit it here),
   that puts two diagrams on each page that the CSCI 201 topic map names:
   one at the top, of the earlier topics that the page's topics build on,
