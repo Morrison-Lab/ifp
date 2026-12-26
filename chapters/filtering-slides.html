@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 22:05:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 22:14:25 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -601,13 +601,15 @@ Figure&nbsp;2: The lists that <a href="#/def-quicksort">quicksort</a> sorts, sta
 <span id="cb8-3"><a aria-label="3"></a>      L</span>
 <span id="cb8-4"><a aria-label="4"></a>      <span class="op">(</span><span class="kw">let</span> <span class="op">([</span>p <span class="op">(</span>first L<span class="op">)]</span></span>
 <span id="cb8-5"><a aria-label="5"></a>            <span class="op">[</span>others <span class="op">(</span>rest L<span class="op">)])</span></span>
-<span id="cb8-6"><a aria-label="6"></a>        <span class="op">(</span><span class="kw">append</span> <span class="op">(</span>quicksort-strict <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&lt;</span> x p<span class="op">))</span> others<span class="op">))</span></span>
-<span id="cb8-7"><a aria-label="7"></a>                <span class="op">(</span><span class="kw">list</span> p<span class="op">)</span></span>
-<span id="cb8-8"><a aria-label="8"></a>                <span class="op">(</span>quicksort-strict <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&gt;</span> x p<span class="op">))</span> others<span class="op">))))))</span></span>
-<span id="cb8-9"><a aria-label="9"></a><span class="op">(</span>quicksort-strict <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb8-10"><a aria-label="10"></a><span class="co">; '(1 2 3)</span></span>
-<span id="cb8-11"><a aria-label="11"></a><span class="op">(</span>quicksort <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb8-12"><a aria-label="12"></a><span class="co">; '(1 2 3 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-6"><a aria-label="6"></a>        <span class="op">(</span><span class="kw">append</span> <span class="op">(</span>quicksort-strict</span>
+<span id="cb8-7"><a aria-label="7"></a>                 <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&lt;</span> x p<span class="op">))</span> others<span class="op">))</span></span>
+<span id="cb8-8"><a aria-label="8"></a>                <span class="op">(</span><span class="kw">list</span> p<span class="op">)</span></span>
+<span id="cb8-9"><a aria-label="9"></a>                <span class="op">(</span>quicksort-strict</span>
+<span id="cb8-10"><a aria-label="10"></a>                 <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&gt;</span> x p<span class="op">))</span> others<span class="op">))))))</span></span>
+<span id="cb8-11"><a aria-label="11"></a><span class="op">(</span>quicksort-strict <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb8-12"><a aria-label="12"></a><span class="co">; '(1 2 3)</span></span>
+<span id="cb8-13"><a aria-label="13"></a><span class="op">(</span>quicksort <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb8-14"><a aria-label="14"></a><span class="co">; '(1 2 3 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>

@@ -16,7 +16,7 @@ Keeping the elements that pass a test, and sorting with two filters
 
 Published
 
-Last modified: 2026-12-25 22:05:41 (PST)
+Last modified: 2026-12-25 22:14:25 (PST)
 
 > **NOTE:**
 >
@@ -238,9 +238,11 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 >       L
 >       (let ([p (first L)]
 >             [others (rest L)])
->         (append (quicksort-strict (filter (lambda (x) (< x p)) others))
+>         (append (quicksort-strict
+>                  (filter (lambda (x) (< x p)) others))
 >                 (list p)
->                 (quicksort-strict (filter (lambda (x) (> x p)) others))))))
+>                 (quicksort-strict
+>                  (filter (lambda (x) (> x p)) others))))))
 > (quicksort-strict (list 3 1 3 2))
 > ; '(1 2 3)
 > (quicksort (list 3 1 3 2))
