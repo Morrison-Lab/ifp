@@ -39,6 +39,11 @@ filters:
   # cross-page-refs.lua, which turns a cited id on another page, here or on a site
   # this one includes subfiles from (see `cross-page-refs` below), into a link
   # before Quarto's cross-reference filter marks it unresolved.
+  # Since 0.11.2 it also runs math-xrefs.lua (numbered, linked citations
+  # inside formulas), fit-equations.lua (keeps wide derivations on the
+  # page), apostrophes.lua (an apostrophe after a link or math),
+  # collapse-all.lua (a button that folds or opens every box), and
+  # zoom-equations.lua (a larger view of a selected display equation).
   - Morrison-Lab/qwx
   # Puts a "how this page connects" diagram, from the CSCI 201 topic map,
   # at the top of each page that teaches a CSCI 201 topic (HTML only).
