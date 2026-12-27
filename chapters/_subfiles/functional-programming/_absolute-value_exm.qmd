@@ -1,6 +1,8 @@
 ::: {#exm-absolute-value}
 #### Absolute value with `if`
 
+<!-- local-definition-ok: a Racket program that computes the absolute value, not the algebra example that shares the id -->
+
 The absolute value
 $$
 \abs{x} =
