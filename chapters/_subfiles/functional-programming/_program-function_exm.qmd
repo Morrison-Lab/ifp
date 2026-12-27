@@ -1,5 +1,5 @@
 ::: {#exm-program-function}
-#### Two functions in a program that are not mathematical functions
+#### Two program functions that are not mathematical functions
 
 `greet` prints a line, a side effect, besides returning a value:
 
