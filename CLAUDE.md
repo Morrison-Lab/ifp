@@ -56,6 +56,7 @@ Authoritative style guides:
   The site lists it by path, before custom-callout.
   It was a copy of lds's filter in `filters/` until [qwx#12](https://github.com/Morrison-Lab/qwx/issues/12).
   Since 0.11.2 the extension also runs `math-xrefs.lua` (numbered, linked citations inside formulas), `fit-equations.lua` (keeps wide derivations on the page), `apostrophes.lua`, `collapse-all.lua` (a button that folds or opens every box), and `zoom-equations.lua` (a larger view of a selected display equation).
+  Version 0.12.0 adds `handout-numbers.lua` (PDF theorem numbers match the web page), and 0.14.0 adds `slide-room.lua` (room below a scrolling slide).
   [The old `.equation-anchor` rules block the larger view](https://github.com/Morrison-Lab/qwx/issues/33), so `styles.css` must not bring them back.
 - `div-edit-links.lua`, `div-edit-links.html` --- vendored from qwt by `.github/workflows/sync-site-scaffolding.yml` (do not edit them here).
   HTML only: the filter, listed at `pre-ast`, gives each div living in its own subfile (`_*.qmd`) a pencil link that opens that subfile in GitHub's editor
