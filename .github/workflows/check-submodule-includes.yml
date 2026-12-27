@@ -21,7 +21,11 @@ jobs:
     permissions:
       contents: read
     uses: Morrison-Lab/gha/.github/workflows/check-submodule-includes.yml@v3
-    # with:
+    with:
+      # Warn when a PR edits a subfile that no page includes, or removes the
+      # last include of one: such a subfile belongs on the site that shows it
+      # (gha#2404). The warning never fails this job.
+      orphans: true
     #   globs: '*.qmd *.md *.Rmd'               # pathspecs to check (recursive)
     #   paths-ignore: 'chapters/outtakes/**'     # skip known-noisy paths
     #   allow-submodules: 'latex-macros'         # submodules an include may reach into
