@@ -1,6 +1,8 @@
 ::: {#def-racket-define}
 #### Defining a function in Racket
 
+<!-- def-prose-ok: a syntax form is shown as a code template, which an equation does not show -->
+
 The Racket definition
 
 ```racket
