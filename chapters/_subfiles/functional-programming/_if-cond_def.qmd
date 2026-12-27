@@ -1,7 +1,8 @@
 ::: {#def-if-cond}
 #### `if`
 
-The expression `(if test a b)` evaluates `test`,
+<!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
+The [expression](#def-racket-expression) `(if test a b)` evaluates `test`,
 and returns the value of `a` if `test` is true and the value of `b` if it is false.
 
 :::

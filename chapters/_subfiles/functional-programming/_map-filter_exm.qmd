@@ -1,6 +1,8 @@
 ::: {#exm-map-filter}
 #### `map`
 
+<!-- no-figure: a three-element list and its image under map need no drawing -->
+
 Racket's `(list 5 7 9)` makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
 
 ```{racket}
@@ -8,12 +10,12 @@ Racket's `(list 5 7 9)` makes the list of 5, 7 and 9, which Racket prints with a
 (list 5 7 9)
 ```
 
-The built-in higher-order function (@def-higher-order) `map` works on lists:
+The built-in [higher-order function](#def-higher-order) `map` works on [lists](@mcs:def-list):
 `(map f L)` applies `f` to each element of the list `L`, and returns the list of results.
 Applied to `add-three` from @exr-twice, it returns:
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (map add-three (list 5 7 9))
 ```
 

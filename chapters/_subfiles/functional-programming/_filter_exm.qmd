@@ -1,12 +1,14 @@
 ::: {#exm-filter}
 #### `filter`
 
-The built-in higher-order function (@def-higher-order) `filter` also works on lists:
+<!-- no-figure: a four-element list and the elements kept need no drawing -->
+
+The built-in [higher-order function](#def-higher-order) `filter` also works on [lists](@mcs:def-list):
 `(filter p L)` returns the list of the elements `x` of `L` for which `(p x)` is true.
 Applied to Racket's test `even?`, it returns:
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (filter even? (list 5 6 7 8))
 ```
 

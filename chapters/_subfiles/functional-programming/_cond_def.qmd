@@ -1,7 +1,8 @@
 ::: {#def-cond}
 #### `cond`
 
-The expression
+<!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
+The [expression](#def-racket-expression)
 
 ```racket
 (cond [test1 a1]
