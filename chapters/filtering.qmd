@@ -31,7 +31,7 @@ The rest of this page was written for this course.
 :::
 
 `filter` keeps the elements of a list that pass a test;
-@exm-map-filter introduces it beside `map`.
+@exm-filter introduces it, after `map` in @exm-map-filter.
 
 # Filtering a range of integers {#sec-filter-range}
 

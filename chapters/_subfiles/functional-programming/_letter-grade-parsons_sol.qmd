@@ -15,7 +15,7 @@ The three tests go from the highest bound down:
 ```
 
 The order of the tests matters,
-because [`cond` returns the value beside the first true test](#def-if-cond).
+because [`cond` returns the value beside the first true test](#def-cond).
 With `[(>= score 70) "C"]` first,
 a score of 95 would pass that test
 and get `"C"`.

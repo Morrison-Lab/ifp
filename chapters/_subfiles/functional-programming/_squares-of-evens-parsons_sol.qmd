@@ -7,7 +7,7 @@ since `squares-of-evens` uses it.
 In `squares-of-evens`,
 `filter` keeps the even elements,
 and `map` squares the list that `filter` returns,
-as in @exm-map-filter:
+as in @exm-filter and @exm-map-filter:
 
 ```{racket}
 #| code-fold: show

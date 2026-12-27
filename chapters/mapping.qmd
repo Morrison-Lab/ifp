@@ -38,6 +38,10 @@ take from earlier pages. -->
 
 {{< include _subfiles/functional-programming/_map-filter_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_filter_exm.qmd >}}
+
 {{< include _subfiles/functional-programming/_map-filter_videos.qmd >}}
 
 {{< slidebreak >}}
