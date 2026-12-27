@@ -1,8 +1,6 @@
 ::: {#exm-program-function}
 #### Two program functions that are not mathematical functions
 
-<!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
-
 `greet` prints a line, a side effect, besides returning a value:
 
 ```{racket}
@@ -31,5 +29,7 @@ so applying it twice to the same argument returns two different values:
 
 No mathematical function gives two values at the same argument,
 so `next-ticket` does not compute one.
+
+<!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
 
 :::

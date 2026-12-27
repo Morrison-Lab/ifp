@@ -1,8 +1,6 @@
 ::: {#rem-method}
 #### Methods
 
-<!-- one-point-remark-ok: the second part shows what the definition of a method implies for which code runs -->
-
 In [object-oriented programming](#def-object-oriented-programming), a **method** [@wikipedia_method_programming]
 is a [program function](#def-program-function) that belongs to a class of objects.
 In R, calling a generic function such as `print` or `summary` on an object
@@ -17,5 +15,7 @@ summary(factor(c("cat", "dog", "cat")))
 ```
 
 So which code runs depends on the class of the argument, not only on the function's name.
+
+<!-- one-point-remark-ok: the second part shows what the definition of a method implies for which code runs -->
 
 :::
