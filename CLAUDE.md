@@ -24,7 +24,7 @@ Authoritative style guides:
   render (`!references.qmd` in `_quarto-website.yml`), so it isn't part of the
   normal site build
 - `_quarto.yml`, `_quarto-website.yml` --- Quarto project + website config
-- `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in HTML and revealjs output;
+- `_extensions/` --- vendored Quarto extensions (including `code-language-labels`, which labels each code block with its language in every output format;
   vendored from [`d-morrison/code-language-labels`](https://github.com/d-morrison/code-language-labels)),
   and `Morrison-Lab/racket-doc-links`, which links Racket names to their definitions in the [Racket documentation](https://docs.racket-lang.org/), as `code-link` does for R:
   names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
