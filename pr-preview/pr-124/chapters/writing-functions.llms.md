@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-27 12:01:15 (PST)
+Last modified: 2026-12-27 12:12:20 (PST)
 
 > **NOTE:**
 >
@@ -322,13 +322,11 @@ Last modified: 2026-12-27 12:01:15 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Absolute value with `if`)**  
->
-> The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> **Example 4 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
-> \end{cases}$$ has two cases, so one [`if` expression](#def-if-cond) is enough:
+> \end{cases}$$ has two cases, so one [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") ([Definition 5](#def-if-cond)) is enough:
 >
 > ``` racket
 > (define (absolute x)
