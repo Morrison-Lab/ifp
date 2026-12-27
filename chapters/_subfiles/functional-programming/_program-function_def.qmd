@@ -5,8 +5,8 @@
 
 <!-- local-definition-ok: a program function is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
 
-A **program [function](https://en.wiktionary.org/wiki/function)**,
-also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [@wikipedia_function_programming],
+A **program function**,
+also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [@wikipedia_function_programming; @wiktionary_function; @wiktionary_procedure],
 is a named piece of code with parameters.
 Applying it to [arguments](@mcs:def-argument) runs the code,
 with each parameter standing for its argument,
