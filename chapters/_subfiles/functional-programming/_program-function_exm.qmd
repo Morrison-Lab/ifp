@@ -1,7 +1,7 @@
 ::: {#exm-program-function}
 #### Two program functions that are not mathematical functions
 
-<!-- no-figure: the example is about printed output and a changing variable, which the code's results already show -->
+<!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
 
 `greet` prints a line, a side effect, besides returning a value:
 
