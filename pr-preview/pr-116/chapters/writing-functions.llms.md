@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-26 21:34:02 (PST)
+Last modified: 2026-12-26 21:46:18 (PST)
 
 > **NOTE:**
 >
@@ -363,7 +363,7 @@ Last modified: 2026-12-26 21:34:02 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (`if` and `cond` are not applications). [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") ([Definition 5](#def-if-cond)) and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") ([Definition 6](#def-cond)) look like applications ([Definition 1](#def-racket-expression)), but they are not: an application evaluates all of its operands ([Remark 1](#rem-evaluation)), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
+> *Remark 4* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application evaluates all of its operands ([Remark 1](#rem-evaluation)), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
 
 > **NOTE:**
 >
