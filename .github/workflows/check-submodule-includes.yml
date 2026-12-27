@@ -26,8 +26,8 @@ jobs:
       # last include of one: such a subfile belongs on the site that shows it
       # (gha#2404). The warning never fails this job.
       orphans: true
-    #   globs: '*.qmd *.md *.Rmd'               # pathspecs to check (recursive)
-    #   paths-ignore: 'chapters/outtakes/**'     # skip known-noisy paths
-    #   allow-submodules: 'latex-macros'         # submodules an include may reach into
-    #   fail: true                               # set false to warn only (defaults to true)
-    #   whole-tree: true                         # scan every file, not only a PR's added lines
+      # globs: '*.qmd *.md *.Rmd'               # pathspecs to check (recursive)
+      # paths-ignore: 'chapters/outtakes/**'     # skip known-noisy paths
+      # allow-submodules: 'latex-macros'         # submodules an include may reach into
+      # fail: true                               # set false to warn only (defaults to true)
+      # whole-tree: true                         # scan every file, not only a PR's added lines
