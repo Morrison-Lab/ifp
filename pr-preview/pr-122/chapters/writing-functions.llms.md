@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-27 11:58:11 (PST)
+Last modified: 2026-12-27 12:12:51 (PST)
 
 > **NOTE:**
 >
@@ -151,9 +151,7 @@ Last modified: 2026-12-27 11:58:11 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Two program functions that are not mathematical functions)**  
->
-> `greet` prints a line, a side effect, besides returning a value:
+> **Example 2 (Two program functions that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
 >
 > ``` racket
 > (define (greet name)
@@ -226,9 +224,7 @@ Last modified: 2026-12-27 11:58:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Methods).
->
-> In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[9\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 3* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[9\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
