@@ -1,5 +1,5 @@
 ::: {#exm-program}
-#### A program, and a text that is not one
+#### A program and a recipe
 
 <!-- no-figure: a short program has no data or structure to draw -->
 
