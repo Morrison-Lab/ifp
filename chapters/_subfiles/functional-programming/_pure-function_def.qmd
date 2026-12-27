@@ -1,7 +1,7 @@
 ::: {#def-pure-function}
 #### Pure function
 
-A [program function](#def-program-function) is **pure** [@wikipedia_pure_function] if
+A [program function](#def-program-function) is **pure** if both of these hold [@wikipedia_pure_function]:
 
 - it returns the same value whenever it is called with the same arguments, and
 - it has no side effects (@def-side-effect).
