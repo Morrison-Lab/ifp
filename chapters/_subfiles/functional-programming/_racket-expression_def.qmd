@@ -1,7 +1,8 @@
 ::: {#def-racket-expression}
 #### Racket expression, prefix notation
 
-A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** (@mcs:def-expression) is one of:
+A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** is an [expression](@mcs:def-expression)
+written in one of these forms:
 
 - a constant, such as the number `7`;
 - a name, such as `x` or `+`;

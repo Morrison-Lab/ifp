@@ -9,7 +9,7 @@ $$
 x & \text{otherwise}
 \end{cases}
 $$
-has two cases, so one `if` (@def-if-cond) is enough:
+has two cases, so one [`if` expression](#def-if-cond) is enough:
 
 ```{racket}
 #| code-fold: false
