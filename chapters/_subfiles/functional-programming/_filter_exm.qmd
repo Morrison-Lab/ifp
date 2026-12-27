@@ -12,6 +12,7 @@ Applied to Racket's test `even?`, it returns:
 (filter even? (list 5 6 7 8))
 ```
 
-Like `map` in @exm-map-filter, `filter` does not change `L`; it returns a new list.
+Like `map` in @exm-map-filter, `filter` does not change `L`.
+It returns a new list.
 
 :::

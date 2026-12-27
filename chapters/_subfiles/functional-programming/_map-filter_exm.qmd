@@ -19,6 +19,7 @@ Applied to `add-three` from @exr-twice, it returns:
 (map add-three (list 5 7 9))
 ```
 
-`map` does not change `L`; it returns a new list.
+`map` does not change `L`.
+It returns a new list.
 
 :::
