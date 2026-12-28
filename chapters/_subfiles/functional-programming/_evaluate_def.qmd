@@ -1,0 +1,11 @@
+::: {#def-evaluate}
+#### Evaluate
+
+<!-- def-prose-ok: evaluating is an action on a piece of code, with no formula to display -->
+<!-- check-example-placement: allow: @exr-evaluate-nested, just before, and @rem-evaluation, just after, both evaluate expressions -->
+
+To **evaluate** a [Racket expression](#def-racket-expression)
+is to compute the [value](@mcs:def-value) that it stands for
+[@wiktionary_evaluate].
+
+:::

@@ -1,7 +1,9 @@
 ::: {#rem-evaluation}
 #### How Racket evaluates an application
 
-To **evaluate** an application `(f e1 ... en)` (@def-racket-expression),
+<!-- one-point-remark-ok: the second paragraph works an example of the rule in the first -->
+
+To [evaluate](#def-evaluate) an [application](#def-racket-expression) `(f e1 ... en)`,
 Racket evaluates each operand `e1`, ..., `en` to a value,
 then applies `f` to those values.
 In part 1 of @exr-evaluate-nested:
