@@ -37,7 +37,7 @@ plot_purity_box(
 )
 ```
 
-Solid arrows carry arguments and returned values, and dashed arrows read or change a variable outside the function.
+Solid arrows carry [arguments](@mcs:def-argument) and returned values, and dashed arrows read or change a variable outside the function.
 
 :::
 
