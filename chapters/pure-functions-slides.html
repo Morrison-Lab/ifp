@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 17:23:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 18:29:13 (PST)</p>
 </section>
 <section class="slide level2">
 
@@ -416,20 +416,22 @@
 <section class="slide level2">
 
 <div id="def-functional-programming" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong><a href="https://en.wiktionary.org/wiki/functional_programming">Functional programming</a></strong> <span class="citation" data-cites="wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a program is built by defining and applying pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), rather than by running statements that change variables.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change variables <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<!-- def-prose-ok: a style of programming has no equation -->
 </div>
 <div class="videos">
-<p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section>
 <section class="slide level2">
 
 <div id="rem-replace-by-value" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a program built from pure functions (<a href="#/def-pure-function" class="quarto-xref">Definition&nbsp;2</a>), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution (<a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>) work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a <a href="../chapters/functional-programming.html#def-program">program</a> built from <a href="#/def-pure-function">pure functions</a>, an expression can be replaced by its value anywhere it appears without changing what the program does. This replacement is what makes <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a> work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
 <p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
+<!-- one-point-remark-ok: the second paragraph is the counterexample to the same claim -->
 </div>
 <div class="videos">
-<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section></section>
 <section>
@@ -449,14 +451,17 @@
 <div id="ref-wikipedia_pure_function" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Pure function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a></div>
 </div>
+<div id="ref-wiktionary_functional_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wiktionary contributors, <span>“Functional programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/functional_programming">https://en.wiktionary.org/wiki/functional_programming</a></div>
+</div>
 <div id="ref-wikipedia_functional_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Functional programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a></div>
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Functional programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a></div>
 </div>
 <div id="ref-harvey2011cs61avideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">B. Harvey, <span>“Computer science 61A, spring 2011: The structure and interpretation of computer programs.”</span> University of California, Berkeley, via the Internet Archive, 2011. Available: <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a></div>
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">B. Harvey, <span>“Computer science 61A, spring 2011: The structure and interpretation of computer programs.”</span> University of California, Berkeley, via the Internet Archive, 2011. Available: <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a></div>
 </div>
 <div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a></div>
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a></div>
 </div>
 </div>
 

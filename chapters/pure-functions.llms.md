@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:23:03 (PST)
+Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
@@ -56,21 +56,21 @@ Last modified: 2026-12-27 17:23:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** [\[4\]](#ref-wikipedia_functional_programming) is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a program is built by defining and applying pure functions ([Definition 2](#def-pure-function)), rather than by running statements that change variables.
+> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change variables [\[4\]](#ref-wiktionary_functional_programming), [\[5\]](#ref-wikipedia_functional_programming).
 
 > **NOTE:**
 >
-> Brian Harvey opens Berkeley’s CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) [\[5\]](#ref-harvey2011cs61avideos).
+> Brian Harvey opens Berkeley’s CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) [\[6\]](#ref-harvey2011cs61avideos).
 
 > **NOTE:**
 >
-> *Remark 1* (Why this course uses functional programming). In a program built from pure functions ([Definition 2](#def-pure-function)), an expression can be replaced by its value anywhere it appears without changing what the program does. That is what makes evaluation by substitution ([Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution)) work, and it is also how algebra works: $h(5)$ can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.
+> *Remark 1* (Why this course uses functional programming). In a [program](../chapters/functional-programming.llms.md#def-program) built from [pure functions](#def-pure-function), an expression can be replaced by its value anywhere it appears without changing what the program does. This replacement is what makes [evaluation by substitution](../chapters/writing-functions.llms.md#exm-racket-substitution) work, and it is also how algebra works: $h(5)$ can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.
 >
 > `next_id` in [Exercise 1](#exr-next-id) is not pure, so `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2. Racket can change variables too, with `set!`, but this course does not use it.
 
 > **NOTE:**
 >
-> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[6\]](#ref-abelson1986sicpvideos).
+> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[7\]](#ref-abelson1986sicpvideos).
 
 # Definitions on this page
 
@@ -94,13 +94,17 @@ Wikipedia contributors, “Pure function — Wikipedia, the free encyclopedia.�
 
 \[4\]
 
-Wikipedia contributors, “Functional programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_programming>
+Wiktionary contributors, “Functional programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/functional_programming>
 
 \[5\]
 
-B. Harvey, “Computer science 61A, spring 2011: The structure and interpretation of computer programs.” University of California, Berkeley, via the Internet Archive, 2011. Available: <https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E>
+Wikipedia contributors, “Functional programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_programming>
 
 \[6\]
+
+B. Harvey, “Computer science 61A, spring 2011: The structure and interpretation of computer programs.” University of California, Berkeley, via the Internet Archive, 2011. Available: <https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E>
+
+\[7\]
 
 H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
 

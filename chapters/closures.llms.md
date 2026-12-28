@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:23:03 (PST)
+Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
@@ -19,11 +19,17 @@ Last modified: 2026-12-27 17:23:03 (PST)
 >   (lambda (x) (+ x d)))
 > ```
 >
-> `(adder 3)` returns the function $x \mapsto x + 3$, which still knows that `d` is 3 after `adder` has returned. So `adder` is a higher-order function ([Definition: Higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order)), and its value can be used anywhere a function can:
+> `(adder 3)` returns the function $x \mapsto x + 3$, which still knows that `d` is 3 after `adder` has returned. So `adder` is a [higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order), and its value can be used anywhere a function can:
 >
 > - applied to an argument;
 > - passed to `twice` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice);
 > - passed to [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") from [Example: `map`](../chapters/mapping.llms.md#exm-map-filter).
+>
+> [Figure 1](#fig-adder) shows that each output of this function is 3 above its input.
+>
+> [![The graphs of y = x and y = x + 3 for x from -5 to 5. The second line is the first one moved up by 3.](closures_files/figure-html/adder-plot-1.png)](closures_files/figure-html/adder-plot-1.png "Figure 1: The function that (adder 3) returns adds 3 to each input.")
+>
+> Figure 1: The function that `(adder 3)` returns adds 3 to each input.
 >
 > ``` racket
 > ((adder 3) 4)

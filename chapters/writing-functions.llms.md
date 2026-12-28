@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-27 17:23:03 (PST)
+Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
@@ -315,7 +315,7 @@ Last modified: 2026-12-27 17:23:03 (PST)
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
-> \end{cases}$$ has two cases, so one [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") ([Definition 5](#def-if-cond)) is enough:
+> \end{cases}$$ has two cases, so [one `if`](#def-if-cond) is enough:
 >
 > ``` racket
 > (define (absolute x)
@@ -333,15 +333,21 @@ Last modified: 2026-12-27 17:23:03 (PST)
 > ; 2
 > ```
 >
+> [Figure 3](#fig-absolute-value) shows that the two cases meet at 0, so no output is negative.
+>
+> [![The graph of the absolute value of x for x from -8 to 8. It falls in a straight line to 0 at x = 0, then rises in a straight line.](writing-functions_files/figure-html/absolute-value-plot-1.png)](writing-functions_files/figure-html/absolute-value-plot-1.png "Figure 3: The absolute value of x, with the two inputs above marked.")
+>
+> Figure 3: The absolute value of $x$, with the two inputs above marked.
+>
 > Racket already has this function, under the name [`abs`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29 "abs in the Racket documentation").
 
 > **NOTE:**
 >
-> **Example 5 (The branches of `absolute`)** [Figure 3](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
+> **Example 5 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
 >
-> [![A diamond holding the test (\< x 0). An arrow labeled true goes down from it to a box holding (- x), and an arrow labeled false goes right from it to a box holding x.](writing-functions_files/figure-html/absolute-value-branches-plot-1.png)](writing-functions_files/figure-html/absolute-value-branches-plot-1.png "Figure 3: The two branches of (if (< x 0) (- x) x).")
+> [![A diamond holding the test (\< x 0). An arrow labeled true goes down from it to a box holding (- x), and an arrow labeled false goes right from it to a box holding x.](writing-functions_files/figure-html/absolute-value-branches-plot-1.png)](writing-functions_files/figure-html/absolute-value-branches-plot-1.png "Figure 4: The two branches of (if (< x 0) (- x) x).")
 >
-> Figure 3: The two branches of [`(if (< x 0) (- x) x)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation").
+> Figure 4: The two branches of [`(if (< x 0) (- x) x)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation").
 >
 > Show code
 >

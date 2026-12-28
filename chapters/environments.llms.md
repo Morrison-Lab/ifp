@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:23:03 (PST)
+Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
@@ -51,7 +51,13 @@ Last modified: 2026-12-27 17:23:03 (PST)
 > ; '(2 1)
 > ```
 >
-> [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a pure function ([Definition: Pure function](../chapters/pure-functions.llms.md#def-pure-function)).
+> [Figure 1](#fig-quadratic-roots) shows the graph meeting zero at 1 and at 2.
+>
+> [![The graph of y = x^2 - 3x + 2 for x from -0.5 to 3.5, a parabola that crosses zero at x = 1 and x = 2.](environments_files/figure-html/quadratic-roots-plot-1.png)](environments_files/figure-html/quadratic-roots-plot-1.png "Figure 1: The graph of x^2 - 3x + 2 is zero at the two roots.")
+>
+> Figure 1: The graph of $x^2 - 3x + 2$ is zero at the two roots.
+>
+> [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a [pure function](../chapters/pure-functions.llms.md#def-pure-function).
 
 # Definitions on this page
 

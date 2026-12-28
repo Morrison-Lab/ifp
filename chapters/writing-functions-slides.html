@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 17:23:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 18:29:13 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -630,7 +630,7 @@ p(a) =
 -x &amp; \text{if } x &lt; 0, \\
 x &amp; \text{otherwise}
 \end{cases}
-\]</span> has two cases, so one <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;5</a>) is enough:</p>
+\]</span> has two cases, so <a href="#/def-if-cond">one <code>if</code></a> is enough:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
 <span id="cb11-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
@@ -645,6 +645,7 @@ x &amp; \text{otherwise}
 <span id="cb12-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Racket already has this function, under the name <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29" class="racket-doc-link" title="abs in the Racket documentation"><code>abs</code></a>.</p>
+<!-- local-definition-ok: this example computes the absolute value in Racket with `if`; the mds example works values out by hand -->
 </div>
 </section><section class="slide level2"><div id="exm-absolute-value-branches" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The branches of <code>absolute</code>)</strong></span> <a href="#/fig-absolute-value-branches" class="quarto-xref">Figure&nbsp;3</a> draws the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> in <a href="#/exm-absolute-value">the <code>absolute</code> function</a> as a flowchart. For <code>(absolute -7)</code>, the test <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; -7 0)</code></a> is true, so the evaluation follows the arrow down and returns <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- -7)</code></a>, which is 7. For <code>(absolute 2)</code>, the test is false, so it follows the arrow right and returns 2.</p>

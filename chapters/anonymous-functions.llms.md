@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:23:03 (PST)
+Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
@@ -32,7 +32,7 @@ Last modified: 2026-12-27 17:23:03 (PST)
 > *Solution 1*. [`(lambda (x) (* x x))`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") is the function that squares its argument, written in place without a name.
 >
 > 1.  Applying it to 7 returns 49.
-> 2.  [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") ([Example: `map`](../chapters/mapping.llms.md#exm-map-filter)) applies the doubling function to each element, and returns `'(2 4 6)`.
+> 2.  [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the doubling function to each element, and returns `'(2 4 6)`.
 > 3.  In the body of `pair-with`, `y` is `"a"`, so [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
 >
 > Racket returns the same values:
