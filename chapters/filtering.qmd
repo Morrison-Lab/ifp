@@ -30,8 +30,8 @@ The notes in that section say what changed.
 The rest of this page was written for this course.
 :::
 
-`filter` keeps the elements of a list that pass a test;
-@exm-map-filter introduces it beside `map`.
+`filter` keeps the elements of a [list](@mcs:def-list) that pass a test.
+@exm-filter introduces it, after `map` in @exm-map-filter.
 
 # Filtering a range of integers {#sec-filter-range}
 

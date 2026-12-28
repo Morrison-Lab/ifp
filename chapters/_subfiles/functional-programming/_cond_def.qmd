@@ -1,0 +1,19 @@
+::: {#def-cond}
+#### `cond`
+
+<!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
+The [expression](#def-racket-expression)
+
+```racket
+(cond [test1 a1]
+      [test2 a2]
+      ...
+      [else an])
+```
+
+evaluates the tests in order and returns the value of the expression beside the first true one,
+or the value of `an` if none is true.
+Like a function defined by cases in mathematics,
+each case of a `cond` applies only when every case before it fails.
+
+:::

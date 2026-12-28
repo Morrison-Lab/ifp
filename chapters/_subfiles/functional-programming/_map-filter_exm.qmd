@@ -1,5 +1,7 @@
 ::: {#exm-map-filter}
-#### `map` and `filter`
+#### `map`
+
+<!-- no-figure: a three-element list and its image under map need no drawing -->
 
 Racket's `(list 5 7 9)` makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
 
@@ -8,19 +10,16 @@ Racket's `(list 5 7 9)` makes the list of 5, 7 and 9, which Racket prints with a
 (list 5 7 9)
 ```
 
-Two built-in higher-order functions (@def-higher-order) work on lists:
-
-- `(map f L)` applies `f` to each element of the list `L`, and returns the list of results.
-- `(filter p L)` returns the list of the elements `x` of `L` for which `(p x)` is true.
-
-Applied to `add-three` from @exr-twice and to Racket's test `even?`, they return:
+The built-in [higher-order function](#def-higher-order) `map` works on [lists](@mcs:def-list):
+`(map f L)` applies `f` to each element of the list `L`, and returns the list of results.
+Applied to `add-three` from @exr-twice, it returns:
 
 ```{racket}
-#| code-fold: false
+#| code-fold: show
 (map add-three (list 5 7 9))
-(filter even? (list 5 6 7 8))
 ```
 
-Neither one changes `L`; each returns a new list.
+`map` does not change `L`.
+It returns a new list.
 
 :::
