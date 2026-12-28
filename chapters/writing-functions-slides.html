@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 18:29:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 18:40:54 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -425,8 +425,16 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="def-evaluate" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Evaluate)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: evaluating is an action on a piece of code, with no formula to display -->
+<!-- check-example-placement: allow: @exr-evaluate-nested, just before, and @rem-evaluation, just after, both evaluate expressions -->
+<p>To <strong>evaluate</strong> a <a href="#/def-racket-expression">Racket expression</a> is to compute the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> that it stands for <span class="citation" data-cites="wiktionary_evaluate"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+</div>
 </section><section class="slide level2"><div id="rem-evaluation" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (How Racket evaluates an application). </span>To <strong>evaluate</strong> an application <code>(f e1 ... en)</code> (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#/exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
+<p><span class="proof-title"><em>Remark 1</em> (How Racket evaluates an application). </span></p>
+<!-- one-point-remark-ok: the second paragraph works an example of the rule in the first -->
+<p>To <a href="#/def-evaluate">evaluate</a> an <a href="#/def-racket-expression">application</a> <code>(f e1 ... en)</code>, Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#/exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a aria-label="1"></a>(* (+ 1 2) (- 10 4))</span>
 <span id="cb2-2"><a aria-label="2"></a>= (* 3 (- 10 4))</span>
 <span id="cb2-3"><a aria-label="3"></a>= (* 3 6)</span>
@@ -466,10 +474,10 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 </div>
 </section><section class="slide level2"><div id="def-program-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Program function, procedure)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 3 (Program function, procedure)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a program function is a piece of code, which has no equation -->
 <!-- local-definition-ok: a program function is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
-<p>A <strong>program function</strong>, also called a <strong>procedure</strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong> <span class="citation" data-cites="wikipedia_function_programming wiktionary_function wiktionary_procedure"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
+<p>A <strong>program function</strong>, also called a <strong>procedure</strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong> <span class="citation" data-cites="wikipedia_function_programming wiktionary_function wiktionary_procedure"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
 <p>A program function is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
 <ul>
 <li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable;</li>
@@ -506,10 +514,10 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
 </div>
 </section><section class="slide level2"><div id="rem-program-function-names" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#/def-program-function">program function</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6]</a></span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide"><a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 4.3]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#/def-program-function">program function</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm"><a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 6]</a></span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 4.3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-racket-define" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Defining a function in Racket)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 4 (Defining a function in Racket)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a syntax form is shown as a code template, which an equation does not show -->
 <p>The Racket definition</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
@@ -517,7 +525,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>. To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> of <code>f</code> at those arguments.</p>
 </div>
 </section><section class="slide level2"><div id="exm-racket-substitution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Replacing a parameter by its argument)</strong></span> <a href="#/fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;3</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step <a href="#/rem-evaluation">replaces one application by its value</a>.</p>
+<p><span class="theorem-title"><strong>Example 3 (Replacing a parameter by its argument)</strong></span> <a href="#/fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;4</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step <a href="#/rem-evaluation">replaces one application by its value</a>.</p>
 <div id="fig-racket-substitution" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-racket-substitution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its replacement.
@@ -538,7 +546,7 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 <p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> is a <a href="#/def-program-function">program function</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> is a <a href="#/def-program-function">program function</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span>
 <span id="cb8-2"><a aria-label="2"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
@@ -616,10 +624,10 @@ p(a) =
 <p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;3</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-booleans" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns one of them, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine them: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
+<p><span class="theorem-title"><strong>Definition 5 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns one of them, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine them: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-if-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (<code>if</code>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 6 (<code>if</code>)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
 <p>The <a href="#/def-racket-expression">expression</a> <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
 </div>
@@ -666,7 +674,7 @@ Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 </div>
 </section><section class="slide level2"><div id="def-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (<code>cond</code>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 7 (<code>cond</code>)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
 <p>The <a href="#/def-racket-expression">expression</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
@@ -731,33 +739,38 @@ Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/referen
 <div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>
 </div>
 </div>
-<div id="ref-wikipedia_function_programming" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_evaluate" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Evaluate — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/evaluate">https://en.wiktionary.org/wiki/evaluate</a>
+</div>
+</div>
+<div id="ref-wikipedia_function_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Function (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Function_(computer_programming)">https://en.wikipedia.org/wiki/Function_(computer_programming)</a>
 </div>
 </div>
 <div id="ref-wiktionary_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Function — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/function">https://en.wiktionary.org/wiki/function</a>
 </div>
 </div>
 <div id="ref-wiktionary_procedure" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Procedure — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/procedure">https://en.wiktionary.org/wiki/procedure</a>
 </div>
 </div>
 <div id="ref-ada2022rm" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, <em>Ada reference manual: Language and standard libraries (<span>Ada</span> 2022)</em>. 2023. Available: <a href="http://www.ada-auth.org/standards/22rm/html/RM-6.html">http://www.ada-auth.org/standards/22rm/html/RM-6.html</a>
 </div>
 </div>
 <div id="ref-racketguide" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">M. Flatt, R. B. Findler, and PLT, <em>The <span>Racket</span> guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/guide/application.html">https://docs.racket-lang.org/guide/application.html</a>
 </div>
 </div>
 <div id="ref-wikipedia_method_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Method (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Method_(computer_programming)">https://en.wikipedia.org/wiki/Method_(computer_programming)</a>
 </div>
 </div>

@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-27 18:29:13 (PST)
+Last modified: 2026-12-27 18:40:54 (PST)
 
 > **NOTE:**
 >
@@ -94,7 +94,15 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (How Racket evaluates an application). To **evaluate** an application `(f e1 ... en)` ([Definition 1](#def-racket-expression)), Racket evaluates each operand `e1`, …, `en` to a value, then applies `f` to those values. In part 1 of [Exercise 1](#exr-evaluate-nested):
+> **Definition 2 (Evaluate)**  
+>
+> To **evaluate** a [Racket expression](#def-racket-expression) is to compute the [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) that it stands for [\[4\]](#ref-wiktionary_evaluate).
+
+> **NOTE:**
+>
+> *Remark 1* (How Racket evaluates an application).
+>
+> To [evaluate](#def-evaluate) an [application](#def-racket-expression) `(f e1 ... en)`, Racket evaluates each operand `e1`, …, `en` to a value, then applies `f` to those values. In part 1 of [Exercise 1](#exr-evaluate-nested):
 >
 > ``` text
 > (* (+ 1 2) (- 10 4))
@@ -139,9 +147,9 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Program function, procedure)**  
+> **Definition 3 (Program function, procedure)**  
 >
-> A **program function**, also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [\[4\]](#ref-wikipedia_function_programming), [\[5\]](#ref-wiktionary_function), [\[6\]](#ref-wiktionary_procedure), is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> A **program function**, also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [\[5\]](#ref-wikipedia_function_programming), [\[6\]](#ref-wiktionary_function), [\[7\]](#ref-wiktionary_procedure), is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
 > A program function is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
@@ -184,11 +192,11 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[7, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[8, Sec. 4.3\]](#ref-racketguide).
+> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[8, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[9, Sec. 4.3\]](#ref-racketguide).
 
 > **NOTE:**
 >
-> **Definition 3 (Defining a function in Racket)**  
+> **Definition 4 (Defining a function in Racket)**  
 >
 > The Racket definition
 >
@@ -201,7 +209,7 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 3](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
+> **Example 3 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 4](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
 >
 > [![Five boxes from top to bottom, joined by arrows: (h 5), (- (\* 5 5) (\* 2 5)), (- 25 (\* 2 5)), (- 25 10), and 15. The arrows are labeled "replace x by 5 in the body of h", "(\* 5 5) is 25", "(\* 2 5) is 10", and "(- 25 10) is 15".](writing-functions_files/figure-html/racket-substitution-plot-1.png)](writing-functions_files/figure-html/racket-substitution-plot-1.png "Figure 2: The steps that evaluate (h 5), each labeled by its replacement.")
 >
@@ -228,7 +236,7 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[9\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 3* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[10\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -301,11 +309,11 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as [`(< 4 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") or [`(= 3 7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") returns one of them, and [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`not`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") combine them: [`(and (< 1 2) (< 3 2))`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation") returns `#f`.
+> **Definition 5 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as [`(< 4 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") or [`(= 3 7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") returns one of them, and [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`not`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") combine them: [`(and (< 1 2) (< 3 2))`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation") returns `#f`.
 
 > **NOTE:**
 >
-> **Definition 5 (`if`)**  
+> **Definition 6 (`if`)**  
 >
 > The [expression](#def-racket-expression) [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
 
@@ -358,7 +366,7 @@ Last modified: 2026-12-27 18:29:13 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (`cond`)**  
+> **Definition 7 (`cond`)**  
 >
 > The [expression](#def-racket-expression)
 >
@@ -425,11 +433,12 @@ Last modified: 2026-12-27 18:29:13 (PST)
 # Definitions on this page
 
 - [Definition 1 (Racket expression, prefix notation)](#def-racket-expression)
-- [Definition 2 (Program function, procedure)](#def-program-function)
-- [Definition 3 (Defining a function in Racket)](#def-racket-define)
-- [Definition 4 (True and false in Racket)](#def-booleans)
-- [Definition 5 (`if`)](#def-if-cond)
-- [Definition 6 (`cond`)](#def-cond)
+- [Definition 2 (Evaluate)](#def-evaluate)
+- [Definition 3 (Program function, procedure)](#def-program-function)
+- [Definition 4 (Defining a function in Racket)](#def-racket-define)
+- [Definition 5 (True and false in Racket)](#def-booleans)
+- [Definition 6 (`if`)](#def-if-cond)
+- [Definition 7 (`cond`)](#def-cond)
 
 # References
 
@@ -447,25 +456,29 @@ H. Abelson and G. J. Sussman, “Structure and interpretation of computer progra
 
 \[4\]
 
-Wikipedia contributors, “Function (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_(computer_programming)>
+Wiktionary contributors, “Evaluate — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/evaluate>
 
 \[5\]
 
-Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
+Wikipedia contributors, “Function (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_(computer_programming)>
 
 \[6\]
 
-Wiktionary contributors, “Procedure — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/procedure>
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 \[7\]
 
-ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
+Wiktionary contributors, “Procedure — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/procedure>
 
 \[8\]
 
-M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
+ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
 
 \[9\]
+
+M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
+
+\[10\]
 
 Wikipedia contributors, “Method (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Method_(computer_programming)>
 
