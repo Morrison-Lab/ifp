@@ -1,6 +1,8 @@
 ::: {#def-lambda}
 #### `lambda`
 
+<!-- def-prose-ok: this defines a piece of Racket syntax, which the code block shows -->
+
 The Racket expression
 
 ```racket
