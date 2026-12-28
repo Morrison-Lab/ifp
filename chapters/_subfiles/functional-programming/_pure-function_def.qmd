@@ -6,8 +6,8 @@
 A [program function](#def-program-function) is **pure** if it meets two conditions [@wikipedia_pure_function]:
 
 - it returns the same value whenever it is called with the same arguments, and
-- it has no side effects (@def-side-effect).
+- it has no [side effects](#def-side-effect).
 
-A pure function computes a mathematical function (@mcs:def-function) of its arguments.
+A pure function computes a [mathematical function](@mcs:def-function) of its arguments.
 
 :::
