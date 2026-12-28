@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:41:35 (PST)
+Last modified: 2026-12-27 18:54:11 (PST)
 
 > **NOTE:**
 >
@@ -23,7 +23,7 @@ Last modified: 2026-12-27 18:41:35 (PST)
 >
 > - applied to an argument;
 > - passed to `twice` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice);
-> - passed to [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation"), which [Example: `map`](../chapters/mapping.llms.md#exm-map-filter) introduces on a later page, in the module on [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list).
+> - passed to [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation"), which [Example: `map`](../chapters/mapping.llms.md#exm-map-filter) introduces on a later page.
 >
 > [Figure 1](#fig-adder) shows that each output of this function is 3 above its input.
 >
