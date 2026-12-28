@@ -3,7 +3,7 @@
 
 @fig-pure-impure-box draws two Python calls that each give the next ID.
 `next_after(count)` returns `count + 1`, so it is a [pure function](#def-pure-function).
-The count goes in as its argument, and the next count comes out as its value.
+The count goes in as its [argument](@mcs:def-argument), and the next count comes out as its [value](@mcs:def-value).
 `next_id()` from @exr-next-id takes no argument.
 It reads `count` and changes it, which is a [side effect](#def-side-effect).
 
