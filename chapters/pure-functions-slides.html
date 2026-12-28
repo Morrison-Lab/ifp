@@ -12,16 +12,18 @@
 <script src="../site_libs/quarto-contrib/qwx-slide-room-0.14.0/slide-room.js"></script>
 <link href="../site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.js"></script>
-<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Introduction to Functional Programming – Writing pure functions</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.1.0/rainbow-parens.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Introduction to Functional Programming – Writing pure functions</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -126,12 +128,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -219,7 +221,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -231,8 +233,7 @@
     dropdown (theme-picker.html) uses, so it carries across the site and the
     decks. First-time visitors get Dark if their system prefers it, and
     Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #qwt-theme-select {
       position: fixed;
       bottom: 8px;
@@ -261,7 +262,7 @@
     }
     @media print { #qwt-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "lds-theme";
@@ -326,24 +327,20 @@
       init();
     }
   })();
-  </script>
-  <meta name="rainbow-parens" data-math="true" data-code="*">
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*">
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Writing pure functions</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Writing pure functions</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 20:16:13 (PST)</p>
-</section>
-<section class="slide level2">
-
-<div class="callout callout-note callout-titled callout-style-simple">
+  <p class="date">Last modified: 2026-12-27 20:49:45 (PST)</p>
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -356,16 +353,10 @@
 </div>
 </div>
 </div>
-</section>
-<section>
-<section id="sec-pure-functions" class="title-slide slide level1 center" data-number="1">
-<h1><span class="header-section-number">1</span> Pure functions</h1>
+</section><section><section id="sec-pure-functions" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Pure functions</h1>
 
-</section>
-<section class="slide level2">
-
-<!-- check-page-figures: allow: the figure for this page is tracked in ifp#121 -->
-<div id="exr-next-id" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-next-id" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Same call, different answer)</strong></span> This Python code hands out ID numbers:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb1-2"><a aria-label="2"></a></span>
@@ -375,34 +366,19 @@
 <span id="cb1-6"><a aria-label="6"></a>    <span class="cf">return</span> count</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The program calls <code>next_id()</code> twice in a row. What does each call return?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-next-id" class="proof solution">
+</section><section class="slide level2"><div id="sol-next-id" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>The first call changes <code>count</code> from 0 to 1 and returns 1. The second call changes <code>count</code> from 1 to 2 and returns 2.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="exr-next-id-function" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-next-id-function" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Is the ID counter a function?)</strong></span> Continuing from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a>, is there a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(f\)</span> with no arguments whose value is what <code>next_id()</code> returns every time it is called?</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="sol-next-id-function" class="proof solution">
+</section><section class="slide level2"><div id="sol-next-id-function" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-side-effect" class="theorem definition">
+</section><section class="slide level2"><div id="def-side-effect" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/side_effect">side effect</a></strong> of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <code>count</code>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="def-pure-function" class="theorem definition">
+</section><section class="slide level2"><div id="def-pure-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Pure function)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: purity is a property of how code runs, which an equation does not show -->
 <p>A <a href="../chapters/writing-functions.html#def-program-function">program function</a> is <strong>pure</strong> if it meets two conditions <span class="citation" data-cites="wikipedia_pure_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
@@ -412,20 +388,49 @@
 </ul>
 <p>A pure function computes a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> of its arguments.</p>
 </div>
-</section>
-<section class="slide level2">
+</section><section class="slide level2"><div id="exm-pure-impure-box" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A pure way and an impure way to count)</strong></span> <a href="#/fig-pure-impure-box" class="quarto-xref">Figure&nbsp;1</a> draws two Python calls that give the next ID. <code>next_after(count)</code> returns <code>count + 1</code>, which depends only on its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, so it is a <a href="#/def-pure-function">pure function</a>. <code>next_id()</code> from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> reads and changes <code>count</code>, a <a href="#/def-side-effect">side effect</a>.</p>
+<div id="fig-pure-impure-box" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pure-impure-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> and values, and dashed arrows touch an outside variable.
+</figcaption><div aria-describedby="fig-pure-impure-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-pure-impure-box" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-pure-impure-box-1" class="quarto-float quarto-figure quarto-figure-center" alt="A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-pure-impure-box-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) <code>next_after(1)</code> is pure.
+</figcaption><div aria-describedby="fig-pure-impure-box-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="pure-functions_files/figure-html/fig-pure-impure-box-1.png" class="lightbox" data-gallery="fig-pure-impure-box" title="Figure&nbsp;1&nbsp;(a): next_after(1) is pure."><img data-src="pure-functions_files/figure-html/fig-pure-impure-box-1.png" data-ref-parent="fig-pure-impure-box" alt="A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right." width="345"></a>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-pure-impure-box" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-pure-impure-box-2" class="quarto-float quarto-figure quarto-figure-center" alt="A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-pure-impure-box-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) <code>next_id()</code> is not pure.
+</figcaption><div aria-describedby="fig-pure-impure-box-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="pure-functions_files/figure-html/fig-pure-impure-box-2.png" class="lightbox" data-gallery="fig-pure-impure-box" title="Figure&nbsp;1&nbsp;(b): next_id() is not pure."><img data-src="pure-functions_files/figure-html/fig-pure-impure-box-2.png" data-ref-parent="fig-pure-impure-box" alt="A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up." width="345"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section><section id="sec-programming-with-pure-functions" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Programming with pure functions</h1>
 
-<div id="def-functional-programming" class="theorem definition">
+</section><section class="slide level2"><div id="def-functional-programming" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change variables <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 <!-- def-prose-ok: a style of programming has no equation -->
 </div>
 <div class="videos">
 <p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
-</section>
-<section class="slide level2">
-
-<div id="rem-replace-by-value" class="proof remark">
+</section><section class="slide level2"><div id="rem-replace-by-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a <a href="../chapters/functional-programming.html#def-program">program</a> built from <a href="#/def-pure-function">pure functions</a>, an expression can be replaced by its value anywhere it appears without changing what the program does. This replacement is what makes <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a> work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
 <p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
 <!-- one-point-remark-ok: the second paragraph is the counterexample to the same claim -->
@@ -433,35 +438,42 @@
 <div class="videos">
 <p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
-</section></section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a></div>
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>
+</div>
 </div>
 <div id="ref-mailund2023functional" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
 <div id="ref-wikipedia_pure_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Pure function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a></div>
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Pure function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a>
+</div>
 </div>
 <div id="ref-wiktionary_functional_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Wiktionary contributors, <span>“Functional programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/functional_programming">https://en.wiktionary.org/wiki/functional_programming</a></div>
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Functional programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/functional_programming">https://en.wiktionary.org/wiki/functional_programming</a>
+</div>
 </div>
 <div id="ref-wikipedia_functional_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Wikipedia contributors, <span>“Functional programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a></div>
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Functional programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a>
+</div>
 </div>
 <div id="ref-harvey2011cs61avideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div><div class="csl-right-inline">B. Harvey, <span>“Computer science 61A, spring 2011: The structure and interpretation of computer programs.”</span> University of California, Berkeley, via the Internet Archive, 2011. Available: <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a></div>
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">B. Harvey, <span>“Computer science 61A, spring 2011: The structure and interpretation of computer programs.”</span> University of California, Berkeley, via the Internet Archive, 2011. Available: <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a>
+</div>
 </div>
 <div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div><div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a></div>
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>
+</div>
 </div>
 </div>
 
@@ -538,9 +550,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 window.addEventListener("load", alignEquationAnchorsWithDefault);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -654,33 +664,15 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -871,8 +863,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           RevealZoom
         ]
       });
-    </script>
-    <script>
+    </script><script>
     // Put each folded code cell inside the tab it belongs to.
     // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
     // so an R and a Python tab end up with their folds stacked above the whole figure.
@@ -916,8 +907,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
-    </script>
-    <script>
+    </script><script>
     // Shrink a displayed formula that is wider than its slide.
     // A slide cuts off whatever runs past its right edge.
     // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
@@ -962,8 +952,7 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
         window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
       });
     })();
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1193,7 +1182,38 @@ window.addEventListener("load", alignEquationAnchorsWithDefault);
           }
         }
       });
-      </script>
-    
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
 
 </body></html>
