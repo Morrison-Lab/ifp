@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:34:47 (PST)
+Last modified: 2026-12-27 16:45:16 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (`let`)** The Racket expression
+> **Definition 1 (`let`)** The [Racket expression](../chapters/writing-functions.llms.md#def-racket-expression)
 >
 > ``` racket
 > (let ([name1 e1]
@@ -25,7 +25,7 @@ Last modified: 2026-12-27 16:34:47 (PST)
 >
 > evaluates `e1`, …, `en`, gives each value its name, and returns the value of `body`, which can use those names. The names last only inside `body`.
 >
-> A [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") expression is shorthand for applying a [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression ([Definition: `lambda`](../chapters/anonymous-functions.llms.md#def-lambda)): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So [`(let ([s (+ 1 2)]) (* s s))`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
+> A [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) is shorthand for applying a [`lambda` expression](../chapters/anonymous-functions.llms.md#def-lambda): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So [`(let ([s (+ 1 2)]) (* s s))`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
 
 > **NOTE:**
 >

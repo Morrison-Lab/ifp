@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2026-12-27 16:34:47 (PST)
+Last modified: 2026-12-27 16:45:16 (PST)
 
 > **NOTE:**
 >
@@ -316,7 +316,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Example 5 (Comparing the two counts)** [Figure 4](#fig-power-counts) plots the number of multiplications that `power` ([Example 1](#exm-recursive-power)) and `fast-power` ([Example 3](#exm-fast-power)) do, for $n$ from 0 to 64.
+> **Example 5 (Comparing the two counts)** [Figure 4](#fig-power-counts) plots the number of multiplications that [`power`](#exm-recursive-power) and [`fast-power`](#exm-fast-power) do, for $n$ from 0 to 64.
 >
 > [![Multiplications against n for n from 0 to 64. The points for power lie on a straight line from 0 to 64. The points for fast-power stay low and uneven, between 0 and 11.](recursion-runtime_files/figure-html/power-counts-plot-1.png)](recursion-runtime_files/figure-html/power-counts-plot-1.png "Figure 4: Multiplications that power and fast-power do to find b^n.")
 >
@@ -415,7 +415,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Example 7 (Time and memory of the three functions)** [Table 1](#tbl-power-costs) compares `power` ([Example 1](#exm-recursive-power)), `power-iter` ([Solution 2](#sol-power-iter)), and `fast-power` ([Example 3](#exm-fast-power)). Every multiplication of `power` and of `fast-power` waits for the base case, as [Figure 3](#fig-fast-power-waiting) shows for `fast-power`. So for each of those two functions, the most multiplications waiting at one step is the number that it does.
+> **Example 7 (Time and memory of the three functions)** [Table 1](#tbl-power-costs) compares [`power`](#exm-recursive-power), [`power-iter`](#sol-power-iter), and [`fast-power`](#exm-fast-power). Every multiplication of `power` and of `fast-power` waits for the base case, as [Figure 3](#fig-fast-power-waiting) shows for `fast-power`. So for each of those two functions, the most multiplications waiting at one step is the number that it does.
 >
 > | Function | Multiplications | Most waiting at one step |
 > |:---|:---|:---|

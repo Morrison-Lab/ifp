@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:34:47 (PST)
+Last modified: 2026-12-27 16:45:16 (PST)
 
 > **NOTE:**
 >
@@ -67,7 +67,7 @@ Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Where the name comes from). The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops [\[5\]](#ref-crichton2019cs242). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in evaluation by substitution ([Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution)). The function in [Exercise 1](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
+> *Remark 1* (Where the name comes from). The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops [\[5\]](#ref-crichton2019cs242). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in [evaluation by substitution](../chapters/writing-functions.llms.md#exm-racket-substitution). The function in [Exercise 1](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
 >
 > *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further [\[5\]](#ref-crichton2019cs242).
 

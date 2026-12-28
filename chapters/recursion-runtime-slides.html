@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:34:47 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:45:16 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -703,7 +703,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 
 </section><section class="slide level2"><p>A plot, a bound, and a table compare the ways to find a power.</p>
 <div id="exm-power-counts" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Comparing the two counts)</strong></span> <a href="#/fig-power-counts" class="quarto-xref">Figure&nbsp;4</a> plots the number of multiplications that <code>power</code> (<a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>) and <code>fast-power</code> (<a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a>) do, for <span class="math inline">\(n\)</span> from 0 to 64.</p>
+<p><span class="theorem-title"><strong>Example 5 (Comparing the two counts)</strong></span> <a href="#/fig-power-counts" class="quarto-xref">Figure&nbsp;4</a> plots the number of multiplications that <a href="#/exm-recursive-power"><code>power</code></a> and <a href="#/exm-fast-power"><code>fast-power</code></a> do, for <span class="math inline">\(n\)</span> from 0 to 64.</p>
 <div id="fig-power-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</code> do to find <span class="math inline">\(b^n\)</span>.
@@ -814,7 +814,7 @@ Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bo
 <p><span class="proof-title"><em>Remark 4</em> (Orders of growth). </span>An order of growth says how fast a running time grows as <span class="math inline">\(n\)</span> grows. Count each multiplication as one step. Then the <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time" class="cross-site-xref">running time</a> of <code>power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n)\)</span></a>, by <a href="#/sol-power-count" class="quarto-xref">Solution&nbsp;1</a>. The running time of <code>fast-power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref"><span class="math inline">\(O(\log n)\)</span></a>, by <a href="#/thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-power-costs" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Time and memory of the three functions)</strong></span> <a href="#/tbl-power-costs" class="quarto-xref">Table&nbsp;1</a> compares <code>power</code> (<a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>), <code>power-iter</code> (<a href="#/sol-power-iter" class="quarto-xref">Solution&nbsp;2</a>), and <code>fast-power</code> (<a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a>). Every multiplication of <code>power</code> and of <code>fast-power</code> waits for the base case, as <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> shows for <code>fast-power</code>. So for each of those two functions, the most multiplications waiting at one step is the number that it does.</p>
+<p><span class="theorem-title"><strong>Example 7 (Time and memory of the three functions)</strong></span> <a href="#/tbl-power-costs" class="quarto-xref">Table&nbsp;1</a> compares <a href="#/exm-recursive-power"><code>power</code></a>, <a href="#/sol-power-iter"><code>power-iter</code></a>, and <a href="#/exm-fast-power"><code>fast-power</code></a>. Every multiplication of <code>power</code> and of <code>fast-power</code> waits for the base case, as <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> shows for <code>fast-power</code>. So for each of those two functions, the most multiplications waiting at one step is the number that it does.</p>
 <div id="tbl-power-costs" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-power-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The work and the waiting work of three ways to find <span class="math inline">\(b^n\)</span>, for <span class="math inline">\(n \ge 1\)</span>.

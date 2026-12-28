@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:34:47 (PST)
+Last modified: 2026-12-27 16:45:16 (PST)
 
 > **NOTE:**
 >
 > This page will follow section “Reaching Outside Your Innermost Scope” of chapter 4, “Scope and Closures”, of Mailund [\[1\]](#ref-mailund2023functional), with examples in Racket and R. It has no notes yet.
 
-A function can change a name bound in an enclosing scope: R uses `<<-` and Racket uses [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation"). Either one makes the function impure ([Definition: Pure function](../chapters/pure-functions.llms.md#def-pure-function)).
+A function can change a name bound in an enclosing scope: R uses `<<-` and Racket uses [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation"). Either one makes the function [impure](../chapters/pure-functions.llms.md#def-pure-function).
 
 # References
 
