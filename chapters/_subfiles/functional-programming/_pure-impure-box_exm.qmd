@@ -1,22 +1,22 @@
 ::: {#exm-pure-impure-box}
 #### A pure way and an impure way to count
 
-@fig-pure-impure-box draws two Python calls that each give the next ID.
+@fig-pure-impure-box draws two Python calls that give the next ID.
 `next_after(count)` returns `count + 1`,
+which depends only on its [argument](@mcs:def-argument),
 so it is a [pure function](#def-pure-function).
-The count goes in as its [argument](@mcs:def-argument),
-and the next count comes out as its [value](@mcs:def-value).
-`next_id()` from @exr-next-id takes no argument.
-It reads `count` and changes it,
-which is a [side effect](#def-side-effect).
-
-::: {#fig-pure-impure-box layout-ncol="2"}
+`next_id()` from @exr-next-id reads and changes `count`,
+a [side effect](#def-side-effect).
 
 ```{r}
-#| label: pure-impure-box-plot
+#| label: fig-pure-impure-box
 #| echo: false
 #| fig-width: 3.6
-#| fig-height: 2
+#| fig-height: 1.35
+#| layout-ncol: 2
+#| fig-cap: >-
+#|   Solid arrows carry [arguments](@mcs:def-argument) and values,
+#|   and dashed arrows touch an outside variable.
 #| fig-subcap:
 #|   - "`next_after(1)` is pure."
 #|   - "`next_id()` is not pure."
@@ -40,15 +40,10 @@ plot_purity_box(
 )
 ```
 
-Solid arrows carry [arguments](@mcs:def-argument) and returned values,
-and dashed arrows read or change a variable outside the function.
-
-:::
-
 ::: {.content-hidden when-format="revealjs"}
 
 ```{r}
-#| ref.label: pure-impure-box-plot
+#| ref.label: fig-pure-impure-box
 #| echo: !expr knitr::is_html_output()
 #| eval: false
 #| code-fold: true
