@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:45:16 (PST)
+Last modified: 2026-12-27 17:23:03 (PST)
 
 > **NOTE:**
 >
@@ -50,9 +50,9 @@ Last modified: 2026-12-27 16:45:16 (PST)
 > A [program function](../chapters/writing-functions.llms.md#def-program-function) is **pure** if it meets two conditions [\[3\]](#ref-wikipedia_pure_function):
 >
 > - it returns the same value whenever it is called with the same arguments, and
-> - it has no side effects ([Definition 1](#def-side-effect)).
+> - it has no [side effects](#def-side-effect).
 >
-> A pure function computes a mathematical function ([Definition 1 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function)) of its arguments.
+> A pure function computes a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments.
 
 > **NOTE:**
 >
