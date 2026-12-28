@@ -1,16 +1,19 @@
 ::: {#def-program-function}
-#### Function in a program, procedure
+#### Program function, procedure
 
-<!-- local-definition-ok: a function in a program is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
+<!-- def-prose-ok: a program function is a piece of code, which has no equation -->
 
-A **[function](https://en.wiktionary.org/wiki/function)** in a program [@wikipedia_function_programming],
-also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**,
+<!-- local-definition-ok: a program function is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
+
+A **program function**,
+also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**
+[@wikipedia_function_programming;@wiktionary_function; @wiktionary_procedure],
 is a named piece of code with parameters.
 Applying it to [arguments](@mcs:def-argument) runs the code,
 with each parameter standing for its argument,
 and the run may return a [value](@mcs:def-value).
 
-A function in a program is not always a [function](@mcs:def-function) in the mathematical sense:
+A program function is not always a [function](@mcs:def-function) in the mathematical sense:
 
 - it can have [side effects](#def-side-effect) (defined on a later page), such as printing or changing a variable;
 - its value can depend on more than its arguments, such as the time of day or a variable outside it;

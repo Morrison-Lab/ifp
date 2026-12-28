@@ -1,7 +1,9 @@
 ::: {#def-pure-function}
 #### Pure function
 
-A function in a program is **pure** [@wikipedia_pure_function] if
+<!-- def-prose-ok: purity is a property of how code runs, which an equation does not show -->
+
+A [program function](#def-program-function) is **pure** if it meets two conditions [@wikipedia_pure_function]:
 
 - it returns the same value whenever it is called with the same arguments, and
 - it has no side effects (@def-side-effect).
