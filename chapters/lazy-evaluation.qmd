@@ -13,7 +13,7 @@ with examples in Racket and R.
 It has no notes yet.
 :::
 
-R evaluates an argument only when the function first uses it, while Racket evaluates every argument before the call (@rem-evaluation).
+R evaluates an [argument](@mcs:def-argument) only when the function first uses it, while Racket [evaluates every argument before the call](#rem-evaluation).
 This page will compare the two orders and the cases where they give different results.
 
 ::: {.videos}

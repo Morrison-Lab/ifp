@@ -13,7 +13,7 @@ It has no notes yet.
 :::
 
 A function can change a name bound in an enclosing scope: R uses `<<-` and Racket uses `set!`.
-Either one makes the function impure (@def-pure-function).
+Either one makes the function [impure](#def-pure-function).
 
 
 # References {.unnumbered}
