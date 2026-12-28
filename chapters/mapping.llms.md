@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -22,28 +22,40 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (`map` and `filter`)** Racket’s [`(list 5 7 9)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
+> **Example 1 (`map`)**  
+>
+> Racket’s [`(list 5 7 9)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
 >
 > ``` racket
 > (list 5 7 9)
 > ; '(5 7 9)
 > ```
 >
-> Two built-in higher-order functions ([Definition: Higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order)) work on lists:
+> The built-in [higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order) [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") works on [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list): [`(map f L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies `f` to each element of the list `L`, and returns the list of results. Applied to `add-three` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice), it returns:
 >
-> - [`(map f L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies `f` to each element of the list `L`, and returns the list of results.
-> - [`(filter p L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns the list of the elements `x` of `L` for which `(p x)` is true.
->
-> Applied to `add-three` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice) and to Racket’s test [`even?`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation"), they return:
+> Show code
 >
 > ``` racket
 > (map add-three (list 5 7 9))
 > ; '(8 10 12)
+> ```
+>
+> [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") does not change `L`. It returns a new list.
+
+> **NOTE:**
+>
+> **Example 2 (`filter`)**  
+>
+> The built-in [higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order) [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") also works on [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list): [`(filter p L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns the list of the elements `x` of `L` for which `(p x)` is true. Applied to Racket’s test [`even?`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation"), it returns:
+>
+> Show code
+>
+> ``` racket
 > (filter even? (list 5 6 7 8))
 > ; '(6 8)
 > ```
 >
-> Neither one changes `L`; each returns a new list.
+> Like [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in [Example 1](#exm-map-filter), [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") does not change `L`. It returns a new list.
 
 > **NOTE:**
 >
@@ -67,7 +79,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. Only the call needs `square` defined, so either definition may come first. This order defines `square` first, since `squares-of-evens` uses it. In `squares-of-evens`, [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the even elements, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") squares the list that [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns, as in [Example 1](#exm-map-filter):
+> *Solution 1*. Only the call needs `square` defined, so either definition may come first. This order defines `square` first, since `squares-of-evens` uses it. In `squares-of-evens`, [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the even elements, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") squares the list that [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns, as in [Example 2](#exm-filter) and [Example 1](#exm-map-filter):
 >
 > Show code
 >

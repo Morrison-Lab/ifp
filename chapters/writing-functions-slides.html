@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:26:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:34:47 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -394,7 +394,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </section><section class="slide level2"><div id="def-racket-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/Racket">Racket</a> <a href="https://en.wiktionary.org/wiki/expression">expression</a></strong> (<a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">Definition&nbsp;1 in Expressions and Algorithms (Mathematics for Computational Sciences)</a>) is one of:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the definition lists the syntax forms of a language, which an equation does not show -->
+<p>A <strong>Racket expression</strong> is an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> written in one of these forms:</p>
 <ul>
 <li>a constant, such as the number <code>7</code>;</li>
 <li>a name, such as <code>x</code> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a>;</li>
@@ -464,10 +466,11 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 </div>
 </section><section class="slide level2"><div id="def-program-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Function in a program, procedure)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: a function in a program is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
-<p>A <strong><a href="https://en.wiktionary.org/wiki/function">function</a></strong> in a program <span class="citation" data-cites="wikipedia_function_programming"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, also called a <strong><a href="https://en.wiktionary.org/wiki/procedure">procedure</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
-<p>A function in a program is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Program function, procedure)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a program function is a piece of code, which has no equation -->
+<!-- local-definition-ok: a program function is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
+<p>A <strong>program function</strong>, also called a <strong>procedure</strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong> <span class="citation" data-cites="wikipedia_function_programming wiktionary_function wiktionary_procedure"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
+<p>A program function is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
 <ul>
 <li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable;</li>
 <li>its value can depend on more than its arguments, such as the time of day or a variable outside it;</li>
@@ -476,7 +479,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <p>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them.</p>
 </div>
 </section><section class="slide level2"><div id="exm-program-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Two functions in a program that are not mathematical functions)</strong></span> <code>greet</code> prints a line, a side effect, besides returning a value:</p>
+<p><span class="theorem-title"><strong>Example 2 (Two program functions that are not mathematical functions)</strong></span> <code>greet</code> prints a line, a side effect, besides returning a value:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>greet name<span class="op">)</span></span>
 <span id="cb5-2"><a aria-label="2"></a>  <span class="op">(</span>displayln <span class="st">"Welcome!"</span><span class="op">)</span></span>
@@ -500,18 +503,21 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <span id="cb6-10"><a aria-label="10"></a><span class="co">; '("A" 2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>No mathematical function gives two values at the same argument, so <code>next-ticket</code> does not compute one.</p>
+<!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
 </div>
 </section><section class="slide level2"><div id="rem-program-function-names" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#/def-program-function">function in a program</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 6]</a></span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 4.3]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#/def-program-function">program function</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6]</a></span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide"><a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 4.3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-racket-define" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Defining a function in Racket)</strong></span> The Racket definition</p>
+<p><span class="theorem-title"><strong>Definition 3 (Defining a function in Racket)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a syntax form is shown as a code template, which an equation does not show -->
+<p>The Racket definition</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
 <span id="cb7-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its arguments (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">Definition&nbsp;2 in Functions (Mathematics for Computational Sciences)</a>). To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the value (<a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">Definition&nbsp;3 in Functions (Mathematics for Computational Sciences)</a>) of <code>f</code> at those arguments.</p>
+<p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>. To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> of <code>f</code> at those arguments.</p>
 </div>
 </section><section class="slide level2"><div id="exm-racket-substitution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Replacing a parameter by its argument)</strong></span> <a href="#/fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;3</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step replaces one application by its value (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>).</p>
+<p><span class="theorem-title"><strong>Example 3 (Replacing a parameter by its argument)</strong></span> <a href="#/fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#/def-racket-define" class="quarto-xref">Definition&nbsp;3</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#/exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step <a href="#/rem-evaluation">replaces one application by its value</a>.</p>
 <div id="fig-racket-substitution" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-racket-substitution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its replacement.
@@ -532,7 +538,7 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 <p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> is a <a href="#/def-program-function">function in a program</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> is a <a href="#/def-program-function">program function</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span>
 <span id="cb8-2"><a aria-label="2"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
@@ -542,6 +548,7 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 <span id="cb8-6"><a aria-label="6"></a><span class="co">#&gt;   2   1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>So which code runs depends on the class of the argument, not only on the function’s name.</p>
+<!-- one-point-remark-ok: the second part shows what the definition of a method implies for which code runs -->
 </div>
 </section><section class="slide level2"><div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -612,14 +619,9 @@ p(a) =
 <p><span class="theorem-title"><strong>Definition 4 (True and false in Racket)</strong></span> Racket writes the two truth values as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns one of them, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine them: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-if-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (<code>if</code> and <code>cond</code>)</strong></span> The expression <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
-<p>The expression</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
-<span id="cb11-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
-<span id="cb11-3"><a aria-label="3"></a>      ...</span>
-<span id="cb11-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> applies only when every case before it fails.</p>
-<p><a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> look like applications (<a href="#/def-racket-expression" class="quarto-xref">Definition&nbsp;1</a>), but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>), while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one branch they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
+<p><span class="theorem-title"><strong>Definition 5 (<code>if</code>)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
+<p>The <a href="#/def-racket-expression">expression</a> <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
 </div>
 </section><section class="slide level2"><div id="exm-absolute-value" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Absolute value with <code>if</code>)</strong></span> The absolute value <span class="math display">\[
@@ -630,22 +632,22 @@ x &amp; \text{otherwise}
 \end{cases}
 \]</span> has two cases, so one <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> (<a href="#/def-if-cond" class="quarto-xref">Definition&nbsp;5</a>) is enough:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb12-3"><a aria-label="3"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
-<span id="cb12-4"><a aria-label="4"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb11-3"><a aria-label="3"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
+<span id="cb11-4"><a aria-label="4"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Applied to <span class="math inline">\(-7\)</span> and to <span class="math inline">\(2\)</span>, it returns their absolute values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
-<span id="cb13-2"><a aria-label="2"></a><span class="co">; 7</span></span>
-<span id="cb13-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb13-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co">; 7</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb12-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Racket already has this function, under the name <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29" class="racket-doc-link" title="abs in the Racket documentation"><code>abs</code></a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-absolute-value-branches" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The branches of <code>absolute</code>)</strong></span> <a href="#/fig-absolute-value-branches" class="quarto-xref">Figure&nbsp;3</a> draws the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> in <code>absolute</code> (<a href="#/exm-absolute-value" class="quarto-xref">Example&nbsp;4</a>) as a flowchart. For <code>(absolute -7)</code>, the test <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; -7 0)</code></a> is true, so the evaluation follows the arrow down and returns <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- -7)</code></a>, which is 7. For <code>(absolute 2)</code>, the test is false, so it follows the arrow right and returns 2.</p>
+<p><span class="theorem-title"><strong>Example 5 (The branches of <code>absolute</code>)</strong></span> <a href="#/fig-absolute-value-branches" class="quarto-xref">Figure&nbsp;3</a> draws the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> in <a href="#/exm-absolute-value">the <code>absolute</code> function</a> as a flowchart. For <code>(absolute -7)</code>, the test <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; -7 0)</code></a> is true, so the evaluation follows the arrow down and returns <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- -7)</code></a>, which is 7. For <code>(absolute 2)</code>, the test is false, so it follows the arrow right and returns 2.</p>
 <div id="fig-absolute-value-branches" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-absolute-value-branches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if (&lt; x 0) (- x) x)</code></a>.
@@ -661,6 +663,19 @@ Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 </figure>
 </div>
+</div>
+</section><section class="slide level2"><div id="def-cond" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (<code>cond</code>)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
+<p>The <a href="#/def-racket-expression">expression</a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
+<span id="cb13-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
+<span id="cb13-3"><a aria-label="3"></a>      ...</span>
+<span id="cb13-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> applies only when every case before it fails.</p>
+</div>
+</section><section class="slide level2"><div id="rem-if-cond-special" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (<code>if</code> and <code>cond</code> are not applications). </span><a href="#/def-if-cond"><code>if</code></a> and <a href="#/def-cond"><code>cond</code></a> look like <a href="#/def-racket-expression">applications</a>, but they are not: an application evaluates all of its operands (<a href="#/rem-evaluation" class="quarto-xref">Remark&nbsp;1</a>), while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one branch they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
 </div>
 </section><section class="slide level2"><div id="exr-letter-grade-parsons" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Ordering the cases of a <code>cond</code>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
@@ -684,7 +699,7 @@ Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/referen
 <span id="cb15-5"><a aria-label="5"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The order of the tests matters, because <a href="#/def-if-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
+<p>The order of the tests matters, because <a href="#/def-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
 <p>Racket returns those grades:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span>letter-grade <span class="dv">95</span><span class="op">)</span></span>
@@ -720,18 +735,28 @@ Figure&nbsp;3: The two branches of <a href="https://docs.racket-lang.org/referen
 <div class="csl-right-inline">Wikipedia contributors, <span>“Function (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Function_(computer_programming)">https://en.wikipedia.org/wiki/Function_(computer_programming)</a>
 </div>
 </div>
-<div id="ref-ada2022rm" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_function" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Function — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/function">https://en.wiktionary.org/wiki/function</a>
+</div>
+</div>
+<div id="ref-wiktionary_procedure" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Procedure — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/procedure">https://en.wiktionary.org/wiki/procedure</a>
+</div>
+</div>
+<div id="ref-ada2022rm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, <em>Ada reference manual: Language and standard libraries (<span>Ada</span> 2022)</em>. 2023. Available: <a href="http://www.ada-auth.org/standards/22rm/html/RM-6.html">http://www.ada-auth.org/standards/22rm/html/RM-6.html</a>
 </div>
 </div>
 <div id="ref-racketguide" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">M. Flatt, R. B. Findler, and PLT, <em>The <span>Racket</span> guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/guide/application.html">https://docs.racket-lang.org/guide/application.html</a>
 </div>
 </div>
 <div id="ref-wikipedia_method_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Method (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Method_(computer_programming)">https://en.wikipedia.org/wiki/Method_(computer_programming)</a>
 </div>
 </div>

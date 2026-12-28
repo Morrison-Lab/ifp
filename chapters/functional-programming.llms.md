@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -58,7 +58,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 >
 > *Remark 2* (Values and reasoning in functional programming). The other two ideas behind [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) are about values and reasoning:
 >
-> - Values do not change. A program makes new values instead of changing old ones, as [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") and [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter) return new lists and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> - Values do not change. A program makes new values instead of changing old ones, as [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") and [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in [Example: `map`](../chapters/mapping.llms.md#exm-map-filter) and [Example: `filter`](../chapters/mapping.llms.md#exm-filter) return new [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
 > - Programs are mathematics. A pure function is a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments, so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value).
 
 > **NOTE:**

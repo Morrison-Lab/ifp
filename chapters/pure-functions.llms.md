@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -45,7 +45,9 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Pure function)** A function in a program is **pure** [\[3\]](#ref-wikipedia_pure_function) if
+> **Definition 2 (Pure function)**  
+>
+> A [program function](../chapters/writing-functions.llms.md#def-program-function) is **pure** if it meets two conditions [\[3\]](#ref-wikipedia_pure_function):
 >
 > - it returns the same value whenever it is called with the same arguments, and
 > - it has no side effects ([Definition 1](#def-side-effect)).

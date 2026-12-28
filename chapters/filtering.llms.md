@@ -16,13 +16,13 @@ Keeping the elements that pass a test, and sorting with two filters
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
 > Abelson et al. [\[1\]](#ref-abelson1996structure) covers [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in section 2.2.3, “Sequences as Conventional Interfaces”. Mailund [\[2\]](#ref-mailund2023functional) covers it in chapter 6, in the section “Filtering Sequences”. The section on sorting is adapted from [CS 107, Programming Paradigms](https://see.stanford.edu/Course/CS107) (Stanford, Spring 2008), taught by Jerry Cain, in a handout by Jerry Cain, Ben Newman, and David Hall, used under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license, and the adaptation is shared under the same license. The notes in that section say what changed. The rest of this page was written for this course.
 
-[`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the elements of a list that pass a test; [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter) introduces it beside [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation").
+[`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the elements of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) that pass a test. [Example: `filter`](../chapters/mapping.llms.md#exm-filter) introduces it, after [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in [Example: `map`](../chapters/mapping.llms.md#exm-map-filter).
 
 # 1 Filtering a range of integers
 

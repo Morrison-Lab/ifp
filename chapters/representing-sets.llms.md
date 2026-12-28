@@ -16,7 +16,7 @@ How the order of the elements changes the work of a search
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -95,7 +95,7 @@ A [program](../chapters/functional-programming.llms.md#def-program) can store a 
 
 > **NOTE:**
 >
-> **Exercise 2 (The intersection of two sets)** Suppose that the lists `xs` and `ys` [represent](#def-set-as-list) sets of numbers. [`(filter keep? xs)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns the list of the elements of `xs` for which `keep?` returns true, as in [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter).
+> **Exercise 2 (The intersection of two sets)** Suppose that the lists `xs` and `ys` [represent](#def-set-as-list) sets of numbers. [`(filter keep? xs)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns the list of the elements of `xs` for which `keep?` returns true, as in [Example: `filter`](../chapters/mapping.llms.md#exm-filter).
 >
 > Define a function `(intersect-sets xs ys)` that returns a list that represents the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) of the two sets, using [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") and `in-set?` from [Solution 1](#sol-in-list-set).
 

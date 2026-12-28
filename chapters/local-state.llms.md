@@ -16,7 +16,7 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -86,7 +86,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > **Definition 1 (Local state variable)**  
 >
-> A **local state variable** of a [function in a program](../chapters/writing-functions.llms.md#def-program-function) is a variable that
+> A **local state variable** of a [program function](../chapters/writing-functions.llms.md#def-program-function) is a variable that
 >
 > - the function changes when it is applied,
 > - keeps its value from one call to the next, and

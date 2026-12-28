@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -23,7 +23,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 >
 > - applied to an argument;
 > - passed to `twice` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice);
-> - passed to [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") from [Example: `map` and `filter`](../chapters/mapping.llms.md#exm-map-filter).
+> - passed to [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") from [Example: `map`](../chapters/mapping.llms.md#exm-map-filter).
 >
 > ``` racket
 > ((adder 3) 4)

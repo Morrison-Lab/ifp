@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-27 16:26:56 (PST)
+Last modified: 2026-12-27 16:34:47 (PST)
 
 > **NOTE:**
 >
@@ -59,7 +59,9 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Racket expression, prefix notation)** A **[Racket](https://en.wiktionary.org/wiki/Racket) [expression](https://en.wiktionary.org/wiki/expression)** ([Definition 1 in Expressions and Algorithms (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression)) is one of:
+> **Definition 1 (Racket expression, prefix notation)**  
+>
+> A **Racket expression** is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) written in one of these forms:
 >
 > - a constant, such as the number `7`;
 > - a name, such as `x` or [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation");
@@ -137,11 +139,11 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Function in a program, procedure)**  
+> **Definition 2 (Program function, procedure)**  
 >
-> A **[function](https://en.wiktionary.org/wiki/function)** in a program [\[4\]](#ref-wikipedia_function_programming), also called a **[procedure](https://en.wiktionary.org/wiki/procedure)**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)**, is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> A **program function**, also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [\[4\]](#ref-wikipedia_function_programming), [\[5\]](#ref-wiktionary_function), [\[6\]](#ref-wiktionary_procedure), is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
-> A function in a program is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
+> A program function is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
 > - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing or changing a variable;
 > - its value can depend on more than its arguments, such as the time of day or a variable outside it;
@@ -151,7 +153,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Two functions in a program that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
+> **Example 2 (Two program functions that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
 >
 > ``` racket
 > (define (greet name)
@@ -182,22 +184,24 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [function in a program](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[5, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[6, Sec. 4.3\]](#ref-racketguide).
+> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[7, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[8, Sec. 4.3\]](#ref-racketguide).
 
 > **NOTE:**
 >
-> **Definition 3 (Defining a function in Racket)** The Racket definition
+> **Definition 3 (Defining a function in Racket)**  
+>
+> The Racket definition
 >
 > ``` racket
 > (define (f x1 ... xn)
 >   body)
 > ```
 >
-> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its arguments ([Definition 2 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument)). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the value ([Definition 3 in Functions (Mathematics for Computational Sciences)](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value)) of `f` at those arguments.
+> defines a function named `f` with **parameters** `x1`, …, `xn`: names that stand for its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument). To evaluate an application `(f a1 ... an)`, Racket evaluates the arguments `a1`, …, `an`, replaces each parameter in `body` by the value of its argument, and evaluates the result. The value of the application is the [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) of `f` at those arguments.
 
 > **NOTE:**
 >
-> **Example 3 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 3](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step replaces one application by its value ([Remark 1](#rem-evaluation)).
+> **Example 3 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 3](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
 >
 > [![Five boxes from top to bottom, joined by arrows: (h 5), (- (\* 5 5) (\* 2 5)), (- 25 (\* 2 5)), (- 25 10), and 15. The arrows are labeled "replace x by 5 in the body of h", "(\* 5 5) is 25", "(\* 2 5) is 10", and "(- 25 10) is 15".](writing-functions_files/figure-html/racket-substitution-plot-1.png)](writing-functions_files/figure-html/racket-substitution-plot-1.png "Figure 2: The steps that evaluate (h 5), each labeled by its replacement.")
 >
@@ -224,7 +228,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[7\]](#ref-wikipedia_method_programming) is a [function in a program](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 3* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[9\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -301,20 +305,9 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (`if` and `cond`)** The expression [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
+> **Definition 5 (`if`)**  
 >
-> The expression
->
-> ``` racket
-> (cond [test1 a1]
->       [test2 a2]
->       ...
->       [else an])
-> ```
->
-> evaluates the tests in order and returns the value of the expression beside the first true one, or the value of `an` if none is true. Like a function defined by cases in mathematics, each case of a [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") applies only when every case before it fails.
->
-> [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") look like applications ([Definition 1](#def-racket-expression)), but they are not: an application evaluates all of its operands ([Remark 1](#rem-evaluation)), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
+> The [expression](#def-racket-expression) [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
 
 > **NOTE:**
 >
@@ -344,7 +337,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The branches of `absolute`)** [Figure 3](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in `absolute` ([Example 4](#exm-absolute-value)) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
+> **Example 5 (The branches of `absolute`)** [Figure 3](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
 >
 > [![A diamond holding the test (\< x 0). An arrow labeled true goes down from it to a box holding (- x), and an arrow labeled false goes right from it to a box holding x.](writing-functions_files/figure-html/absolute-value-branches-plot-1.png)](writing-functions_files/figure-html/absolute-value-branches-plot-1.png "Figure 3: The two branches of (if (< x 0) (- x) x).")
 >
@@ -356,6 +349,25 @@ Last modified: 2026-12-27 16:26:56 (PST)
 > source(file.path("..", "R", "plot_cond_flowchart.R"))
 > plot_cond_flowchart(tests = "(< x 0)", results = c("(- x)", "x"))
 > ```
+
+> **NOTE:**
+>
+> **Definition 6 (`cond`)**  
+>
+> The [expression](#def-racket-expression)
+>
+> ``` racket
+> (cond [test1 a1]
+>       [test2 a2]
+>       ...
+>       [else an])
+> ```
+>
+> evaluates the tests in order and returns the value of the expression beside the first true one, or the value of `an` if none is true. Like a function defined by cases in mathematics, each case of a [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") applies only when every case before it fails.
+
+> **NOTE:**
+>
+> *Remark 4* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application evaluates all of its operands ([Remark 1](#rem-evaluation)), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
 
 > **NOTE:**
 >
@@ -387,7 +399,7 @@ Last modified: 2026-12-27 16:26:56 (PST)
 >         [else "F"]))
 > ```
 >
-> The order of the tests matters, because [`cond` returns the value beside the first true test](#def-if-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
+> The order of the tests matters, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
 >
 > Racket returns those grades:
 >
@@ -407,10 +419,11 @@ Last modified: 2026-12-27 16:26:56 (PST)
 # Definitions on this page
 
 - [Definition 1 (Racket expression, prefix notation)](#def-racket-expression)
-- [Definition 2 (Function in a program, procedure)](#def-program-function)
+- [Definition 2 (Program function, procedure)](#def-program-function)
 - [Definition 3 (Defining a function in Racket)](#def-racket-define)
 - [Definition 4 (True and false in Racket)](#def-booleans)
-- [Definition 5 (`if` and `cond`)](#def-if-cond)
+- [Definition 5 (`if`)](#def-if-cond)
+- [Definition 6 (`cond`)](#def-cond)
 
 # References
 
@@ -432,13 +445,21 @@ Wikipedia contributors, “Function (computer programming) — Wikipedia, the fr
 
 \[5\]
 
-ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 \[6\]
 
-M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
+Wiktionary contributors, “Procedure — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/procedure>
 
 \[7\]
+
+ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
+
+\[8\]
+
+M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
+
+\[9\]
 
 Wikipedia contributors, “Method (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Method_(computer_programming)>
 

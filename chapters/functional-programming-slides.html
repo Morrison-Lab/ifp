@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:26:56 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:34:47 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -388,7 +388,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="rem-fp-ideas-values" class="proof remark">
 <p><span class="proof-title"><em>Remark 2</em> (Values and reasoning in functional programming). </span>The other two ideas behind <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> are about values and reasoning:</p>
 <ul>
-<li>Values do not change. A program makes new values instead of changing old ones, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> in <a href="../chapters/mapping.html#exm-map-filter">Example: <code>map</code> and <code>filter</code></a> return new lists and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is <a href="../chapters/pure-functions.html#def-pure-function">pure</a>.</li>
+<li>Values do not change. A program makes new values instead of changing old ones, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> in <a href="../chapters/mapping.html#exm-map-filter">Example: <code>map</code></a> and <a href="../chapters/mapping.html#exm-filter">Example: <code>filter</code></a> return new <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a> and leave their input alone. <!-- check-forward-crossrefs: allow: this overview points ahead to the examples on the Mapping page --> A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is <a href="../chapters/pure-functions.html#def-pure-function">pure</a>.</li>
 <li>Programs are mathematics. A pure function is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> of its arguments, so <a href="../chapters/pure-functions.html#rem-replace-by-value">the reasoning of algebra and proof applies to programs</a>.</li>
 </ul>
 </div>
