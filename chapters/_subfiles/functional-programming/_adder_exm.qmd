@@ -17,6 +17,8 @@ So `adder` is a [higher-order function](#def-higher-order), and its value can be
 - passed to `twice` from @exr-twice;
 - passed to `map` from @exm-map-filter.
 
+@fig-adder shows that each output of this function is 3 above its input.
+
 ::: {#fig-adder}
 
 ```{r}

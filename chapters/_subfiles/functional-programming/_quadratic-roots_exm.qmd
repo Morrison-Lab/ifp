@@ -22,6 +22,8 @@ Since $x^2 - 3x + 2 = (x - 1)(x - 2)$, the roots of $x^2 - 3x + 2$ are 2 and 1:
 (roots 1 -3 2)
 ```
 
+@fig-quadratic-roots shows the graph meeting zero at 1 and at 2.
+
 ::: {#fig-quadratic-roots}
 
 ```{r}

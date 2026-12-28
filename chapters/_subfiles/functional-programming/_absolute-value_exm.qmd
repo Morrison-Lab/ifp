@@ -27,6 +27,8 @@ Applied to $-7$ and to $2$, it returns their absolute values:
 (absolute 2)
 ```
 
+@fig-absolute-value shows that the two cases meet at 0, so no output is negative.
+
 ::: {#fig-absolute-value}
 
 ```{r}
@@ -48,5 +50,7 @@ The absolute value of $x$, with the two inputs above marked.
 :::
 
 Racket already has this function, under the name `abs`.
+
+<!-- local-definition-ok: this example computes the absolute value in Racket with `if`; the mds example works values out by hand -->
 
 :::
