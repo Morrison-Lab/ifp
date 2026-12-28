@@ -1,8 +1,11 @@
 ::: {#def-functional-programming}
 #### Functional programming
 
-**[Functional programming](https://en.wiktionary.org/wiki/functional_programming)** [@wikipedia_functional_programming] is a [style of programming](#def-programming-paradigm)
-in which a program is built by defining and applying pure functions (@def-pure-function),
-rather than by running statements that change variables.
+**Functional programming** is a [style of programming](#def-programming-paradigm)
+in which a [program](#def-program) is built by defining and applying [pure functions](#def-pure-function),
+rather than by running statements that change variables
+[@wiktionary_functional_programming; @wikipedia_functional_programming].
+
+<!-- def-prose-ok: a style of programming has no equation -->
 
 :::

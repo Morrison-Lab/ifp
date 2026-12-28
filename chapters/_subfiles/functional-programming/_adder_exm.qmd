@@ -11,11 +11,41 @@ The function `adder` takes a number `d` and returns a function:
 
 `(adder 3)` returns the function $x \mapsto x + 3$,
 which still knows that `d` is 3 after `adder` has returned.
-So `adder` is a higher-order function (@def-higher-order), and its value can be used anywhere a function can:
+So `adder` is a [higher-order function](#def-higher-order), and its value can be used anywhere a function can:
 
 - applied to an argument;
 - passed to `twice` from @exr-twice;
 - passed to `map` from @exm-map-filter.
+
+::: {.content-hidden when-format="revealjs"}
+
+@fig-adder shows that each output of this function is 3 above its input.
+
+::: {#fig-adder}
+
+```{r}
+#| label: adder-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   The graphs of y = x and y = x + 3 for x from -5 to 5.
+#|   The second line is the first one moved up by 3.
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+curve(
+  x + 3, from = -5, to = 5, lwd = 2,
+  ylim = c(-5, 8), xlab = "x", ylab = "y"
+)
+abline(0, 1, lty = 2, lwd = 2)
+legend("topleft", c("x + 3", "x"), lty = c(1, 2), lwd = 2, bty = "n")
+par(old_par)
+```
+
+The function that `(adder 3)` returns adds 3 to each input.
+
+:::
+
+:::
 
 ```{racket}
 #| code-fold: false
