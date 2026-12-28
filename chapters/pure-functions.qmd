@@ -22,8 +22,6 @@ Its examples and exercises were written for this course, not taken from either b
 
 # Pure functions {#sec-pure-functions}
 
-<!-- check-page-figures: allow: the figure for this page is tracked in ifp#121 -->
-
 {{< include _subfiles/functional-programming/_next-id_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -47,6 +45,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< include _subfiles/functional-programming/_pure-function_def.qmd >}}
 
 {{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_pure-impure-box_exm.qmd >}}
+
+# Programming with pure functions {#sec-programming-with-pure-functions}
 
 {{< include _subfiles/functional-programming/_functional-programming_def.qmd >}}
 
