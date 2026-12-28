@@ -1,0 +1,55 @@
+::: {#exm-pure-impure-box}
+#### A pure way and an impure way to count
+
+@fig-pure-impure-box draws two Python calls that each give the next ID.
+`next_after(count)` returns `count + 1`, so it is a [pure function](#def-pure-function).
+The count goes in as its argument, and the next count comes out as its value.
+`next_id()` from @exr-next-id takes no argument.
+It reads `count` and changes it, which is a [side effect](#def-side-effect).
+
+::: {#fig-pure-impure-box layout-ncol="2"}
+
+```{r}
+#| label: pure-impure-box-plot
+#| echo: false
+#| fig-width: 3.6
+#| fig-height: 2
+#| fig-subcap:
+#|   - "`next_after(1)` is pure."
+#|   - "`next_id()` is not pure."
+#| fig-alt:
+#|   - >-
+#|     A box labeled next_after(1). A solid arrow labeled count = 1
+#|     enters it from the left, and a solid arrow labeled 2 leaves it on
+#|     the right.
+#|   - >-
+#|     A box labeled next_id() with no arrow entering from the left. A
+#|     solid arrow labeled 2 leaves it on the right. Above it is a box
+#|     labeled count. A dashed arrow labeled reads 1 runs down from count
+#|     to the function, and a dashed arrow labeled sets 2 runs back up.
+
+source(file.path("..", "R", "plot_purity_box.R"))
+plot_purity_box("next_after(1)", value = "2", argument = "count = 1")
+plot_purity_box(
+  "next_id()",
+  value = "2",
+  outside = c(name = "count", read = "1", written = "2")
+)
+```
+
+Solid arrows carry arguments and returned values, and dashed arrows read or change a variable outside the function.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: pure-impure-box-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::
