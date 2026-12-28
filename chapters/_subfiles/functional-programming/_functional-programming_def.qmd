@@ -3,7 +3,7 @@
 
 **Functional programming** is a [style of programming](#def-programming-paradigm)
 in which a [program](#def-program) is built by defining and applying [pure functions](#def-pure-function),
-rather than by running statements that change variables [@wikipedia_functional_programming].
+rather than by running statements that change variables [@wiktionary_functional_programming; @wikipedia_functional_programming].
 
 <!-- def-prose-ok: a style of programming has no equation -->
 
