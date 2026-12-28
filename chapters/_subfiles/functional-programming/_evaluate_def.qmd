@@ -1,0 +1,8 @@
+::: {#def-evaluate}
+#### Evaluate
+
+To **[evaluate](https://en.wiktionary.org/wiki/evaluate)** a [Racket expression](#def-racket-expression)
+is to compute the [value](@mcs:def-value) that it stands for
+[@wiktionary_evaluate].
+
+:::
