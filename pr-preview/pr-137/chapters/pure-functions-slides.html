@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 20:08:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 20:25:16 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -389,24 +389,30 @@
 <p>A pure function computes a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> of its arguments.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pure-impure-box" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A pure way and an impure way to count)</strong></span> <a href="#/fig-pure-impure-box" class="quarto-xref">Figure&nbsp;1</a> draws two Python calls that each give the next ID. <code>next_after(count)</code> returns <code>count + 1</code>, so it is a <a href="#/def-pure-function">pure function</a>. The count goes in as its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, and the next count comes out as its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>. <code>next_id()</code> from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> takes no argument. It reads <code>count</code> and changes it, which is a <a href="#/def-side-effect">side effect</a>.</p>
+<p><span class="theorem-title"><strong>Example 1 (A pure way and an impure way to count)</strong></span> <a href="#/fig-pure-impure-box" class="quarto-xref">Figure&nbsp;1</a> draws two Python calls that give the next ID. <code>next_after(count)</code> returns <code>count + 1</code>, which depends only on its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, so it is a <a href="#/def-pure-function">pure function</a>. <code>next_id()</code> from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> reads and changes <code>count</code>, a <a href="#/def-side-effect">side effect</a>.</p>
 <div id="fig-pure-impure-box" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pure-impure-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> and returned values, and dashed arrows read or change a variable outside the function.
+Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> and values, and dashed arrows touch an outside variable.
 </figcaption><div aria-describedby="fig-pure-impure-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
-<div class="cell quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><figcaption><code>next_after(1)</code> is pure.</figcaption><p><a href="pure-functions_files/figure-html/pure-impure-box-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="next_after(1) is pure."><img data-src="pure-functions_files/figure-html/pure-impure-box-plot-1.png" alt="A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right." width="345"></a></p>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-pure-impure-box" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-pure-impure-box-1" class="quarto-float quarto-figure quarto-figure-center" alt="A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-pure-impure-box-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) <code>next_after(1)</code> is pure.
+</figcaption><div aria-describedby="fig-pure-impure-box-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="pure-functions_files/figure-html/fig-pure-impure-box-1.png" class="lightbox" data-gallery="fig-pure-impure-box" title="Figure&nbsp;1&nbsp;(a): next_after(1) is pure."><img data-src="pure-functions_files/figure-html/fig-pure-impure-box-1.png" data-ref-parent="fig-pure-impure-box" alt="A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right." width="345"></a>
+</div>
 </figure>
 </div>
 </div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure><figcaption><code>next_id()</code> is not pure.</figcaption><p><a href="pure-functions_files/figure-html/pure-impure-box-plot-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="next_id() is not pure."><img data-src="pure-functions_files/figure-html/pure-impure-box-plot-2.png" alt="A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up." width="345"></a></p>
-</figure>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-pure-impure-box" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-pure-impure-box-2" class="quarto-float quarto-figure quarto-figure-center" alt="A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-pure-impure-box-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) <code>next_id()</code> is not pure.
+</figcaption><div aria-describedby="fig-pure-impure-box-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="pure-functions_files/figure-html/fig-pure-impure-box-2.png" class="lightbox" data-gallery="fig-pure-impure-box" title="Figure&nbsp;1&nbsp;(b): next_id() is not pure."><img data-src="pure-functions_files/figure-html/fig-pure-impure-box-2.png" data-ref-parent="fig-pure-impure-box" alt="A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up." width="345"></a>
 </div>
+</figure>
 </div>
 </div>
 </div>

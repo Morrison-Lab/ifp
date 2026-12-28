@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:08:42 (PST)
+Last modified: 2026-12-27 20:25:16 (PST)
 
 > **NOTE:**
 >
@@ -66,17 +66,17 @@ Last modified: 2026-12-27 20:08:42 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (A pure way and an impure way to count)** [Figure 1](#fig-pure-impure-box) draws two Python calls that each give the next ID. `next_after(count)` returns `count + 1`, so it is a [pure function](#def-pure-function). The count goes in as its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and the next count comes out as its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). `next_id()` from [Exercise 1](#exr-next-id) takes no argument. It reads `count` and changes it, which is a [side effect](#def-side-effect).
+> **Example 1 (A pure way and an impure way to count)** [Figure 1](#fig-pure-impure-box) draws two Python calls that give the next ID. `next_after(count)` returns `count + 1`, which depends only on its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so it is a [pure function](#def-pure-function). `next_id()` from [Exercise 1](#exr-next-id) reads and changes `count`, a [side effect](#def-side-effect).
 >
-> [![A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right.](pure-functions_files/figure-html/pure-impure-box-plot-1.png)](pure-functions_files/figure-html/pure-impure-box-plot-1.png "next_after(1) is pure.")
+> [![A box labeled next_after(1). A solid arrow labeled count = 1 enters it from the left, and a solid arrow labeled 2 leaves it on the right.](pure-functions_files/figure-html/fig-pure-impure-box-1.png)](pure-functions_files/figure-html/fig-pure-impure-box-1.png "Figure 1 (a): next_after(1) is pure.")
 >
-> `next_after(1)` is pure.
+> \(a\) `next_after(1)` is pure.
 >
-> [![A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up.](pure-functions_files/figure-html/pure-impure-box-plot-2.png)](pure-functions_files/figure-html/pure-impure-box-plot-2.png "next_id() is not pure.")
+> [![A box labeled next_id() with no arrow entering from the left. A solid arrow labeled 2 leaves it on the right. Above it is a box labeled count. A dashed arrow labeled reads 1 runs down from count to the function, and a dashed arrow labeled sets 2 runs back up.](pure-functions_files/figure-html/fig-pure-impure-box-2.png)](pure-functions_files/figure-html/fig-pure-impure-box-2.png "Figure 1 (b): next_id() is not pure.")
 >
-> `next_id()` is not pure.
+> \(b\) `next_id()` is not pure.
 >
-> Figure 1: Solid arrows carry [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) and returned values, and dashed arrows read or change a variable outside the function.
+> Figure 1: Solid arrows carry [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) and values, and dashed arrows touch an outside variable.
 >
 > Show code
 >
