@@ -1,7 +1,7 @@
 ::: {#exm-absolute-value-branches}
 #### The branches of `absolute`
 
-@fig-absolute-value-branches draws the `if` in `absolute` (@exm-absolute-value) as a flowchart.
+@fig-absolute-value-branches draws the `if` in [the `absolute` function](#exm-absolute-value) as a flowchart.
 For `(absolute -7)`, the test `(< -7 0)` is true,
 so the evaluation follows the arrow down and returns `(- -7)`,
 which is 7.
