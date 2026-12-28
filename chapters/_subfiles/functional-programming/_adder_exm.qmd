@@ -15,7 +15,7 @@ So `adder` is a [higher-order function](#def-higher-order), and its value can be
 
 - applied to an argument;
 - passed to `twice` from @exr-twice;
-- passed to `map`, which @exm-map-filter introduces on a later page, in the module on lists.
+- passed to `map`, which @exm-map-filter introduces on a later page, in the module on [lists](@mcs:def-list). <!-- check-forward-crossrefs: allow: the bullet says the example comes on a later page -->
 
 ::: {.content-hidden when-format="revealjs"}
 
