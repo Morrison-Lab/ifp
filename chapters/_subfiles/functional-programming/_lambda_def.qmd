@@ -13,7 +13,7 @@ Its value is the function with parameters `x1`, ..., `xn` whose value at its arg
 found as in @def-racket-define.
 The function has no name.
 The body may use any name defined where the `lambda` expression appears,
-as the body of the `lambda` in `pair-with` (@exr-pair-with) uses `y`.
+as the body of the `lambda` in the `pair-with` function of @exr-pair-with uses `y`.
 
 The definition `(define (f x) body)` is shorthand for `(define f (lambda (x) body))`:
 it gives the name `f` to the function the `lambda` expression makes.
