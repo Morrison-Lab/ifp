@@ -106,7 +106,8 @@ Authoritative style guides:
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
 - `assets/`, `images/` --- static image and asset files (site pages, docs, CI/PR screenshots)
 - `.github/workflows/` --- CI workflow definitions
-- `.github/scripts/` --- helper scripts used by workflows
+- `.github/scripts/` --- helper scripts used by workflows.
+  `add-page-banners.py`, which adds the PR-preview banners, is vendored from [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) by `.github/workflows/sync-site-scaffolding.yml` (do not edit it here)
 - `.github/instructions/` --- path-scoped Copilot rules that attach by file glob (see `.github/copilot-instructions.md`)
 - `CONTRIBUTING.md` --- contributor guide
 - `_site/`, `_freeze/`, `.quarto/` --- build artifacts (do not edit by hand)
