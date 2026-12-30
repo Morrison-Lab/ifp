@@ -1,9 +1,12 @@
 ::: {#def-booleans}
-#### True and false in Racket
+#### Boolean
 
-Racket writes the two truth values as `#t` (true) and `#f` (false).
-A comparison such as `(< 4 5)` or `(= 3 7)` returns one of them,
-and `and`, `or` and `not` combine them:
+<!-- def-prose-ok: a Boolean is one of two values, not a mathematical object with a formula -->
+
+A **Boolean** is a [value](@mcs:def-value) that is either true or false [@wiktionary_boolean].
+Racket writes the two Booleans as `#t` (true) and `#f` (false).
+A comparison such as `(< 4 5)` or `(= 3 7)` returns a Boolean,
+and `and`, `or` and `not` combine Booleans:
 `(and (< 1 2) (< 3 2))` returns `#f`.
 
 :::
