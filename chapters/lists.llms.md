@@ -16,7 +16,7 @@ Building lists with cons and walking them with first and rest
 
 Published
 
-Last modified: 2026-12-29 21:18:44 (PST)
+Last modified: 2026-12-30 14:02:31 (PST)
 
 > **NOTE:**
 >
@@ -133,7 +133,7 @@ Racket’s [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%2
 
 > **NOTE:**
 >
-> **Exercise 2 (Ordering a recursion on a list)** Here, in shuffled order, are the lines of a definition of `(count-evens L)`, a function that returns how many elements of the list of [integers](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers) `L` are even:
+> **Exercise 2 (Ordering a recursion on a list)** Here, in shuffled order, are the lines of a definition of `(count-evens L)`, a function that returns how many elements of the list of [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) `L` are even:
 >
 > Show code
 >

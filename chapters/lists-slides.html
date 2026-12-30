@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 21:18:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 14:02:31 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -496,7 +496,7 @@ Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def
 <p>Racket’s built-in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29" class="racket-doc-link" title="list-ref in the Racket documentation"><code>list-ref</code></a> does the same job.</p>
 </div>
 </section><section class="slide level2"><div id="exr-count-evens-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Ordering a recursion on a list)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(count-evens L)</code>, a function that returns how many elements of the list of <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers" class="cross-site-xref">integers</a> <code>L</code> are even:</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Ordering a recursion on a list)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(count-evens L)</code>, a function that returns how many elements of the list of <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integers</a> <code>L</code> are even:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="op">(</span>count-evens <span class="op">(</span>rest L<span class="op">))]))</span></span>
 <span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(</span>empty? L<span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
