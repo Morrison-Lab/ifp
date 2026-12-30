@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 18:41:52 (PST)
+Last modified: 2026-12-29 21:18:44 (PST)
 
 > **NOTE:**
 >
@@ -51,7 +51,7 @@ Last modified: 2026-12-29 18:41:52 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Side effect)** A **[side effect](https://en.wiktionary.org/wiki/side_effect)** of a piece of code is any change it makes besides returning a value, such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
+> **Definition 1 (Side effect)** A **[side effect](https://en.wiktionary.org/wiki/side_effect)** of a piece of code is any change it makes besides returning a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
 
 > **NOTE:**
 >

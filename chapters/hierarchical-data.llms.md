@@ -16,7 +16,7 @@ Nested lists as trees, and functions that walk them
 
 Published
 
-Last modified: 2026-12-29 18:41:52 (PST)
+Last modified: 2026-12-29 21:18:44 (PST)
 
 > **NOTE:**
 >
@@ -134,7 +134,7 @@ The same recursion can also return one number for a whole nested list.
 
 > **NOTE:**
 >
-> **Definition 1 (Depth of a nested list)** The **[depth](https://en.wiktionary.org/wiki/depth)** of a Racket value is
+> **Definition 1 (Depth of a nested list)** The **[depth](https://en.wiktionary.org/wiki/depth)** of a Racket [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), such as a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), is
 >
 > $$\text{depth} =
 > \begin{cases}

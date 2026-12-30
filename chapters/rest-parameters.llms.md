@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 18:41:52 (PST)
+Last modified: 2026-12-29 21:18:44 (PST)
 
 > **NOTE:**
 >
@@ -14,7 +14,7 @@ A function can take any number of arguments and collect the extra ones. Racket c
 
 > **NOTE:**
 >
-> **Definition 1 (Rest parameter)** A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a function is a parameter that holds the rest of the arguments of a call: the arguments left over after the function’s other parameters have each taken one, collected in a list. In Racket it is written after a dot in the function’s header, as [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is in [`(define (f x . rest) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"); the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument. A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).
+> **Definition 1 (Rest parameter)** A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a [function](../chapters/writing-functions.llms.md#def-program-function) is a parameter that holds the rest of the [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) of a call: the arguments left over after the function’s other parameters have each taken one, collected in a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). In Racket it is written after a dot in the function’s header, as [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is in [`(define (f x . rest) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"); the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument. A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).
 
 > **NOTE:**
 >
