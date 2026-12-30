@@ -1,8 +1,8 @@
 ::: {#def-rest-parameter}
 #### Rest parameter
 
-A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a function is a parameter that holds the rest of the arguments of a call:
-the arguments left over after the function's other parameters have each taken one, collected in a list.
+A **[rest parameter](https://en.wiktionary.org/wiki/rest_parameter)** of a [function](#def-program-function) is a parameter that holds the rest of the [arguments](@mcs:def-argument) of a call:
+the arguments left over after the function's other parameters have each taken one, collected in a [list](@mcs:def-list).
 In Racket it is written after a dot in the function's header, as `rest` is in `(define (f x . rest) ...)`;
 the [Racket Guide](https://docs.racket-lang.org/guide/lambda.html#%28part._rest-args%29) calls it a rest argument.
 A function with a rest parameter can take any number of arguments, so it is a [variadic function](https://en.wikipedia.org/wiki/Variadic_function).

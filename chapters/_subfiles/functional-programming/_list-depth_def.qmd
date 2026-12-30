@@ -1,7 +1,7 @@
 ::: {#def-list-depth}
 #### Depth of a nested list
 
-The **[depth](https://en.wiktionary.org/wiki/depth)** of a Racket value is
+The **[depth](https://en.wiktionary.org/wiki/depth)** of a Racket [value](@mcs:def-value), such as a [list](@mcs:def-list), is
 
 $$
 \text{depth} =
