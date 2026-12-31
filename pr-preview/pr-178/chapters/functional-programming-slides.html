@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 13:28:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:40:15 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><!-- Runs each `python` chunk as a program of its own, with the system's python3.
@@ -1041,7 +1041,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <li>its <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line is an <a href="#/def-assignment-statement">assignment statement</a>, which puts one new number in that place;</li>
 <li>its <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> is a <a href="#/def-control-statement">control statement</a>, which repeats the <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line for each number.</li>
 </ul>
-<p>The Racket program in <a href="#/exm-functional-total" class="quarto-xref">Example&nbsp;2</a> is not in that style. It gives names to values, but it never replaces a value that a name already has.</p>
+<p>The program in <a href="#/exm-functional-total" class="quarto-xref">Example&nbsp;2</a> is not in that style, since it never replaces the value of a name.</p>
 </div>
 </section><section class="slide level2"><div id="rem-backus-critique" class="proof remark">
 <p><span class="proof-title"><em>Remark 12</em> (Backus’s case against the von Neumann style). </span><a href="https://en.wikipedia.org/wiki/John_Backus">John Backus</a>, who led the team that designed <a href="https://en.wikipedia.org/wiki/Fortran">Fortran</a>, argued for <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in his 1977 <a href="https://en.wikipedia.org/wiki/Turing_Award">Turing Award</a> lecture, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> whose title asks whether programming can be liberated from the <a href="#/def-von-neumann-style">von Neumann style</a> <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. Most languages, he said, follow the design of the computer they run on, the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann architecture</a>: a program changes the memory one word at a time, and splits into a world of <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expressions</a> and a world of <a href="#/def-program-statement">statements</a>. The <a href="#/def-assignment-statement">assignment statement</a> makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in <a href="#/exm-assignment-statement" class="quarto-xref">Example&nbsp;4</a>. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.</p>

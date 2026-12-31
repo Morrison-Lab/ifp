@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-31 13:28:01 (PST)
+Last modified: 2026-12-31 13:40:15 (PST)
 
 > **NOTE:**
 >
@@ -544,7 +544,7 @@ The style is named after the design of most computers. The processor of such a c
 > - its [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line is an [assignment statement](#def-assignment-statement), which puts one new number in that place;
 > - its [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") is a [control statement](#def-control-statement), which repeats the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line for each number.
 >
-> The Racket program in [Example 2](#exm-functional-total) is not in that style. It gives names to values, but it never replaces a value that a name already has.
+> The program in [Example 2](#exm-functional-total) is not in that style, since it never replaces the value of a name.
 
 > **NOTE:**
 >
