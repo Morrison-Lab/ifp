@@ -30,6 +30,10 @@
 --     fallbacks: [mcs, mds]
 --
 -- Without that key the only fallback is `mds`, as in mcs.
+--
+-- In a PDF or Word handout, a link to another page or file of this site,
+-- `[text](page.qmd#id)` or `[text](data/x.csv)`, gets its full address under the
+-- `site-url`, since a handout is read away from the site.
 
 local path = pandoc.path
 
@@ -134,6 +138,33 @@ local function alias_list(value)
   return out
 end
 
+-- `line` without its code spans. A run of backticks opens a code span that
+-- the next run of the same length closes.
+local function without_code(line)
+  local out = {}
+  local at = 1
+  while true do
+    local from, to = line:find("`+", at)
+    if not from then
+      break
+    end
+    local width = to - from + 1
+    local close_from, close_to = line:find("`+", to + 1)
+    while close_from and close_to - close_from + 1 ~= width do
+      close_from, close_to = line:find("`+", close_to + 1)
+    end
+    table.insert(out, line:sub(at, from - 1))
+    if close_from then
+      at = close_to + 1
+    else
+      table.insert(out, line:sub(from, to))
+      at = to + 1
+    end
+  end
+  table.insert(out, line:sub(at))
+  return table.concat(out)
+end
+
 -- Record each id that `file` defines, with its title, as found on `page`,
 -- in `inline` each id on inline text, such as `[A **gap**]{#def-gap}`,
 -- and in `aliases` each other id that names the same div.
@@ -220,8 +251,10 @@ local function scan(file, page, found, inline, seen, page_dir, site_root, aliase
     if id and not found[id] then
       found[id] = title or ""
     end
-    -- An id inside inline code is an example, not a label.
-    for span_id in line:gsub("`[^`]*`", ""):gmatch("%]{[^}#\"]-#(%a+%-[%w%-_]+)") do
+    -- An id inside inline code or a quoted value is an example, not a label.
+    -- Only a value after "=" is emptied, because prose may quote a label.
+    local prose = without_code(line):gsub('="[^"]*"', '=""')
+    for span_id in prose:gmatch("%]{[^}#]-#(%a+%-[%w%-_]+)") do
       inline[span_id] = true
     end
     ::continue::
@@ -295,11 +328,13 @@ local function build_index(root, dirs)
 end
 
 -- The site-url, read from the project files: a filter does not see the
--- project's `website:` keys.
+-- project's `website:` keys. The address may follow a YAML anchor's name
+-- (`site-url: &site-url https://...`).
 local function site_url(root)
   for _, name in ipairs({ "_quarto-website.yml", "_quarto.yml" }) do
     local text = read_file(path.join({ root, name }))
-    local url = text and text:match("\n%s*site%-url:%s*[\"']?([^%s\"']+)")
+    local value = text and text:match("\n%s*site%-url:%s*([^\n]+)")
+    local url = value and value:gsub("^&%S+%s+", ""):match("^[\"']?([^%s\"']+)")
     if url then
       return (url:gsub("/*$", "/"))
     end
@@ -352,13 +387,20 @@ function Pandoc(doc)
       here[el.identifier] = true
     end
   end
+  -- An empty label such as `[]{#def-foo}` keeps old links to a div that moved.
+  -- When the index has the id, the index says whether this page is its home.
+  local function note_span(el)
+    if #el.content > 0 or not index[el.identifier] then
+      note(el)
+    end
+  end
   local function note_raw(el)
     for id in el.text:gmatch("%sid%s*=%s*[\"']([^\"']+)") do
       here[id] = true
     end
   end
   doc:walk({
-    Div = note, Header = note, Span = note, Image = note,
+    Div = note, Header = note, Span = note_span, Image = note,
     RawBlock = note_raw, RawInline = note_raw,
   })
 
@@ -477,6 +519,8 @@ function Pandoc(doc)
   -- div's own id, so `@def-old` is numbered like `@def-new`; and an empty
   -- span with the alias id lands an old `#def-old` URL on the div. The span's
   -- `data-alias-of` tells the anchor index which id it stands for.
+  -- `Div` is enough for a theorem-type div too, although Quarto has made it a
+  -- custom node: tests/check.sh asserts the span on a rendered `#def-` div.
   doc = doc:walk({
     Div = function(div)
       local value = div.attributes.aliases
@@ -508,7 +552,8 @@ function Pandoc(doc)
     end,
     Link = function(link)
       local file, id = link.target:match("^([^#]*)#(.+)$")
-      if id and aliases[id] then
+      -- An id in a link to another site is that site's, whatever its name.
+      if id and aliases[id] and not file:match("^%a[%w+.-]*:") and not file:match("^//") then
         link.target = file .. "#" .. aliases[id]
         return link
       end
@@ -687,6 +732,58 @@ function Pandoc(doc)
   })
   if next(math_targets) then
     doc.meta["qwx-math-targets"] = math_targets
+  end
+
+  -- Quarto turns `page.qmd` into `page.html` only on a web page, so a handout
+  -- would print the source path and link to nothing. Give each link to a page
+  -- or file of this site its full address.
+  if not html and site then
+    local skip = excluded_pages(root)
+
+    -- The full address of a link's `target`, or nil to leave it as written.
+    local function published(target)
+      local file, rest = target:match("^([^#?]*)(.*)$")
+      if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
+        return nil
+      end
+      local named = from_root(file, current)
+      if not named then
+        return nil
+      end
+      if named == current and on_this_page(rest:sub(2)) then
+        return rest
+      end
+      if named:match("%.qmd$") then
+        local text = not skip[named] and read_file(path.join({ root, named }))
+        if not text then
+          return nil
+        end
+        local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
+        local out = front and html_output_file(front)
+        named = out and (named:match("^(.*/)") or "") .. out
+          or named:gsub("%.qmd$", ".html")
+      elseif file:match("/$") and named ~= "" then
+        named = named .. "/"
+      end
+      return site .. named .. rest
+    end
+
+    doc = doc:walk({
+      Link = function(link)
+        link.target = published(link.target) or link.target
+        return link
+      end,
+    })
+    -- The links that math-xrefs.lua will write inside formulas, where a site's
+    -- own filter named the targets.
+    local targets = doc.meta["page-xrefs-math"]
+    if targets then
+      for _, target in pairs(targets) do
+        local url = target.url and pandoc.utils.stringify(target.url)
+        target.url = url and published(url) or url
+      end
+      doc.meta["page-xrefs-math"] = targets
+    end
   end
   return doc
 end
