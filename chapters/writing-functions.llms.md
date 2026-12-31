@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-30 15:32:03 (PST)
+Last modified: 2026-12-30 16:53:44 (PST)
 
 > **NOTE:**
 >
@@ -309,7 +309,9 @@ Last modified: 2026-12-30 15:32:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (True and false in Racket)** Racket writes the two truth values as `#t` (true) and `#f` (false). A comparison such as [`(< 4 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") or [`(= 3 7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") returns one of them, and [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`not`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") combine them: [`(and (< 1 2) (< 3 2))`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation") returns `#f`.
+> **Definition 5 (Boolean)**  
+>
+> A **Boolean** is a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) that is either true or false [\[11\]](#ref-wiktionary_boolean). Racket writes the two Booleans as `#t` (true) and `#f` (false). A comparison such as [`(< 4 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") or [`(= 3 7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") returns a Boolean, and [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation"), and [`not`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") combine Booleans: [`(and (< 1 2) (< 3 2))`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation") returns `#f`.
 
 > **NOTE:**
 >
@@ -436,7 +438,7 @@ Last modified: 2026-12-30 15:32:03 (PST)
 - [Definition 2 (Evaluate)](#def-evaluate)
 - [Definition 3 (Program function, procedure)](#def-program-function)
 - [Definition 4 (Defining a function in Racket)](#def-racket-define)
-- [Definition 5 (True and false in Racket)](#def-booleans)
+- [Definition 5 (Boolean)](#def-booleans)
 - [Definition 6 (`if`)](#def-if-cond)
 - [Definition 7 (`cond`)](#def-cond)
 
@@ -481,5 +483,9 @@ M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://
 \[10\]
 
 Wikipedia contributors, “Method (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Method_(computer_programming)>
+
+\[11\]
+
+Wiktionary contributors, “Boolean — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Boolean>
 
 Back to top
