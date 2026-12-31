@@ -16,7 +16,7 @@ Building lists with cons and walking them with first and rest
 
 Published
 
-Last modified: 2026-12-30 18:58:14 (PST)
+Last modified: 2026-12-30 20:27:54 (PST)
 
 > **NOTE:**
 >
