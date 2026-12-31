@@ -3,7 +3,7 @@
 
 In this [functional](#def-functional-programming) [program](#def-program), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 the function `add-all` adds the first number of a [list](@mcs:def-list) to the total of the rest.
-No variable changes.
+No [variable](#def-variable) changes. <!-- check-forward-crossrefs: allow: a preview; the page defines the word further down -->
 The call works out the sum $3 + (1 + (4 + 0))$.
 
 ::::: {.panel-tabset group="language"}

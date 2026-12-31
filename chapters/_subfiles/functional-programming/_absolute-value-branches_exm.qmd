@@ -24,7 +24,7 @@ source(file.path("..", "R", "plot_cond_flowchart.R"))
 plot_cond_flowchart(tests = "(< x 0)", results = c("(- x)", "x"))
 ```
 
-The two branches of `(if (< x 0) (- x) x)`.
+The two [branches](#def-branch) of `(if (< x 0) (- x) x)`.
 
 :::
 

@@ -1,0 +1,11 @@
+::: {#def-closure}
+#### Closure
+
+<!-- def-prose-ok: a value that a program makes has no mathematical form -->
+
+A **closure** is a function of a [program](#def-program), with or without a name,
+together with the [variables](#def-variable) that its [body](#def-function-body) uses
+but that were made outside it
+[@wikipedia_closure_computer_programming; @wiktionary_closure].
+
+:::

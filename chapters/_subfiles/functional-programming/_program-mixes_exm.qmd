@@ -17,7 +17,7 @@ total
 
 `square` is in the [functional](#def-functional-programming) style: <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 it is a [pure function](#def-pure-function), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
-and its code is one [expression](#def-racket-expression) that changes no variable. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+and its code is one [expression](#def-racket-expression) that changes no [variable](#def-variable). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 The rest is [imperative](#def-imperative-programming):
 its loop changes `total`.
 

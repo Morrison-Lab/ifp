@@ -100,6 +100,14 @@ which are called [statements](#def-program-statement).
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_variable_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_variable_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_assignment-statement_def.qmd >}}
 
 {{< slidebreak >}}

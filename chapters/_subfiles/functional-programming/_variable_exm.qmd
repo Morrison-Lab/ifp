@@ -1,0 +1,20 @@
+::: {#exm-variable}
+#### A variable whose value changes
+
+<!-- no-figure: the only data is a price that goes from 5 to 6 -->
+
+This [program](#def-program) defines one [variable](#def-variable), `price`,
+which stands first for 5 and then for 6:
+
+```{racket}
+#| code-fold: show
+(define price 5)
+(+ price 2)
+(set! price 6)
+(+ price 2)
+```
+
+The code `(+ price 2)` appears twice,
+and its value is different the second time.
+
+:::

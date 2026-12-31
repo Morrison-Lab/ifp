@@ -1,0 +1,21 @@
+::: {#exm-adder-uses}
+#### Using the function that `adder` returns
+
+<!-- no-figure: the example is three calls and their values -->
+
+Since `adder` in @exm-adder returns a function,
+it is a [higher-order function](#def-higher-order).
+The function that it returns can be used anywhere a function can:
+
+- applied to an argument;
+- passed to `twice` from @exr-twice;
+- passed to `map` in the later @exm-map-filter. <!-- check-forward-crossrefs: allow: the bullet says the example comes on a later page -->
+
+```{racket}
+#| code-fold: false
+((adder 3) 4)
+(twice (adder 3) 10)
+(map (adder 1) (list 5 7 9))
+```
+
+:::

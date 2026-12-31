@@ -33,9 +33,9 @@ so you do not need this page for that course.
 # Remembering between calls {#sec-remembering-between-calls}
 
 The function that `(adder 3)` returns in @exm-adder still knows `d` after `adder` has returned.
-Such a function is called a [closure](closures.qmd).
-If it also changes the variable, with Racket's `set!` or R's `<<-`,
-it remembers values between calls, as an object does.
+The function and `d` form a [closure](#def-closure).
+A closure that also changes its [variable](#def-variable), with Racket's `set!` or R's `<<-`,
+remembers values between calls, as an object does.
 
 {{< include _subfiles/functional-programming/_make-counter_exm.qmd >}}
 

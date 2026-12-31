@@ -1,0 +1,12 @@
+::: {#def-variable}
+#### Variable
+
+<!-- def-prose-ok: a name in a program is not a mathematical object with a formula -->
+
+<!-- local-definition-ok: a variable of a program is a name in code, not a symbol in a formula -->
+
+A **variable** of a [program](#def-program) is a name for a value,
+or for a place whose value the program can replace
+[@abelson1996structure, section 3.1.3; @wiktionary_variable].
+
+:::

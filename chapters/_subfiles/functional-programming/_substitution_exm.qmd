@@ -2,7 +2,7 @@
 #### Replacing a parameter by its argument
 
 @fig-racket-substitution shows how @def-racket-define evaluates `(h 5)`, with `h` from @exr-formula-from-code.
-Its first step replaces each `x` in the body of `h` by the argument 5.
+Its first step replaces each `x` in the [body](#def-function-body) of `h` by the argument 5.
 Each later step [replaces one application by its value](#rem-evaluation).
 
 ::: {#fig-racket-substitution}

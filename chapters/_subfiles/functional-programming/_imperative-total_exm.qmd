@@ -24,7 +24,7 @@ total ; (4)
 
 :::: notes
 
-1. `define` makes a new variable, `total`,
+1. `define` makes a new [variable](#def-variable), `total`,
    whose value is 0.
 2. `for` runs the rest of its code once for each item of the [list](@mcs:def-list),
    and calls the item `number`.
@@ -46,7 +46,7 @@ print(total)  # (4)
 
 :::: notes
 
-1. `=`{.python} makes a new variable, `total`,
+1. `=`{.python} makes a new [variable](#def-variable), `total`,
    whose value is 0.
 2. `for` runs the indented line once for each item of the [list](@mcs:def-list),
    and calls the item `number`.
@@ -68,7 +68,7 @@ total # (4)
 
 :::: notes
 
-1. `<-`{.r} makes a new variable, `total`,
+1. `<-`{.r} makes a new [variable](#def-variable), `total`,
    whose value is 0.
 2. `c()` puts the numbers in a *vector*.
    A vector is R's basic kind of sequence.
