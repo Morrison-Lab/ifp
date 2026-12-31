@@ -16,11 +16,11 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 22:24:48 (PST)
+Last modified: 2026-12-30 22:37:28 (PST)
 
 > **NOTE:**
 >
-> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to [functional programming](../chapters/pure-functions.llms.md#def-functional-programming). These notes, their examples, and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of Abelson et al. [\[1\]](#ref-abelson1996structure), which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in Abelson et al. [\[1\]](#ref-abelson1996structure). The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on Church [\[3\]](#ref-church1936unsolvable) and McCarthy [\[4\]](#ref-mccarthy1960recursive). The section [Criticizing the von Neumann style](#sec-von-neumann-style) draws on Backus [\[5\]](#ref-backus1978liberated).
+> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to [functional programming](../chapters/pure-functions.llms.md#def-functional-programming). These notes, their examples, and their exercises are new. Chapters 2 to 8 of these notes follow sections of the book chapters 1 to 3 of Abelson et al. [\[1\]](#ref-abelson1996structure), which teaches functional programming in Scheme, the language Racket grew from. Chapter 9 of these notes follows the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in Abelson et al. [\[1\]](#ref-abelson1996structure). The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on Church [\[3\]](#ref-church1936unsolvable) and McCarthy [\[4\]](#ref-mccarthy1960recursive). The section [Criticizing the von Neumann style](#sec-von-neumann-style) draws on Backus [\[5\]](#ref-backus1978liberated).
 
 # 1 Previewing functional programming
 
@@ -404,9 +404,9 @@ Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its
 >
 > *Remark 12* (Backus’s combining forms). Backus’s alternative to the [von Neumann style](#def-von-neumann-style) was a style built on what he called [combining forms](#def-combining-form). Most of the combining forms that he chose build a [function](../chapters/writing-functions.llms.md#def-program-function) from other ones, so they are [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order), which a later page defines. The style has an algebra for transforming [programs](#def-program) “in much the same way one transforms equations in high school algebra” [\[5\]](#ref-backus1978liberated).
 
-# 4 Navigating the modules
+# 4 Navigating the chapters
 
-Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
+Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
 1.  Introduction (this page)
 2.  The elements of programming (section 1.1): [writing functions](../chapters/writing-functions.llms.md), [writing pure functions](../chapters/pure-functions.llms.md), [nested functions](../chapters/nested-functions.llms.md)
