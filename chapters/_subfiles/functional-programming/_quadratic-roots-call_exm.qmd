@@ -36,7 +36,8 @@ The graph of $x^2 - 3x + 2$ is zero at the two roots.
 
 :::
 
-`let` does not change a variable: inside the body, `s` stands for one value, as a name does in algebra.
+The `let` in @exm-quadratic-roots does not change a variable:
+inside its body, `s` stands for one value, as a name does in algebra.
 So `roots` is a [pure function](#def-pure-function).
 
 :::
