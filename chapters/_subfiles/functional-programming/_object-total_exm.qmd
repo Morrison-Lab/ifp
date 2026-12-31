@@ -21,6 +21,8 @@ Its methods `add` and `get-total` change and return the total that it holds.
 (send tally get-total) ; (7)
 ```
 
+:::: notes
+
 1. A `%` at the end of a name marks a class,
    which describes the data and methods that its objects have [@racketguide_classes].
 2. `class` makes a class that starts from `object%`,
@@ -30,5 +32,7 @@ Its methods `add` and `get-total` change and return the total that it holds.
 5. `define/public` defines a method.
 6. `new` makes an object of the class.
 7. `send` calls a method of an object: here, `add` with the input `number`, and `get-total` with none.
+
+::::
 
 :::

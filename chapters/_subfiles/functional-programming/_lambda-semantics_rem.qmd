@@ -1,7 +1,7 @@
 ::: {#rem-lambda-semantics}
 #### Using the lambda calculus to describe meaning
 
-<!-- one-point-remark-ok: one use of the calculus, and the two ways it differs from computing -->
+<!-- one-point-remark-ok: one use of the calculus, shown in one step -->
 
 Linguists also use the [lambda calculus](#def-lambda-calculus),
 to say what words and phrases mean [@janssen2025montague].
@@ -14,14 +14,6 @@ $$
 (\lambda x.\, W\; x)\; s \;\to\; W\; s
 $$ {#eq-lambda-semantics}
 
-The step is the same as in [Racket](#rem-racket-beta-reduction),
-but the calculus is used differently here:
-
-- Racket [evaluates](#def-evaluate) an [expression](#def-racket-expression) to find its value.
-  A linguist's term says how the meanings of the parts of a sentence combine.
-- Linguists usually give each term a type,
-  which says what the term can be applied to [@benzmuller2024church, sections 1.1, 5.1].
-  Many programming languages use types too,
-  but the terms on this page have no types.
+The step is the same as in [Racket](#rem-racket-beta-reduction).
 
 :::

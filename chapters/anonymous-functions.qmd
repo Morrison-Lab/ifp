@@ -75,6 +75,10 @@ Local names with `let`, which the course used to teach beside `lambda`, are now 
 
 {{< include _subfiles/functional-programming/_lambda-semantics_rem.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_lambda-semantics-differences_rem.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

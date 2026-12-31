@@ -9,7 +9,7 @@ Racket ignores the rest of a line after a `;`,
 and these notes use that in two ways:
 
 - a line that starts with `;` shows what Racket printed;
-- a number after code, such as `; (1)`, points to the note with that number under the code.
+- a number after code, such as `; (1)`, points to the note with that number under the code[ (on a slide, in the speaker notes)]{.content-visible when-format="revealjs"}.
 
 The later [programs](#def-program) leave out the line `#lang racket`.
 Add it as the first line

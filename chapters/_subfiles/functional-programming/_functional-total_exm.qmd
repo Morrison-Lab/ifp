@@ -54,6 +54,8 @@ The [expression](#def-racket-expression) `(+ 3 (+ 1 (+ 4 0)))`, with the value o
 
 ::::
 
+:::: notes
+
 1. This line starts the [definition of a function](#def-racket-define) named `add-all`, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
    with one input, `numbers`.
 2. `empty?` tests whether the [list](@mcs:def-list) has no items.
@@ -65,5 +67,7 @@ The [expression](#def-racket-expression) `(+ 3 (+ 1 (+ 4 0)))`, with the value o
    the first item, plus the total of the list of the others.
 5. `list` makes the list,
    and this line calls `add-all` on it.
+
+::::
 
 :::

@@ -47,11 +47,15 @@ The value of `total` at the start and after each number is added.
 
 ::::
 
+:::: notes
+
 1. `define` makes a new variable, `total`, whose value is 0.
 2. `for` runs the rest of its code once for each item of the [list](@mcs:def-list),
    and calls the item `number`.
 3. `set!` replaces the value of `total` with the sum of `total` and `number`.
    The `!` marks a name that changes something [@racketstyle, section 6.6].
 4. This line shows the value of `total`.
+
+::::
 
 :::

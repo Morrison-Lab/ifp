@@ -35,7 +35,9 @@ to state a fact and a rule:
 
 ::::
 
-1. This line loads the library, which supplies `%rel`, `%is`, and `%which` [@racklog, sections 2, 12].
+:::: notes
+
+1. `require` loads the library, which supplies `%rel`, `%is`, and `%which` [@racklog, sections 2, 12].
 2. A `%` at the start marks a name from Racklog,
    and this [program](#def-program) follows that habit for `%total`.
 3. `%rel` holds the fact and the rule, each in its own square brackets.
@@ -52,5 +54,7 @@ The answer pairs the name `t` with its value, 8.
 The mark `'` is a [quotation](#def-quotation): what follows is data, not code to run. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 If no value worked,
 the answer would be `#f`, Racket's "false".
+
+::::
 
 :::
