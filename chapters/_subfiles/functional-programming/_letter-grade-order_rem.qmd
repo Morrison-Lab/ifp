@@ -1,0 +1,11 @@
+::: {#rem-letter-grade-order}
+#### The order of the tests matters
+
+In `letter-grade` from @exr-letter-grade-parsons,
+the test for the highest bound has to come first,
+because [`cond` returns the value beside the first true test](#def-cond).
+With `[(>= score 70) "C"]` first,
+a score of 95 would pass that test
+and get `"C"`.
+
+:::

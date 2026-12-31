@@ -1,0 +1,6 @@
+::: {#exr-formula-to-racket}
+#### Translating a formula into Racket
+
+Write $(2 + 3) \cdot 4 - 1$ in Racket.
+
+:::

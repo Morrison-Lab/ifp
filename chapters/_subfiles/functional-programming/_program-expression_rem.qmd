@@ -1,23 +1,11 @@
 ::: {#rem-program-expression}
 #### Program expressions and mathematical expressions
 
-<!-- one-point-remark-ok: the list gives the ways evaluating can differ from the mathematics, and the last paragraph says when none applies -->
-
 The mathematical [expression](@mcs:def-expression) $0.1 + 0.2$ stands for its [value](@mcs:def-value),
 whether or not anyone works that value out.
 A computer has to [evaluate](#def-evaluate) a [Racket expression](#def-racket-expression),
-and that work can go differently from the mathematics:
-
-- It can round,
-  because Racket stores a decimal such as `0.1` as a nearby number,
-  and rounds the result of each operation on such numbers.
-- It can stop with an error, and return no value.
-- It can run forever, and return no value.
-- It can have a [side effect](#def-side-effect) (defined on a later page), such as printing. <!-- check-forward-crossrefs: allow: the bullet says the definition is on a later page -->
-- It can return a different value the next time:
-  `(random 6)` returns a random [integer](@mcs:def-integers) from 0 to 5.
-
-None of these outcomes occurs in @exr-evaluate-nested,
-so each Racket expression there has the same value as the formula it expresses.
+and that work can go differently from the mathematics.
+In @exr-evaluate-nested it does not:
+each Racket expression there has the same value as the formula it expresses.
 
 :::

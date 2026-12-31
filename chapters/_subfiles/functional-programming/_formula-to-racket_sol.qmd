@@ -1,0 +1,12 @@
+::: {#sol-formula-to-racket}
+
+The expression $(2 + 3) \cdot 4 - 1$ subtracts 1 from the product of $2 + 3$ and 4,
+so in Racket it is `(- (* (+ 2 3) 4) 1)`,
+which returns 19:
+
+```{racket}
+#| code-fold: show
+(- (* (+ 2 3) 4) 1)
+```
+
+:::

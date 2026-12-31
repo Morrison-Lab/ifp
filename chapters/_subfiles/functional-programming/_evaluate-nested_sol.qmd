@@ -2,12 +2,9 @@
 
 Work from the innermost parentheses outward.
 
-1. `(+ 1 2)` is 3 and `(- 10 4)` is 6, so the expression is `(* 3 6)`, which returns 18.
-2. `(+ 1 1)` is 2, so `(* 3 (+ 1 1))` is 6, and `(- 20 6)` returns 14.
-3. `+` can take any number of operands, and adds them all, so the expression returns 10.
-
-The expression $(2 + 3) \cdot 4 - 1$ subtracts 1 from the product of $2 + 3$ and 4,
-so in Racket it is `(- (* (+ 2 3) 4) 1)`, which returns 19.
+1. `(+ 1 2)` is 3 and `(- 10 4)` is 6, so `(* 3 6)` returns 18.
+2. `(+ 1 1)` is 2 and `(* 3 2)` is 6, so `(- 20 6)` returns 14.
+3. `+` adds all of its operands, so `(+ 1 2 3 4)` returns 10.
 
 Racket returns the same values:
 
@@ -16,7 +13,6 @@ Racket returns the same values:
 (* (+ 1 2) (- 10 4))
 (- 20 (* 3 (+ 1 1)))
 (+ 1 2 3 4)
-(- (* (+ 2 3) 4) 1)
 ```
 
 :::
