@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 13:12:29 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:25:24 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -506,6 +506,11 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 <p>Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=1042s">Lecture 1B, from 17:22</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 <p>Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in <a href="https://www.youtube.com/watch?v=_JtPhF8MshA">Tail Recursion Explained</a> (16 min) <span class="citation" data-cites="hutton2020tail"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
+</section><section class="slide level2"><div id="read-accumulator-practice" class="reading" title="Practice accumulators">
+<ul>
+<li>The <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/FP4.html">Using Helper Functions with Accumulators</a> page of the free online textbook OpenDSA builds a function that reverses a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> step by step <span class="citation" data-cites="opendsa2026pl"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. Its last exercise picks a function and a list at random, and asks what the call returns. In some of those functions, work remains after the function calls itself, so that call is not a <a href="#/def-tail-call">tail call</a>. The code on that page is in JavaScript, where <code>fp.hd</code>, <code>fp.tl</code>, and <code>fp.isNull</code> do the work of Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29" class="racket-doc-link" title="empty? in the Racket documentation"><code>empty?</code></a>.</li>
+</ul>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -531,6 +536,11 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 <div id="ref-hutton2020tail" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">G. Hutton, <span>“Tail recursion explained.”</span> Computerphile, YouTube, 2020. Available: <a href="https://www.youtube.com/watch?v=_JtPhF8MshA">https://www.youtube.com/watch?v=_JtPhF8MshA</a>
+</div>
+</div>
+<div id="ref-opendsa2026pl" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">OpenDSA Project Contributors, <span>“Programming languages.”</span> 2026. Available: <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/">https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/</a>
 </div>
 </div>
 </div>

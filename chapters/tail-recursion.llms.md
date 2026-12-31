@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2026-12-31 13:12:29 (PST)
+Last modified: 2026-12-31 13:25:24 (PST)
 
 > **NOTE:**
 >
@@ -150,6 +150,10 @@ An accumulator is a parameter that carries the answer so far, as `acc` does in [
 >
 > Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [\[5\]](#ref-hutton2020tail).
 
+> **NOTE:**
+>
+> - The [Using Helper Functions with Accumulators](https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/FP4.html) page of the free online textbook OpenDSA builds a function that reverses a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) step by step [\[6\]](#ref-opendsa2026pl). Its last exercise picks a function and a list at random, and asks what the call returns. In some of those functions, work remains after the function calls itself, so that call is not a [tail call](#def-tail-call). The code on that page is in JavaScript, where `fp.hd`, `fp.tl`, and `fp.isNull` do the work of Racket’s [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation"), [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation"), and [`empty?`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29 "empty? in the Racket documentation").
+
 # Definitions on this page
 
 - [Definition 1 (Tail call)](#def-tail-call)
@@ -175,5 +179,9 @@ H. Abelson and G. J. Sussman, “Structure and interpretation of computer progra
 \[5\]
 
 G. Hutton, “Tail recursion explained.” Computerphile, YouTube, 2020. Available: <https://www.youtube.com/watch?v=_JtPhF8MshA>
+
+\[6\]
+
+OpenDSA Project Contributors, “Programming languages.” 2026. Available: <https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/>
 
 Back to top
