@@ -123,9 +123,15 @@
     });
     // MathJax 4 follows its links with its own handlers, which a copy lacks, so
     // give each link in the copy an address. Only a web or file address: an
-    // equation's author could otherwise name a script.
+    // equation's author could otherwise name a script. An address that does not
+    // parse, such as "http://[", gets none, so that the view still opens.
     copy.querySelectorAll("a[data-mjx-href]").forEach(function (link) {
-      var url = new URL(link.getAttribute("data-mjx-href"), location.href);
+      var url;
+      try {
+        url = new URL(link.getAttribute("data-mjx-href"), location.href);
+      } catch (error) {
+        return;
+      }
       if (url.protocol === "https:" || url.protocol === "http:" || url.protocol === "file:") {
         link.setAttribute("href", url.href);
       }
@@ -146,13 +152,29 @@
     scroller.scrollTop = 0;
   }
 
+  // The number the page shows beside an equation, from the \tag Quarto writes
+  // in its TeX, or "" for an equation without one. The typeset number can be
+  // drawn from a font or a path, so its text cannot be relied on.
+  function shownNumber(container) {
+    var item = window.MathJax.startup.document.getMathItemsWithin(container)[0];
+    // One level of braces inside the tag, as in \tag{\text{A1}}.
+    var tag = item && item.math.match(/\\tag\*?\{((?:[^{}]|\{[^{}]*\})*)\}/);
+    return tag ? tag[1].replace(/\\[a-zA-Z]+|[{}$]/g, "").trim() : "";
+  }
+
+  // Name each button for its own equation: a screen reader lists the buttons
+  // apart from the equations, where one shared name would not tell them apart.
   function addButtons() {
+    var unnumbered = 0;
     document.querySelectorAll(EQUATION).forEach(function (container) {
+      var number = shownNumber(container);
+      if (!number) unnumbered += 1;
+      var name = number ? "Zoom equation " + number : "Zoom unnumbered equation " + unnumbered;
       var host = container.parentElement;
       if (host.querySelector(":scope > .qwx-zoom-open")) return;
       // The document's listener works the button, so that a copy of it, as in
       // a hover preview of the equation, works too.
-      var el = button("Zoom equation", "\u2922", function () {});
+      var el = button(name, "\u2922", function () {});
       el.classList.add("qwx-zoom-open");
       host.classList.add("qwx-zoom-host");
       host.appendChild(el);
