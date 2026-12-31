@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 21:40:54 (PST)
+Last modified: 2026-12-30 21:57:18 (PST)
 
 > **NOTE:**
 >
@@ -64,7 +64,7 @@ Last modified: 2026-12-30 21:40:54 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Where the ideas came from). The ideas of [Remark 1](#rem-fp-ideas) and [Remark 2](#rem-fp-ideas-values) are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#rem-lambda-calculus) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation [\[3\]](#ref-church1936unsolvable). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) [\[4\]](#ref-mccarthy1960recursive), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
+> *Remark 3* (Where the ideas came from). The ideas of [Remark 1](#rem-fp-ideas) and [Remark 2](#rem-fp-ideas-values) are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#def-lambda-calculus) (defined on a later page) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation [\[3\]](#ref-church1936unsolvable). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) [\[4\]](#ref-mccarthy1960recursive), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
 
 > **NOTE:**
 >
