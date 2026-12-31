@@ -208,25 +208,15 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","/":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29","<":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29",">=":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29","cond":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","displayln":"https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28lib._racket%2Fprivate%2Fmisc..rkt%29._displayln%29%29","else":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","set!":"https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29","string-append":"https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-exr.callout {
-  border-left-color: #FFA500;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -238,15 +228,35 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -257,30 +267,6 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -296,15 +282,49 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-reading.callout {
+  border-left-color: #00695C;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -315,26 +335,6 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1135,7 +1135,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31 01:38:02 (PST)</p>
+      <p class="date">Last modified: 2026-12-31 09:32:59 (PST)</p>
     </div>
   </div>
   
@@ -1177,7 +1177,6 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li><a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 20 (* 3 (+ 1 1)))</code></a></li>
 <li><a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 2 3 4)</code></a></li>
 </ol>
-<p>Then write <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> in Racket.</p>
 </div>
 </div>
 </div>
@@ -1198,13 +1197,12 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span class="proof-title"><em>Solution 1</em>. </span>Work from the innermost parentheses outward.</p>
 <ol type="1">
 <li>
-<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 2)</code></a> is 3 and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 10 4)</code></a> is 6, so the expression is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 6)</code></a>, which returns 18.</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 2)</code></a> is 3 and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 10 4)</code></a> is 6, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 6)</code></a> returns 18.</li>
 <li>
-<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 1)</code></a> is 2, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 (+ 1 1))</code></a> is 6, and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 20 6)</code></a> returns 14.</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 1)</code></a> is 2 and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 2)</code></a> is 6, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 20 6)</code></a> returns 14.</li>
 <li>
-<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> can take any number of operands, and adds them all, so the expression returns 10.</li>
+<a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> takes any number of operands, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 2 3 4)</code></a> returns 10.</li>
 </ol>
-<p>The expression <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> subtracts 1 from the product of <span class="math inline">\(2 + 3\)</span> and 4, so in Racket it is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- (* (+ 2 3) 4) 1)</code></a>, which returns 19.</p>
 <p>Racket returns the same values:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">(*</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> <span class="op">(-</span> <span class="dv">10</span> <span class="dv">4</span><span class="op">))</span></span>
@@ -1212,9 +1210,42 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">(-</span> <span class="dv">20</span> <span class="op">(*</span> <span class="dv">3</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">)))</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 14</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">(+</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">; 10</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">(-</span> <span class="op">(*</span> <span class="op">(+</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">4</span><span class="op">)</span> <span class="dv">1</span><span class="op">)</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">; 19</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">; 10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-formula-to-racket" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Translating a formula into Racket)</strong></span> Write <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> in Racket.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-formula-to-racket" class="quarto-xref">Solution&nbsp;2</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-formula-to-racket" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The expression <span class="math inline">\((2 + 3) \cdot 4 - 1\)</span> subtracts 1 from the product of <span class="math inline">\(2 + 3\)</span> and 4, so in Racket it is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- (* (+ 2 3) 4) 1)</code></a>, which returns 19:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">(-</span> <span class="op">(*</span> <span class="op">(+</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">4</span><span class="op">)</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 19</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </div>
 </div>
@@ -1227,7 +1258,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="def-racket-expression" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Racket expression, prefix notation)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 1 (Racket expression)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the definition lists the syntax forms of a language, which an equation does not show -->
 <p>A <strong>Racket expression</strong> is an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> written in one of these forms:</p>
 <ul>
@@ -1235,14 +1266,13 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>a name, such as <code>x</code> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a>;</li>
 <li>an application <code>(f e1 ... en)</code>: an expression <code>f</code> for an operation or function, followed by its operands <code>e1</code>, …, <code>en</code>, which are expressions too, all inside one pair of parentheses.</li>
 </ul>
-<p>Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* (+ 2 3) 4)</code></a> adds first, and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 2 (* 3 4))</code></a> multiplies first.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="watch-box" class="watch-anchor">
 <div class="callout callout-style-default callout-videos callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1251,7 +1281,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Harold Abelson types numbers, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> and nested applications into Lisp and names the parts, in MIT’s 6.001 <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=1840s">Lecture 1A, from 30:40</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#ref-abelson1986sicpvideos" role="doc-biblioref">[3]</a></span>.</p>
 </div>
@@ -1282,7 +1312,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </figure>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"layout_parse_tree.R"</span><span class="op">)</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"layout_parse_tree.R"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_parse_tree.R"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">plot_parse_tree</span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"+"</span>, <span class="st">"1"</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="st">"*"</span>, <span class="st">"2"</span>, <span class="st">"3"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -1300,11 +1330,37 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
+<div id="def-prefix-notation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Prefix notation)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the definition is about where a symbol is written, which an equation does not show -->
+<p><strong>Prefix notation</strong> is a way of writing an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> with each operation before its operands <span class="citation" data-cites="wiktionary_prefix_notation"><a href="#ref-wiktionary_prefix_notation" role="doc-biblioref">[4]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-prefix-notation" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (No precedence rules in Racket). </span><a href="#def-racket-expression">Racket expressions</a> use <a href="#def-prefix-notation">prefix notation</a>. They need no precedence rules, because the nesting of the parentheses says which operation comes first: <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* (+ 2 3) 4)</code></a> adds first, and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 2 (* 3 4))</code></a> multiplies first.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
 <div id="def-evaluate" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Evaluate)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 3 (Evaluate)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: evaluating is an action on a piece of code, with no formula to display -->
 <!-- check-example-placement: allow: @exr-evaluate-nested, just before, and @rem-evaluation, just after, both evaluate expressions -->
-<p>To <strong>evaluate</strong> a <a href="#def-racket-expression">Racket expression</a> is to compute the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> that it stands for <span class="citation" data-cites="wiktionary_evaluate"><a href="#ref-wiktionary_evaluate" role="doc-biblioref">[4]</a></span>.</p>
+<p>To <strong>evaluate</strong> a <a href="#def-racket-expression">Racket expression</a> is to compute the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> that it stands for <span class="citation" data-cites="wiktionary_evaluate"><a href="#ref-wiktionary_evaluate" role="doc-biblioref">[5]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1316,7 +1372,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="rem-evaluation" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (How Racket evaluates an application). </span></p>
+<p><span class="proof-title"><em>Remark 2</em> (How Racket evaluates an application). </span></p>
 <!-- one-point-remark-ok: the second paragraph works an example of the rule in the first -->
 <p>To <a href="#def-evaluate">evaluate</a> an <a href="#def-racket-expression">application</a> <code>(f e1 ... en)</code>, Racket evaluates each operand <code>e1</code>, …, <code>en</code> to a value, then applies <code>f</code> to those values. In part 1 of <a href="#exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>:</p>
 <pre class="text"><code>(* (+ 1 2) (- 10 4))
@@ -1335,18 +1391,26 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="rem-program-expression" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Program expressions and mathematical expressions). </span></p>
-<!-- one-point-remark-ok: the list gives the ways evaluating can differ from the mathematics, and the last paragraph says when none applies -->
-<p>The mathematical <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> <span class="math inline">\(0.1 + 0.2\)</span> stands for its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>, whether or not anyone works that value out. A computer has to <a href="#def-evaluate">evaluate</a> a <a href="#def-racket-expression">Racket expression</a>, and that work can go differently from the mathematics:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Program expressions and mathematical expressions). </span>The mathematical <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> <span class="math inline">\(0.1 + 0.2\)</span> stands for its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>, whether or not anyone works that value out. A computer has to <a href="#def-evaluate">evaluate</a> a <a href="#def-racket-expression">Racket expression</a>, and that work can go differently from the mathematics. In <a href="#sol-formula-to-racket" class="quarto-xref">Solution&nbsp;2</a> it does not: the Racket expression there has the same value as the formula.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-evaluation-differences" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Ways a program can differ from the mathematics). </span>When Racket <a href="#def-evaluate">evaluates</a> an <a href="#def-racket-expression">expression</a>:</p>
 <ul>
-<li>It can round, because Racket stores a decimal such as <code>0.1</code> as a nearby number, and rounds the result of each operation on such numbers.</li>
-<li>It can stop with an error, and return no value.</li>
-<li>It can run forever, and return no value.</li>
-<li>It can have a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a> (defined on a later page), such as printing. <!-- check-forward-crossrefs: allow: the bullet says the definition is on a later page -->
+<li>It can round a decimal such as <code>0.1</code>, and round the result of each operation on decimals.</li>
+<li>It can stop with an error, or run forever, and return no value.</li>
+<li>It can have a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a> such as printing (defined on a later page). <!-- check-forward-crossrefs: allow: the bullet says the definition is on a later page -->
 </li>
 <li>It can return a different value the next time: <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._random%29%29" class="racket-doc-link" title="random in the Racket documentation"><code>(random 6)</code></a> returns a random <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> from 0 to 5.</li>
 </ul>
-<p>None of these outcomes occurs in <a href="#exr-evaluate-nested" class="quarto-xref">Exercise&nbsp;1</a>, so each Racket expression there has the same value as the formula it expresses.</p>
 </div>
 </div>
 </div>
@@ -1358,20 +1422,33 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="exm-program-expression" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Rounding and an error)</strong></span> &nbsp;</p>
-<!-- no-figure: the example is the output of three expressions -->
-<p>In mathematics, <span class="math inline">\(0.1 + 0.2 = 0.3\)</span>. Racket <a href="#rem-program-expression">rounds</a> when the numbers are written as decimals, but is exact when they are written as fractions:</p>
+<p><span class="theorem-title"><strong>Example 2 (Rounding a sum of decimals)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is the output of two expressions -->
+<p>In mathematics, <span class="math inline">\(0.1 + 0.2 = 0.3\)</span>. Racket <a href="#rem-evaluation-differences">rounds</a> when the numbers are written as decimals, but is exact when they are written as fractions:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">(+</span> <span class="fl">0.1</span> <span class="fl">0.2</span><span class="op">)</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 0.30000000000000004</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="op">(+</span> <span class="dv">1</span>/10 <span class="dv">2</span>/10<span class="op">)</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 3/10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">(+</span> <span class="fl">0.1</span> <span class="fl">0.2</span><span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 0.30000000000000004</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="op">(+</span> <span class="dv">1</span>/10 <span class="dv">2</span>/10<span class="op">)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 3/10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-divide-by-zero" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (An expression that returns no value)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is the error message of one expression -->
 <p>In mathematics, <span class="math inline">\(1/0\)</span> stands for no number. Racket accepts <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29" class="racket-doc-link" title="/ in the Racket documentation"><code>(/ 1 0)</code></a> as an <a href="#def-racket-expression">expression</a>, and stops with an error when it <a href="#def-evaluate">evaluates</a> it:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">(/</span> <span class="dv">1</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">; /: division by zero</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">(/</span> <span class="dv">1</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">; /: division by zero</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1387,10 +1464,10 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="exr-formula-from-code" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Reading a definition)</strong></span> This Racket code defines a function named <code>h</code>:</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Reading a definition)</strong></span> This Racket code defines a function named <code>h</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>h x<span class="op">)</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(-</span> <span class="op">(*</span> x x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>h x<span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(-</span> <span class="op">(*</span> x x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol type="1">
 <li>Write <span class="math inline">\(h(x)\)</span> as a formula in ordinary mathematical notation.</li>
@@ -1402,19 +1479,19 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-formula-from-code" class="quarto-xref">Solution&nbsp;2</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-formula-from-code" class="quarto-xref">Solution&nbsp;3</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-formula-from-code" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span><span class="callouty-title-only"></span></p>
+<p><span class="proof-title"><em>Solution 3</em>. </span><span class="callouty-title-only"></span></p>
 <ol type="1">
 <li>
 <span class="math inline">\(h(x) = x^2 - 2x\)</span>, since <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* x x)</code></a> is <span class="math inline">\(x^2\)</span> and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 2 x)</code></a> is <span class="math inline">\(2x\)</span>.</li>
@@ -1424,10 +1501,10 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </ol>
 <p>Racket returns the same values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>h <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 15</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>h <span class="op">(</span>h <span class="dv">3</span><span class="op">))</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>h <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 15</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>h <span class="op">(</span>h <span class="dv">3</span><span class="op">))</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1440,10 +1517,10 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="def-program-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Program function, procedure)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 4 (Program function, procedure)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a program function is a piece of code, which has no equation -->
 <!-- local-definition-ok: a program function is named code that runs, not the mathematical function of @mcs:def-function, as the second paragraph says -->
-<p>A <strong>program function</strong>, also called a <strong>procedure</strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong> <span class="citation" data-cites="wikipedia_function_programming wiktionary_function wiktionary_procedure"><a href="#ref-wikipedia_function_programming" role="doc-biblioref">[5]</a>, <a href="#ref-wiktionary_function" role="doc-biblioref">[6]</a>, <a href="#ref-wiktionary_procedure" role="doc-biblioref">[7]</a></span>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
+<p>A <strong>program function</strong>, also called a <strong>procedure</strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong> <span class="citation" data-cites="wikipedia_function_programming wiktionary_function wiktionary_procedure"><a href="#ref-wikipedia_function_programming" role="doc-biblioref">[6]</a>, <a href="#ref-wiktionary_function" role="doc-biblioref">[7]</a>, <a href="#ref-wiktionary_procedure" role="doc-biblioref">[8]</a></span>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
 <p>A program function is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
 <ul>
 <li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable;</li>
@@ -1462,31 +1539,46 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="exm-program-function" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Two program functions that are not mathematical functions)</strong></span> <code>greet</code> prints a line, a side effect, besides returning a value:</p>
+<p><span class="theorem-title"><strong>Example 4 (A program function that prints)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is about printed output, so there is no data, model or shape to draw -->
+<p>The <a href="#def-program-function">program function</a> <code>greet</code> returns a value and also prints a line:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>greet name<span class="op">)</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>displayln <span class="st">"Welcome!"</span><span class="op">)</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">string-append</span> <span class="st">"Hi, "</span> name<span class="op">))</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>greet <span class="st">"Ada"</span><span class="op">)</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">; Welcome!</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">; "Hi, Ada"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>greet name<span class="op">)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span>displayln <span class="st">"Welcome!"</span><span class="op">)</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">string-append</span> <span class="st">"Hi, "</span> name<span class="op">))</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>greet <span class="st">"Ada"</span><span class="op">)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">; Welcome!</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">; "Hi, Ada"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>next-ticket</code> changes the variable <code>count</code> outside it, so applying it twice to the same argument returns two different values:</p>
+<p>Printing is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a> (defined on a later page). <!-- check-forward-crossrefs: allow: the sentence says the definition is on a later page --> A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> only gives a value, so <code>greet</code> is not one.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-next-ticket" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Two values at the same argument)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is about a changing variable, so there is no data, model or shape to draw -->
+<p>The <a href="#def-program-function">program function</a> <code>next-ticket</code> changes the variable <code>count</code> outside it:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> count </span><span class="dv">0</span><span class="op">)</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>next-ticket prefix<span class="op">)</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">set!</span> count <span class="op">(+</span> count <span class="dv">1</span><span class="op">))</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">list</span> prefix count<span class="op">))</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>next-ticket <span class="st">"A"</span><span class="op">)</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">; '("A" 1)</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>next-ticket <span class="st">"A"</span><span class="op">)</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co">; '("A" 2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> count </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>next-ticket prefix<span class="op">)</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">set!</span> count <span class="op">(+</span> count <span class="dv">1</span><span class="op">))</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">list</span> prefix count<span class="op">))</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>next-ticket <span class="st">"A"</span><span class="op">)</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">; '("A" 1)</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>next-ticket <span class="st">"A"</span><span class="op">)</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">; '("A" 2)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>No mathematical function gives two values at the same argument, so <code>next-ticket</code> does not compute one.</p>
-<!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
+<p>No mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> gives two values at the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, so <code>next-ticket</code> does not compute one.</p>
 </div>
 </div>
 </div>
@@ -1498,7 +1590,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="rem-program-function-names" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#def-program-function">program function</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm"><a href="#ref-ada2022rm" role="doc-biblioref">[8, Sec. 6]</a></span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide"><a href="#ref-racketguide" role="doc-biblioref">[9, Sec. 4.3]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Names that mark a difference). </span>Some languages use two of these names for different kinds of <a href="#def-program-function">program function</a>. In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value <span class="citation" data-cites="ada2022rm"><a href="#ref-ada2022rm" role="doc-biblioref">[9, Sec. 6]</a></span>. Racket uses “function” and “procedure” as synonyms: its guide calls <code>(proc-expr arg-expr ...)</code> “a function call”, “also known as a procedure application” <span class="citation" data-cites="racketguide"><a href="#ref-racketguide" role="doc-biblioref">[10, Sec. 4.3]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1510,11 +1602,11 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="def-racket-define" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Defining a function in Racket)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 5 (Defining a function in Racket)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a syntax form is shown as a code template, which an equation does not show -->
 <p>The Racket definition</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>f x1 ... xn<span class="op">)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>defines a function named <code>f</code> with <strong>parameters</strong> <code>x1</code>, …, <code>xn</code>: names that stand for its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>. To evaluate an application <code>(f a1 ... an)</code>, Racket evaluates the arguments <code>a1</code>, …, <code>an</code>, replaces each parameter in <code>body</code> by the value of its argument, and evaluates the result. The value of the application is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> of <code>f</code> at those arguments.</p>
 </div>
 </div>
@@ -1527,7 +1619,7 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 </div>
 <div class="callout-body-container">
 <div id="exm-racket-substitution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Replacing a parameter by its argument)</strong></span> <a href="#fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#def-racket-define" class="quarto-xref">Definition&nbsp;4</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#exr-formula-from-code" class="quarto-xref">Exercise&nbsp;2</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step <a href="#rem-evaluation">replaces one application by its value</a>.</p>
+<p><span class="theorem-title"><strong>Example 6 (Replacing a parameter by its argument)</strong></span> <a href="#fig-racket-substitution" class="quarto-xref">Figure&nbsp;2</a> shows how <a href="#def-racket-define" class="quarto-xref">Definition&nbsp;5</a> evaluates <code>(h 5)</code>, with <code>h</code> from <a href="#exr-formula-from-code" class="quarto-xref">Exercise&nbsp;3</a>. Its first step replaces each <code>x</code> in the body of <code>h</code> by the argument 5. Each later step <a href="#rem-evaluation">replaces one application by its value</a>.</p>
 <div id="fig-racket-substitution" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-racket-substitution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its replacement.
@@ -1544,7 +1636,7 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </figure>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_reduction.R"</span><span class="op">)</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_reduction.R"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">plot_reduction</span><span class="op">(</span></span>
 <span>  steps <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"(h 5)"</span>, <span class="st">"(- (* 5 5) (* 2 5))"</span>, <span class="st">"(- 25 (* 2 5))"</span>, <span class="st">"(- 25 10)"</span>, <span class="st">"15"</span></span>
@@ -1562,7 +1654,7 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </div>
 <div id="watch-lecture-1b-from-2-31" class="watch-anchor">
 <div class="callout callout-style-default callout-videos callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1571,7 +1663,7 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#ref-abelson1986sicpvideos" role="doc-biblioref">[3]</a></span>.</p>
 </div>
@@ -1585,9 +1677,9 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </div>
 <div class="callout-body-container">
 <div id="rem-method" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#ref-wikipedia_method_programming" role="doc-biblioref">[10]</a></span> is a <a href="#def-program-function">program function</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
+<p><span class="proof-title"><em>Remark 6</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#ref-wikipedia_method_programming" role="doc-biblioref">[11]</a></span> is a <a href="#def-program-function">program function</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span>, <span class="fl">4</span>, <span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
 <span><span class="co">#&gt;       2       4       4       5       5      10</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"cat"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -1622,12 +1714,12 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </div>
 <div class="callout-body-container">
 <div id="exr-ticket-price" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&lt;</span> age <span class="dv">18</span><span class="op">)</span> <span class="dv">8</span><span class="op">]</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="dv">12</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&lt;</span> age <span class="dv">18</span><span class="op">)</span> <span class="dv">8</span><span class="op">]</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="dv">12</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Each line in square brackets pairs a test with a value. Evaluate <code>(ticket-price 4)</code>, <code>(ticket-price 5)</code>, <code>(ticket-price 17)</code>, and <code>(ticket-price 70)</code> by hand.</p>
 </div>
@@ -1635,39 +1727,53 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-ticket-price" class="quarto-xref">Solution&nbsp;3</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-ticket-price" class="quarto-xref">Solution&nbsp;4</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-ticket-price" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>Racket tries the tests in order and returns the value beside the first true one:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>Racket returns the value beside the first true test:</p>
 <ul>
 <li>
 <code>(ticket-price 4)</code> returns 0, since <span class="math inline">\(4 &lt; 5\)</span>.</li>
 <li>
-<code>(ticket-price 5)</code> returns 8, since <span class="math inline">\(5 &lt; 5\)</span> is false but <span class="math inline">\(5 &lt; 18\)</span> is true.</li>
+<code>(ticket-price 5)</code> returns 8: <span class="math inline">\(5 &lt; 5\)</span> is false, but <span class="math inline">\(5 &lt; 18\)</span> is true.</li>
 <li>
 <code>(ticket-price 17)</code> returns 8, since <span class="math inline">\(17 &lt; 18\)</span>.</li>
 <li>
-<code>(ticket-price 70)</code> returns 12, since neither test is true, so the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line applies.</li>
+<code>(ticket-price 70)</code> returns 12: neither test is true, so the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line applies.</li>
 </ul>
-<p>Racket returns the same values:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-ticket-price-run" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Running the four calls)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is the output of four calls -->
+<!-- check-example-placement: allow: the calls check the solution just before, which is too long for one slide with them -->
+<p>Racket returns the values that <a href="#sol-ticket-price" class="quarto-xref">Solution&nbsp;4</a> finds by hand:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 0</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">17</span><span class="op">)</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">70</span><span class="op">)</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 0</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">17</span><span class="op">)</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co">; 8</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>ticket-price <span class="dv">70</span><span class="op">)</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1680,25 +1786,25 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </div>
 <div class="callout-body-container">
 <div id="exr-ticket-price-cases" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The ticket price by cases)</strong></span> Continuing from <a href="#exr-ticket-price" class="quarto-xref">Exercise&nbsp;3</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The ticket price by cases)</strong></span> Continuing from <a href="#exr-ticket-price" class="quarto-xref">Exercise&nbsp;4</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
 </div>
 </div>
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-ticket-price-cases" class="quarto-xref">Solution&nbsp;4</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-ticket-price-cases" class="quarto-xref">Solution&nbsp;5</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-ticket-price-cases" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
 <p><span id="eqn-ddeadbd0" class="equation-anchor-auto"><span class="math display">\[
 p(a) =
 \begin{cases}
@@ -1707,7 +1813,7 @@ p(a) =
 12 &amp; \text{if } a \ge 18.
 \end{cases}
 \]</span></span></p>
-<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#sol-ticket-price" class="quarto-xref">Solution&nbsp;3</a>: <span class="math inline">\(p(4) = 0\)</span>, <span class="math inline">\(p(5) = 8\)</span>, <span class="math inline">\(p(17) = 8\)</span>, and <span class="math inline">\(p(70) = 12\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> gives the values that Racket returns in <a href="#exm-ticket-price-run" class="quarto-xref">Example&nbsp;7</a>: 0 at age 4, 8 at age 5, 8 at age 17, and 12 at age 70.</p>
 </div>
 </div>
 </div>
@@ -1719,9 +1825,9 @@ p(a) =
 </div>
 <div class="callout-body-container">
 <div id="def-booleans" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Boolean)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 6 (Boolean)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a Boolean is one of two values, not a mathematical object with a formula -->
-<p>A <strong>Boolean</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> that is either true or false <span class="citation" data-cites="wiktionary_boolean"><a href="#ref-wiktionary_boolean" role="doc-biblioref">[11]</a></span>. Racket writes the two Booleans as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns a Boolean, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a>, and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine Booleans: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
+<p>A <strong>Boolean</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a> that is either true or false <span class="citation" data-cites="wiktionary_boolean"><a href="#ref-wiktionary_boolean" role="doc-biblioref">[12]</a></span>. Racket writes the two Booleans as <code>#t</code> (true) and <code>#f</code> (false). A comparison such as <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; 4 5)</code></a> or <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= 3 7)</code></a> returns a Boolean, and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a>, and <a href="https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29" class="racket-doc-link" title="not in the Racket documentation"><code>not</code></a> combine Booleans: <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>(and (&lt; 1 2) (&lt; 3 2))</code></a> returns <code>#f</code>.</p>
 </div>
 </div>
 </div>
@@ -1733,7 +1839,7 @@ p(a) =
 </div>
 <div class="callout-body-container">
 <div id="def-if-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (<code>if</code>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 7 (<code>if</code>)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
 <p>The <a href="#def-racket-expression">expression</a> <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if test a b)</code></a> evaluates <code>test</code>, and returns the value of <code>a</code> if <code>test</code> is true and the value of <code>b</code> if it is false.</p>
 </div>
@@ -1747,7 +1853,7 @@ p(a) =
 </div>
 <div class="callout-body-container">
 <div id="exm-absolute-value" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Absolute value with <code>if</code>)</strong></span> The absolute value <span id="eqn-6857390c" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 8 (Absolute value with <code>if</code>)</strong></span> The absolute value <span id="eqn-6857390c" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left|x\right|\mathclose{} =
 \begin{cases}
 -x &amp; \text{if } x &lt; 0, \\
@@ -1755,10 +1861,10 @@ x &amp; \text{otherwise}
 \end{cases}
 \]</span></span> has two cases, so <a href="#def-if-cond">one <code>if</code></a> is enough:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Racket already has this function, under the name <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29" class="racket-doc-link" title="abs in the Racket documentation"><code>abs</code></a>.</p>
 <!-- local-definition-ok: this example computes the absolute value in Racket with `if`; the mds example works values out by hand -->
@@ -1773,12 +1879,12 @@ x &amp; \text{otherwise}
 </div>
 <div class="callout-body-container">
 <div id="exm-absolute-value-call" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Calling <code>absolute</code>)</strong></span> Applied to <span class="math inline">\(-7\)</span> and to <span class="math inline">\(2\)</span>, the function of <a href="#exm-absolute-value" class="quarto-xref">Example&nbsp;5</a> returns their absolute values:</p>
+<p><span class="theorem-title"><strong>Example 9 (Calling <code>absolute</code>)</strong></span> Applied to <span class="math inline">\(-7\)</span> and to <span class="math inline">\(2\)</span>, the function of <a href="#exm-absolute-value" class="quarto-xref">Example&nbsp;8</a> returns their absolute values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 7</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 7</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><a href="#fig-absolute-value" class="quarto-xref">Figure&nbsp;3</a> shows that the two cases meet at 0, so no output is negative.</p>
 <div id="fig-absolute-value" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1807,7 +1913,7 @@ Figure&nbsp;3: The absolute value of <span class="math inline">\(x\)</span>, wit
 </div>
 <div class="callout-body-container">
 <div id="exm-absolute-value-branches" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The branches of <code>absolute</code>)</strong></span> <a href="#fig-absolute-value-branches" class="quarto-xref">Figure&nbsp;4</a> draws the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> in <a href="#exm-absolute-value">the <code>absolute</code> function</a> as a flowchart. For <code>(absolute -7)</code>, the test <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; -7 0)</code></a> is true, so the evaluation follows the arrow down and returns <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- -7)</code></a>, which is 7. For <code>(absolute 2)</code>, the test is false, so it follows the arrow right and returns 2.</p>
+<p><span class="theorem-title"><strong>Example 10 (The branches of <code>absolute</code>)</strong></span> <a href="#fig-absolute-value-branches" class="quarto-xref">Figure&nbsp;4</a> draws the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> in <a href="#exm-absolute-value">the <code>absolute</code> function</a> as a flowchart. For <code>(absolute -7)</code>, the test <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>(&lt; -7 0)</code></a> is true, so the evaluation follows the arrow down and returns <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- -7)</code></a>, which is 7. For <code>(absolute 2)</code>, the test is false, so it follows the arrow right and returns 2.</p>
 <div id="fig-absolute-value-branches" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-absolute-value-branches-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if (&lt; x 0) (- x) x)</code></a>.
@@ -1824,7 +1930,7 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 </figure>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_cond_flowchart.R"</span><span class="op">)</span><span class="op">)</span></span>
+<details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html">file.path</a></span><span class="op">(</span><span class="st">".."</span>, <span class="st">"R"</span>, <span class="st">"plot_cond_flowchart.R"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu">plot_cond_flowchart</span><span class="op">(</span>tests <span class="op">=</span> <span class="st">"(&lt; x 0)"</span>, results <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"(- x)"</span>, <span class="st">"x"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -1839,13 +1945,13 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 <div class="callout-body-container">
 <div id="def-cond" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (<code>cond</code>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Definition 8 (<code>cond</code>)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
 <p>The <a href="#def-racket-expression">expression</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>      ...</span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>      ...</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> applies only when every case before it fails.</p>
 </div>
 </div>
@@ -1858,7 +1964,7 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 <div class="callout-body-container">
 <div id="rem-if-cond-special" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (<code>if</code> and <code>cond</code> are not applications). </span><a href="#def-if-cond"><code>if</code></a> and <a href="#def-cond"><code>cond</code></a> look like <a href="#def-racket-expression">applications</a>, but they are not: an application <a href="#rem-evaluation">evaluates all of its operands</a>, while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one branch they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
+<p><span class="proof-title"><em>Remark 7</em> (<code>if</code> and <code>cond</code> are not applications). </span><a href="#def-if-cond"><code>if</code></a> and <a href="#def-cond"><code>cond</code></a> look like <a href="#def-racket-expression">applications</a>, but they are not: an application <a href="#rem-evaluation">evaluates all of its operands</a>, while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one branch they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
 </div>
 </div>
 </div>
@@ -1870,13 +1976,13 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 <div class="callout-body-container">
 <div id="exr-letter-grade-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Ordering the cases of a <code>cond</code>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Ordering the cases of a <code>cond</code>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Give the order of these lines that makes <code>letter-grade</code> return those grades.</p>
@@ -1885,53 +1991,62 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 </div>
 </div>
 <div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Solution</span><a href="#sol-letter-grade-parsons" class="quarto-xref">Solution&nbsp;5</a>
+<span class="screen-reader-only">Solution</span><a href="#sol-letter-grade-parsons" class="quarto-xref">Solution&nbsp;6</a>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-letter-grade-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>In a correct order, the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> line comes first, and the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line comes last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a>. The three tests go from the highest bound down:</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>In a correct order, the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> line comes first, and the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line comes last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a>. The three tests go from the highest bound down:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">95</span><span class="op">)</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co">; "A"</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">85</span><span class="op">)</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co">; "B"</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">70</span><span class="op">)</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="co">; "C"</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">42</span><span class="op">)</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="co">; "F"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The order of the tests matters, because <a href="#def-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
-<p>Racket returns those grades:</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">95</span><span class="op">)</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co">; "A"</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">85</span><span class="op">)</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">; "B"</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">70</span><span class="op">)</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="co">; "C"</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>letter-grade <span class="dv">42</span><span class="op">)</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="co">; "F"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 </div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-letter-grade-order" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (The order of the tests matters). </span>In <code>letter-grade</code> from <a href="#exr-letter-grade-parsons" class="quarto-xref">Exercise&nbsp;6</a>, the test for the highest bound has to come first, because <a href="#def-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
 </div>
 </div>
 </div>
 </div>
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
-<li><a href="#def-racket-expression"><span class="quarto-xref">Definition&nbsp;1</span> (Racket expression, prefix notation)</a></li>
-<li><a href="#def-evaluate"><span class="quarto-xref">Definition&nbsp;2</span> (Evaluate)</a></li>
-<li><a href="#def-program-function"><span class="quarto-xref">Definition&nbsp;3</span> (Program function, procedure)</a></li>
-<li><a href="#def-racket-define"><span class="quarto-xref">Definition&nbsp;4</span> (Defining a function in Racket)</a></li>
-<li><a href="#def-booleans"><span class="quarto-xref">Definition&nbsp;5</span> (Boolean)</a></li>
-<li><a href="#def-if-cond"><span class="quarto-xref">Definition&nbsp;6</span> (<code>if</code>)</a></li>
-<li><a href="#def-cond"><span class="quarto-xref">Definition&nbsp;7</span> (<code>cond</code>)</a></li>
+<li><a href="#def-racket-expression"><span class="quarto-xref">Definition&nbsp;1</span> (Racket expression)</a></li>
+<li><a href="#def-prefix-notation"><span class="quarto-xref">Definition&nbsp;2</span> (Prefix notation)</a></li>
+<li><a href="#def-evaluate"><span class="quarto-xref">Definition&nbsp;3</span> (Evaluate)</a></li>
+<li><a href="#def-program-function"><span class="quarto-xref">Definition&nbsp;4</span> (Program function, procedure)</a></li>
+<li><a href="#def-racket-define"><span class="quarto-xref">Definition&nbsp;5</span> (Defining a function in Racket)</a></li>
+<li><a href="#def-booleans"><span class="quarto-xref">Definition&nbsp;6</span> (Boolean)</a></li>
+<li><a href="#def-if-cond"><span class="quarto-xref">Definition&nbsp;7</span> (<code>if</code>)</a></li>
+<li><a href="#def-cond"><span class="quarto-xref">Definition&nbsp;8</span> (<code>cond</code>)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
@@ -1948,43 +2063,48 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 <div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>
 </div>
 </div>
-<div id="ref-wiktionary_evaluate" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_prefix_notation" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Prefix notation — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/prefix_notation">https://en.wiktionary.org/wiki/prefix_notation</a>
+</div>
+</div>
+<div id="ref-wiktionary_evaluate" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Evaluate — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/evaluate">https://en.wiktionary.org/wiki/evaluate</a>
 </div>
 </div>
 <div id="ref-wikipedia_function_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Function (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Function_(computer_programming)">https://en.wikipedia.org/wiki/Function_(computer_programming)</a>
 </div>
 </div>
 <div id="ref-wiktionary_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Function — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/function">https://en.wiktionary.org/wiki/function</a>
 </div>
 </div>
 <div id="ref-wiktionary_procedure" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Procedure — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/procedure">https://en.wiktionary.org/wiki/procedure</a>
 </div>
 </div>
 <div id="ref-ada2022rm" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, <em>Ada reference manual: Language and standard libraries (<span>Ada</span> 2022)</em>. 2023. Available: <a href="http://www.ada-auth.org/standards/22rm/html/RM-6.html">http://www.ada-auth.org/standards/22rm/html/RM-6.html</a>
 </div>
 </div>
 <div id="ref-racketguide" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">M. Flatt, R. B. Findler, and PLT, <em>The <span>Racket</span> guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/guide/application.html">https://docs.racket-lang.org/guide/application.html</a>
 </div>
 </div>
 <div id="ref-wikipedia_method_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Method (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Method_(computer_programming)">https://en.wikipedia.org/wiki/Method_(computer_programming)</a>
 </div>
 </div>
 <div id="ref-wiktionary_boolean" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Boolean — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/Boolean">https://en.wiktionary.org/wiki/Boolean</a>
 </div>
 </div>
@@ -1993,7 +2113,7 @@ Figure&nbsp;4: The two branches of <a href="https://docs.racket-lang.org/referen
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-booleans":"chapters/_subfiles/functional-programming/_booleans_def.qmd","def-cond":"chapters/_subfiles/functional-programming/_cond_def.qmd","def-evaluate":"chapters/_subfiles/functional-programming/_evaluate_def.qmd","def-if-cond":"chapters/_subfiles/functional-programming/_if-cond_def.qmd","def-program-function":"chapters/_subfiles/functional-programming/_program-function_def.qmd","def-racket-define":"chapters/_subfiles/functional-programming/_racket-define_def.qmd","def-racket-expression":"chapters/_subfiles/functional-programming/_racket-expression_def.qmd","exm-absolute-value":"chapters/_subfiles/functional-programming/_absolute-value_exm.qmd","exm-absolute-value-branches":"chapters/_subfiles/functional-programming/_absolute-value-branches_exm.qmd","exm-absolute-value-call":"chapters/_subfiles/functional-programming/_absolute-value-call_exm.qmd","exm-program-expression":"chapters/_subfiles/functional-programming/_program-expression_exm.qmd","exm-program-function":"chapters/_subfiles/functional-programming/_program-function_exm.qmd","exm-racket-parse-tree":"chapters/_subfiles/functional-programming/_racket-parse-tree_exm.qmd","exm-racket-substitution":"chapters/_subfiles/functional-programming/_substitution_exm.qmd","exr-evaluate-nested":"chapters/_subfiles/functional-programming/_evaluate-nested_exr.qmd","exr-formula-from-code":"chapters/_subfiles/functional-programming/_formula-from-code_exr.qmd","exr-letter-grade-parsons":"chapters/_subfiles/functional-programming/_letter-grade-parsons_exr.qmd","exr-ticket-price":"chapters/_subfiles/functional-programming/_ticket-price_exr.qmd","exr-ticket-price-cases":"chapters/_subfiles/functional-programming/_ticket-price-cases_exr.qmd","rem-evaluation":"chapters/_subfiles/functional-programming/_evaluation_rem.qmd","rem-if-cond-special":"chapters/_subfiles/functional-programming/_if-cond-special_rem.qmd","rem-method":"chapters/_subfiles/functional-programming/_method_rem.qmd","rem-program-expression":"chapters/_subfiles/functional-programming/_program-expression_rem.qmd","rem-program-function-names":"chapters/_subfiles/functional-programming/_program-function-names_rem.qmd","sol-evaluate-nested":"chapters/_subfiles/functional-programming/_evaluate-nested_sol.qmd","sol-formula-from-code":"chapters/_subfiles/functional-programming/_formula-from-code_sol.qmd","sol-letter-grade-parsons":"chapters/_subfiles/functional-programming/_letter-grade-parsons_sol.qmd","sol-ticket-price":"chapters/_subfiles/functional-programming/_ticket-price_sol.qmd","sol-ticket-price-cases":"chapters/_subfiles/functional-programming/_ticket-price-cases_sol.qmd"},"page":"chapters/writing-functions.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-booleans":"chapters/_subfiles/functional-programming/_booleans_def.qmd","def-cond":"chapters/_subfiles/functional-programming/_cond_def.qmd","def-evaluate":"chapters/_subfiles/functional-programming/_evaluate_def.qmd","def-if-cond":"chapters/_subfiles/functional-programming/_if-cond_def.qmd","def-prefix-notation":"chapters/_subfiles/functional-programming/_prefix-notation_def.qmd","def-program-function":"chapters/_subfiles/functional-programming/_program-function_def.qmd","def-racket-define":"chapters/_subfiles/functional-programming/_racket-define_def.qmd","def-racket-expression":"chapters/_subfiles/functional-programming/_racket-expression_def.qmd","exm-absolute-value":"chapters/_subfiles/functional-programming/_absolute-value_exm.qmd","exm-absolute-value-branches":"chapters/_subfiles/functional-programming/_absolute-value-branches_exm.qmd","exm-absolute-value-call":"chapters/_subfiles/functional-programming/_absolute-value-call_exm.qmd","exm-divide-by-zero":"chapters/_subfiles/functional-programming/_divide-by-zero_exm.qmd","exm-next-ticket":"chapters/_subfiles/functional-programming/_next-ticket_exm.qmd","exm-program-expression":"chapters/_subfiles/functional-programming/_program-expression_exm.qmd","exm-program-function":"chapters/_subfiles/functional-programming/_program-function_exm.qmd","exm-racket-parse-tree":"chapters/_subfiles/functional-programming/_racket-parse-tree_exm.qmd","exm-racket-substitution":"chapters/_subfiles/functional-programming/_substitution_exm.qmd","exm-ticket-price-run":"chapters/_subfiles/functional-programming/_ticket-price-run_exm.qmd","exr-evaluate-nested":"chapters/_subfiles/functional-programming/_evaluate-nested_exr.qmd","exr-formula-from-code":"chapters/_subfiles/functional-programming/_formula-from-code_exr.qmd","exr-formula-to-racket":"chapters/_subfiles/functional-programming/_formula-to-racket_exr.qmd","exr-letter-grade-parsons":"chapters/_subfiles/functional-programming/_letter-grade-parsons_exr.qmd","exr-ticket-price":"chapters/_subfiles/functional-programming/_ticket-price_exr.qmd","exr-ticket-price-cases":"chapters/_subfiles/functional-programming/_ticket-price-cases_exr.qmd","rem-evaluation":"chapters/_subfiles/functional-programming/_evaluation_rem.qmd","rem-evaluation-differences":"chapters/_subfiles/functional-programming/_evaluation-differences_rem.qmd","rem-if-cond-special":"chapters/_subfiles/functional-programming/_if-cond-special_rem.qmd","rem-letter-grade-order":"chapters/_subfiles/functional-programming/_letter-grade-order_rem.qmd","rem-method":"chapters/_subfiles/functional-programming/_method_rem.qmd","rem-prefix-notation":"chapters/_subfiles/functional-programming/_prefix-notation_rem.qmd","rem-program-expression":"chapters/_subfiles/functional-programming/_program-expression_rem.qmd","rem-program-function-names":"chapters/_subfiles/functional-programming/_program-function-names_rem.qmd","sol-evaluate-nested":"chapters/_subfiles/functional-programming/_evaluate-nested_sol.qmd","sol-formula-from-code":"chapters/_subfiles/functional-programming/_formula-from-code_sol.qmd","sol-formula-to-racket":"chapters/_subfiles/functional-programming/_formula-to-racket_sol.qmd","sol-letter-grade-parsons":"chapters/_subfiles/functional-programming/_letter-grade-parsons_sol.qmd","sol-ticket-price":"chapters/_subfiles/functional-programming/_ticket-price_sol.qmd","sol-ticket-price-cases":"chapters/_subfiles/functional-programming/_ticket-price-cases_sol.qmd"},"page":"chapters/writing-functions.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3659,127 +3779,163 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-expression_def.qmd &gt;}}</span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_formula-to-racket_exr.qmd &gt;}}</span>
 <span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-expression_videos.qmd &gt;}}</span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_formula-to-racket_sol.qmd &gt;}}</span>
 <span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-parse-tree_exm.qmd &gt;}}</span>
+<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-expression_def.qmd &gt;}}</span>
 <span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_evaluate_def.qmd &gt;}}</span>
+<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-expression_videos.qmd &gt;}}</span>
 <span id="cb22-51"><a href="#cb22-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_evaluation_rem.qmd &gt;}}</span>
+<span id="cb22-52"><a href="#cb22-52" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-53"><a href="#cb22-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-54"><a href="#cb22-54" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-54"><a href="#cb22-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-parse-tree_exm.qmd &gt;}}</span>
 <span id="cb22-55"><a href="#cb22-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-56"><a href="#cb22-56" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-expression_rem.qmd &gt;}}</span>
+<span id="cb22-56"><a href="#cb22-56" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-57"><a href="#cb22-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-58"><a href="#cb22-58" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-58"><a href="#cb22-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_prefix-notation_def.qmd &gt;}}</span>
 <span id="cb22-59"><a href="#cb22-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-60"><a href="#cb22-60" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-expression_exm.qmd &gt;}}</span>
+<span id="cb22-60"><a href="#cb22-60" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_prefix-notation_rem.qmd &gt;}}</span>
 <span id="cb22-61"><a href="#cb22-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-62"><a href="#cb22-62" aria-hidden="true" tabindex="-1"></a><span class="fu"># Functions {#sec-racket-functions}</span></span>
+<span id="cb22-62"><a href="#cb22-62" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-63"><a href="#cb22-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-64"><a href="#cb22-64" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_formula-from-code_exr.qmd &gt;}}</span>
+<span id="cb22-64"><a href="#cb22-64" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_evaluate_def.qmd &gt;}}</span>
 <span id="cb22-65"><a href="#cb22-65" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-66"><a href="#cb22-66" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-67"><a href="#cb22-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-68"><a href="#cb22-68" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_formula-from-code_sol.qmd &gt;}}</span>
+<span id="cb22-68"><a href="#cb22-68" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_evaluation_rem.qmd &gt;}}</span>
 <span id="cb22-69"><a href="#cb22-69" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-70"><a href="#cb22-70" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-71"><a href="#cb22-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-72"><a href="#cb22-72" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-function_def.qmd &gt;}}</span>
+<span id="cb22-72"><a href="#cb22-72" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-expression_rem.qmd &gt;}}</span>
 <span id="cb22-73"><a href="#cb22-73" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-74"><a href="#cb22-74" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-75"><a href="#cb22-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-76"><a href="#cb22-76" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-function_exm.qmd &gt;}}</span>
+<span id="cb22-76"><a href="#cb22-76" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_evaluation-differences_rem.qmd &gt;}}</span>
 <span id="cb22-77"><a href="#cb22-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-78"><a href="#cb22-78" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-79"><a href="#cb22-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-80"><a href="#cb22-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-function-names_rem.qmd &gt;}}</span>
+<span id="cb22-80"><a href="#cb22-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-expression_exm.qmd &gt;}}</span>
 <span id="cb22-81"><a href="#cb22-81" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-82"><a href="#cb22-82" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-83"><a href="#cb22-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-84"><a href="#cb22-84" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-define_def.qmd &gt;}}</span>
+<span id="cb22-84"><a href="#cb22-84" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_divide-by-zero_exm.qmd &gt;}}</span>
 <span id="cb22-85"><a href="#cb22-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-86"><a href="#cb22-86" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-86"><a href="#cb22-86" aria-hidden="true" tabindex="-1"></a><span class="fu"># Functions {#sec-racket-functions}</span></span>
 <span id="cb22-87"><a href="#cb22-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-88"><a href="#cb22-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_substitution_exm.qmd &gt;}}</span>
+<span id="cb22-88"><a href="#cb22-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_formula-from-code_exr.qmd &gt;}}</span>
 <span id="cb22-89"><a href="#cb22-89" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-90"><a href="#cb22-90" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-91"><a href="#cb22-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-92"><a href="#cb22-92" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_substitution_videos.qmd &gt;}}</span>
+<span id="cb22-92"><a href="#cb22-92" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_formula-from-code_sol.qmd &gt;}}</span>
 <span id="cb22-93"><a href="#cb22-93" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-94"><a href="#cb22-94" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-95"><a href="#cb22-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-96"><a href="#cb22-96" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_method_rem.qmd &gt;}}</span>
+<span id="cb22-96"><a href="#cb22-96" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-function_def.qmd &gt;}}</span>
 <span id="cb22-97"><a href="#cb22-97" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-98"><a href="#cb22-98" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-99"><a href="#cb22-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-100"><a href="#cb22-100" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_expression-or-algorithm-practice_tip.qmd &gt;}}</span>
+<span id="cb22-100"><a href="#cb22-100" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-function_exm.qmd &gt;}}</span>
 <span id="cb22-101"><a href="#cb22-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-102"><a href="#cb22-102" aria-hidden="true" tabindex="-1"></a><span class="fu"># Cases {#sec-racket-cases}</span></span>
+<span id="cb22-102"><a href="#cb22-102" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-103"><a href="#cb22-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-104"><a href="#cb22-104" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price_exr.qmd &gt;}}</span>
+<span id="cb22-104"><a href="#cb22-104" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_next-ticket_exm.qmd &gt;}}</span>
 <span id="cb22-105"><a href="#cb22-105" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-106"><a href="#cb22-106" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-107"><a href="#cb22-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-108"><a href="#cb22-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price_sol.qmd &gt;}}</span>
+<span id="cb22-108"><a href="#cb22-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_program-function-names_rem.qmd &gt;}}</span>
 <span id="cb22-109"><a href="#cb22-109" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-110"><a href="#cb22-110" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-111"><a href="#cb22-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-112"><a href="#cb22-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price-cases_exr.qmd &gt;}}</span>
+<span id="cb22-112"><a href="#cb22-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-define_def.qmd &gt;}}</span>
 <span id="cb22-113"><a href="#cb22-113" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-114"><a href="#cb22-114" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-115"><a href="#cb22-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-116"><a href="#cb22-116" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price-cases_sol.qmd &gt;}}</span>
+<span id="cb22-116"><a href="#cb22-116" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_substitution_exm.qmd &gt;}}</span>
 <span id="cb22-117"><a href="#cb22-117" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-118"><a href="#cb22-118" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-119"><a href="#cb22-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-120"><a href="#cb22-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_booleans_def.qmd &gt;}}</span>
+<span id="cb22-120"><a href="#cb22-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_substitution_videos.qmd &gt;}}</span>
 <span id="cb22-121"><a href="#cb22-121" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-122"><a href="#cb22-122" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-123"><a href="#cb22-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-124"><a href="#cb22-124" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_if-cond_def.qmd &gt;}}</span>
+<span id="cb22-124"><a href="#cb22-124" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_method_rem.qmd &gt;}}</span>
 <span id="cb22-125"><a href="#cb22-125" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-126"><a href="#cb22-126" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-127"><a href="#cb22-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-128"><a href="#cb22-128" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_absolute-value_exm.qmd &gt;}}</span>
+<span id="cb22-128"><a href="#cb22-128" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_expression-or-algorithm-practice_tip.qmd &gt;}}</span>
 <span id="cb22-129"><a href="#cb22-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-130"><a href="#cb22-130" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-130"><a href="#cb22-130" aria-hidden="true" tabindex="-1"></a><span class="fu"># Cases {#sec-racket-cases}</span></span>
 <span id="cb22-131"><a href="#cb22-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-132"><a href="#cb22-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_absolute-value-call_exm.qmd &gt;}}</span>
+<span id="cb22-132"><a href="#cb22-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price_exr.qmd &gt;}}</span>
 <span id="cb22-133"><a href="#cb22-133" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-134"><a href="#cb22-134" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-135"><a href="#cb22-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-136"><a href="#cb22-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_absolute-value-branches_exm.qmd &gt;}}</span>
+<span id="cb22-136"><a href="#cb22-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price_sol.qmd &gt;}}</span>
 <span id="cb22-137"><a href="#cb22-137" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-138"><a href="#cb22-138" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-139"><a href="#cb22-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-140"><a href="#cb22-140" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_cond_def.qmd &gt;}}</span>
+<span id="cb22-140"><a href="#cb22-140" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price-run_exm.qmd &gt;}}</span>
 <span id="cb22-141"><a href="#cb22-141" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-142"><a href="#cb22-142" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-143"><a href="#cb22-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-144"><a href="#cb22-144" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_if-cond-special_rem.qmd &gt;}}</span>
+<span id="cb22-144"><a href="#cb22-144" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price-cases_exr.qmd &gt;}}</span>
 <span id="cb22-145"><a href="#cb22-145" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-146"><a href="#cb22-146" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-147"><a href="#cb22-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-148"><a href="#cb22-148" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_letter-grade-parsons_exr.qmd &gt;}}</span>
+<span id="cb22-148"><a href="#cb22-148" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ticket-price-cases_sol.qmd &gt;}}</span>
 <span id="cb22-149"><a href="#cb22-149" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-150"><a href="#cb22-150" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb22-151"><a href="#cb22-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-152"><a href="#cb22-152" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_letter-grade-parsons_sol.qmd &gt;}}</span>
+<span id="cb22-152"><a href="#cb22-152" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_booleans_def.qmd &gt;}}</span>
 <span id="cb22-153"><a href="#cb22-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-154"><a href="#cb22-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-155"><a href="#cb22-155" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb22-156"><a href="#cb22-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-157"><a href="#cb22-157" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb22-158"><a href="#cb22-158" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb22-154"><a href="#cb22-154" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-155"><a href="#cb22-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-156"><a href="#cb22-156" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_if-cond_def.qmd &gt;}}</span>
+<span id="cb22-157"><a href="#cb22-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-158"><a href="#cb22-158" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-159"><a href="#cb22-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-160"><a href="#cb22-160" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_absolute-value_exm.qmd &gt;}}</span>
+<span id="cb22-161"><a href="#cb22-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-162"><a href="#cb22-162" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-163"><a href="#cb22-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-164"><a href="#cb22-164" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_absolute-value-call_exm.qmd &gt;}}</span>
+<span id="cb22-165"><a href="#cb22-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-166"><a href="#cb22-166" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-167"><a href="#cb22-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-168"><a href="#cb22-168" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_absolute-value-branches_exm.qmd &gt;}}</span>
+<span id="cb22-169"><a href="#cb22-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-170"><a href="#cb22-170" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-171"><a href="#cb22-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-172"><a href="#cb22-172" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_cond_def.qmd &gt;}}</span>
+<span id="cb22-173"><a href="#cb22-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-174"><a href="#cb22-174" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-175"><a href="#cb22-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-176"><a href="#cb22-176" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_if-cond-special_rem.qmd &gt;}}</span>
+<span id="cb22-177"><a href="#cb22-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-178"><a href="#cb22-178" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-179"><a href="#cb22-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-180"><a href="#cb22-180" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_letter-grade-parsons_exr.qmd &gt;}}</span>
+<span id="cb22-181"><a href="#cb22-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-182"><a href="#cb22-182" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-183"><a href="#cb22-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-184"><a href="#cb22-184" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_letter-grade-parsons_sol.qmd &gt;}}</span>
+<span id="cb22-185"><a href="#cb22-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-186"><a href="#cb22-186" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb22-187"><a href="#cb22-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-188"><a href="#cb22-188" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_letter-grade-order_rem.qmd &gt;}}</span>
+<span id="cb22-189"><a href="#cb22-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-190"><a href="#cb22-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-191"><a href="#cb22-191" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb22-192"><a href="#cb22-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-193"><a href="#cb22-193" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb22-194"><a href="#cb22-194" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-31 01:38:02 (PST)
+Last modified: 2026-12-31 09:32:59 (PST)
 
 > **NOTE:**
 >
@@ -31,18 +31,14 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > 1.  [`(* (+ 1 2) (- 10 4))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation")
 > 2.  [`(- 20 (* 3 (+ 1 1)))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation")
 > 3.  [`(+ 1 2 3 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation")
->
-> Then write $(2 + 3) \cdot 4 - 1$ in Racket.
 
 > **NOTE:**
 >
 > *Solution 1*. Work from the innermost parentheses outward.
 >
-> 1.  [`(+ 1 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is 3 and [`(- 10 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation") is 6, so the expression is [`(* 3 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation"), which returns 18.
-> 2.  [`(+ 1 1)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is 2, so [`(* 3 (+ 1 1))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") is 6, and [`(- 20 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation") returns 14.
-> 3.  [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") can take any number of operands, and adds them all, so the expression returns 10.
->
-> The expression $(2 + 3) \cdot 4 - 1$ subtracts 1 from the product of $2 + 3$ and 4, so in Racket it is [`(- (* (+ 2 3) 4) 1)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which returns 19.
+> 1.  [`(+ 1 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is 3 and [`(- 10 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation") is 6, so [`(* 3 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") returns 18.
+> 2.  [`(+ 1 1)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is 2 and [`(* 3 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") is 6, so [`(- 20 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation") returns 14.
+> 3.  [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") takes any number of operands, so [`(+ 1 2 3 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") returns 10.
 >
 > Racket returns the same values:
 >
@@ -53,21 +49,32 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > ; 14
 > (+ 1 2 3 4)
 > ; 10
+> ```
+
+> **NOTE:**
+>
+> **Exercise 2 (Translating a formula into Racket)** Write $(2 + 3) \cdot 4 - 1$ in Racket.
+
+> **NOTE:**
+>
+> *Solution 2*. The expression $(2 + 3) \cdot 4 - 1$ subtracts 1 from the product of $2 + 3$ and 4, so in Racket it is [`(- (* (+ 2 3) 4) 1)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which returns 19:
+>
+> Show code
+>
+> ``` racket
 > (- (* (+ 2 3) 4) 1)
 > ; 19
 > ```
 
 > **NOTE:**
 >
-> **Definition 1 (Racket expression, prefix notation)**  
+> **Definition 1 (Racket expression)**  
 >
 > A **Racket expression** is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) written in one of these forms:
 >
 > - a constant, such as the number `7`;
 > - a name, such as `x` or [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation");
 > - an application `(f e1 ... en)`: an expression `f` for an operation or function, followed by its operands `e1`, …, `en`, which are expressions too, all inside one pair of parentheses.
->
-> Writing the operation before its operands is called prefix notation. Racket needs no precedence rules, because the nesting of the parentheses says which operation comes first: [`(* (+ 2 3) 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") adds first, and [`(+ 2 (* 3 4))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") multiplies first.
 
 > **NOTE:**
 >
@@ -94,13 +101,23 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Evaluate)**  
+> **Definition 2 (Prefix notation)**  
 >
-> To **evaluate** a [Racket expression](#def-racket-expression) is to compute the [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) that it stands for [\[4\]](#ref-wiktionary_evaluate).
+> **Prefix notation** is a way of writing an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) with each operation before its operands [\[4\]](#ref-wiktionary_prefix_notation).
 
 > **NOTE:**
 >
-> *Remark 1* (How Racket evaluates an application).
+> *Remark 1* (No precedence rules in Racket). [Racket expressions](#def-racket-expression) use [prefix notation](#def-prefix-notation). They need no precedence rules, because the nesting of the parentheses says which operation comes first: [`(* (+ 2 3) 4)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") adds first, and [`(+ 2 (* 3 4))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") multiplies first.
+
+> **NOTE:**
+>
+> **Definition 3 (Evaluate)**  
+>
+> To **evaluate** a [Racket expression](#def-racket-expression) is to compute the [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) that it stands for [\[5\]](#ref-wiktionary_evaluate).
+
+> **NOTE:**
+>
+> *Remark 2* (How Racket evaluates an application).
 >
 > To [evaluate](#def-evaluate) an [application](#def-racket-expression) `(f e1 ... en)`, Racket evaluates each operand `e1`, …, `en` to a value, then applies `f` to those values. In part 1 of [Exercise 1](#exr-evaluate-nested):
 >
@@ -115,23 +132,22 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Program expressions and mathematical expressions).
->
-> The mathematical [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) $0.1 + 0.2$ stands for its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), whether or not anyone works that value out. A computer has to [evaluate](#def-evaluate) a [Racket expression](#def-racket-expression), and that work can go differently from the mathematics:
->
-> - It can round, because Racket stores a decimal such as `0.1` as a nearby number, and rounds the result of each operation on such numbers.
-> - It can stop with an error, and return no value.
-> - It can run forever, and return no value.
-> - It can have a [side effect](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing.
-> - It can return a different value the next time: [`(random 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._random%29%29 "random in the Racket documentation") returns a random [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) from 0 to 5.
->
-> None of these outcomes occurs in [Exercise 1](#exr-evaluate-nested), so each Racket expression there has the same value as the formula it expresses.
+> *Remark 3* (Program expressions and mathematical expressions). The mathematical [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) $0.1 + 0.2$ stands for its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), whether or not anyone works that value out. A computer has to [evaluate](#def-evaluate) a [Racket expression](#def-racket-expression), and that work can go differently from the mathematics. In [Solution 2](#sol-formula-to-racket) it does not: the Racket expression there has the same value as the formula.
 
 > **NOTE:**
 >
-> **Example 2 (Rounding and an error)**  
+> *Remark 4* (Ways a program can differ from the mathematics). When Racket [evaluates](#def-evaluate) an [expression](#def-racket-expression):
 >
-> In mathematics, $0.1 + 0.2 = 0.3$. Racket [rounds](#rem-program-expression) when the numbers are written as decimals, but is exact when they are written as fractions:
+> - It can round a decimal such as `0.1`, and round the result of each operation on decimals.
+> - It can stop with an error, or run forever, and return no value.
+> - It can have a [side effect](../chapters/pure-functions.llms.md#def-side-effect) such as printing (defined on a later page).
+> - It can return a different value the next time: [`(random 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._random%29%29 "random in the Racket documentation") returns a random [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) from 0 to 5.
+
+> **NOTE:**
+>
+> **Example 2 (Rounding a sum of decimals)**  
+>
+> In mathematics, $0.1 + 0.2 = 0.3$. Racket [rounds](#rem-evaluation-differences) when the numbers are written as decimals, but is exact when they are written as fractions:
 >
 > Show code
 >
@@ -141,6 +157,10 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > (+ 1/10 2/10)
 > ; 3/10
 > ```
+
+> **NOTE:**
+>
+> **Example 3 (An expression that returns no value)**  
 >
 > In mathematics, $1/0$ stands for no number. Racket accepts [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") as an [expression](#def-racket-expression), and stops with an error when it [evaluates](#def-evaluate) it:
 >
@@ -155,7 +175,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Exercise 2 (Reading a definition)** This Racket code defines a function named `h`:
+> **Exercise 3 (Reading a definition)** This Racket code defines a function named `h`:
 >
 > ``` racket
 > (define (h x)
@@ -168,7 +188,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 3*.
 >
 > 1.  $h(x) = x^2 - 2x$, since [`(* x x)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") is $x^2$ and [`(* 2 x)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") is $2x$.
 > 2.  $h(5) = 25 - 10 = 15$, so `(h 5)` returns 15.
@@ -185,9 +205,9 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Program function, procedure)**  
+> **Definition 4 (Program function, procedure)**  
 >
-> A **program function**, also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [\[5\]](#ref-wikipedia_function_programming), [\[6\]](#ref-wiktionary_function), [\[7\]](#ref-wiktionary_procedure), is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+> A **program function**, also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [\[6\]](#ref-wikipedia_function_programming), [\[7\]](#ref-wiktionary_function), [\[8\]](#ref-wiktionary_procedure), is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
 >
 > A program function is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
@@ -199,7 +219,9 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Two program functions that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
+> **Example 4 (A program function that prints)**  
+>
+> The [program function](#def-program-function) `greet` returns a value and also prints a line:
 >
 > ``` racket
 > (define (greet name)
@@ -211,7 +233,13 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > ; "Hi, Ada"
 > ```
 >
-> `next-ticket` changes the variable `count` outside it, so applying it twice to the same argument returns two different values:
+> Printing is a [side effect](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page). A [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) only gives a value, so `greet` is not one.
+
+> **NOTE:**
+>
+> **Example 5 (Two values at the same argument)**  
+>
+> The [program function](#def-program-function) `next-ticket` changes the variable `count` outside it:
 >
 > ``` racket
 > (define count 0)
@@ -226,15 +254,15 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > ; '("A" 2)
 > ```
 >
-> No mathematical function gives two values at the same argument, so `next-ticket` does not compute one.
+> No mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) gives two values at the same [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so `next-ticket` does not compute one.
 
 > **NOTE:**
 >
-> *Remark 3* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[8, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[9, Sec. 4.3\]](#ref-racketguide).
+> *Remark 5* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[9, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[10, Sec. 4.3\]](#ref-racketguide).
 
 > **NOTE:**
 >
-> **Definition 4 (Defining a function in Racket)**  
+> **Definition 5 (Defining a function in Racket)**  
 >
 > The Racket definition
 >
@@ -247,7 +275,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 4](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
+> **Example 6 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 5](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 3](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
 >
 > [![Five boxes from top to bottom, joined by arrows: (h 5), (- (\* 5 5) (\* 2 5)), (- 25 (\* 2 5)), (- 25 10), and 15. The arrows are labeled "replace x by 5 in the body of h", "(\* 5 5) is 25", "(\* 2 5) is 10", and "(- 25 10) is 15".](writing-functions_files/figure-html/racket-substitution-plot-1.png)](writing-functions_files/figure-html/racket-substitution-plot-1.png "Figure 2: The steps that evaluate (h 5), each labeled by its replacement.")
 >
@@ -274,7 +302,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[10\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 6* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[11\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -295,7 +323,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Exercise 3 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
+> **Exercise 4 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
 >
 > ``` racket
 > (define (ticket-price age)
@@ -308,14 +336,18 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> *Solution 3*. Racket tries the tests in order and returns the value beside the first true one:
+> *Solution 4*. Racket returns the value beside the first true test:
 >
 > - `(ticket-price 4)` returns 0, since $4 < 5$.
-> - `(ticket-price 5)` returns 8, since $5 < 5$ is false but $5 < 18$ is true.
+> - `(ticket-price 5)` returns 8: $5 < 5$ is false, but $5 < 18$ is true.
 > - `(ticket-price 17)` returns 8, since $17 < 18$.
-> - `(ticket-price 70)` returns 12, since neither test is true, so the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line applies.
+> - `(ticket-price 70)` returns 12: neither test is true, so the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line applies.
+
+> **NOTE:**
 >
-> Racket returns the same values:
+> **Example 7 (Running the four calls)**  
+>
+> Racket returns the values that [Solution 4](#sol-ticket-price) finds by hand:
 >
 > ``` racket
 > (ticket-price 4)
@@ -330,11 +362,11 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (The ticket price by cases)** Continuing from [Exercise 3](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
+> **Exercise 5 (The ticket price by cases)** Continuing from [Exercise 4](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
 
 > **NOTE:**
 >
-> *Solution 4*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
+> *Solution 5*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
 >
 > $$p(a) =
 > \begin{cases}
@@ -343,23 +375,23 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > 12 & \text{if } a \ge 18.
 > \end{cases}$$
 >
-> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ gives the values that Racket returns in [Solution 3](#sol-ticket-price): $p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
+> The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ gives the values that Racket returns in [Example 7](#exm-ticket-price-run): 0 at age 4, 8 at age 5, 8 at age 17, and 12 at age 70.
 
 > **NOTE:**
 >
-> **Definition 5 (Boolean)**  
+> **Definition 6 (Boolean)**  
 >
-> A **Boolean** is a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) that is either true or false [\[11\]](#ref-wiktionary_boolean). Racket writes the two Booleans as `#t` (true) and `#f` (false). A comparison such as [`(< 4 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") or [`(= 3 7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") returns a Boolean, and [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation"), and [`not`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") combine Booleans: [`(and (< 1 2) (< 3 2))`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation") returns `#f`.
+> A **Boolean** is a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) that is either true or false [\[12\]](#ref-wiktionary_boolean). Racket writes the two Booleans as `#t` (true) and `#f` (false). A comparison such as [`(< 4 5)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") or [`(= 3 7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") returns a Boolean, and [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation"), and [`not`](https://docs.racket-lang.org/reference/booleans.html#%28def._%28%28quote._~23~25kernel%29._not%29%29 "not in the Racket documentation") combine Booleans: [`(and (< 1 2) (< 3 2))`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation") returns `#f`.
 
 > **NOTE:**
 >
-> **Definition 6 (`if`)**  
+> **Definition 7 (`if`)**  
 >
 > The [expression](#def-racket-expression) [`(if test a b)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") evaluates `test`, and returns the value of `a` if `test` is true and the value of `b` if it is false.
 
 > **NOTE:**
 >
-> **Example 5 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> **Example 8 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
@@ -376,7 +408,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Calling `absolute`)** Applied to $-7$ and to $2$, the function of [Example 5](#exm-absolute-value) returns their absolute values:
+> **Example 9 (Calling `absolute`)** Applied to $-7$ and to $2$, the function of [Example 8](#exm-absolute-value) returns their absolute values:
 >
 > ``` racket
 > (absolute -7)
@@ -393,7 +425,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
+> **Example 10 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
 >
 > [![A diamond holding the test (\< x 0). An arrow labeled true goes down from it to a box holding (- x), and an arrow labeled false goes right from it to a box holding x.](writing-functions_files/figure-html/absolute-value-branches-plot-1.png)](writing-functions_files/figure-html/absolute-value-branches-plot-1.png "Figure 4: The two branches of (if (< x 0) (- x) x).")
 >
@@ -408,7 +440,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (`cond`)**  
+> **Definition 8 (`cond`)**  
 >
 > The [expression](#def-racket-expression)
 >
@@ -423,11 +455,11 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application [evaluates all of its operands](#rem-evaluation), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
+> *Remark 7* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application [evaluates all of its operands](#rem-evaluation), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
 
 > **NOTE:**
 >
-> **Exercise 5 (Ordering the cases of a `cond`)** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
+> **Exercise 6 (Ordering the cases of a `cond`)** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
 >
 > Show code
 >
@@ -443,7 +475,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
-> *Solution 5*. In a correct order, the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") line comes first, and the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line comes last, since it closes the [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") and the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). The three tests go from the highest bound down:
+> *Solution 6*. In a correct order, the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") line comes first, and the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line comes last, since it closes the [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") and the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). The three tests go from the highest bound down:
 >
 > Show code
 >
@@ -453,15 +485,7 @@ Last modified: 2026-12-31 01:38:02 (PST)
 >         [(>= score 80) "B"]
 >         [(>= score 70) "C"]
 >         [else "F"]))
-> ```
 >
-> The order of the tests matters, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
->
-> Racket returns those grades:
->
-> Show code
->
-> ``` racket
 > (letter-grade 95)
 > ; "A"
 > (letter-grade 85)
@@ -472,15 +496,20 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > ; "F"
 > ```
 
+> **NOTE:**
+>
+> *Remark 8* (The order of the tests matters). In `letter-grade` from [Exercise 6](#exr-letter-grade-parsons), the test for the highest bound has to come first, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
+
 # Definitions on this page
 
-- [Definition 1 (Racket expression, prefix notation)](#def-racket-expression)
-- [Definition 2 (Evaluate)](#def-evaluate)
-- [Definition 3 (Program function, procedure)](#def-program-function)
-- [Definition 4 (Defining a function in Racket)](#def-racket-define)
-- [Definition 5 (Boolean)](#def-booleans)
-- [Definition 6 (`if`)](#def-if-cond)
-- [Definition 7 (`cond`)](#def-cond)
+- [Definition 1 (Racket expression)](#def-racket-expression)
+- [Definition 2 (Prefix notation)](#def-prefix-notation)
+- [Definition 3 (Evaluate)](#def-evaluate)
+- [Definition 4 (Program function, procedure)](#def-program-function)
+- [Definition 5 (Defining a function in Racket)](#def-racket-define)
+- [Definition 6 (Boolean)](#def-booleans)
+- [Definition 7 (`if`)](#def-if-cond)
+- [Definition 8 (`cond`)](#def-cond)
 
 # References
 
@@ -498,33 +527,37 @@ H. Abelson and G. J. Sussman, “Structure and interpretation of computer progra
 
 \[4\]
 
-Wiktionary contributors, “Evaluate — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/evaluate>
+Wiktionary contributors, “Prefix notation — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/prefix_notation>
 
 \[5\]
 
-Wikipedia contributors, “Function (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_(computer_programming)>
+Wiktionary contributors, “Evaluate — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/evaluate>
 
 \[6\]
 
-Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
+Wikipedia contributors, “Function (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Function_(computer_programming)>
 
 \[7\]
 
-Wiktionary contributors, “Procedure — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/procedure>
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
 
 \[8\]
 
-ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
+Wiktionary contributors, “Procedure — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/procedure>
 
 \[9\]
 
-M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
+ISO/IEC JTC 1/SC 22/WG 9 Ada Rapporteur Group, *Ada reference manual: Language and standard libraries (Ada 2022)*. 2023. Available: <http://www.ada-auth.org/standards/22rm/html/RM-6.html>
 
 \[10\]
 
-Wikipedia contributors, “Method (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Method_(computer_programming)>
+M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/application.html>
 
 \[11\]
+
+Wikipedia contributors, “Method (computer programming) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Method_(computer_programming)>
+
+\[12\]
 
 Wiktionary contributors, “Boolean — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Boolean>
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 01:38:02 (PST)
+Last modified: 2026-12-31 09:32:59 (PST)
 
 > **NOTE:**
 >
@@ -103,8 +103,14 @@ Last modified: 2026-12-31 01:38:02 (PST)
 > **NOTE:**
 >
 > *Remark 1* (Why this course uses functional programming). In a [program](../chapters/functional-programming.llms.md#def-program) built from [pure functions](#def-pure-function), an expression can be replaced by its value anywhere it appears without changing what the program does. This replacement is what makes [evaluation by substitution](../chapters/writing-functions.llms.md#exm-racket-substitution) work, and it is also how algebra works: $h(5)$ can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.
+
+> **NOTE:**
 >
-> `next_id` in [Exercise 1](#exr-next-id) is not pure, so `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2. Racket can change variables too, with `set!`, but this course does not use it.
+> **Example 2 (A call that cannot be replaced by its value)**  
+>
+> The Python function `next_id` in [Exercise 1](#exr-next-id) changes a variable, so it is not [pure](#def-pure-function), and `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2.
+>
+> Racket can also change a variable, with `set!`, but this course does not use it.
 
 > **NOTE:**
 >

@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 01:38:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 09:32:59 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -432,10 +432,14 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 </div>
 </section><section class="slide level2"><div id="rem-replace-by-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a <a href="../chapters/functional-programming.html#def-program">program</a> built from <a href="#/def-pure-function">pure functions</a>, an expression can be replaced by its value anywhere it appears without changing what the program does. This replacement is what makes <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a> work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
-<p><code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> is not pure, so <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2. Racket can change variables too, with <code>set!</code>, but this course does not use it.</p>
-<!-- one-point-remark-ok: the second paragraph is the counterexample to the same claim -->
 </div>
-<div class="videos">
+</section><section class="slide level2"><div id="exm-replace-impure" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A call that cannot be replaced by its value)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares the values of two expressions -->
+<p>The Python function <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> changes a variable, so it is not <a href="#/def-pure-function">pure</a>, and <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2.</p>
+<p>Racket can also change a variable, with <code>set!</code>, but this course does not use it.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
 <p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
