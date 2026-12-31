@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:07:54 (PST)
+Last modified: 2026-12-30 22:18:31 (PST)
 
 > **NOTE:**
 >
@@ -159,7 +159,7 @@ The [Introduction](../chapters/functional-programming.llms.md) stated [the ideas
 > - Jerry Cain’s CS 107 handouts on Scheme, on the [course page](https://see.stanford.edu/Course/CS107), work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 [\[9\]](#ref-cain2008cs107videos) cover the same ground.
 > - The textbook [*How to Design Programs*](https://htdp.org/) teaches a step-by-step method for writing functional programs.
 > - Racket’s tutorial [*Quick: An Introduction to Racket with Pictures*](https://docs.racket-lang.org/quick/) is a short first tour of the language, built on drawing pictures.
-> - Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[10\]](#ref-abelson1996structure), free online, teaches recursion, higher-order procedures, [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), and lists in Scheme, in its first two chapters. The chapters of these notes follow its chapters 1 to 3.
+> - Harold Abelson and Gerald Jay Sussman’s [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[10\]](#ref-abelson1996structure), free online, teaches recursion, [higher-order](../chapters/higher-order-functions.llms.md#def-higher-order) [procedures](../chapters/writing-functions.llms.md#def-program-function), [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"), and lists in Scheme, in its first two chapters. The chapters of these notes follow its chapters 1 to 3.
 > - The Racket website’s [list of books](https://racket-lang.org/books.html) names textbooks that teach Racket, among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
 > - Dorai Sitaram’s [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/), free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from. Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion, including mapping a procedure across a list; its later chapters go on to macros, continuations and other features this course does not use.
 > - [*A Data-Centric Introduction to Computing*](https://dcic-world.org/), by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.

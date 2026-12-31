@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 22:07:54 (PST)
+Last modified: 2026-12-30 22:18:31 (PST)
 
 > **NOTE:**
 >
@@ -34,11 +34,12 @@ Last modified: 2026-12-30 22:07:54 (PST)
 >
 > **Example 1 (A program and a recipe)**  
 >
-> This [program](#def-program), written in Racket, prints the product of 3 and 4. In a file, the line `#lang racket` goes above it.
+> This [program](#def-program), written in Racket, prints the product of 3 and 4. Its first line, `#lang racket`, tells Racket which language the file is written in.
 >
 > Show code
 >
 > ``` racket
+> #lang racket
 > (* 3 4)
 > ; 12
 > ```
@@ -223,7 +224,7 @@ What [functional programming](../chapters/pure-functions.llms.md#def-functional-
 
 # 3 Navigating the chapters
 
-Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
+Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
 1.  Introduction (this page)
 2.  The elements of programming (section 1.1): [writing functions](../chapters/writing-functions.llms.md), [writing pure functions](../chapters/pure-functions.llms.md), [nested functions](../chapters/nested-functions.llms.md)

@@ -366,7 +366,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:07:54 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 22:18:31 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -390,13 +390,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <!-- def-prose-ok: a program is a text, not a mathematical object with a formula -->
 <p>A <strong>program</strong> is a text, written in a <a href="https://en.wikipedia.org/wiki/Programming_language">programming language</a>, that a computer can run <span class="citation" data-cites="wiktionary_program"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
-<div id="exm-program" class="theorem example">
+</section><section class="slide level2"><div id="exm-program" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A program and a recipe)</strong></span> &nbsp;</p>
 <!-- no-figure: a short program has no data or structure to draw -->
-<p>This <a href="#/def-program">program</a>, written in Racket, prints the product of 3 and 4. In a file, the line <code>#lang racket</code> goes above it.</p>
+<p>This <a href="#/def-program">program</a>, written in Racket, prints the product of 3 and 4. Its first line, <code>#lang racket</code>, tells Racket which language the file is written in.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(*</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="co">#lang racket</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="op">(*</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.</p>
@@ -622,7 +623,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 </section><section class="slide level2"></section></section><section><section id="how-these-notes-are-organized" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Navigating the chapters</h1>
 
-</section><section class="slide level2"><p>Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
+</section><section class="slide level2"><p>Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in R, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
 </section><section class="slide level2 scrollable"><ol type="1">
 <li>Introduction (this page)</li>
 <li>The elements of programming (section 1.1): <a href="../chapters/writing-functions.html">writing functions</a>, <a href="../chapters/pure-functions.html">writing pure functions</a>, <a href="../chapters/nested-functions.html">nested functions</a>
