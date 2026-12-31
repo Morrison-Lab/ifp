@@ -1,20 +1,14 @@
 ::: {#def-lambda-calculus}
-#### Lambda calculus, beta reduction
+#### Lambda calculus
+
+<!-- def-prose-ok: the definition says how a computation proceeds; the display of its one step is in @def-beta-reduction -->
 
 The **lambda calculus** is a model of computation,
 a set of rules that says exactly what a computation is
 [@wiktionary_lambda_calculus].
-Every [program](#def-program) and every [value](@mcs:def-value) in it is a [lambda term](#def-lambda-term),
-and a computation repeats one rule, called **beta reduction** [@wiktionary_beta_reduction]:
-
-$$
-(\lambda x.\, M)\; N \;\to\; M[x := N]
-$$ {#eq-beta-reduction}
-
-Here $M[x := N]$ is the body $M$ with each $x$ replaced by the [argument](@mcs:def-argument) $N$.
-If an abstraction inside $M$ has a [parameter](#def-racket-define) named $x$,
-or one with the name of a variable in $N$,
-rename that parameter first,
-so that two different variables never share a name.
+In it, functions, their [arguments](@mcs:def-argument), and their results are all [lambda terms](#def-lambda-term).
+A computation starts from a lambda term and repeats one step, [beta reduction](#def-beta-reduction),
+on any part of the term that has the form $(\lambda x.\, M)\; N$.
+It ends when no part has that form, and some computations never end.
 
 :::

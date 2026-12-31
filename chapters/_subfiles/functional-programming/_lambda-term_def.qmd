@@ -8,16 +8,15 @@ written in one of three forms
 [@wiktionary_lambda_term]:
 
 - a variable, such as $x$;
-- an abstraction $\lambda x.\, M$,
+- $\lambda x.\, M$,
   where $x$ is a variable and $M$ is a lambda term:
   the function with [parameter](#def-racket-define) $x$ and body $M$;
-- an [application](#def-racket-expression) $M\; N$,
+- $M\; N$,
   where $M$ and $N$ are lambda terms:
   the function $M$ applied to the [argument](@mcs:def-argument) $N$.
 
 Parentheses show how a term is grouped.
-The body of an abstraction extends as far to the right as it can,
-so $\lambda x.\, x\; y$ is an abstraction whose body is $x\; y$,
-and $(\lambda x.\, x)\; y$ is an application.
+Without them, [applications](#def-racket-expression) group from the left, so $L\; M\; N$ means $(L\; M)\; N$,
+and the body of a function extends as far to the right as it can.
 
 :::

@@ -1,16 +1,16 @@
 ::: {#rem-program-expression}
 #### Program expressions and mathematical expressions
 
-<!-- one-point-remark-ok: the list gives the ways evaluating differs from a formula, and the last paragraph says when none applies -->
+<!-- one-point-remark-ok: the list gives the ways evaluating can differ from the mathematics, and the last paragraph says when none applies -->
 
 The mathematical [expression](@mcs:def-expression) $0.1 + 0.2$ stands for its [value](@mcs:def-value),
 whether or not anyone works that value out.
-The [Racket expression](#def-racket-expression) `(+ 0.1 0.2)` gets a value only when Racket [evaluates](#def-evaluate) it.
-Evaluating is work that a computer does,
-so it can have outcomes that a formula cannot:
+A computer has to [evaluate](#def-evaluate) a [Racket expression](#def-racket-expression),
+and that work can go differently from the mathematics:
 
 - It can round,
-  because Racket stores a decimal such as `0.1` as a nearby number.
+  because Racket stores a decimal such as `0.1` as a nearby number,
+  and rounds the result of each operation on such numbers.
 - It can stop with an error, and return no value.
 - It can run forever, and return no value.
 - It can have a [side effect](#def-side-effect) (defined on a later page), such as printing. <!-- check-forward-crossrefs: allow: the bullet says the definition is on a later page -->

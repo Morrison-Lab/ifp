@@ -1,0 +1,10 @@
+::: {#exm-lambda-term}
+#### Two groupings of the same symbols
+
+<!-- no-figure: the example is about how a line of notation is read -->
+
+The [lambda term](#def-lambda-term) $\lambda x.\, x\; y$ is a function, and its body is $x\; y$.
+The lambda term $(\lambda x.\, x)\; y$ is not:
+it applies the function $\lambda x.\, x$ to $y$.
+
+:::

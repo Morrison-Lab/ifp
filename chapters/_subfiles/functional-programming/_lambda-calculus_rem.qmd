@@ -4,12 +4,11 @@
 <!-- one-point-remark-ok: the second paragraph is only the media link for the same point -->
 
 The word `lambda` comes from the [lambda calculus](#def-lambda-calculus):
-Racket writes the abstraction $\lambda x.\, M$ as `(lambda (x) M)`.
+Racket writes the function $\lambda x.\, M$ as `(lambda (x) M)`.
 The lambda calculus has no numbers, strings, or loops [@crichton2019cs242],
 and Racket adds them.
 With numbers and multiplication added,
 the function in @exr-pair-with that squares its [argument](@mcs:def-argument) is $\lambda x.\, x \cdot x$.
-[Beta reduction](#def-lambda-calculus) is the replacement step of [evaluation by substitution](#exm-racket-substitution).
 
 *Media:* Will Crichton's [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford's CS 242, *Programming Languages*, go further.
 

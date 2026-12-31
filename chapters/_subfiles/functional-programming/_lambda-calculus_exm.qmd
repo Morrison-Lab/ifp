@@ -2,7 +2,7 @@
 #### Two beta reductions
 
 The [lambda term](#def-lambda-term) $\lambda x.\, \lambda y.\, x$ is a function that returns another function.
-Applying it to $a$, and then applying the result to $b$, takes two [beta reductions](#def-lambda-calculus):
+Applying it to $a$, and then applying the result to $b$, takes two [beta reductions](#def-beta-reduction):
 
 $$
 \begin{aligned}
@@ -16,13 +16,15 @@ The first step replaces $x$ by $a$.
 The second replaces each $y$ in the body $a$ by $b$,
 and there is none, so $b$ disappears.
 
-@fig-lambda-calculus shows the same two steps in Racket,
-with the numbers 1 and 2 in place of $a$ and $b$:
+In Racket, with the numbers 1 and 2 in place of $a$ and $b$,
+the same term returns its first [argument](@mcs:def-argument):
 
 ```{racket}
 #| code-fold: show
 (((lambda (x) (lambda (y) x)) 1) 2)
 ```
+
+@fig-lambda-calculus shows the two steps.
 
 ::: {#fig-lambda-calculus}
 

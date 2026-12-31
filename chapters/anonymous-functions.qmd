@@ -43,6 +43,14 @@ Local names with `let`, which the course used to teach beside `lambda`, are now 
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_lambda-term_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_beta-reduction_def.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_lambda-calculus_def.qmd >}}
 
 {{< slidebreak >}}
@@ -55,6 +63,9 @@ Local names with `let`, which the course used to teach beside `lambda`, are now 
 
 {{< include _subfiles/functional-programming/_lambda-calculus_videos.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_racket-beta-reduction_rem.qmd >}}
 
 # References {.unnumbered}
 

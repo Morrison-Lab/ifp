@@ -1,0 +1,19 @@
+::: {#rem-racket-beta-reduction}
+#### Racket evaluates the argument first
+
+<!-- one-point-remark-ok: the code is the example of the one point -->
+
+When Racket replaces a [parameter](#def-racket-define) by its [argument](@mcs:def-argument), as in @exm-racket-substitution,
+it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](#def-evaluate).
+The [lambda calculus](#def-lambda-calculus) does not require that order.
+In the next [expression](#def-racket-expression), replacing `x` at once would give 5,
+because the body has no `x`.
+Racket evaluates `(/ 1 0)` first, and stops with an error:
+
+```{racket}
+#| code-fold: show
+#| error: true
+((lambda (x) 5) (/ 1 0))
+```
+
+:::
