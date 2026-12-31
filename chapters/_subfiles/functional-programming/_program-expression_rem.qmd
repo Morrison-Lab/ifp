@@ -5,7 +5,7 @@ The mathematical [expression](@mcs:def-expression) $0.1 + 0.2$ stands for its [v
 whether or not anyone works that value out.
 A computer has to [evaluate](#def-evaluate) a [Racket expression](#def-racket-expression),
 and that work can go differently from the mathematics.
-In @exr-formula-to-racket it does not:
+In @sol-formula-to-racket it does not:
 the Racket expression there has the same value as the formula.
 
 :::
