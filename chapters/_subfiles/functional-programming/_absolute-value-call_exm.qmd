@@ -12,7 +12,8 @@ the function of @exm-absolute-value returns their absolute values:
 
 ::: {.content-hidden when-format="revealjs"}
 
-@fig-absolute-value shows that the two cases meet at 0, so no output is negative.
+@fig-absolute-value shows that the two cases meet at 0,
+so no output is negative.
 
 ::: {#fig-absolute-value}
 

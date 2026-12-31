@@ -1,7 +1,8 @@
 ::: {#exm-quadratic-roots-call}
 #### Calling `roots`
 
-Since $x^2 - 3x + 2 = (x - 1)(x - 2)$, the roots of $x^2 - 3x + 2$ are 2 and 1,
+Since $x^2 - 3x + 2 = (x - 1)(x - 2)$,
+the roots of $x^2 - 3x + 2$ are 2 and 1,
 as the function of @exm-quadratic-roots finds:
 
 ```{racket}
