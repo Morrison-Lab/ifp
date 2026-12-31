@@ -1,18 +1,15 @@
 ::: {#rem-lambda-calculus}
 #### Where the name comes from
 
-The word `lambda` comes from the lambda calculus,
-a model of computation in which a function is written $\lambda x.\, e$,
-the function that takes $x$ to the value of the expression $e$.
-The lambda calculus has only three features:
-functions, applying a function to an argument, and variables.
-It has no numbers, strings or loops [@crichton2019cs242].
-Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument,
-as in [evaluation by substitution](#exm-racket-substitution).
-The function in @exr-pair-with that squares its argument is $\lambda x.\, x \cdot x$.
-
-*Media:* Will Crichton's [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford's CS 242, *Programming Languages*, go further [@crichton2019cs242].
-
 <!-- one-point-remark-ok: the second paragraph is only the media link for the same point -->
+
+The word `lambda` comes from the [lambda calculus](#def-lambda-calculus):
+Racket spells the function $\lambda x.\, M$ as `(lambda (x) M)`.
+The lambda calculus has no numbers, strings, or loops [@crichton2019cs242],
+and Racket adds them.
+With numbers and multiplication added,
+the function in @exr-pair-with that squares its [argument](@mcs:def-argument) is $\lambda x.\, x \cdot x$.
+
+*Media:* Will Crichton's [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford's CS 242, *Programming Languages*, go further.
 
 :::

@@ -1,0 +1,20 @@
+::: {#def-beta-reduction}
+#### Beta reduction
+
+**Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$,
+a function applied to an [argument](@mcs:def-argument),
+by the body of the function with the argument in place of the [parameter](#def-racket-define)
+[@church1936unsolvable, section 2; @wiktionary_beta_reduction]:
+
+$$
+(\lambda x.\, M)\; N \;\to\; M[x := N]
+$$ {#eq-beta-reduction}
+
+Here $M[x := N]$ is the body $M$ with each $x$ replaced by $N$.
+Suppose that a function inside $M$ has a parameter named $x$,
+or one with the name of a variable in $N$.
+Then first rename that parameter, after its $\lambda$ and in its body,
+to a name used nowhere else in $M$ or $N$,
+so that two different variables never share a name.
+
+:::

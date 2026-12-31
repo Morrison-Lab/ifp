@@ -1,0 +1,15 @@
+::: {#def-lambda-calculus}
+#### Lambda calculus
+
+<!-- def-prose-ok: the definition says how a computation proceeds; the display of its one step is in @def-beta-reduction -->
+
+The **lambda calculus** is a model of computation,
+a set of rules that says exactly what a computation is
+[@wiktionary_lambda_calculus].
+In it, functions, their [arguments](@mcs:def-argument), and their results are all [lambda terms](#def-lambda-term).
+A computation starts from a lambda term and repeats one step, [beta reduction](#def-beta-reduction),
+on any part of the term that has the form $(\lambda x.\, M)\; N$.
+It ends when no part has that form [@church1936unsolvable, section 2],
+and some computations never end.
+
+:::

@@ -51,6 +51,14 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< include _subfiles/functional-programming/_evaluation_rem.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-expression_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-expression_exm.qmd >}}
+
 # Functions {#sec-racket-functions}
 
 {{< include _subfiles/functional-programming/_formula-from-code_exr.qmd >}}

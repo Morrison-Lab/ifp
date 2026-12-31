@@ -5,7 +5,7 @@
 #' The label beside each arrow says what that step replaced.
 #' The last expression, the value, gets its own fill.
 #'
-#' The Writing Functions page sources this file
+#' The Writing Functions and Anonymous Functions pages source this file
 #' (see `chapters/_subfiles/functional-programming/_substitution_exm.qmd`).
 #'
 #' @param steps A character vector of the expressions, in order,

@@ -1,0 +1,17 @@
+::: {#exm-endless-reduction}
+#### A computation that never ends
+
+<!-- no-figure: every step gives the same line of notation, so a picture would repeat it -->
+
+The [lambda term](#def-lambda-term) $\lambda x.\, x\; x$ applies its [argument](@mcs:def-argument) to itself.
+Applying this function to itself gives a computation in the [lambda calculus](#def-lambda-calculus)
+whose first [beta reduction](#def-beta-reduction) returns the term it started from:
+
+$$
+(\lambda x.\, x\; x)\; (\lambda x.\, x\; x) \;\to\; (\lambda x.\, x\; x)\; (\lambda x.\, x\; x)
+$$ {#eq-endless-reduction}
+
+The next step is the same step again,
+so the computation never ends.
+
+:::
