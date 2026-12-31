@@ -1,0 +1,65 @@
+::: {#exm-lambda-calculus}
+#### Two beta reductions
+
+The [lambda term](#def-lambda-term) $\lambda x.\, \lambda y.\, x$ is a function that returns another function.
+Applying it to $a$, and then applying the result to $b$, takes two [beta reductions](#def-lambda-calculus):
+
+$$
+\begin{aligned}
+((\lambda x.\, \lambda y.\, x)\; a)\; b
+&\to (\lambda y.\, a)\; b \\
+&\to a
+\end{aligned}
+$$ {#eq-lambda-calculus-example}
+
+The first step replaces $x$ by $a$.
+The second replaces each $y$ in the body $a$ by $b$,
+and there is none, so $b$ disappears.
+
+@fig-lambda-calculus shows the same two steps in Racket,
+with the numbers 1 and 2 in place of $a$ and $b$:
+
+```{racket}
+#| code-fold: show
+(((lambda (x) (lambda (y) x)) 1) 2)
+```
+
+::: {#fig-lambda-calculus}
+
+```{r}
+#| label: lambda-calculus-plot
+#| echo: false
+#| fig-width: 6
+#| fig-height: 2.1
+#| out-width: 65%
+#| fig-alt: >-
+#|   Three boxes from top to bottom, joined by arrows:
+#|   (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1.
+#|   The arrows are labeled "replace x by 1" and
+#|   "replace y by 2 (the body has no y)".
+
+source(file.path("..", "R", "plot_reduction.R"))
+plot_reduction(
+  steps = c(
+    "(((lambda (x) (lambda (y) x)) 1) 2)", "((lambda (y) 1) 2)", "1"
+  ),
+  rules = c("replace x by 1", "replace y by 2 (the body has no y)")
+)
+```
+
+The two steps, with the replacement each one makes beside its arrow.
+
+:::
+
+::: {.content-hidden when-format="revealjs"}
+
+```{r}
+#| ref.label: lambda-calculus-plot
+#| echo: !expr knitr::is_html_output()
+#| eval: false
+#| code-fold: true
+```
+
+:::
+
+:::

@@ -37,6 +37,18 @@ Local names with `let`, which the course used to teach beside `lambda`, are now 
 
 {{< include _subfiles/functional-programming/_lambda_videos.qmd >}}
 
+# The lambda calculus {#sec-lambda-calculus}
+
+{{< include _subfiles/functional-programming/_lambda-term_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_lambda-calculus_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_lambda-calculus_exm.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_lambda-calculus_rem.qmd >}}

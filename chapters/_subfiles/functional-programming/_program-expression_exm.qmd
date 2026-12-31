@@ -1,0 +1,26 @@
+::: {#exm-program-expression}
+#### Rounding and an error
+
+<!-- no-figure: the example is the output of three expressions -->
+
+In mathematics, $0.1 + 0.2 = 0.3$.
+Racket [rounds](#rem-program-expression) when the numbers are written as decimals,
+but is exact when they are written as fractions:
+
+```{racket}
+#| code-fold: show
+(+ 0.1 0.2)
+(+ 1/10 2/10)
+```
+
+In mathematics, $1/0$ stands for no number.
+Racket accepts `(/ 1 0)` as an [expression](#def-racket-expression),
+and stops with an error when it [evaluates](#def-evaluate) it:
+
+```{racket}
+#| code-fold: show
+#| error: true
+(/ 1 0)
+```
+
+:::
