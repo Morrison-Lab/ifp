@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 22:43:10 (PST)
+Last modified: 2026-12-30 23:28:52 (PST)
 
 > **NOTE:**
 >
@@ -253,9 +253,11 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 >
 > Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[15\]](#ref-flatt2014htdplight).
 
+# 5 Scheme and Racket
+
 > **NOTE:**
 >
-> *Remark 10* (Scheme and Racket). Stanford’s CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering, and its lectures are free to watch [\[16\]](#ref-cain2008cs107videos). Racket grew out of Scheme, and most of the Scheme code in those lectures runs in Racket with few changes:
+> *Remark 10* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[16\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
 >
 > - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
@@ -269,7 +271,7 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[16\]](#ref-cain2008cs107videos).
+> Stanford’s [CS 107 lectures](https://see.stanford.edu/Course/CS107) from Spring 2008 are free to watch. Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[16\]](#ref-cain2008cs107videos).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science, green for Introduction to Functional Programming, and orange for Discrete Structures for Computing. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
