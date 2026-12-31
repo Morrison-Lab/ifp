@@ -1,14 +1,18 @@
 ::: {#exm-imperative-total}
 #### Adding a list by changing a variable
 
-This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in `(list 3 1 4)`.
+This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in a [list](@mcs:def-list).
 It starts `total` at 0,
-and `set!` changes `total` once for each number.
+and changes `total` once for each number.
 @fig-imperative-total shows the values that `total` takes.
 
 :::: {.columns}
 
-::: {.column width="66%"}
+::: {.column width="70%"}
+
+::::: {.panel-tabset group="language"}
+
+## Racket
 
 ```{racket}
 #| code-fold: show
@@ -18,9 +22,68 @@ and `set!` changes `total` once for each number.
 total ; (4)
 ```
 
+:::: notes
+
+1. `define` makes a new variable, `total`,
+   whose value is 0.
+2. `for` runs the rest of its code once for each item of the [list](@mcs:def-list),
+   and calls the item `number`.
+3. `set!` replaces the value of `total` with the sum of `total` and `number`.
+   The `!` marks a name that changes something [@racketstyle, section 6.6].
+4. This line shows the value of `total`.
+
+::::
+
+## Python
+
+```{python}
+#| code-fold: show
+total = 0  # (1)
+for number in [3, 1, 4]:  # (2)
+    total = total + number  # (3)
+print(total)  # (4)
+```
+
+:::: notes
+
+1. `=`{.python} makes a new variable, `total`,
+   whose value is 0.
+2. `for` runs the indented line once for each item of the [list](@mcs:def-list),
+   and calls the item `number`.
+3. This line replaces the value of `total` with the sum of `total` and `number`.
+4. This line shows the value of `total`.
+
+::::
+
+## R
+
+```{r}
+#| code-fold: show
+total <- 0 # (1)
+for (number in c(3, 1, 4)) { # (2)
+  total <- total + number # (3)
+}
+total # (4)
+```
+
+:::: notes
+
+1. `<-`{.r} makes a new variable, `total`,
+   whose value is 0.
+2. `c()` puts the numbers in a *vector*.
+   A vector is R's basic kind of sequence.
+   `for` runs the code in braces once for each number,
+   and calls it `number`.
+3. This line replaces the value of `total` with the sum of `total` and `number`.
+4. This line shows the value of `total`.
+
+::::
+
+:::::
+
 :::
 
-::: {.column width="34%"}
+::: {.column width="30%"}
 
 ::::: {#fig-imperative-total}
 
@@ -44,17 +107,6 @@ The value of `total` at the start and after each number is added.
 :::::
 
 :::
-
-::::
-
-:::: notes
-
-1. `define` makes a new variable, `total`, whose value is 0.
-2. `for` runs the rest of its code once for each item of the [list](@mcs:def-list),
-   and calls the item `number`.
-3. `set!` replaces the value of `total` with the sum of `total` and `number`.
-   The `!` marks a name that changes something [@racketstyle, section 6.6].
-4. This line shows the value of `total`.
 
 ::::
 

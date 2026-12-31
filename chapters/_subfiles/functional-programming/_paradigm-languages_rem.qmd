@@ -2,13 +2,9 @@
 #### A language is not a paradigm
 
 Most programming languages support more than one [paradigm](#def-programming-paradigm) [@wikipedia_programming_paradigm].
-The four [programs](#def-program) that @tbl-paradigms describes are all written in Racket.
-R also supports several:
-
-- a `for`{.r} loop repeats its code for each item,
-  and one that changes a variable is [imperative](#def-imperative-programming);
-- [calling a method through a generic function](#rem-method) is [object-oriented](#def-object-oriented-programming); <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
-- `lapply()` applies a function to each item of a [list](@mcs:def-list),
-  and passing a function to `lapply()` is [functional](#def-functional-programming). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+The four [programs](#def-program) that @tbl-paradigms describes are all written in Racket,
+and three of them have versions in Python and in R.
+The fourth has only a Racket version,
+because neither Python nor R has [logic programming](#def-logic-programming) built in.
 
 :::

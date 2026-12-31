@@ -1,0 +1,12 @@
+<!-- Runs each `python` chunk as a program of its own, with the system's python3.
+A chunk shows only what it prints.
+Include this file once, near the top of a chapter, before its first python chunk. -->
+
+```{r}
+#| label: python-setup
+#| include: false
+knitr::opts_chunk$set(
+  python.reticulate = FALSE,
+  engine.path = list(python = "python3")
+)
+```

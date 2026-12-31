@@ -1,0 +1,9 @@
+::: {#rem-program-mixes}
+#### One program can mix paradigms
+
+Each of the four main [programs](#def-program) in this section was written to show one [paradigm](#def-programming-paradigm).
+A program can also use several at once,
+as @rem-paradigm-overlap says of the [object-oriented](#def-object-oriented-programming) one.
+The remark [Most programs mix the two styles](#rem-fp-mixed) describes a common way to mix them. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+
+:::

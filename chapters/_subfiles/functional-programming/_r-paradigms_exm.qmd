@@ -1,0 +1,16 @@
+::: {#exm-r-paradigms}
+#### Three paradigms in R
+
+<!-- no-figure: the example sorts pieces of R code by style, so it has no data, model, or shape to draw -->
+
+R supports several [paradigms](#def-programming-paradigm):
+
+- `add_all` in the R version of @exm-functional-total is [functional](#def-functional-programming), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+  and so is `lapply(list(4, 9), sqrt)`,
+  which passes the function `sqrt`{.r} to another function;
+- the loop in the R version of @exm-imperative-total is [imperative](#def-imperative-programming);
+- the class in the R version of @exm-object-total is [object-oriented](#def-object-oriented-programming),
+  and so is the call of `summary` in @rem-method, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+  which runs a method that depends on the class of its input.
+
+:::

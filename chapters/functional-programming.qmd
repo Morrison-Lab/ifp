@@ -15,6 +15,8 @@ format:
 
 {{< include _subfiles/_racket-setup.qmd >}}
 
+{{< include _subfiles/_python-setup.qmd >}}
+
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
@@ -71,6 +73,9 @@ Each main program adds the numbers 3, 1, and 4.
 Compare what the programs are made of.
 The numbered notes under each one say what its code does,
 and later pages teach the Racket in the first one.
+Three of the programs also have a Python version and an R version, for readers who know those languages.
+Comments in Python and R start with `#`,
+and comments in Racket start with `;`.
 
 {{< include _subfiles/functional-programming/_programming-paradigm_def.qmd >}}
 
@@ -152,6 +157,18 @@ which are called [statements](#def-program-statement).
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_paradigm-languages_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_r-paradigms_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-mixes_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-mixes_exm.qmd >}}
 
 {{< slidebreak >}}
 
