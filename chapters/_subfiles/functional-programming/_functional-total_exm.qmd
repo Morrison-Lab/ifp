@@ -83,7 +83,8 @@ add_all(c(3, 1, 4)) # (5)
 
 1. `function` makes a function with one input, `numbers`,
    and `<-` names it `add_all`.
-2. R keeps the numbers in a *vector*, its basic kind of sequence.
+2. R keeps the numbers in a *vector*.
+   A vector is R's basic kind of sequence.
    This line tests whether the vector is empty.
 3. If the test is true,
    the function returns 0.
