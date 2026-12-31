@@ -1,6 +1,10 @@
 ::: {.reading #read-accumulator-practice title="Practice accumulators"}
 - The [Using Helper Functions with Accumulators](https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/FP4.html) page
   of the free online textbook OpenDSA builds a function that reverses a [list](@mcs:def-list) step by step [@opendsa2026pl].
-  Its last exercise picks a function and a list at random, and asks what the call returns.
-  The code on that page is in JavaScript, where `fp.hd`, `fp.tl`, and `fp.isNull` do the work of Racket's `first`, `rest`, and `empty?`.
+  Its last exercise picks a function and a list at random,
+  and asks what the call returns.
+  In some of those functions, work remains after the function calls itself,
+  so that call is not a [tail call](#def-tail-call).
+  The code on that page is in JavaScript,
+  where `fp.hd`, `fp.tl`, and `fp.isNull` do the work of Racket's `first`, `rest`, and `empty?`.
 :::
