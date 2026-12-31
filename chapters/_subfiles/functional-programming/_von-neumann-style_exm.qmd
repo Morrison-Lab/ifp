@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example sorts two programs by style, so it has no data, model, or shape to draw -->
 
-The [program](#def-program) in @exm-imperative-total is in the [von Neumann style](#def-von-neumann-style):
+The Racket [program](#def-program) in @exm-imperative-total is in the [von Neumann style](#def-von-neumann-style):
 
 - its variable `total` is a place in the memory;
 - its `set!` line is an [assignment statement](#def-assignment-statement),
@@ -11,7 +11,7 @@ The [program](#def-program) in @exm-imperative-total is in the [von Neumann styl
 - its `for` is a [control statement](#def-control-statement),
   which repeats the `set!` line for each number.
 
-The program in @exm-functional-total is not in that style.
+The Racket program in @exm-functional-total is not in that style.
 It gives names to values,
 but it never replaces a value that a name already has.
 

@@ -1,0 +1,24 @@
+::: {#exm-program-mixes}
+#### A program in two styles
+
+<!-- no-figure: the point is which style each part of the code is in, which no plot of values shows -->
+
+This [program](#def-program) adds the squares of 3, 1, and 4:
+
+```{racket}
+#| code-fold: show
+(define (square x)
+  (* x x))
+(define total 0)
+(for ([number (list 3 1 4)])
+  (set! total (+ total (square number))))
+total
+```
+
+`square` is in the [functional](#def-functional-programming) style: <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+it is a [pure function](#def-pure-function), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+and its code is one [expression](#def-racket-expression) that changes no variable. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+The rest is [imperative](#def-imperative-programming):
+its loop changes `total`.
+
+:::

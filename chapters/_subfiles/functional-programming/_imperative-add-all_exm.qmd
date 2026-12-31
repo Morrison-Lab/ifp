@@ -3,7 +3,7 @@
 
 <!-- no-figure: the point is where the code makes its variable, which no plot of values shows -->
 
-This `add-all` has the same name and the same call as the [function](#def-program-function) in @exm-functional-total, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+This `add-all` has the same name and the same call as the Racket [function](#def-program-function) in @exm-functional-total, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 but its body is [imperative](#def-imperative-programming):
 
 ```{racket}
@@ -19,7 +19,7 @@ but its body is [imperative](#def-imperative-programming):
 Here `total` exists only inside the function,
 so nothing outside the function changes,
 and the call has no [side effect](#def-side-effect). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
-Both versions of `add-all` return the same value for the same [list](@mcs:def-list),
+The two versions of `add-all` in Racket return the same value for the same [list](@mcs:def-list),
 and both are [pure](#def-pure-function). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 
 :::
