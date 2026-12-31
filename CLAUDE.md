@@ -30,7 +30,7 @@ Authoritative style guides:
   names in inline code in every format, and names in racket code blocks in HTML and revealjs only;
   a name the page binds with one of the forms listed in the extension's README is not linked (it expands no macros)
   (from [`Morrison-Lab/racket-doc-links`](https://github.com/Morrison-Lab/racket-doc-links);
-  update it with `quarto add Morrison-Lab/racket-doc-links`, not by hand).
+  the weekly file sync updates it here).
   Since v0.2.0 it also links Python library names in python code blocks to the [Python documentation](https://docs.python.org/3/) the same way
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`), and the only submodule:
   the pages cite other lab notes sites with references such as `@mcs:`, which `cross-site-xrefs.lua` resolves from that site's published `anchor-index.json`
@@ -48,7 +48,7 @@ Authoritative style guides:
   `chapters/functional-programming.qmd`, the old single-chapter address, is now the Introduction page;
   `anchor-landing.html` forwards a link to one of its old ids to the page that holds that id now
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx and run `quarto update Morrison-Lab/qwx`;
+  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here;
   the same file serves mcs, ifp, and dsc, so change it in qwx, not in all three).
   `cross-page-refs.lua` turns `@def-foo` or `[text](#def-foo)` for an id on another page into a link to that page;
   an id no page here defines goes to the published page of the first submodule site under `cross-page-refs: fallbacks:` in `_quarto.yml` that defines it.
@@ -93,7 +93,10 @@ Authoritative style guides:
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
 - `offwhite.scss`, `theme-picker.html` --- the website's Light / Off-white / Parchment / Dark theme dropdown (`theme-picker.html` builds it, `offwhite.scss` styles the two tinted palettes);
-  the choice is saved under `lds-theme` (reading the older `mln-theme` as a fallback), shared with the slides and with the other sites on this origin
+  the choice is saved under `lds-theme` (reading the older `mln-theme` as a fallback).
+  The slides and the other sites on this origin share it.
+  The weekly file sync copies both from qwt, with `anchor-landing.html`, `anchor-index.py`, `revealjs-html-links.lua`, and `qwt-reveal-toggle.html`:
+  edit them in [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt), not here
 - `page-navigation.html` --- HTML include (`format.html.include-after-body`) that adds floating previous/next arrows in the page margins and fixes navbar highlighting now that Home is in the sidebar; vendored from `Morrison-Lab/lbt` (a private repo, so not linked)
 - `anchor-landing.html` --- HTML include (`format.html.include-after-body`) that keeps the reader's place while equations and images change the page height
   (the same file as in `Morrison-Lab/lds`).
