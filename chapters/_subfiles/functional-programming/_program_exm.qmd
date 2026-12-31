@@ -4,10 +4,11 @@
 <!-- no-figure: a short program has no data or structure to draw -->
 
 This [program](#def-program), written in Racket, prints the product of 3 and 4.
-In a file, the line `#lang racket` goes above it.
+Its first line, `#lang racket`, tells Racket which language the file is written in.
 
 ```{racket}
 #| code-fold: show
+#lang racket
 (* 3 4)
 ```
 
