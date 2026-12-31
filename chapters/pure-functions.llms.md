@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:32:59 (PST)
+Last modified: 2026-12-31 13:12:29 (PST)
 
 > **NOTE:**
 >
@@ -51,13 +51,15 @@ Last modified: 2026-12-31 09:32:59 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Side effect)** A **[side effect](https://en.wiktionary.org/wiki/side_effect)** of a piece of code is any change it makes besides returning a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), such as changing a variable, printing, or writing a file. `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
+> **Definition 1 (Side effect)**  
+>
+> A **side effect** of a piece of code is any change it makes to something outside it, besides returning a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), such as changing a variable that was made outside it, printing, or writing a file [\[3\]](#ref-wiktionary_side_effect). `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
 
 > **NOTE:**
 >
 > **Definition 2 (Pure function)**  
 >
-> A [program function](../chapters/writing-functions.llms.md#def-program-function) is **pure** if it meets two conditions [\[3\]](#ref-wikipedia_pure_function):
+> A [program function](../chapters/writing-functions.llms.md#def-program-function) is **pure** if it meets two conditions [\[4\]](#ref-wikipedia_pure_function):
 >
 > - it returns the same value whenever it is called with the same arguments, and
 > - it has no [side effects](#def-side-effect).
@@ -94,11 +96,11 @@ Last modified: 2026-12-31 09:32:59 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change variables [\[4\]](#ref-wiktionary_functional_programming), [\[5\]](#ref-wikipedia_functional_programming).
+> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change variables [\[5\]](#ref-wiktionary_functional_programming), [\[6\]](#ref-wikipedia_functional_programming).
 
 > **NOTE:**
 >
-> Brian Harvey opens Berkeley’s CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) [\[6\]](#ref-harvey2011cs61avideos).
+> Brian Harvey opens Berkeley’s CS 61A with [functional programming](https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8) (51 min) [\[7\]](#ref-harvey2011cs61avideos).
 
 > **NOTE:**
 >
@@ -114,7 +116,7 @@ Last modified: 2026-12-31 09:32:59 (PST)
 
 > **NOTE:**
 >
-> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[7\]](#ref-abelson1986sicpvideos).
+> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[8\]](#ref-abelson1986sicpvideos).
 
 # Definitions on this page
 
@@ -134,21 +136,25 @@ T. Mailund, *Functional programming in R 4: Advanced statistical programming for
 
 \[3\]
 
-Wikipedia contributors, “Pure function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pure_function>
+Wiktionary contributors, “Side effect — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/side_effect>
 
 \[4\]
 
-Wiktionary contributors, “Functional programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/functional_programming>
+Wikipedia contributors, “Pure function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pure_function>
 
 \[5\]
 
-Wikipedia contributors, “Functional programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_programming>
+Wiktionary contributors, “Functional programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/functional_programming>
 
 \[6\]
 
-B. Harvey, “Computer science 61A, spring 2011: The structure and interpretation of computer programs.” University of California, Berkeley, via the Internet Archive, 2011. Available: <https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E>
+Wikipedia contributors, “Functional programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Functional_programming>
 
 \[7\]
+
+B. Harvey, “Computer science 61A, spring 2011: The structure and interpretation of computer programs.” University of California, Berkeley, via the Internet Archive, 2011. Available: <https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E>
+
+\[8\]
 
 H. Abelson and G. J. Sussman, “Structure and interpretation of computer programs (MIT 6.001), video lectures.” MIT OpenCourseWare, 1986. Available: <https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/>
 

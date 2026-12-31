@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:32:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:12:29 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -529,7 +529,8 @@ Figure&nbsp;1: The parse tree of <a href="https://docs.racket-lang.org/reference
 <p>A <strong>program function</strong>, also called a <strong>procedure</strong>, <strong><a href="https://en.wiktionary.org/wiki/subroutine">subroutine</a></strong>, <strong><a href="https://en.wiktionary.org/wiki/routine">routine</a></strong>, or <strong><a href="https://en.wiktionary.org/wiki/subprogram">subprogram</a></strong> <span class="citation" data-cites="wikipedia_function_programming wiktionary_function wiktionary_procedure"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>, is a named piece of code with parameters. Applying it to <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> runs the code, with each parameter standing for its argument, and the run may return a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>.</p>
 <p>A program function is not always a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in the mathematical sense:</p>
 <ul>
-<li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable;</li>
+<li>it can have <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> (defined on a later page), such as printing or changing a variable outside it; <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
 <li>its value can depend on more than its arguments, such as the time of day or a variable outside it;</li>
 <li>it can run forever, or stop with an error, and return no value.</li>
 </ul>

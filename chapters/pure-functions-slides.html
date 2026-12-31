@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:32:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 13:12:29 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -376,12 +376,14 @@
 <p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
 </div>
 </section><section class="slide level2"><div id="def-side-effect" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/side_effect">side effect</a></strong> of a piece of code is any change it makes besides returning a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>, such as changing a variable, printing, or writing a file. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <code>count</code>.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a side effect is a property of how code runs, which has no equation -->
+<p>A <strong>side effect</strong> of a piece of code is any change it makes to something outside it, besides returning a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>, such as changing a variable that was made outside it, printing, or writing a file <span class="citation" data-cites="wiktionary_side_effect"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <code>count</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-pure-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Pure function)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: purity is a property of how code runs, which an equation does not show -->
-<p>A <a href="../chapters/writing-functions.html#def-program-function">program function</a> is <strong>pure</strong> if it meets two conditions <span class="citation" data-cites="wikipedia_pure_function"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>:</p>
+<p>A <a href="../chapters/writing-functions.html#def-program-function">program function</a> is <strong>pure</strong> if it meets two conditions <span class="citation" data-cites="wikipedia_pure_function"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
 <ul>
 <li>it returns the same value whenever it is called with the same arguments, and</li>
 <li>it has no <a href="#/def-side-effect">side effects</a>.</li>
@@ -424,11 +426,11 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 <span class="header-section-number">2</span> Programming with pure functions</h1>
 
 </section><section class="slide level2"><div id="def-functional-programming" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change variables <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change variables <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 <!-- def-prose-ok: a style of programming has no equation -->
 </div>
 <div class="videos">
-<p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p>Brian Harvey opens Berkeley’s CS 61A with <a href="https://archive.org/details/ucberkeley_webcast_l28HAzKy0N8">functional programming</a> (51 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-replace-by-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Why this course uses functional programming). </span>In a <a href="../chapters/functional-programming.html#def-program">program</a> built from <a href="#/def-pure-function">pure functions</a>, an expression can be replaced by its value anywhere it appears without changing what the program does. This replacement is what makes <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a> work, and it is also how algebra works: <span class="math inline">\(h(5)\)</span> can be replaced by 15 in any formula. So a pure function can be checked with the same reasoning as a formula, and this course proves facts about programs that way.</p>
@@ -440,7 +442,7 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 <p>Racket can also change a variable, with <code>set!</code>, but this course does not use it.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
@@ -454,28 +456,33 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
-<div id="ref-wikipedia_pure_function" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_side_effect" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Side effect — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/side_effect">https://en.wiktionary.org/wiki/side_effect</a>
+</div>
+</div>
+<div id="ref-wikipedia_pure_function" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Pure function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Pure_function">https://en.wikipedia.org/wiki/Pure_function</a>
 </div>
 </div>
 <div id="ref-wiktionary_functional_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Functional programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/functional_programming">https://en.wiktionary.org/wiki/functional_programming</a>
 </div>
 </div>
 <div id="ref-wikipedia_functional_programming" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Functional programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Functional_programming">https://en.wikipedia.org/wiki/Functional_programming</a>
 </div>
 </div>
 <div id="ref-harvey2011cs61avideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">B. Harvey, <span>“Computer science 61A, spring 2011: The structure and interpretation of computer programs.”</span> University of California, Berkeley, via the Internet Archive, 2011. Available: <a href="https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E">https://archive.org/details/ucberkeley-webcast-PL3E89002AA9B9879E</a>
 </div>
 </div>
 <div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>
 </div>
 </div>

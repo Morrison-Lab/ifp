@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:32:59 (PST)
+Last modified: 2026-12-31 13:12:29 (PST)
 
 > **NOTE:**
 >
@@ -188,6 +188,24 @@ Last modified: 2026-12-31 09:32:59 (PST)
 > ; /: division by zero
 > ```
 
+> **NOTE:**
+>
+> *Remark 3* (Using the lambda calculus to describe meaning).
+>
+> Linguists also use the [lambda calculus](#def-lambda-calculus), to say what words and phrases mean [\[12\]](#ref-janssen2025montague). The phrase “is wise” can mean the function $\lambda x.\, W\; x$, where $W\; x$ says that $x$ is wise. Applying it to Socrates, denoted $s$, takes one [beta reduction](#def-beta-reduction), and gives the meaning of the sentence “Socrates is wise”:
+>
+> $$(\lambda x.\, W\; x)\; s \;\to\; W\; s
+> \tag{4}$$
+>
+> The step is the same as in [Racket](#rem-racket-beta-reduction).
+
+> **NOTE:**
+>
+> *Remark 4* (Comparing the linguists’ lambda calculus with Racket). The [lambda calculus](#def-lambda-calculus) of [Remark 3](#rem-lambda-semantics) serves a different purpose from a Racket [program](../chapters/functional-programming.llms.md#def-program):
+>
+> - Racket [evaluates](../chapters/writing-functions.llms.md#def-evaluate) an [expression](../chapters/writing-functions.llms.md#def-racket-expression) to find its value. A linguist’s term says how the meanings of the parts of a sentence combine.
+> - Linguists usually give each [lambda term](#def-lambda-term) a type, which says what the term can be applied to [\[13, Secs. 1.1, 5.1\]](#ref-benzmuller2024church). Many programming languages use types too, but the terms on this page have no types.
+
 # Definitions on this page
 
 - [Definition 1 (`lambda`)](#def-lambda)
@@ -240,5 +258,13 @@ W. Crichton, “CS 242: Programming languages, fall 2019.” Stanford University
 \[11\]
 
 G. Hutton, “Lambda calculus.” Computerphile, YouTube, 2017. Available: <https://www.youtube.com/watch?v=eis11j_iGMs>
+
+\[12\]
+
+T. M. V. Janssen and T. E. Zimmermann, “Montague semantics,” in *The Stanford encyclopedia of philosophy*, Metaphysics Research Lab, Stanford University, 2025. Available: <https://plato.stanford.edu/entries/montague-semantics/>
+
+\[13\]
+
+C. Benzmüller and P. Andrews, “Church’s type theory,” in *The Stanford encyclopedia of philosophy*, Metaphysics Research Lab, Stanford University, 2024. Available: <https://plato.stanford.edu/entries/type-theory-church/>
 
 Back to top
