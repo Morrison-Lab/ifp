@@ -2,7 +2,7 @@
 #### Scheme and Racket
 
 Racket grew out of Scheme,
-and most of the Scheme code in Stanford's CS 107, *Programming Paradigms* (Spring 2008) [@cain2008cs107videos],
+and most of the Scheme code in Stanford's [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) (Spring 2008) [@cain2008cs107videos],
 runs in Racket with few changes:
 
 - Scheme's `car` and `cdr` return the first element of a list and the list of the other elements.
