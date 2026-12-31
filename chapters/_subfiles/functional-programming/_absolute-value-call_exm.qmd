@@ -1,0 +1,39 @@
+::: {#exm-absolute-value-call}
+#### Calling `absolute`
+
+Applied to $-7$ and to $2$,
+the function of @exm-absolute-value returns their absolute values:
+
+```{racket}
+#| code-fold: false
+(absolute -7)
+(absolute 2)
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+@fig-absolute-value shows that the two cases meet at 0, so no output is negative.
+
+::: {#fig-absolute-value}
+
+```{r}
+#| label: absolute-value-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   The graph of the absolute value of x for x from -8 to 8.
+#|   It falls in a straight line to 0 at x = 0, then rises in a straight line.
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+curve(abs(x), from = -8, to = 8, lwd = 2, xlab = "x", ylab = "|x|")
+points(c(-7, 2), c(7, 2), pch = 19)
+par(old_par)
+```
+
+The absolute value of $x$, with the two inputs above marked.
+
+:::
+
+:::
+
+:::

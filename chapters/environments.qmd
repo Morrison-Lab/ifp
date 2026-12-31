@@ -32,6 +32,10 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< include _subfiles/functional-programming/_quadratic-roots_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quadratic-roots-call_exm.qmd >}}
+
 
 # References {.unnumbered}
 

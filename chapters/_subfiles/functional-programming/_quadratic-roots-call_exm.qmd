@@ -1,0 +1,42 @@
+::: {#exm-quadratic-roots-call}
+#### Calling `roots`
+
+Since $x^2 - 3x + 2 = (x - 1)(x - 2)$, the roots of $x^2 - 3x + 2$ are 2 and 1,
+as the function of @exm-quadratic-roots finds:
+
+```{racket}
+#| code-fold: false
+(roots 1 -3 2)
+```
+
+::: {.content-hidden when-format="revealjs"}
+
+@fig-quadratic-roots shows the graph meeting zero at 1 and at 2.
+
+::: {#fig-quadratic-roots}
+
+```{r}
+#| label: quadratic-roots-plot
+#| echo: false
+#| fig-width: 7
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   The graph of y = x^2 - 3x + 2 for x from -0.5 to 3.5,
+#|   a parabola that crosses zero at x = 1 and x = 2.
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+curve(x^2 - 3 * x + 2, from = -0.5, to = 3.5, lwd = 2, xlab = "x", ylab = "y")
+abline(h = 0, lty = 3)
+points(c(1, 2), c(0, 0), pch = 19)
+par(old_par)
+```
+
+The graph of $x^2 - 3x + 2$ is zero at the two roots.
+
+:::
+
+:::
+
+`let` does not change a variable: inside the body, `s` stands for one value, as a name does in algebra.
+So `roots` is a [pure function](#def-pure-function).
+
+:::
