@@ -1,8 +1,9 @@
 ::: {#rem-prefix-notation}
 #### No precedence rules in Racket
 
-Racket needs no precedence rules,
-because the nesting of the parentheses in a [Racket expression](#def-racket-expression) says which operation comes first:
+[Racket expressions](#def-racket-expression) use [prefix notation](#def-prefix-notation).
+They need no precedence rules,
+because the nesting of the parentheses says which operation comes first:
 `(* (+ 2 3) 4)` adds first, and `(+ 2 (* 3 4))` multiplies first.
 
 :::

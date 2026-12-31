@@ -1,0 +1,17 @@
+::: {#exm-ticket-price-run}
+#### Running the four calls
+
+<!-- no-figure: the example is the output of four calls -->
+<!-- check-example-placement: allow: the calls check the solution just before, which is too long for one slide with them -->
+
+Racket returns the values that @sol-ticket-price finds by hand:
+
+```{racket}
+#| code-fold: false
+(ticket-price 4)
+(ticket-price 5)
+(ticket-price 17)
+(ticket-price 70)
+```
+
+:::

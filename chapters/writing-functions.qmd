@@ -47,6 +47,10 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_racket-expression_videos.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_racket-parse-tree_exm.qmd >}}
 
 {{< slidebreak >}}
@@ -54,10 +58,6 @@ Its examples and exercises were written for this course, not taken from either b
 {{< include _subfiles/functional-programming/_prefix-notation_def.qmd >}}
 
 {{< include _subfiles/functional-programming/_prefix-notation_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_racket-expression_videos.qmd >}}
 
 {{< slidebreak >}}
 
@@ -134,6 +134,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_ticket-price_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_ticket-price-run_exm.qmd >}}
 
 {{< slidebreak >}}
 

@@ -3,11 +3,10 @@
 
 When Racket [evaluates](#def-evaluate) an [expression](#def-racket-expression):
 
-- It can round:
-  Racket stores a decimal such as `0.1` as a nearby number,
-  and rounds each result.
+- It can round a decimal such as `0.1`,
+  and round the result of each operation on decimals.
 - It can stop with an error, or run forever, and return no value.
-- It can have a [side effect](#def-side-effect) (defined on a later page), such as printing. <!-- check-forward-crossrefs: allow: the bullet says the definition is on a later page -->
+- It can have a [side effect](#def-side-effect) such as printing (defined on a later page). <!-- check-forward-crossrefs: allow: the bullet says the definition is on a later page -->
 - It can return a different value the next time:
   `(random 6)` returns a random [integer](@mcs:def-integers) from 0 to 5.
 

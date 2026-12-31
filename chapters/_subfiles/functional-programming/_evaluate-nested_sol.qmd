@@ -4,7 +4,7 @@ Work from the innermost parentheses outward.
 
 1. `(+ 1 2)` is 3 and `(- 10 4)` is 6, so `(* 3 6)` returns 18.
 2. `(+ 1 1)` is 2 and `(* 3 2)` is 6, so `(- 20 6)` returns 14.
-3. `+` adds all of its operands, so `(+ 1 2 3 4)` returns 10.
+3. `+` takes any number of operands, so `(+ 1 2 3 4)` returns 10.
 
 Racket returns the same values:
 
