@@ -1,0 +1,10 @@
+::: {#exm-control-statement}
+#### One command that repeats another
+
+<!-- no-figure: the example names one part of a program shown in another example -->
+
+The `for` in @exm-imperative-total is a [control statement](#def-control-statement).
+It decides that the `set!` line runs next as long as a number is left,
+and that the last line runs after the last number.
+
+:::

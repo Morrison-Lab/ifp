@@ -1,0 +1,13 @@
+::: {#rem-lambda-semantics-differences}
+#### Comparing the linguists' lambda calculus with Racket
+
+The [lambda calculus](#def-lambda-calculus) of @rem-lambda-semantics serves a different purpose from a Racket [program](#def-program):
+
+- Racket [evaluates](#def-evaluate) an [expression](#def-racket-expression) to find its value.
+  A linguist's term says how the meanings of the parts of a sentence combine.
+- Linguists usually give each [lambda term](#def-lambda-term) a type,
+  which says what the term can be applied to [@benzmuller2024church, sections 1.1, 5.1].
+  Many programming languages use types too,
+  but the terms on this page have no types.
+
+:::

@@ -1,0 +1,9 @@
+::: {#rem-racket-statements}
+#### A Racket statement is also an expression
+
+Racket's guide calls a line such as `(set! total 3)` an [expression](#def-racket-expression), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+one whose result holds no information [@racketguide_assignment, section 4.9].
+These notes also call it a [statement](#def-program-statement),
+because a [program](#def-program) runs it for what it does.
+
+:::

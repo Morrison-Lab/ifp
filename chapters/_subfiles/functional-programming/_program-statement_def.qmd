@@ -1,0 +1,12 @@
+::: {#def-program-statement}
+#### Statement
+
+<!-- def-prose-ok: a kind of command has no mathematical form -->
+
+<!-- local-definition-ok: a statement of a program is a command, not the true-or-false sentence of @mcs:def-proposition -->
+
+A **statement** of a [program](#def-program) is a command
+that is carried out for what it does,
+not for a value that it returns [@wiktionary_statement].
+
+:::

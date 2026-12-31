@@ -1,0 +1,25 @@
+::: {#exm-imperative-add-all}
+#### Changing a variable inside a function
+
+<!-- no-figure: the point is where the code makes its variable, which no plot of values shows -->
+
+This `add-all` has the same name and the same call as the [function](#def-program-function) in @exm-functional-total, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+but its body is [imperative](#def-imperative-programming):
+
+```{racket}
+#| code-fold: show
+(define (add-all numbers)
+  (define total 0)
+  (for ([number numbers])
+    (set! total (+ total number)))
+  total)
+(add-all (list 3 1 4))
+```
+
+Here `total` exists only inside the function,
+so nothing outside the function changes,
+and the call has no [side effect](#def-side-effect). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+Both versions of `add-all` return the same value for the same [list](@mcs:def-list),
+and both are [pure](#def-pure-function). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+
+:::

@@ -20,21 +20,40 @@ to state a fact and a rule:
 
 ```{racket}
 #| code-fold: show
-(require racklog)
-(define %total
-  (%rel (x xs r t)
-    [((list) 0)]
-    [((cons x xs) t)
-     (%total xs r)
-     (%is t (+ x r))]))
-(%which (t)
-  (%total (list 3 1 4) t))
+(require racklog) ; (1)
+(define %total ; (2)
+  (%rel (x xs r t) ; (3)
+    [((list) 0)] ; (4)
+    [((cons x xs) t) ; (5)
+     (%total xs r) ; (6)
+     (%is t (+ x r))])) ; (6)
+(%which (t) ; (7)
+  (%total (list 3 1 4) t)) ; (7)
 ```
 
-The last line asks which `t` is the total of `(list 3 1 4)`,
-and the answer says that `t` is 8.
-
 :::
+
+::::
+
+:::: notes
+
+1. `require` loads the library, which supplies `%rel`, `%is`, and `%which` [@racklog, sections 2, 12].
+2. A `%` at the start marks a name from Racklog,
+   and this [program](#def-program) follows that habit for `%total`.
+3. `%rel` holds the fact and the rule, each in its own square brackets.
+   The names `x`, `xs`, `r`, and `t` stand for values that are not known yet.
+4. The fact: the total of the empty [list](@mcs:def-list) is 0.
+   Each pair of square brackets starts with a list and its total, inside parentheses.
+5. The rule: the total of `(cons x xs)`, which is `x` followed by `xs`, is `t`
+   if the next two lines are true.
+6. The total of `xs` is `r`,
+   and `t` is `x + r`.
+7. The question: which `t` is the total of the numbers 3, 1, and 4?
+
+The answer pairs the name `t` with its value, 8.
+The mark `'` is a [quotation](#def-quotation): what follows is data, not code to run. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+If no value worked,
+the answer would be `#f`, Racket's "false".
 
 ::::
 

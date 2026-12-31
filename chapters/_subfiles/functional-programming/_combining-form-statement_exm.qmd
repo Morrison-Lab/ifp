@@ -1,0 +1,13 @@
+::: {#exm-combining-form-statement}
+#### Combining statements
+
+<!-- no-figure: the example names one part of a program shown in another example -->
+
+The `for` in @exm-imperative-total is a [combining form](#def-combining-form).
+It builds a command that adds all of the numbers
+from a command that adds one number.
+Backus names `for`{.text}, `while`{.text}, and `if`{.text} as combining forms for [statements](#def-program-statement)
+in languages of the [von Neumann style](#def-von-neumann-style)
+[@backus1978liberated, section 7].
+
+:::

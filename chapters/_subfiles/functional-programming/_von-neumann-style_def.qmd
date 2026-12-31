@@ -1,0 +1,16 @@
+::: {#def-von-neumann-style}
+#### Von Neumann style
+
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+
+<!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's article rests on the paper cited here -->
+
+The **von Neumann style** is the kind of [imperative programming](#def-imperative-programming)
+that follows the design of the [von Neumann computer](https://en.wikipedia.org/wiki/Von_Neumann_architecture).
+In this style [@backus1978liberated, sections 3, 4]:
+
+- a variable stands for a place in the memory;
+- an [assignment statement](#def-assignment-statement) replaces what is in that place;
+- [control statements](#def-control-statement) decide what runs next.
+
+:::

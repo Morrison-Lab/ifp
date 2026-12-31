@@ -1,0 +1,9 @@
+::: {#def-control-statement}
+#### Control statement
+
+<!-- def-prose-ok: a kind of command has no mathematical form -->
+
+A **control statement** is a [statement](#def-program-statement) that decides
+which statement runs next [@wikipedia_control_flow].
+
+:::

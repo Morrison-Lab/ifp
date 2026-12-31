@@ -3,8 +3,7 @@
 
 <!-- def-prose-ok: a style of programming has no mathematical form -->
 
-**Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of statements,
-which are commands such as "add 3 to the total" [@wiktionary_imperative_programming].
+**Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of [statements](#def-program-statement) [@wiktionary_imperative_programming].
 Running the program carries out the statements in order,
 and each statement can change the values of variables.
 

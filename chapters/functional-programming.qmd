@@ -26,7 +26,7 @@ Chapter 9 of these notes follows the sections of @mailund2023functional,
 which teaches functional programming in R, that have no counterpart in @abelson1996structure.
 The notes teach each idea in Racket first, and add R beside it.
 The history in "Where the ideas came from" draws on @church1936unsolvable and @mccarthy1960recursive.
-The two remarks on Backus draw on @backus1978liberated.
+The section [Criticizing the von Neumann style](#sec-von-neumann-style) draws on @backus1978liberated.
 :::
 
 # Previewing functional programming {#what-functional-programming-is}
@@ -36,6 +36,10 @@ The two remarks on Backus draw on @backus1978liberated.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_program_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-syntax_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -56,22 +60,17 @@ one of several styles in which to write a [program](#def-program).
 
 {{< slidebreak >}}
 
-{{< include _subfiles/functional-programming/_backus-critique_rem.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include _subfiles/functional-programming/_backus-alternative_rem.qmd >}}
-
 {{< include _subfiles/functional-programming/_fp-ideas_videos.qmd >}}
 
 {{< slidebreak >}}
 
 # Comparing functional programming with other paradigms {#sec-paradigms}
 
-Each of the next four [programs](#def-program) adds the numbers 3, 1, and 4.
+This section compares four [paradigms](#def-programming-paradigm), with one main [program](#def-program) for each.
+Each main program adds the numbers 3, 1, and 4.
 Compare what the programs are made of.
-The details of their code can wait,
-since later pages teach the Racket in the first one.
+The numbered notes under each one say what its code does,
+and later pages teach the Racket in the first one.
 
 {{< include _subfiles/functional-programming/_programming-paradigm_def.qmd >}}
 
@@ -81,15 +80,50 @@ since later pages teach the Racket in the first one.
 
 {{< slidebreak >}}
 
-[Backus argued against](#rem-backus-critique) the von Neumann style,
-in which programs change the memory one word at a time.
-Such programs are [imperative](#def-imperative-programming).
+The program for the next paradigm is made of commands,
+which are called [statements](#def-program-statement).
+
+{{< include _subfiles/functional-programming/_program-statement_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-statement_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_program-statement_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_assignment-statement_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_assignment-statement_exm.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_imperative-programming_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_imperative-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_racket-statements_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_imperative-functions_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_add-to-total_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_imperative-add-all_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -125,6 +159,55 @@ Such programs are [imperative](#def-imperative-programming).
 
 What [functional programming](#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](conclusions.qmd#sec-why-functional-programming), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 once the notes have taught the ideas that the comparison uses.
+
+{{< slidebreak >}}
+
+# Criticizing the von Neumann style {#sec-von-neumann-style}
+
+The [program](#def-program) in @exm-imperative-total changes a variable once for each number.
+Such changes are typical of one style of [imperative programming](#def-imperative-programming).
+@backus1978liberated criticized that style.
+
+{{< include _subfiles/functional-programming/_control-statement_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_control-statement_exm.qmd >}}
+
+{{< slidebreak >}}
+
+The style is named after the design of most computers.
+The processor of such a computer reaches the memory through a connection
+that carries one small piece of data, of a fixed size, at a time [@backus1978liberated, section 3].
+Such a piece is called a *word*.
+
+{{< include _subfiles/functional-programming/_von-neumann-style_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_von-neumann-style_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_backus-critique_rem.qmd >}}
+
+{{< slidebreak >}}
+
+@backus1978liberated [section 7] judged a language partly by its ways to build large [programs](#def-program) from small ones.
+
+{{< include _subfiles/functional-programming/_combining-form_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_combining-form-statement_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_combining-form_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_backus-alternative_rem.qmd >}}
 
 {{< slidebreak >}}
 

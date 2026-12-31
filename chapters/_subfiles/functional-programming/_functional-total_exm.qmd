@@ -12,12 +12,12 @@ No variable changes.
 
 ```{racket}
 #| code-fold: show
-(define (add-all numbers)
-  (if (empty? numbers)
-      0
-      (+ (first numbers)
+(define (add-all numbers) ; (1)
+  (if (empty? numbers) ; (2)
+      0 ; (3)
+      (+ (first numbers) ; (4)
          (add-all (rest numbers)))))
-(add-all (list 3 1 4))
+(add-all (list 3 1 4)) ; (5)
 ```
 
 :::
@@ -51,6 +51,22 @@ The [expression](#def-racket-expression) `(+ 3 (+ 1 (+ 4 0)))`, with the value o
 :::::
 
 :::
+
+::::
+
+:::: notes
+
+1. This line starts the [definition of a function](#def-racket-define) named `add-all`, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+   with one input, `numbers`.
+2. `empty?` tests whether the [list](@mcs:def-list) has no items.
+   The `?` marks a name that answers true or false [@racketstyle, section 6.6].
+3. If the test is true,
+   [`if`](#def-if-cond) returns 0. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+4. If the test is false,
+   `if` returns this sum:
+   the first item, plus the total of the list of the others.
+5. `list` makes the list,
+   and this line calls `add-all` on it.
 
 ::::
 
