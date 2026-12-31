@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-31 14:19:21 (PST)
+Last modified: 2026-12-31 14:29:54 (PST)
 
 > **NOTE:**
 >
@@ -83,7 +83,7 @@ Last modified: 2026-12-31 14:19:21 (PST)
 
 # 2 Comparing functional programming with other paradigms
 
-This section compares four [paradigms](#def-programming-paradigm), with one main [program](#def-program) for each. Each main program adds the numbers 3, 1, and 4. Compare what the programs are made of. The numbered notes under each one say what its code does, and later pages teach the Racket in the first one.
+This section compares four [paradigms](#def-programming-paradigm), with one main [program](#def-program) for each. Each main program adds the numbers 3, 1, and 4. Compare what the programs are made of. The numbered notes under each one say what its code does, and later pages teach the Racket in the first one. Three of the programs also have a Python version and an R version, for readers who know those languages. Comments in Python and R start with `#`, and comments in Racket start with `;`.
 
 > **NOTE:**
 >
@@ -93,7 +93,9 @@ This section compares four [paradigms](#def-programming-paradigm), with one main
 
 > **NOTE:**
 >
-> **Example 2 (Adding a list by evaluating an expression)** In this [functional](../chapters/pure-functions.llms.md#def-functional-programming) [program](#def-program), `add-all` adds the first number of a list to the total of the rest. No variable changes. [Figure 1](#fig-functional-total) shows the sum that the call works out.
+> **Example 2 (Adding a list by evaluating an expression)** In this [functional](../chapters/pure-functions.llms.md#def-functional-programming) [program](#def-program), the function `add-all` adds the first number of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) to the total of the rest. No variable changes. The call works out the sum $3 + (1 + (4 + 0))$.
+>
+> ## Racket
 >
 > Show code
 >
@@ -107,15 +109,59 @@ This section compares four [paradigms](#def-programming-paradigm), with one main
 > ; 8
 > ```
 >
-> [![Parse tree of the expression (+ 3 (+ 1 (+ 4 0))). The root is a plus sign with value 8, and its children are 3 and a plus sign with value 5. The children of that plus sign are 1 and a plus sign with value 4, whose children are 4 and 0.](functional-programming_files/figure-html/functional-total-plot-1.png)](functional-programming_files/figure-html/functional-total-plot-1.png "Figure 1: The expression (+ 3 (+ 1 (+ 4 0))), with the value of each sum. ")
->
-> Figure 1: The [expression](../chapters/writing-functions.llms.md#def-racket-expression) [`(+ 3 (+ 1 (+ 4 0)))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation"), with the value of each sum.
->
 > 1.  This line starts the [definition of a function](../chapters/writing-functions.llms.md#def-racket-define) named `add-all`, with one input, `numbers`.
 > 2.  [`empty?`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29 "empty? in the Racket documentation") tests whether the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) has no items. The `?` marks a name that answers true or false [\[9, Sec. 6.6\]](#ref-racketstyle).
 > 3.  If the test is true, [`if`](../chapters/writing-functions.llms.md#def-if-cond) returns 0.
 > 4.  If the test is false, [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns this sum: the first item, plus the total of the list of the others.
 > 5.  [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the list, and this line calls `add-all` on it.
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> def add_all(numbers):  # (1)
+>     if numbers == []:  # (2)
+>         return 0  # (3)
+>     return numbers[0] + add_all(numbers[1:])  # (4)
+>
+> print(add_all([3, 1, 4]))  # (5)
+> #> 8
+> ```
+>
+> 1.  `def` starts the code of a function named `add_all`, with one input, `numbers`.
+> 2.  `[]` is the empty [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and `==` tests whether two values are equal.
+> 3.  If the test is true, the function returns 0.
+> 4.  If the test is false, the function returns this sum. `numbers[0]` is the first item, and `numbers[1:]` is the list of the others.
+> 5.  `[3, 1, 4]` is the list, and [`print()`](https://docs.python.org/3.14/builtins/functions.html#print "print in the Python documentation") shows the total.
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> add_all <- function(numbers) { # (1)
+>   if (length(numbers) == 0) { # (2)
+>     0 # (3)
+>   } else {
+>     numbers[1] + add_all(numbers[-1]) # (4)
+>   }
+> }
+> add_all(c(3, 1, 4)) # (5)
+> #> [1] 8
+> ```
+>
+> 1.  `function` makes a function with one input, `numbers`, and `<-` names it `add_all`.
+> 2.  R keeps the numbers in a *vector*. A vector is R’s basic kind of sequence. This line tests whether the vector is empty.
+> 3.  If the test is true, the function returns 0.
+> 4.  If the test is false, the function returns this sum. `numbers[1]` is the first number, and `numbers[-1]` is the vector of the others.
+> 5.  [`c()`](https://rdrr.io/r/base/c.html) makes the vector, and this line calls `add_all` on it.
+>
+> [Figure 1](#fig-functional-total) shows the value of each part of that sum.
+>
+> [![Parse tree of the expression (+ 3 (+ 1 (+ 4 0))). The root is a plus sign with value 8, and its children are 3 and a plus sign with value 5. The children of that plus sign are 1 and a plus sign with value 4, whose children are 4 and 0.](functional-programming_files/figure-html/functional-total-plot-1.png)](functional-programming_files/figure-html/functional-total-plot-1.png "Figure 1: The Racket expression (+ 3 (+ 1 (+ 4 0))), with the value of each sum. ")
+>
+> Figure 1: The [Racket expression](../chapters/writing-functions.llms.md#def-racket-expression) [`(+ 3 (+ 1 (+ 4 0)))`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation"), with the value of each sum.
 
 The program for the next paradigm is made of commands, which are called [statements](#def-program-statement).
 
@@ -129,7 +175,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 >
 > **Example 3 (A statement and an expression)**  
 >
-> In the language Python, the line `import math` is a [statement](#def-program-statement): it is carried out to load Python’s `math` library. The code `2 + 3` is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression): it is there for its value, 5.
+> In the language Python, the line `import math` is a [statement](#def-program-statement): it is carried out to load Python’s [`math`](https://docs.python.org/3.14/library/math.html#module-math "math in the Python documentation") library. The code `2 + 3` is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression): it is there for its value, 5.
 
 > **NOTE:**
 >
@@ -155,7 +201,9 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> **Example 5 (Adding a list by changing a variable)** This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in [`(list 3 1 4)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation"). It starts `total` at 0, and [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes `total` once for each number. [Figure 2](#fig-imperative-total) shows the values that `total` takes.
+> **Example 5 (Adding a list by changing a variable)** This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). It starts `total` at 0, and changes `total` once for each number. [Figure 2](#fig-imperative-total) shows the values that `total` takes.
+>
+> ## Racket
 >
 > Show code
 >
@@ -167,14 +215,49 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; 8
 > ```
 >
-> [![Bar chart of total after each step of the imperative program: total is 0 at the start, 3 after adding 3, 4 after adding 1, and 8 after adding 4.](functional-programming_files/figure-html/imperative-total-plot-1.png)](functional-programming_files/figure-html/imperative-total-plot-1.png "Figure 2: The value of total at the start and after each number is added.")
->
-> Figure 2: The value of `total` at the start and after each number is added.
->
 > 1.  [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") makes a new variable, `total`, whose value is 0.
 > 2.  [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") runs the rest of its code once for each item of the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and calls the item `number`.
 > 3.  [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") replaces the value of `total` with the sum of `total` and `number`. The `!` marks a name that changes something [\[9, Sec. 6.6\]](#ref-racketstyle).
 > 4.  This line shows the value of `total`.
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> total = 0  # (1)
+> for number in [3, 1, 4]:  # (2)
+>     total = total + number  # (3)
+> print(total)  # (4)
+> #> 8
+> ```
+>
+> 1.  `=` makes a new variable, `total`, whose value is 0.
+> 2.  `for` runs the indented line once for each item of the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and calls the item `number`.
+> 3.  This line replaces the value of `total` with the sum of `total` and `number`.
+> 4.  This line shows the value of `total`.
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> total <- 0 # (1)
+> for (number in c(3, 1, 4)) { # (2)
+>   total <- total + number # (3)
+> }
+> total # (4)
+> #> [1] 8
+> ```
+>
+> 1.  `<-` makes a new variable, `total`, whose value is 0.
+> 2.  [`c()`](https://rdrr.io/r/base/c.html) puts the numbers in a *vector*. A vector is R’s basic kind of sequence. `for` runs the code in braces once for each number, and calls it `number`.
+> 3.  This line replaces the value of `total` with the sum of `total` and `number`.
+> 4.  This line shows the value of `total`.
+>
+> [![Bar chart of total after each step of the imperative program: total is 0 at the start, 3 after adding 3, 4 after adding 1, and 8 after adding 4.](functional-programming_files/figure-html/imperative-total-plot-1.png)](functional-programming_files/figure-html/imperative-total-plot-1.png "Figure 2: The value of total at the start and after each number is added.")
+>
+> Figure 2: The value of `total` at the start and after each number is added.
 
 > **NOTE:**
 >
@@ -209,7 +292,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 >
 > **Example 7 (Changing a variable inside a function)**  
 >
-> This `add-all` has the same name and the same call as the [function](../chapters/writing-functions.llms.md#def-program-function) in [Example 2](#exm-functional-total), but its body is [imperative](#def-imperative-programming):
+> This `add-all` has the same name and the same call as the Racket [function](../chapters/writing-functions.llms.md#def-program-function) in [Example 2](#exm-functional-total), but its body is [imperative](#def-imperative-programming):
 >
 > Show code
 >
@@ -223,7 +306,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; 8
 > ```
 >
-> Here `total` exists only inside the function, so nothing outside the function changes, and the call has no [side effect](../chapters/pure-functions.llms.md#def-side-effect). Both versions of `add-all` return the same value for the same [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and both are [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> Here `total` exists only inside the function, so nothing outside the function changes, and the call has no [side effect](../chapters/pure-functions.llms.md#def-side-effect). The two versions of `add-all` in Racket return the same value for the same [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and both are [pure](../chapters/pure-functions.llms.md#def-pure-function).
 
 > **NOTE:**
 >
@@ -235,7 +318,11 @@ The program for the next paradigm is made of commands, which are called [stateme
 >
 > **Example 8 (Adding a list with an object)**  
 >
-> In this [object-oriented](#def-object-oriented-programming) [program](#def-program), the object `tally` belongs to the class `tally%`. Its methods `add` and `get-total` change and return the total that it holds.
+> In this [object-oriented](#def-object-oriented-programming) [program](#def-program), `tally` is an object.
+>
+> One method of `tally` changes the total that it holds, and the other returns that total.
+>
+> ## Racket
 >
 > Show code
 >
@@ -261,10 +348,70 @@ The program for the next paradigm is made of commands, which are called [stateme
 > 5.  [`define/public`](https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._define%2Fpublic%29%29 "define/public in the Racket documentation") defines a method.
 > 6.  [`new`](https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._new%29%29 "new in the Racket documentation") makes an object of the class.
 > 7.  [`send`](https://docs.racket-lang.org/reference/ivaraccess.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._send%29%29 "send in the Racket documentation") calls a method of an object: here, `add` with the input `number`, and `get-total` with none.
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> class Tally:  # (1)
+>     def __init__(self):  # (2)
+>         self.total = 0
+>
+>     def add(self, number):  # (3)
+>         self.total = self.total + number
+>
+>     def get_total(self):  # (3)
+>         return self.total
+>
+> tally = Tally()  # (4)
+> for number in [3, 1, 4]:
+>     tally.add(number)  # (5)
+> print(tally.get_total())  # (5)
+> #> 8
+> ```
+>
+> 1.  `class` makes a class, which describes the data and methods that its objects have.
+> 2.  Python runs `__init__` on each new object. Inside it, `self` is that object, which gets its own `total`.
+> 3.  A `def` inside a class defines a method. Its first input, `self`, is the object that the method is called on. Python fills it in, so a call of `add` gives only `number`.
+> 4.  Calling the class makes an object.
+> 5.  The dot calls a method of an object: here, `add` with the input `number`, and `get_total` with none.
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> tally_class <- setRefClass( # (1)
+>   "Tally",
+>   fields = list(total = "numeric"), # (2)
+>   methods = list( # (3)
+>     add = function(number) {
+>       total <<- total + number # (4)
+>     },
+>     get_total = function() {
+>       total
+>     }
+>   )
+> )
+> tally <- tally_class$new(total = 0) # (5)
+> for (number in c(3, 1, 4)) {
+>   tally$add(number) # (6)
+> }
+> tally$get_total() # (6)
+> #> [1] 8
+> ```
+>
+> 1.  `setRefClass()` makes a class, which describes the data and methods that its objects have.
+> 2.  Each object gets its own `total`, which is a number.
+> 3.  `methods` holds the methods, each written as a [function](../chapters/writing-functions.llms.md#def-program-function).
+> 4.  `<<-` changes the `total` of the object. A `<-` here would make a new variable inside the method instead.
+> 5.  `new` makes an object of the class, whose `total` starts at 0.
+> 6.  `$` calls a method of an object: here, `add` with the input `number`, and `get_total` with none.
 
 > **NOTE:**
 >
-> *Remark 8* (Paradigms can overlap). The [program](#def-program) in [Example 8](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the program in [Example 5](#exm-imperative-total) can change its `total`.
+> *Remark 8* (Paradigms can overlap). The Racket [program](#def-program) in [Example 8](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 5](#exm-imperative-total) can change its `total`.
 
 > **NOTE:**
 >
@@ -317,15 +464,45 @@ Table 1: How four paradigms add the numbers in a list.
 
 > **NOTE:**
 >
-> *Remark 9* (A language is not a paradigm). Most programming languages support more than one [paradigm](#def-programming-paradigm) [\[8\]](#ref-wikipedia_programming_paradigm). The four [programs](#def-program) that [Table 1](#tbl-paradigms) describes are all written in Racket. R also supports several:
->
-> - a `for` loop repeats its code for each item, and one that changes a variable is [imperative](#def-imperative-programming);
-> - [calling a method through a generic function](../chapters/writing-functions.llms.md#rem-method) is [object-oriented](#def-object-oriented-programming);
-> - [`lapply()`](https://rdrr.io/r/base/lapply.html) applies a function to each item of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and passing a function to [`lapply()`](https://rdrr.io/r/base/lapply.html) is [functional](../chapters/pure-functions.llms.md#def-functional-programming).
+> *Remark 9* (A language is not a paradigm). Most programming languages support more than one [paradigm](#def-programming-paradigm) [\[8\]](#ref-wikipedia_programming_paradigm). The four [programs](#def-program) that [Table 1](#tbl-paradigms) describes are all written in Racket, and three of them have versions in Python and in R. The fourth has only a Racket version, because neither Python nor R has [logic programming](#def-logic-programming) built in.
 
 > **NOTE:**
 >
-> *Remark 10* (Teaching languages by paradigm). Krishnamurthi [\[21\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) sorts [programs](#def-program), not languages.
+> **Example 10 (Three paradigms in R)**  
+>
+> R supports several [paradigms](#def-programming-paradigm):
+>
+> - `add_all` in the R version of [Example 2](#exm-functional-total) is [functional](../chapters/pure-functions.llms.md#def-functional-programming), and so is `lapply(list(4, 9), sqrt)`, which passes the function `sqrt` to another function;
+> - the loop in the R version of [Example 5](#exm-imperative-total) is [imperative](#def-imperative-programming);
+> - the class in the R version of [Example 8](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and so is the call of `summary` in [Remark: Methods](../chapters/writing-functions.llms.md#rem-method), which runs a method that depends on the class of its input.
+
+> **NOTE:**
+>
+> *Remark 10* (One program can mix paradigms). Each of the four main [programs](#def-program) in this section was written to show one [paradigm](#def-programming-paradigm). A program can also use several at once, as [Remark 8](#rem-paradigm-overlap) says of the [object-oriented](#def-object-oriented-programming) one. The remark [Most programs mix the two styles](../chapters/conclusions.llms.md#rem-fp-mixed) describes a common way to mix them.
+
+> **NOTE:**
+>
+> **Example 11 (A program in two styles)**  
+>
+> This [program](#def-program) adds the squares of 3, 1, and 4:
+>
+> Show code
+>
+> ``` racket
+> (define (square x)
+>   (* x x))
+> (define total 0)
+> (for ([number (list 3 1 4)])
+>   (set! total (+ total (square number))))
+> total
+> ; 26
+> ```
+>
+> `square` is in the [functional](../chapters/pure-functions.llms.md#def-functional-programming) style: it is a [pure function](../chapters/pure-functions.llms.md#def-pure-function), and its code is one [expression](../chapters/writing-functions.llms.md#def-racket-expression) that changes no variable. The rest is [imperative](#def-imperative-programming): its loop changes `total`.
+
+> **NOTE:**
+>
+> *Remark 11* (Teaching languages by paradigm). Krishnamurthi [\[21\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) is of four small [programs](#def-program), each written to show one style. It does not sort languages.
 
 What [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
@@ -341,9 +518,9 @@ The [program](#def-program) in [Example 5](#exm-imperative-total) changes a var
 
 > **NOTE:**
 >
-> **Example 10 (One command that repeats another)**  
+> **Example 12 (One command that repeats another)**  
 >
-> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in [Example 5](#exm-imperative-total) is a [control statement](#def-control-statement). It decides that the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line runs next as long as a number is left, and that the last line runs after the last number.
+> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in the Racket [program](#def-program) in [Example 5](#exm-imperative-total) is a [control statement](#def-control-statement). It decides that the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line runs next as long as a number is left, and that the last line runs after the last number.
 
 The style is named after the design of most computers. The processor of such a computer reaches the memory through a connection that carries one small piece of data, of a fixed size, at a time [\[5, Sec. 3\]](#ref-backus1978liberated). Such a piece is called a *word*.
 
@@ -359,19 +536,19 @@ The style is named after the design of most computers. The processor of such a c
 
 > **NOTE:**
 >
-> **Example 11 (Two ways to add a list)**  
+> **Example 13 (Two ways to add a list)**  
 >
-> The [program](#def-program) in [Example 5](#exm-imperative-total) is in the [von Neumann style](#def-von-neumann-style):
+> The Racket [program](#def-program) in [Example 5](#exm-imperative-total) is in the [von Neumann style](#def-von-neumann-style):
 >
 > - its variable `total` is a place in the memory;
 > - its [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line is an [assignment statement](#def-assignment-statement), which puts one new number in that place;
 > - its [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") is a [control statement](#def-control-statement), which repeats the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line for each number.
 >
-> The program in [Example 2](#exm-functional-total) is not in that style. It gives names to values, but it never replaces a value that a name already has.
+> The program in [Example 2](#exm-functional-total) is not in that style, since it never replaces the value of a name.
 
 > **NOTE:**
 >
-> *Remark 11* (Backus’s case against the von Neumann style). [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the [von Neumann style](#def-von-neumann-style) [\[5\]](#ref-backus1978liberated). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and a world of [statements](#def-program-statement). The [assignment statement](#def-assignment-statement) makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in [Example 4](#exm-assignment-statement). That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.
+> *Remark 12* (Backus’s case against the von Neumann style). [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the [von Neumann style](#def-von-neumann-style) [\[5\]](#ref-backus1978liberated). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and a world of [statements](#def-program-statement). The [assignment statement](#def-assignment-statement) makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in [Example 4](#exm-assignment-statement). That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.
 
 Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its ways to build large [programs](#def-program) from small ones.
 
@@ -383,13 +560,13 @@ Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its
 
 > **NOTE:**
 >
-> **Example 12 (Combining statements)**  
+> **Example 14 (Combining statements)**  
 >
-> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in [Example 5](#exm-imperative-total) is a [combining form](#def-combining-form). It builds a command that adds all of the numbers from a command that adds one number. Backus names `for`, `while`, and `if` as combining forms for [statements](#def-program-statement) in languages of the [von Neumann style](#def-von-neumann-style) [\[5, Sec. 7\]](#ref-backus1978liberated).
+> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in the Racket [program](#def-program) in [Example 5](#exm-imperative-total) is a [combining form](#def-combining-form). It builds a command that adds all of the numbers from a command that adds one number. Backus names `for`, `while`, and `if` as combining forms for [statements](#def-program-statement) in languages of the [von Neumann style](#def-von-neumann-style) [\[5, Sec. 7\]](#ref-backus1978liberated).
 
 > **NOTE:**
 >
-> **Example 13 (Composing two functions)**  
+> **Example 15 (Composing two functions)**  
 >
 > [Composition](https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition) is a [combining form](#def-combining-form) too: it builds a new function from two others. Racket’s [`compose`](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._compose%29%29 "compose in the Racket documentation") builds the function that applies its second function and then its first. Here it combines [`sqrt`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._sqrt%29%29 "sqrt in the Racket documentation"), the square root, with [`add1`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29 "add1 in the Racket documentation"), which adds 1, and applies the new function to 8:
 >
@@ -402,7 +579,7 @@ Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its
 
 > **NOTE:**
 >
-> *Remark 12* (Backus’s combining forms). Backus’s alternative to the [von Neumann style](#def-von-neumann-style) was a style built on what he called [combining forms](#def-combining-form). Most of the combining forms that he chose build a [function](../chapters/writing-functions.llms.md#def-program-function) from other ones, so they are [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order), which a later page defines. The style has an algebra for transforming [programs](#def-program) “in much the same way one transforms equations in high school algebra” [\[5\]](#ref-backus1978liberated).
+> *Remark 13* (Backus’s combining forms). Backus’s alternative to the [von Neumann style](#def-von-neumann-style) was a style built on what he called [combining forms](#def-combining-form). Most of the combining forms that he chose build a [function](../chapters/writing-functions.llms.md#def-program-function) from other ones, so they are [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order), which a later page defines. The style has an algebra for transforming [programs](#def-program) “in much the same way one transforms equations in high school algebra” [\[5\]](#ref-backus1978liberated).
 
 # 4 Navigating the chapters
 
@@ -429,7 +606,7 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> *Remark 13* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
+> *Remark 14* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
 
 > **NOTE:**
 >
@@ -439,14 +616,14 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> *Remark 14* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[24\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
+> *Remark 15* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[24\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
 >
 > - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
 
 > **NOTE:**
 >
-> *Remark 15* (Scheme brackets and tools). Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark, these matter when following the CS 107 lectures in Racket:
+> *Remark 16* (Scheme brackets and tools). Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark, these matter when following the CS 107 lectures in Racket:
 >
 > - Racket writes the cases of a [`cond`](../chapters/writing-functions.llms.md#def-cond) in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
 > - CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.
