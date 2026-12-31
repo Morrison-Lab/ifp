@@ -5,7 +5,7 @@
 
 A **lambda term** is an [expression](@mcs:def-expression)
 written in one of three forms
-[@wiktionary_lambda_term]:
+[@barendregt2000introduction, definition 2.1; @wiktionary_lambda_term]:
 
 - a variable, such as $x$;
 - $\lambda x.\, M$,
@@ -16,7 +16,8 @@ written in one of three forms
   the function $M$ applied to the [argument](@mcs:def-argument) $N$.
 
 Parentheses show how a term is grouped.
-Without them, [applications](#def-racket-expression) group from the left, so $L\; M\; N$ means $(L\; M)\; N$,
+Without them, [applications](#def-racket-expression) group from the left,
+so $L\; M\; N$ means $(L\; M)\; N$,
 and the body of a function extends as far to the right as it can.
 
 :::

@@ -4,7 +4,7 @@
 <!-- one-point-remark-ok: the second paragraph is only the media link for the same point -->
 
 The word `lambda` comes from the [lambda calculus](#def-lambda-calculus):
-Racket writes the function $\lambda x.\, M$ as `(lambda (x) M)`.
+Racket spells the function $\lambda x.\, M$ as `(lambda (x) M)`.
 The lambda calculus has no numbers, strings, or loops [@crichton2019cs242],
 and Racket adds them.
 With numbers and multiplication added,

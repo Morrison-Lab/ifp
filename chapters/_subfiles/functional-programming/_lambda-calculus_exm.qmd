@@ -14,7 +14,8 @@ $$ {#eq-lambda-calculus-example}
 
 The first step replaces $x$ by $a$.
 The second replaces each $y$ in the body $a$ by $b$,
-and there is none, so $b$ disappears.
+and there is none,
+so $b$ disappears.
 
 In Racket, with the numbers 1 and 2 in place of $a$ and $b$,
 the same term returns its first [argument](@mcs:def-argument):

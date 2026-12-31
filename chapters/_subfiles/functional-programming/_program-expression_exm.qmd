@@ -15,7 +15,8 @@ but is exact when they are written as fractions:
 
 In mathematics, $1/0$ stands for no number.
 Racket accepts `(/ 1 0)` as an [expression](#def-racket-expression),
-and stops with an error when it [evaluates](#def-evaluate) it:
+and stops with an error
+when it [evaluates](#def-evaluate) it:
 
 ```{racket}
 #| code-fold: show

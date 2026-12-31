@@ -18,6 +18,6 @@ and that work can go differently from the mathematics:
   `(random 6)` returns a random [integer](@mcs:def-integers) from 0 to 5.
 
 None of these outcomes occurs in @exr-evaluate-nested,
-so each Racket expression there has the same value as the formula it writes.
+so each Racket expression there has the same value as the formula it expresses.
 
 :::
