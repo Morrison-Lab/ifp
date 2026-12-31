@@ -20,9 +20,9 @@ format:
 
 Kameron Decker Harris's Fall 2026 syllabus opens the course with an introduction to [functional programming](#def-functional-programming).
 These notes, their examples, and their exercises are new.
-Modules 2 to 8 follow sections of chapters 1 to 3 of @abelson1996structure,
+Chapters 2 to 8 of these notes follow sections of the book chapters 1 to 3 of @abelson1996structure,
 which teaches functional programming in Scheme, the language Racket grew from.
-Module 9 follows the sections of @mailund2023functional,
+Chapter 9 of these notes follows the sections of @mailund2023functional,
 which teaches functional programming in R, that have no counterpart in @abelson1996structure.
 The notes teach each idea in Racket first, and add R beside it.
 The history in "Where the ideas came from" draws on @church1936unsolvable and @mccarthy1960recursive.
@@ -126,18 +126,18 @@ once the notes have taught the ideas that the comparison uses.
 
 {{< slidebreak >}}
 
-# Navigating the modules {#how-these-notes-are-organized}
+# Navigating the chapters {#how-these-notes-are-organized}
 
-Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of
+Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of
 [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [@abelson1996structure],
 free online.
-Each module is one or two sections of that book,
-and each page is one of its subsections or part of one;
-a page's **Source** note names the subsection.
+Each chapter of these notes is one or two sections of that book,
+and each page is one of its subsections or part of one.
+A page's **Source** note names the subsection.
 The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order:
 expressions, functions and recursion on numbers first,
 then lists, sets and trees.
-Module 9 holds the sections of @mailund2023functional, which teaches functional programming in R,
+Chapter 9 of these notes holds the sections of @mailund2023functional, which teaches functional programming in R,
 that have no counterpart in the Scheme book.
 A page marked "Planned page" has no notes yet.
 

@@ -22,11 +22,11 @@ by [Douglas Ezra Morrison](https://d-morrison.github.io/).
 These notes, *Introduction to Functional Programming* (IFP), teach functional programming:
 expressions and their evaluation, pure functions and side effects, `lambda`, `let`, and higher-order functions.
 The examples are in [Racket](https://racket-lang.org/), the language of the course labs.
-The notes are organized in modules that follow chapters 1 to 3 of
+The chapters of these notes follow chapters 1 to 3 of
 *Structure and Interpretation of Computer Programs* [@abelson1996structure],
-which teaches functional programming in Scheme, the language Racket grew from;
-a last module adds topics from @mailund2023functional, which teaches functional programming in R.
-The [Introduction](chapters/functional-programming.qmd) lists the modules and their pages.
+which teaches functional programming in Scheme, the language Racket grew from.
+A last chapter of these notes adds topics from @mailund2023functional, which teaches functional programming in R.
+The [Introduction](chapters/functional-programming.qmd) lists the chapters of these notes and their pages.
 
 The course's other notes, on logic, proofs, sets, induction and recursion, are on the
 [Math for Computer Science](https://morrison-lab.github.io/mcs/) site,
