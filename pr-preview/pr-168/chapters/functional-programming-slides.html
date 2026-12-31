@@ -366,7 +366,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:37:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 22:45:49 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -402,13 +402,13 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <p>A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.</p>
 </div>
-<div id="rem-program-syntax" class="proof remark">
+</section><section class="slide level2"><div id="rem-program-syntax" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Reading a line of Racket). </span></p>
 <!-- one-point-remark-ok: how to read the code on this page -->
 <p>Racket puts an operation before its inputs, inside parentheses, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 4)</code></a> in <a href="#/exm-program" class="quarto-xref">Example&nbsp;1</a> means 3 times 4. Racket ignores the rest of a line after a <code>;</code>, and these notes use that in two ways:</p>
 <ul>
 <li>a line that starts with <code>;</code> shows what Racket printed;</li>
-<li>a number after code, such as <code>; (1)</code>, points to the note with that number under the code.</li>
+<li>a number after code, such as <code>; (1)</code>, points to the note with that number under the code<span>(on a slide, in the speaker notes)</span>.</li>
 </ul>
 <p>The later <a href="#/def-program">programs</a> leave out the line <code>#lang racket</code>. Add it as the first line when you put one of them in a file.</p>
 </div>
@@ -430,7 +430,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="rem-fp-origins" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Where the ideas came from). </span>The ideas of <a href="#/rem-fp-ideas" class="quarto-xref">Remark&nbsp;2</a> and <a href="#/rem-fp-ideas-values" class="quarto-xref">Remark&nbsp;3</a> are older than electronic computers. <a href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo Church</a>’s <a href="../chapters/anonymous-functions.html#def-lambda-calculus">lambda calculus</a> (defined on a later page) <!-- check-forward-crossrefs: allow: history of the ideas; the sentence says the definition is on a later page --> is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, <!-- check-forward-crossrefs: allow: linked and flagged as later two lines above --> a claim now called the <a href="https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis">Church-Turing thesis</a>, and used it to show that some problems cannot be solved by calculation <span class="citation" data-cites="church1936unsolvable"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <a href="https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)">John McCarthy</a>’s language <a href="https://en.wikipedia.org/wiki/Lisp_(programming_language)">Lisp</a> <span class="citation" data-cites="mccarthy1960recursive"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, the ancestor of <a href="#/rem-scheme-racket">Scheme and Racket</a>, defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.</p>
 </div>
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"></section></section><section><section id="sec-paradigms" class="title-slide slide level1 center" data-number="2"><h1>
@@ -473,7 +473,7 @@ Figure&nbsp;1: The <a href="../chapters/writing-functions.html#def-racket-expres
 </figure>
 </div>
 </div></div>
-<ol type="1">
+<aside class="notes"><ol type="1">
 <li>This line starts the <a href="../chapters/writing-functions.html#def-racket-define">definition of a function</a> named <code>add-all</code>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> with one input, <code>numbers</code>.</li>
 <li>
 <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29" class="racket-doc-link" title="empty? in the Racket documentation"><code>empty?</code></a> tests whether the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> has no items. The <code>?</code> marks a name that answers true or false <span class="citation" data-cites="racketstyle"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 6.6]</a></span>.</li>
@@ -482,7 +482,17 @@ Figure&nbsp;1: The <a href="../chapters/writing-functions.html#def-racket-expres
 <li>If the test is false, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> returns this sum: the first item, plus the total of the list of the others.</li>
 <li>
 <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> makes the list, and this line calls <code>add-all</code> on it.</li>
-</ol>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </div>
 </section><section class="slide level2"><p>The program for the next paradigm is made of commands, which are called <a href="#/def-program-statement">statements</a>.</p>
 <div id="def-program-statement" class="theorem definition">
@@ -543,7 +553,7 @@ Figure&nbsp;2: The value of <code>total</code> at the start and after each numbe
 </figure>
 </div>
 </div></div>
-<ol type="1">
+<aside class="notes"><ol type="1">
 <li>
 <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> makes a new variable, <code>total</code>, whose value is 0.</li>
 <li>
@@ -551,7 +561,17 @@ Figure&nbsp;2: The value of <code>total</code> at the start and after each numbe
 <li>
 <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> replaces the value of <code>total</code> with the sum of <code>total</code> and <code>number</code>. The <code>!</code> marks a name that changes something <span class="citation" data-cites="racketstyle"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 6.6]</a></span>.</li>
 <li>This line shows the value of <code>total</code>.</li>
-</ol>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </div>
 </section><section class="slide level2"><div id="rem-racket-statements" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (A Racket statement is also an expression). </span>Racket’s guide calls a line such as <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>(set! total 3)</code></a> an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> one whose result holds no information <span class="citation" data-cites="racketguide_assignment"><a href="#/references" role="doc-biblioref" onclick="">[13, Sec. 4.9]</a></span>. These notes also call it a <a href="#/def-program-statement">statement</a>, because a <a href="#/def-program">program</a> runs it for what it does.</p>
@@ -616,7 +636,7 @@ Figure&nbsp;2: The value of <code>total</code> at the start and after each numbe
 <span id="cb6-12"><a aria-label="12"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<ol type="1">
+<aside class="notes"><ol type="1">
 <li>A <code>%</code> at the end of a name marks a class, which describes the data and methods that its objects have <span class="citation" data-cites="racketguide_classes"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</li>
 <li>
 <a href="https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._class%29%29" class="racket-doc-link" title="class in the Racket documentation"><code>class</code></a> makes a class that starts from <a href="https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29" class="racket-doc-link" title="object% in the Racket documentation"><code>object%</code></a>, the class that every other one builds on.</li>
@@ -629,7 +649,17 @@ Figure&nbsp;2: The value of <code>total</code> at the start and after each numbe
 <a href="https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._new%29%29" class="racket-doc-link" title="new in the Racket documentation"><code>new</code></a> makes an object of the class.</li>
 <li>
 <a href="https://docs.racket-lang.org/reference/ivaraccess.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._send%29%29" class="racket-doc-link" title="send in the Racket documentation"><code>send</code></a> calls a method of an object: here, <code>add</code> with the input <code>number</code>, and <code>get-total</code> with none.</li>
-</ol>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </div>
 </section><section class="slide level2"><div id="rem-paradigm-overlap" class="proof remark">
 <p><span class="proof-title"><em>Remark 8</em> (Paradigms can overlap). </span>The <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;8</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the variable <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;5</a> can change its <code>total</code>.</p>
@@ -664,8 +694,9 @@ Figure&nbsp;2: The value of <code>total</code> at the start and after each numbe
 </details>
 </div>
 </div></div>
-<ol type="1">
-<li>This line loads the library, which supplies <code>%rel</code>, <code>%is</code>, and <code>%which</code> <span class="citation" data-cites="racklog"><a href="#/references" role="doc-biblioref" onclick="">[20, Secs. 2, 12]</a></span>.</li>
+<aside class="notes"><ol type="1">
+<li>
+<a href="https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29" class="racket-doc-link" title="require in the Racket documentation"><code>require</code></a> loads the library, which supplies <code>%rel</code>, <code>%is</code>, and <code>%which</code> <span class="citation" data-cites="racklog"><a href="#/references" role="doc-biblioref" onclick="">[20, Secs. 2, 12]</a></span>.</li>
 <li>A <code>%</code> at the start marks a name from Racklog, and this <a href="#/def-program">program</a> follows that habit for <code>%total</code>.</li>
 <li>
 <code>%rel</code> holds the fact and the rule, each in its own square brackets. The names <code>x</code>, <code>xs</code>, <code>r</code>, and <code>t</code> stand for values that are not known yet.</li>
@@ -675,6 +706,17 @@ Figure&nbsp;2: The value of <code>total</code> at the start and after each numbe
 <li>The question: which <code>t</code> is the total of the numbers 3, 1, and 4?</li>
 </ol>
 <p>The answer pairs the name <code>t</code> with its value, 8. The mark <code>'</code> is a <a href="../chapters/quotation.html#def-quotation">quotation</a>: what follows is data, not code to run. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> If no value worked, the answer would be <code>#f</code>, Racket’s “false”.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </div>
 </section><section class="slide level2"><div id="tbl-paradigms" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 22:37:28 (PST)
+Last modified: 2026-12-30 22:45:49 (PST)
 
 > **NOTE:**
 >
@@ -296,7 +296,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; '((t . 8))
 > ```
 >
-> 1.  This line loads the library, which supplies `%rel`, `%is`, and `%which` [\[20, Secs. 2, 12\]](#ref-racklog).
+> 1.  [`require`](https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29 "require in the Racket documentation") loads the library, which supplies `%rel`, `%is`, and `%which` [\[20, Secs. 2, 12\]](#ref-racklog).
 > 2.  A `%` at the start marks a name from Racklog, and this [program](#def-program) follows that habit for `%total`.
 > 3.  `%rel` holds the fact and the rule, each in its own square brackets. The names `x`, `xs`, `r`, and `t` stand for values that are not known yet.
 > 4.  The fact: the total of the empty [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is 0. Each pair of square brackets starts with a list and its total, inside parentheses.

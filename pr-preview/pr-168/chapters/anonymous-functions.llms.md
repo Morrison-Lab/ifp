@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:37:28 (PST)
+Last modified: 2026-12-30 22:45:49 (PST)
 
 > **NOTE:**
 >
@@ -197,10 +197,14 @@ Last modified: 2026-12-30 22:37:28 (PST)
 > $$(\lambda x.\, W\; x)\; s \;\to\; W\; s
 > \tag{4}$$
 >
-> The step is the same as in [Racket](#rem-racket-beta-reduction), but the calculus is used differently here:
+> The step is the same as in [Racket](#rem-racket-beta-reduction).
+
+> **NOTE:**
+>
+> *Remark 4* (Comparing the linguists’ lambda calculus with Racket). The [lambda calculus](#def-lambda-calculus) of [Remark 3](#rem-lambda-semantics) serves a different purpose from a Racket [program](../chapters/functional-programming.llms.md#def-program):
 >
 > - Racket [evaluates](../chapters/writing-functions.llms.md#def-evaluate) an [expression](../chapters/writing-functions.llms.md#def-racket-expression) to find its value. A linguist’s term says how the meanings of the parts of a sentence combine.
-> - Linguists usually give each term a type, which says what the term can be applied to [\[13, Secs. 1.1, 5.1\]](#ref-benzmuller2024church). Many programming languages use types too, but the terms on this page have no types.
+> - Linguists usually give each [lambda term](#def-lambda-term) a type, which says what the term can be applied to [\[13, Secs. 1.1, 5.1\]](#ref-benzmuller2024church). Many programming languages use types too, but the terms on this page have no types.
 
 # Definitions on this page
 
