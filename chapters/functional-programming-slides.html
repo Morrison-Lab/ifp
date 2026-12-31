@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:08:18 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 22:15:55 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -366,13 +366,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <!-- def-prose-ok: a program is a text, not a mathematical object with a formula -->
 <p>A <strong>program</strong> is a text, written in a <a href="https://en.wikipedia.org/wiki/Programming_language">programming language</a>, that a computer can run <span class="citation" data-cites="wiktionary_program"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
-<div id="exm-program" class="theorem example">
+</section><section class="slide level2"><div id="exm-program" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A program and a recipe)</strong></span> &nbsp;</p>
 <!-- no-figure: a short program has no data or structure to draw -->
-<p>This <a href="#/def-program">program</a>, written in Racket, prints the product of 3 and 4. In a file, the line <code>#lang racket</code> goes above it.</p>
+<p>This <a href="#/def-program">program</a>, written in Racket, prints the product of 3 and 4. Its first line, <code>#lang racket</code>, tells Racket which language the file is written in.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(*</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="co">#lang racket</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="op">(*</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.</p>

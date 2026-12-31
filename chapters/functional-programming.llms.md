@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 22:08:18 (PST)
+Last modified: 2026-12-30 22:15:55 (PST)
 
 > **NOTE:**
 >
@@ -34,11 +34,12 @@ Last modified: 2026-12-30 22:08:18 (PST)
 >
 > **Example 1 (A program and a recipe)**  
 >
-> This [program](#def-program), written in Racket, prints the product of 3 and 4. In a file, the line `#lang racket` goes above it.
+> This [program](#def-program), written in Racket, prints the product of 3 and 4. Its first line, `#lang racket`, tells Racket which language the file is written in.
 >
 > Show code
 >
 > ``` racket
+> #lang racket
 > (* 3 4)
 > ; 12
 > ```
