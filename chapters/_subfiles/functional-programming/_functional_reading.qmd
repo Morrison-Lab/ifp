@@ -7,8 +7,8 @@
   is a short first tour of the language, built on drawing pictures.
 - Harold Abelson and Gerald Jay Sussman's
   [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [@abelson1996structure],
-  free online, teaches recursion, higher-order procedures, `lambda` and lists in Scheme, in its first two chapters;
-  the modules of these notes follow its chapters 1 to 3.
+  free online, teaches recursion, [higher-order](#def-higher-order) [procedures](#def-program-function), `lambda`, and lists in Scheme, in its first two chapters.
+  The chapters of these notes follow its chapters 1 to 3.
 - The Racket website's [list of books](https://racket-lang.org/books.html) names textbooks that teach Racket,
   among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
 - Dorai Sitaram's [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/),
