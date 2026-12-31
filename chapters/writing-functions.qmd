@@ -35,13 +35,29 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_formula-to-racket_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_formula-to-racket_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_racket-expression_def.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_racket-expression_videos.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_racket-parse-tree_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_prefix-notation_def.qmd >}}
+
+{{< include _subfiles/functional-programming/_prefix-notation_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -57,7 +73,15 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_evaluation-differences_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_program-expression_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_divide-by-zero_exm.qmd >}}
 
 # Functions {#sec-racket-functions}
 
@@ -74,6 +98,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_program-function_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_next-ticket_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -106,6 +134,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_ticket-price_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_ticket-price-run_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -150,6 +182,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_letter-grade-parsons_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_letter-grade-order_rem.qmd >}}
 
 
 # References {.unnumbered}

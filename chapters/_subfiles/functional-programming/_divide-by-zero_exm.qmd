@@ -1,0 +1,17 @@
+::: {#exm-divide-by-zero}
+#### An expression that returns no value
+
+<!-- no-figure: the example is the error message of one expression -->
+
+In mathematics, $1/0$ stands for no number.
+Racket accepts `(/ 1 0)` as an [expression](#def-racket-expression),
+and stops with an error
+when it [evaluates](#def-evaluate) it:
+
+```{racket}
+#| code-fold: show
+#| error: true
+(/ 1 0)
+```
+
+:::

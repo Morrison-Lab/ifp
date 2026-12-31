@@ -1,0 +1,23 @@
+::: {#exm-next-ticket}
+#### Two values at the same argument
+
+<!-- no-figure: the example is about a changing variable, so there is no data, model or shape to draw -->
+
+The [program function](#def-program-function) `next-ticket` changes the variable `count` outside it:
+
+```{racket}
+#| code-fold: false
+(define count 0)
+
+(define (next-ticket prefix)
+  (set! count (+ count 1))
+  (list prefix count))
+
+(next-ticket "A")
+(next-ticket "A")
+```
+
+No mathematical [function](@mcs:def-function) gives two values at the same [argument](@mcs:def-argument),
+so `next-ticket` does not compute one.
+
+:::

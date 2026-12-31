@@ -1,0 +1,9 @@
+::: {#def-prefix-notation}
+#### Prefix notation
+
+<!-- def-prose-ok: the definition is about where a symbol is written, which an equation does not show -->
+
+**Prefix notation** is a way of writing an [expression](@mcs:def-expression)
+with each operation before its operands [@wiktionary_prefix_notation].
+
+:::

@@ -12,7 +12,7 @@ p(a) =
 \end{cases}
 $$
 
-The [function](@mcs:def-function) $p$ gives the values that Racket returns in @sol-ticket-price:
-$p(4) = 0$, $p(5) = 8$, $p(17) = 8$, and $p(70) = 12$.
+The [function](@mcs:def-function) $p$ gives the values that Racket returns in @exm-ticket-price-run:
+0 at age 4, 8 at age 5, 8 at age 17, and 12 at age 70.
 
 :::

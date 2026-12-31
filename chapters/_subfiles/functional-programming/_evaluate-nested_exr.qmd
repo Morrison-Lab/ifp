@@ -9,6 +9,4 @@ Predict what each Racket expression returns:
 2. `(- 20 (* 3 (+ 1 1)))`
 3. `(+ 1 2 3 4)`
 
-Then write $(2 + 3) \cdot 4 - 1$ in Racket.
-
 :::

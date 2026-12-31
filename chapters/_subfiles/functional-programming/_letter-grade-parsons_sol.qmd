@@ -12,18 +12,7 @@ The three tests go from the highest bound down:
         [(>= score 80) "B"]
         [(>= score 70) "C"]
         [else "F"]))
-```
 
-The order of the tests matters,
-because [`cond` returns the value beside the first true test](#def-cond).
-With `[(>= score 70) "C"]` first,
-a score of 95 would pass that test
-and get `"C"`.
-
-Racket returns those grades:
-
-```{racket}
-#| code-fold: show
 (letter-grade 95)
 (letter-grade 85)
 (letter-grade 70)

@@ -1,7 +1,9 @@
 ::: {#exm-program-function}
-#### Two program functions that are not mathematical functions
+#### A program function that prints
 
-`greet` prints a line, a side effect, besides returning a value:
+<!-- no-figure: the example is about printed output, so there is no data, model or shape to draw -->
+
+The [program function](#def-program-function) `greet` returns a value and also prints a line:
 
 ```{racket}
 #| code-fold: false
@@ -12,24 +14,8 @@
 (greet "Ada")
 ```
 
-`next-ticket` changes the variable `count` outside it,
-so applying it twice to the same argument returns two different values:
-
-```{racket}
-#| code-fold: false
-(define count 0)
-
-(define (next-ticket prefix)
-  (set! count (+ count 1))
-  (list prefix count))
-
-(next-ticket "A")
-(next-ticket "A")
-```
-
-No mathematical function gives two values at the same argument,
-so `next-ticket` does not compute one.
-
-<!-- no-figure: the example is about printed output and a changing variable, so there is no data, model or shape to draw -->
+Printing is a [side effect](#def-side-effect) (defined on a later page). <!-- check-forward-crossrefs: allow: the sentence says the definition is on a later page -->
+A [mathematical function](@mcs:def-function) only gives a value,
+so `greet` is not one.
 
 :::
