@@ -1,0 +1,10 @@
+::: {#def-recursive-case}
+#### Recursive case
+
+<!-- def-prose-ok: a part of a program's text has no mathematical form -->
+<!-- wiktionary-link: no-entry: recursive case -->
+
+A **recursive case** of a [program function](#def-program-function) is a case
+in which the function makes a [recursive call](#def-recursive-call) [@wikipedia_recursion_computer_science].
+
+:::

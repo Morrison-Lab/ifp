@@ -35,8 +35,7 @@
   A loop written as recursion makes one nested call per step.
   A language that does not reuse memory for [tail calls](tail-recursion.qmd)
   keeps every step's call open until the steps after it finish,
-  so a long input can use up the [call stack](https://en.wikipedia.org/wiki/Call_stack),
-  the memory set aside for calls.
+  so a long input can use up the memory set aside for the [call stack](#def-call-stack).
   R is one such language:
   it stops with an error once evaluation nests deeper than its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html) allows,
   which is 5000 expressions by default,

@@ -1,0 +1,12 @@
+::: {#def-tail-position}
+#### Tail position
+
+<!-- def-prose-ok: where an expression sits in a program has no mathematical form -->
+<!-- wiktionary-link: no-entry: tail position -->
+
+An [expression](#def-racket-expression) in the [body of a function](#def-function-body) is in **tail position**
+when the function has nothing left to do after [evaluating](#def-evaluate) it
+but return its value
+[@racketreference_tail, section 1.1.2].
+
+:::

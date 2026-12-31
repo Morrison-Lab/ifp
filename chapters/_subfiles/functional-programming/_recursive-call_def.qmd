@@ -1,0 +1,11 @@
+::: {#def-recursive-call}
+#### Recursive call
+
+<!-- def-prose-ok: where a call sits in a program has no mathematical form -->
+<!-- wiktionary-link: no-entry: recursive call -->
+
+A **recursive call** is a call that a [program function](#def-program-function) makes to itself,
+either directly or through another [program function](#def-program-function) that it calls
+[@abelson1996structure, section 1.2.1; @wikipedia_recursion_computer_science].
+
+:::

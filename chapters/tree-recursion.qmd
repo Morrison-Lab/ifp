@@ -26,7 +26,7 @@ The other exercise, the examples, and the figures were written for this course.
 
 # Calls that branch {#sec-calls-that-branch}
 
-A function that calls itself more than once in its recursive case builds a tree of calls rather than a chain.
+A function that calls itself more than once in its [recursive case](#def-recursive-case) builds a tree of calls rather than a chain.
 
 {{< include _subfiles/functional-programming/_grid-paths_exm.qmd >}}
 
@@ -51,7 +51,7 @@ in [Lecture 1B, from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s)
 
 # Repeated calls {#sec-repeated-calls}
 
-The branches of the tree can make the same call many times.
+Different parts of the [tree](@dsc:def-tree) can make the same call many times.
 
 {{< include _subfiles/functional-programming/_grid-paths-repeats_exr.qmd >}}
 

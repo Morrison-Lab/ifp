@@ -1,0 +1,23 @@
+::: {#exm-call-stack}
+#### The call stack of `(fact 4)`
+
+<!-- no-figure: the entries are listed in their order -->
+
+While `(fact 0)` runs in [the computation of `(fact 4)`](#exm-factorial-process),
+the [call stack](#def-call-stack) has five entries.
+From top to bottom:
+
+1. `(fact 0)`, which is running;
+2. `(fact 1)`, which waits to multiply by 1;
+3. `(fact 2)`, which waits to multiply by 2;
+4. `(fact 3)`, which waits to multiply by 3;
+5. `(fact 4)`, which waits to multiply by 4.
+
+:::: notes
+
+Computing `(fact 5)` puts one more entry on the [call stack](#def-call-stack),
+so it needs more memory.
+
+::::
+
+:::

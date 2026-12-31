@@ -25,15 +25,35 @@ The examples and exercises on tail recursion here were written for this course, 
 
 # Tail calls {#sec-tail-calls}
 
-A call is in tail position when its value is the value of the whole function.
-Racket runs such calls in constant stack space,
-and R does so only for a call written with `Tailcall()`.
+A [program](#def-program) needs memory for each call that is waiting for another one.
+
+{{< include _subfiles/functional-programming/_call-stack_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_call-stack_exm.qmd >}}
+
+{{< slidebreak >}}
+
+A call that has nothing left to do does not have to wait on the [call stack](#def-call-stack).
+
+{{< include _subfiles/functional-programming/_tail-position_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_tail-position_exm.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_tail-call_def.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_fact-iter_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_racket-tail-calls_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -45,8 +65,13 @@ and R does so only for a call written with `Tailcall()`.
 
 # Accumulators {#sec-accumulators}
 
-An accumulator is a parameter that carries the answer so far,
-as `acc` does in @exm-fact-iter.
+{{< include _subfiles/functional-programming/_accumulator_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_accumulator_exm.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_sum-list-acc-parsons_exr.qmd >}}
 
