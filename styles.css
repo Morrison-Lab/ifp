@@ -302,6 +302,12 @@ main a {
     max-width: 100%;
     overflow-x: auto;
   }
+
+  /* On a phone, stack side-by-side columns: two of them leave too little room
+   * for code. Quarto writes each width inline, hence `!important`. */
+  div.columns > div.column {
+    width: 100% !important;
+  }
 }
 
 /* Number the lines of every code block, so a line can be named in class.
