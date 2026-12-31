@@ -16,11 +16,11 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-30 22:15:55 (PST)
+Last modified: 2026-12-30 22:34:36 (PST)
 
 > **NOTE:**
 >
-> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to [functional programming](../chapters/pure-functions.llms.md#def-functional-programming). These notes, their examples, and their exercises are new. Modules 2 to 8 follow sections of chapters 1 to 3 of Abelson et al. [\[1\]](#ref-abelson1996structure), which teaches functional programming in Scheme, the language Racket grew from. Module 9 follows the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in Abelson et al. [\[1\]](#ref-abelson1996structure). The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on Church [\[3\]](#ref-church1936unsolvable) and McCarthy [\[4\]](#ref-mccarthy1960recursive). The two remarks on Backus draw on Backus [\[5\]](#ref-backus1978liberated).
+> Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to [functional programming](../chapters/pure-functions.llms.md#def-functional-programming). These notes, their examples, and their exercises are new. Chapters 2 to 8 of these notes follow sections of the book chapters 1 to 3 of Abelson et al. [\[1\]](#ref-abelson1996structure), which teaches functional programming in Scheme, the language Racket grew from. Chapter 9 of these notes follows the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in Abelson et al. [\[1\]](#ref-abelson1996structure). The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on Church [\[3\]](#ref-church1936unsolvable) and McCarthy [\[4\]](#ref-mccarthy1960recursive). The two remarks on Backus draw on Backus [\[5\]](#ref-backus1978liberated).
 
 # 1 Previewing functional programming
 
@@ -222,9 +222,9 @@ Table 1: How four paradigms add the numbers in a list.
 
 What [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
-# 3 Navigating the modules
+# 3 Navigating the chapters
 
-Modules 2 to 8 follow, in order, sections of chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each module is one or two sections of that book, and each page is one of its subsections or part of one; a page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Module 9 holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches functional programming in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
+Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of [*Structure and Interpretation of Computer Programs*](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html) [\[1\]](#ref-abelson1996structure), free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s **Source** note names the subsection. The [Racket labs](https://morrison-lab.github.io/csci201/chapters/labs.html) take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of Mailund [\[2\]](#ref-mailund2023functional), which teaches [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in R, that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.
 
 1.  Introduction (this page)
 2.  The elements of programming (section 1.1): [writing functions](../chapters/writing-functions.llms.md), [writing pure functions](../chapters/pure-functions.llms.md), [nested functions](../chapters/nested-functions.llms.md)
