@@ -35,10 +35,8 @@ Authoritative style guides:
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`), and the only submodule:
   the pages cite other lab notes sites with references such as `@mcs:`, which `cross-site-xrefs.lua` resolves from that site's published `anchor-index.json`
 - `chapters/<page>.qmd` --- one page per section of Mailund, *Functional Programming in R 4* (2023, [doi:10.1007/978-1-4842-9487-1](https://doi.org/10.1007/978-1-4842-9487-1)),
-  grouped into chapters of these notes (called modules until [ifp#166](https://github.com/Morrison-Lab/ifp/issues/166)), one per chapter of the book, by the sidebar sections and the navbar's Chapters menu in `_quarto-website.yml`.
-  Call these groups chapters in reader-facing text, and say whose chapters they are when a sentence also names a book's chapters;
-  page addresses, heading ids, and `_subfiles/<folder>/` names stay as they are.
-  A chapter with one page is a direct link in the sidebar and the menu, not a section holding one page
+  grouped into modules, one per chapter of the book, by the sidebar sections and the navbar's Modules menu in `_quarto-website.yml`.
+  A module with one page is a direct link in the sidebar and the menu, not a section holding one page
   ([psw's rule on groupings with one member](https://morrison-lab.github.io/psw/chapters/paper-organization.html)).
   The pages stay flat in `chapters/`, because `cross-page-refs.lua` indexes only the site root and `chapters/`,
   and the racket engine's paths are relative to `chapters/`.
@@ -126,8 +124,8 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **R style**: respect `.lintr.R`. Run `lintr::lint_dir()` before declaring R changes done.
 - **Navigation**: `_quarto-website.yml` defines a docked sidebar because `page-navigation: true` builds its previous/next links from the sidebar.
   Add each new page to both the navbar and the sidebar, in the same order.
-  `check-nav-sync.yml` fails a PR whose navbar menus and sidebar sections disagree on pages, order, or chapter names;
-  a header item in the Chapters menu counts as that chapter's name.
+  `check-nav-sync.yml` fails a PR whose navbar menus and sidebar sections disagree on pages, order, or module names;
+  a header item in the Modules menu counts as that module's name.
   Keep Home as the first sidebar entry and keep `page-navigation.html` included,
   which fixes the navbar highlighting that entry would otherwise break (see the comments in `_quarto-website.yml` and `page-navigation.html`).
 - **Quarto chunks**: prefer chunk options as YAML-style `#|` directives, not as inline `r, opt = val` arguments.

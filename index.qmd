@@ -24,9 +24,9 @@ expressions and their evaluation, pure functions and side effects, `lambda`, `le
 The examples are in [Racket](https://racket-lang.org/), the language of the course labs.
 The chapters of these notes follow chapters 1 to 3 of
 *Structure and Interpretation of Computer Programs* [@abelson1996structure],
-which teaches functional programming in Scheme, the language Racket grew from.
-A last chapter of these notes adds topics from @mailund2023functional, which teaches functional programming in R.
-The [Introduction](chapters/functional-programming.qmd) lists the chapters of these notes and their pages.
+which teaches functional programming in Scheme, the language Racket grew from. <!-- check-forward-crossrefs: allow: the home page names the subject of the notes; the Introduction page defines it -->
+A last chapter of these notes adds topics from @mailund2023functional, which teaches functional programming in R. <!-- check-forward-crossrefs: allow: the home page names the subject of the notes; the Introduction page defines it -->
+The [Introduction](chapters/functional-programming.qmd) page names each chapter of these notes and its pages.
 
 The course's other notes, on logic, proofs, sets, induction and recursion, are on the
 [Math for Computer Science](https://morrison-lab.github.io/mcs/) site,

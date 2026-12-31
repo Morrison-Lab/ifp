@@ -58,7 +58,7 @@ website:
             href: https://morrison-lab.github.io/csci201/chapters/syllabus.html
           - text: "Math for Computer Science (mcs)"
             href: https://morrison-lab.github.io/mcs/
-      - text: "Chapters"
+      - text: "Modules"
         menu:
           - text: "1. Introduction"
             href: chapters/functional-programming.qmd
