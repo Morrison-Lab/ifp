@@ -12,6 +12,7 @@ and these notes use that in two ways:
 - a number after code, such as `; (1)`, points to the note with that number under the code.
 
 The later [programs](#def-program) leave out the line `#lang racket`.
-Add it as the first line when you put one of them in a file.
+Add it as the first line
+when you put one of them in a file.
 
 :::

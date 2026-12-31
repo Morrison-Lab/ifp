@@ -3,6 +3,8 @@
 thm = "thm"
 # The amsmath environment, in the vendored qwx filter fit-equations.lua.
 multline = "multline"
+# The middle name of Thomas Ede Zimmermann, an author in references.bib.
+Ede = "Ede"
 
 [files]
 # The racket-doc-links extension's Python name table holds real API names

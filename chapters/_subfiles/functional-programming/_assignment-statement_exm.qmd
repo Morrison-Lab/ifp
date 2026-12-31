@@ -10,6 +10,7 @@ and changes nothing.
 The whole line is a [statement](#def-program-statement):
 it changes `total` to that value.
 The `=`{.python} does not claim that its two sides are equal.
-If `total` is 5, the line changes it to 8.
+If `total` is 5,
+the line changes it to 8.
 
 :::

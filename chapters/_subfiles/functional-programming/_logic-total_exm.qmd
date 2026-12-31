@@ -44,11 +44,13 @@ to state a fact and a rule:
    Each pair of square brackets starts with a list and its total, inside parentheses.
 5. The rule: the total of `(cons x xs)`, which is `x` followed by `xs`, is `t`
    if the next two lines are true.
-6. The total of `xs` is `r`, and `t` is `x + r`.
+6. The total of `xs` is `r`,
+   and `t` is `x + r`.
 7. The question: which `t` is the total of the numbers 3, 1, and 4?
 
 The answer pairs the name `t` with its value, 8.
 The mark `'` is a [quotation](#def-quotation): what follows is data, not code to run. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
-If no value worked, the answer would be `#f`, Racket's "false".
+If no value worked,
+the answer would be `#f`, Racket's "false".
 
 :::

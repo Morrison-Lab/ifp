@@ -5,8 +5,10 @@ Most programming languages support more than one [paradigm](#def-programming-par
 The four [programs](#def-program) that @tbl-paradigms describes are all written in Racket.
 R also supports several:
 
-- a `for`{.r} loop repeats its code for each item, and one that changes a variable is [imperative](#def-imperative-programming);
+- a `for`{.r} loop repeats its code for each item,
+  and one that changes a variable is [imperative](#def-imperative-programming);
 - [calling a method through a generic function](#rem-method) is [object-oriented](#def-object-oriented-programming); <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
-- `lapply()` applies a function to each item of a [list](@mcs:def-list), and passing a function to `lapply()` is [functional](#def-functional-programming). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+- `lapply()` applies a function to each item of a [list](@mcs:def-list),
+  and passing a function to `lapply()` is [functional](#def-functional-programming). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 
 :::
