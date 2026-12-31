@@ -11,8 +11,7 @@ The Racket [program](#def-program) in @exm-imperative-total is in the [von Neuma
 - its `for` is a [control statement](#def-control-statement),
   which repeats the `set!` line for each number.
 
-The Racket program in @exm-functional-total is not in that style.
-It gives names to values,
-but it never replaces a value that a name already has.
+The program in @exm-functional-total is not in that style,
+since it never replaces the value of a name.
 
 :::
