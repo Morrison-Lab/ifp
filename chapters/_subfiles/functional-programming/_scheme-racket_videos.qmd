@@ -1,3 +1,4 @@
 ::: {.videos}
+Stanford's [CS 107 lectures](https://see.stanford.edu/Course/CS107) from Spring 2008 are free to watch.
 Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [@cain2008cs107videos].
 :::

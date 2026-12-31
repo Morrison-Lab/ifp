@@ -1,10 +1,9 @@
 ::: {#rem-scheme-racket}
 #### Scheme and Racket
 
-Stanford's CS 107, *Programming Paradigms*, taught Scheme in its Spring 2008 offering,
-and its lectures are free to watch [@cain2008cs107videos].
-Racket grew out of Scheme,
-and most of the Scheme code in those lectures runs in Racket with few changes:
+Racket grew out of Scheme.
+Stanford's [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [@cain2008cs107videos],
+and most of the Scheme code in its lectures runs in Racket with few changes:
 
 - Scheme's `car` and `cdr` return the first element of a list and the list of the other elements.
   Racket accepts them too,
