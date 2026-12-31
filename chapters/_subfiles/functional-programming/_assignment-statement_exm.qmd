@@ -1,0 +1,15 @@
+::: {#exm-assignment-statement}
+#### An expression inside a statement
+
+<!-- no-figure: the example is one line of code, taken apart in words -->
+
+In the language Python, the line `total = total + 3` is an [assignment statement](#def-assignment-statement).
+Its right side, `total + 3`, is an [expression](@mcs:def-expression):
+it stands for a value,
+and changes nothing.
+The whole line is a [statement](#def-program-statement):
+it changes `total` to that value.
+The `=`{.python} does not claim that its two sides are equal.
+If `total` is 5, the line changes it to 8.
+
+:::

@@ -1,0 +1,17 @@
+::: {#exm-combining-form}
+#### Composing two functions
+
+<!-- no-figure: the example is one line of code and its value -->
+
+[Composition](@mcs:def-composition) is a [combining form](#def-combining-form) too:
+it builds a new function from two others.
+Racket's `compose` builds the function that applies its second function and then its first.
+Here it combines `sqrt`, the square root, with `add1`, which adds 1,
+and applies the new function to 8:
+
+```{racket}
+#| code-fold: show
+((compose sqrt add1) 8)
+```
+
+:::

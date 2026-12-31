@@ -1,0 +1,17 @@
+::: {#rem-program-syntax}
+#### Reading a line of Racket
+
+<!-- one-point-remark-ok: how to read the code on this page -->
+
+Racket puts an operation before its inputs, inside parentheses,
+so `(* 3 4)` in @exm-program means 3 times 4.
+Racket ignores the rest of a line after a `;`,
+and these notes use that in two ways:
+
+- a line that starts with `;` shows what Racket printed;
+- a number after code, such as `; (1)`, points to the note with that number under the code.
+
+The later [programs](#def-program) leave out the line `#lang racket`.
+Add it as the first line when you put one of them in a file.
+
+:::

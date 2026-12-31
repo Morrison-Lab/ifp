@@ -1,0 +1,8 @@
+::: {#rem-program-statement}
+#### Two meanings of "statement"
+
+In mathematics, a [statement](@mcs:def-proposition) is a sentence that is true or false.
+A [statement of a program](#def-program-statement) is a command,
+which is neither.
+
+:::

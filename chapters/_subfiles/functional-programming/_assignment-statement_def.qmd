@@ -1,0 +1,9 @@
+::: {#def-assignment-statement}
+#### Assignment statement
+
+<!-- def-prose-ok: a kind of command has no mathematical form -->
+
+An **assignment statement** is a [statement](#def-program-statement) that gives a variable a value,
+in place of any value the variable had [@wikipedia_assignment_computer_science].
+
+:::

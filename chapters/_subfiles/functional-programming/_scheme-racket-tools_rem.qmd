@@ -4,7 +4,7 @@
 Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark,
 these matter when following the CS 107 lectures in Racket:
 
-- Racket writes the cases of a `cond` in square brackets, `[test a]`,
+- Racket writes the cases of a [`cond`](#def-cond) in square brackets, `[test a]`, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
   where Scheme uses parentheses.
   Racket accepts both.
 - CS 107 typed its code into an interpreter called Kawa.

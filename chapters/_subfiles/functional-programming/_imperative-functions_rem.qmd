@@ -1,0 +1,11 @@
+::: {#rem-imperative-functions}
+#### Imperative programs have functions too
+
+Many [imperative](#def-imperative-programming) [programs](#def-program) are split into [functions](#def-program-function), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+whose code is made of [statements](#def-program-statement) [@wikipedia_procedural_programming].
+Having functions does not make a program [functional](#def-functional-programming). <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+What matters is how the functions work:
+in a functional program they find values without [assignment](#def-assignment-statement),
+while an imperative program uses assignment often [@abelson1996structure, section 3.1.3].
+
+:::

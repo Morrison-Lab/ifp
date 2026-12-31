@@ -8,17 +8,27 @@ Its methods `add` and `get-total` change and return the total that it holds.
 
 ```{racket}
 #| code-fold: show
-(define tally%
-  (class object%
-    (super-new)
-    (define total 0)
-    (define/public (add number)
+(define tally% ; (1)
+  (class object% ; (2)
+    (super-new) ; (3)
+    (define total 0) ; (4)
+    (define/public (add number) ; (5)
       (set! total (+ total number)))
-    (define/public (get-total) total)))
-(define tally (new tally%))
+    (define/public (get-total) total))) ; (5)
+(define tally (new tally%)) ; (6)
 (for ([number (list 3 1 4)])
-  (send tally add number))
-(send tally get-total)
+  (send tally add number)) ; (7)
+(send tally get-total) ; (7)
 ```
+
+1. A `%` at the end of a name marks a class,
+   which describes the data and methods that its objects have [@racketguide_classes].
+2. `class` makes a class that starts from `object%`,
+   the class that every other one builds on.
+3. `super-new` sets up the part of each object that comes from `object%`.
+4. Each object gets its own `total`.
+5. `define/public` defines a method.
+6. `new` makes an object of the class.
+7. `send` calls a method of an object: here, `add` with the input `number`, and `get-total` with none.
 
 :::

@@ -1,0 +1,12 @@
+::: {#def-combining-form}
+#### Combining form
+
+<!-- def-prose-ok: the definition covers every way to build programs, and no one formula shows them all -->
+
+<!-- wiktionary-link: allow: Wiktionary's entry is about word parts and typography, not programs -->
+
+A **combining form** is an operation that builds a new [program](#def-program),
+or a new part of a program,
+from existing ones [@backus1978liberated, section 7].
+
+:::

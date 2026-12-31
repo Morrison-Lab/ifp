@@ -1,0 +1,11 @@
+::: {#exm-program-statement}
+#### A statement and an expression
+
+<!-- no-figure: the example is two lines of code, sorted in words -->
+
+In the language Python, the line `import math` is a [statement](#def-program-statement):
+it is carried out to load Python's `math` library.
+The code `2 + 3` is an [expression](@mcs:def-expression):
+it is there for its value, 5.
+
+:::

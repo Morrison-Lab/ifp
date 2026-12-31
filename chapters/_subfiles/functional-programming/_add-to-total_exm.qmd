@@ -1,0 +1,24 @@
+::: {#exm-add-to-total}
+#### A function that changes a variable outside it
+
+<!-- no-figure: the point is that the code changes a variable outside the function, which no plot of values shows -->
+
+This [imperative](#def-imperative-programming) [program](#def-program) puts its [assignment statement](#def-assignment-statement)
+in a [function](#def-program-function), `add!`: <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+
+```{racket}
+#| code-fold: show
+(define total 0)
+(define (add! number)
+  (set! total (+ total number)))
+(add! 3)
+(add! 1)
+(add! 4)
+total
+```
+
+Each call changes `total`, a variable outside the function.
+That change is a [side effect](#def-side-effect), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+and the `!` in the name warns about it.
+
+:::
