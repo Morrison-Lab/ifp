@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:58:19 (PST)
+Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
@@ -43,8 +43,10 @@ Last modified: 2026-12-31 00:58:19 (PST)
 >     (list (/ (+ (- b) s) (* 2 a))
 >           (/ (- (- b) s) (* 2 a)))))
 > ```
+
+> **NOTE:**
 >
-> Since $x^2 - 3x + 2 = (x - 1)(x - 2)$, the roots of $x^2 - 3x + 2$ are 2 and 1:
+> **Example 2 (Calling `roots`)** Since $x^2 - 3x + 2 = (x - 1)(x - 2)$, the roots of $x^2 - 3x + 2$ are 2 and 1, as the function of [Example 1](#exm-quadratic-roots) finds:
 >
 > ``` racket
 > (roots 1 -3 2)
@@ -57,7 +59,7 @@ Last modified: 2026-12-31 00:58:19 (PST)
 >
 > Figure 1: The graph of $x^2 - 3x + 2$ is zero at the two roots.
 >
-> [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") does not change a variable: inside the body, `s` stands for one value, as a name does in algebra. So `roots` is a [pure function](../chapters/pure-functions.llms.md#def-pure-function).
+> The [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") in [Example 1](#exm-quadratic-roots) does not change a variable: inside its body, `s` stands for one value, as a name does in algebra. So `roots` is a [pure function](../chapters/pure-functions.llms.md#def-pure-function).
 
 # Definitions on this page
 

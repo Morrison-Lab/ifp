@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-31 00:58:19 (PST)
+Last modified: 2026-12-31 01:38:02 (PST)
 
 > **NOTE:**
 >
@@ -372,7 +372,11 @@ Last modified: 2026-12-31 00:58:19 (PST)
 >       x))
 > ```
 >
-> Applied to $-7$ and to $2$, it returns their absolute values:
+> Racket already has this function, under the name [`abs`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29 "abs in the Racket documentation").
+
+> **NOTE:**
+>
+> **Example 6 (Calling `absolute`)** Applied to $-7$ and to $2$, the function of [Example 5](#exm-absolute-value) returns their absolute values:
 >
 > ``` racket
 > (absolute -7)
@@ -386,12 +390,10 @@ Last modified: 2026-12-31 00:58:19 (PST)
 > [![The graph of the absolute value of x for x from -8 to 8. It falls in a straight line to 0 at x = 0, then rises in a straight line.](writing-functions_files/figure-html/absolute-value-plot-1.png)](writing-functions_files/figure-html/absolute-value-plot-1.png "Figure 3: The absolute value of x, with the two inputs above marked.")
 >
 > Figure 3: The absolute value of $x$, with the two inputs above marked.
->
-> Racket already has this function, under the name [`abs`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29 "abs in the Racket documentation").
 
 > **NOTE:**
 >
-> **Example 6 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
+> **Example 7 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
 >
 > [![A diamond holding the test (\< x 0). An arrow labeled true goes down from it to a box holding (- x), and an arrow labeled false goes right from it to a box holding x.](writing-functions_files/figure-html/absolute-value-branches-plot-1.png)](writing-functions_files/figure-html/absolute-value-branches-plot-1.png "Figure 4: The two branches of (if (< x 0) (- x) x).")
 >
