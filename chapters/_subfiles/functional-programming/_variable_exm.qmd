@@ -6,6 +6,10 @@
 This [program](#def-program) defines one [variable](#def-variable), `price`,
 which stands first for 5 and then for 6:
 
+::::: {.panel-tabset group="language"}
+
+## Racket
+
 ```{racket}
 #| code-fold: show
 (define price 5)
@@ -14,7 +18,29 @@ which stands first for 5 and then for 6:
 (+ price 2)
 ```
 
-The code `(+ price 2)` appears twice,
+## Python
+
+```{python}
+#| code-fold: show
+price = 5
+print(price + 2)
+price = 6
+print(price + 2)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+price <- 5
+price + 2
+price <- 6
+price + 2
+```
+
+:::::
+
+The code that adds 2 to `price` appears twice,
 and its value is different the second time.
 
 :::
