@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-30 21:38:11 (PST)
+Last modified: 2026-12-30 21:52:32 (PST)
 
 > **NOTE:**
 >
@@ -113,6 +113,44 @@ Last modified: 2026-12-30 21:38:11 (PST)
 >
 > Each [`=`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") replaces one application by its value, and the evaluation ends with a value, which cannot be simplified further.
 
+> **NOTE:**
+>
+> *Remark 2* (Program expressions and mathematical expressions).
+>
+> The mathematical [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) $0.1 + 0.2$ stands for its [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), whether or not anyone works that value out. A computer has to [evaluate](#def-evaluate) a [Racket expression](#def-racket-expression), and that work can go differently from the mathematics:
+>
+> - It can round, because Racket stores a decimal such as `0.1` as a nearby number, and rounds the result of each operation on such numbers.
+> - It can stop with an error, and return no value.
+> - It can run forever, and return no value.
+> - It can have a [side effect](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing.
+> - It can return a different value the next time: [`(random 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._random%29%29 "random in the Racket documentation") returns a random [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) from 0 to 5.
+>
+> None of these outcomes occurs in [Exercise 1](#exr-evaluate-nested), so each Racket expression there has the same value as the formula it expresses.
+
+> **NOTE:**
+>
+> **Example 2 (Rounding and an error)**  
+>
+> In mathematics, $0.1 + 0.2 = 0.3$. Racket [rounds](#rem-program-expression) when the numbers are written as decimals, but is exact when they are written as fractions:
+>
+> Show code
+>
+> ``` racket
+> (+ 0.1 0.2)
+> ; 0.30000000000000004
+> (+ 1/10 2/10)
+> ; 3/10
+> ```
+>
+> In mathematics, $1/0$ stands for no number. Racket accepts [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") as an [expression](#def-racket-expression), and stops with an error when it [evaluates](#def-evaluate) it:
+>
+> Show code
+>
+> ``` racket
+> (/ 1 0)
+> ; /: division by zero
+> ```
+
 # 2 Functions
 
 > **NOTE:**
@@ -161,7 +199,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Two program functions that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
+> **Example 3 (Two program functions that are not mathematical functions)** `greet` prints a line, a side effect, besides returning a value:
 >
 > ``` racket
 > (define (greet name)
@@ -192,7 +230,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[8, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[9, Sec. 4.3\]](#ref-racketguide).
+> *Remark 3* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[8, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[9, Sec. 4.3\]](#ref-racketguide).
 
 > **NOTE:**
 >
@@ -209,7 +247,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 4](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
+> **Example 4 (Replacing a parameter by its argument)** [Figure 2](#fig-racket-substitution) shows how [Definition 4](#def-racket-define) evaluates `(h 5)`, with `h` from [Exercise 2](#exr-formula-from-code). Its first step replaces each `x` in the body of `h` by the argument 5. Each later step [replaces one application by its value](#rem-evaluation).
 >
 > [![Five boxes from top to bottom, joined by arrows: (h 5), (- (\* 5 5) (\* 2 5)), (- 25 (\* 2 5)), (- 25 10), and 15. The arrows are labeled "replace x by 5 in the body of h", "(\* 5 5) is 25", "(\* 2 5) is 10", and "(- 25 10) is 15".](writing-functions_files/figure-html/racket-substitution-plot-1.png)](writing-functions_files/figure-html/racket-substitution-plot-1.png "Figure 2: The steps that evaluate (h 5), each labeled by its replacement.")
 >
@@ -236,7 +274,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[10\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 4* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[10\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -321,7 +359,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
+> **Example 5 (Absolute value with `if`)** The absolute value $$\mathopen{}\left|x\right|\mathclose{} =
 > \begin{cases}
 > -x & \text{if } x < 0, \\
 > x & \text{otherwise}
@@ -353,7 +391,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
+> **Example 6 (The branches of `absolute`)** [Figure 4](#fig-absolute-value-branches) draws the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") in [the `absolute` function](#exm-absolute-value) as a flowchart. For `(absolute -7)`, the test [`(< -7 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") is true, so the evaluation follows the arrow down and returns [`(- -7)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29 "- in the Racket documentation"), which is 7. For `(absolute 2)`, the test is false, so it follows the arrow right and returns 2.
 >
 > [![A diamond holding the test (\< x 0). An arrow labeled true goes down from it to a box holding (- x), and an arrow labeled false goes right from it to a box holding x.](writing-functions_files/figure-html/absolute-value-branches-plot-1.png)](writing-functions_files/figure-html/absolute-value-branches-plot-1.png "Figure 4: The two branches of (if (< x 0) (- x) x).")
 >
@@ -383,7 +421,7 @@ Last modified: 2026-12-30 21:38:11 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application [evaluates all of its operands](#rem-evaluation), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
+> *Remark 5* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application [evaluates all of its operands](#rem-evaluation), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one branch they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
 
 > **NOTE:**
 >

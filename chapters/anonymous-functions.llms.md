@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-30 21:38:11 (PST)
+Last modified: 2026-12-30 21:52:32 (PST)
 
 > **NOTE:**
 >
@@ -67,19 +77,123 @@ Last modified: 2026-12-30 21:38:11 (PST)
 >
 > Harold Abelson defines `square` with [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") and explains that [`(define (square x) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for it, in [Lecture 1A, from 43:17](https://www.youtube.com/watch?v=-J_xL4IGhJA&t=2597s) [\[4\]](#ref-abelson1986sicpvideos).
 
-> **NOTE:**
->
-> *Remark 1* (Where the name comes from). The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the lambda calculus, a model of computation in which a function is written $\lambda x.\, e$, the function that takes $x$ to the value of the expression $e$. The lambda calculus has only three features: functions, applying a function to an argument, and variables. It has no numbers, strings or loops [\[5\]](#ref-crichton2019cs242). Applying $\lambda x.\, e$ to an argument replaces each $x$ in $e$ by that argument, as in [evaluation by substitution](../chapters/writing-functions.llms.md#exm-racket-substitution). The function in [Exercise 1](#exr-pair-with) that squares its argument is $\lambda x.\, x \cdot x$.
->
-> *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further [\[5\]](#ref-crichton2019cs242).
+# 2 The lambda calculus
 
 > **NOTE:**
 >
-> Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) [\[6\]](#ref-hutton2017lambda).
+> **Definition 2 (Lambda term)**  
+>
+> A **lambda term** is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) written in one of three forms [\[5\]](#ref-barendregt2000introduction), definition 2.1, [\[6\]](#ref-wiktionary_lambda_term):
+>
+> - a variable, such as $x$;
+> - $\lambda x.\, M$, where $x$ is a variable and $M$ is a lambda term: the function with [parameter](../chapters/writing-functions.llms.md#def-racket-define) $x$ and body $M$;
+> - $M\; N$, where $M$ and $N$ are lambda terms: the function $M$ applied to the [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) $N$.
+>
+> Parentheses show how a term is grouped. Without them, [applications](../chapters/writing-functions.llms.md#def-racket-expression) group from the left, so $L\; M\; N$ means $(L\; M)\; N$, and the body of a function extends as far to the right as it can.
+
+> **NOTE:**
+>
+> **Example 1 (Two groupings of the same symbols)**  
+>
+> The [lambda term](#def-lambda-term) $\lambda x.\, x\; y$ is a function, and its body is $x\; y$. The lambda term $(\lambda x.\, x)\; y$ is not: it applies the function $\lambda x.\, x$ to $y$.
+
+> **NOTE:**
+>
+> **Definition 3 (Beta reduction)** **Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$, a function applied to an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), by the body of the function with the argument in place of the [parameter](../chapters/writing-functions.llms.md#def-racket-define) [\[7, Sec. 2\]](#ref-church1936unsolvable), [\[8\]](#ref-wiktionary_beta_reduction):
+>
+> $$(\lambda x.\, M)\; N \;\to\; M[x := N]
+> \tag{1}$$
+>
+> Here $M[x := N]$ is the body $M$ with each $x$ replaced by $N$. Suppose that a function inside $M$ has a parameter named $x$, or one with the name of a variable in $N$. Then first rename that parameter, after its $\lambda$ and in its body, to a name used nowhere else in $M$ or $N$, so that two different variables never share a name.
+
+> **NOTE:**
+>
+> **Example 2 (Two beta reductions)** The [lambda term](#def-lambda-term) $\lambda x.\, \lambda y.\, x$ is a function that returns another function. Applying it to $a$, and then applying the result to $b$, takes two [beta reductions](#def-beta-reduction):
+>
+> $$\begin{aligned}
+> ((\lambda x.\, \lambda y.\, x)\; a)\; b
+> &\to (\lambda y.\, a)\; b \\
+> &\to a
+> \end{aligned}
+> \tag{2}$$
+>
+> The first step replaces $x$ by $a$. The second replaces each $y$ in the body $a$ by $b$, and there is none, so $b$ disappears.
+>
+> In Racket, with the numbers 1 and 2 in place of $a$ and $b$, the same term returns its first [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument):
+>
+> Show code
+>
+> ``` racket
+> (((lambda (x) (lambda (y) x)) 1) 2)
+> ; 1
+> ```
+>
+> [Figure 1](#fig-lambda-calculus) shows the two steps.
+>
+> [![Three boxes from top to bottom, joined by arrows: (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1. The arrows are labeled "replace x by 1" and "replace y by 2 (the body has no y)".](anonymous-functions_files/figure-html/lambda-calculus-plot-1.png)](anonymous-functions_files/figure-html/lambda-calculus-plot-1.png "Figure 1: The two steps, with the replacement each one makes beside its arrow.")
+>
+> Figure 1: The two steps, with the replacement each one makes beside its arrow.
+>
+> Show code
+>
+> ``` downlit
+> source(file.path("..", "R", "plot_reduction.R"))
+> plot_reduction(
+>   steps = c(
+>     "(((lambda (x) (lambda (y) x)) 1) 2)", "((lambda (y) 1) 2)", "1"
+>   ),
+>   rules = c("replace x by 1", "replace y by 2 (the body has no y)")
+> )
+> ```
+
+> **NOTE:**
+>
+> **Definition 4 (Lambda calculus)**  
+>
+> The **lambda calculus** is a model of computation, a set of rules that says exactly what a computation is [\[9\]](#ref-wiktionary_lambda_calculus). In it, functions, their [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), and their results are all [lambda terms](#def-lambda-term). A computation starts from a lambda term and repeats one step, [beta reduction](#def-beta-reduction), on any part of the term that has the form $(\lambda x.\, M)\; N$. It ends when no part has that form [\[7, Sec. 2\]](#ref-church1936unsolvable), and some computations never end.
+
+> **NOTE:**
+>
+> **Example 3 (A computation that never ends)**  
+>
+> The [lambda term](#def-lambda-term) $\lambda x.\, x\; x$ applies its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) to itself. Applying this function to itself gives a computation in the [lambda calculus](#def-lambda-calculus) whose first [beta reduction](#def-beta-reduction) returns the term it started from:
+>
+> $$(\lambda x.\, x\; x)\; (\lambda x.\, x\; x) \;\to\; (\lambda x.\, x\; x)\; (\lambda x.\, x\; x)
+> \tag{3}$$
+>
+> The next step is the same step again, so the computation never ends.
+
+> **NOTE:**
+>
+> *Remark 1* (Where the name comes from).
+>
+> The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the [lambda calculus](#def-lambda-calculus): Racket spells the function $\lambda x.\, M$ as [`(lambda (x) M)`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"). The lambda calculus has no numbers, strings, or loops [\[10\]](#ref-crichton2019cs242), and Racket adds them. With numbers and multiplication added, the function in [Exercise 1](#exr-pair-with) that squares its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) is $\lambda x.\, x \cdot x$.
+>
+> *Media:* Will Crichton’s [notes on the lambda calculus](https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus), from Stanford’s CS 242, *Programming Languages*, go further.
+
+> **NOTE:**
+>
+> Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in [Lambda Calculus](https://www.youtube.com/watch?v=eis11j_iGMs) (13 min) [\[11\]](#ref-hutton2017lambda).
+
+> **NOTE:**
+>
+> *Remark 2* (Racket evaluates the argument first).
+>
+> When Racket replaces a [parameter](../chapters/writing-functions.llms.md#def-racket-define) by its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), as in [Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution), it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](../chapters/writing-functions.llms.md#def-evaluate). The [lambda calculus](#def-lambda-calculus) does not require that order [\[5, Ch. 4\]](#ref-barendregt2000introduction). In the next [expression](../chapters/writing-functions.llms.md#def-racket-expression), replacing `x` at once would give 5, because the body has no `x`. Racket evaluates [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") first, and stops with an error:
+>
+> Show code
+>
+> ``` racket
+> ((lambda (x) 5) (/ 1 0))
+> ; /: division by zero
+> ```
 
 # Definitions on this page
 
 - [Definition 1 (`lambda`)](#def-lambda)
+- [Definition 2 (Lambda term)](#def-lambda-term)
+- [Definition 3 (Beta reduction)](#def-beta-reduction)
+- [Definition 4 (Lambda calculus)](#def-lambda-calculus)
 
 # References
 
@@ -101,9 +215,29 @@ H. Abelson and G. J. Sussman, “Structure and interpretation of computer progra
 
 \[5\]
 
-W. Crichton, “CS 242: Programming languages, fall 2019.” Stanford University, 2019. Available: <https://stanford-cs242.github.io/f19/>
+H. Barendregt and E. Barendsen, “Introduction to lambda calculus.” 2000. Available: <https://www.karlin.mff.cuni.cz/~krajicek/lambda.pdf>
 
 \[6\]
+
+Wiktionary contributors, “Lambda term — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/lambda_term>
+
+\[7\]
+
+A. Church, “An unsolvable problem of elementary number theory,” *American Journal of Mathematics*, vol. 58, no. 2, pp. 345–363, 1936, doi: [10.2307/2371045](https://doi.org/10.2307/2371045).
+
+\[8\]
+
+Wiktionary contributors, “Beta reduction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/beta_reduction>
+
+\[9\]
+
+Wiktionary contributors, “Lambda calculus — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/lambda_calculus>
+
+\[10\]
+
+W. Crichton, “CS 242: Programming languages, fall 2019.” Stanford University, 2019. Available: <https://stanford-cs242.github.io/f19/>
+
+\[11\]
 
 G. Hutton, “Lambda calculus.” Computerphile, YouTube, 2017. Available: <https://www.youtube.com/watch?v=eis11j_iGMs>
 
