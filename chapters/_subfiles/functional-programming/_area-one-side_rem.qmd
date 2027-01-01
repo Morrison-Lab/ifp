@@ -1,7 +1,7 @@
 ::: {#rem-area-one-side}
 #### The error from `area` with one side
 
-In @sol-number-of-arguments, `area` has only its first [argument](@mcs:def-argument):
+This call gives the `area` of @sol-number-of-arguments only its first [argument](@mcs:def-argument):
 
 :::: {.panel-tabset group="language"}
 

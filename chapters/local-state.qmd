@@ -19,8 +19,8 @@ format:
 ## Source
 
 The notes on [local state variables](#def-local-state) follow section 3.1.1 of @abelson1996structure.
-@exm-make-counter and @exm-two-counters use the counter from Lecture 5A of @abelson1986sicpvideos, with new code.
-The other example, the exercises, and the figure were written for this course.
+The counter in the examples is from Lecture 5A of @abelson1986sicpvideos, with new code.
+The exercises and the figure were written for this course.
 :::
 
 ::: {.callout-note}
