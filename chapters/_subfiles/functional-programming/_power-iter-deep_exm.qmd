@@ -1,0 +1,15 @@
+::: {#exm-power-iter-deep}
+#### The same power without nested calls
+
+<!-- check-example-placement: allow: it illustrates the remark on memory two boxes before it -->
+<!-- no-figure: the example is one number -->
+
+`power_iter` from @sol-power-iter does as many multiplications as the `power` in @exm-power-r-stack,
+and `Tailcall()` replaces each call instead of nesting a new one:
+
+```{r}
+#| code-fold: show
+power_iter(1, 100000, 1)
+```
+
+:::

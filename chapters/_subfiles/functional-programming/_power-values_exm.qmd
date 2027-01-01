@@ -1,0 +1,32 @@
+::: {#exm-power-values}
+#### Powers of 2
+
+@fig-power-values shows some values of the `power` of @exm-recursive-power.
+
+::::: {#fig-power-values}
+
+```{r}
+#| label: power-values-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| out-width: 60%
+#| fig-alt: >-
+#|   Bar chart of power(2, n) against n for n from 0 to 5,
+#|   with bar heights 1, 2, 4, 8, 16, and 32.
+exponents <- 0:5
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(
+  vapply(exponents, power, numeric(1), b = 2),
+  names.arg = exponents,
+  xlab = "n",
+  ylab = "power(2, n)"
+)
+par(old_par)
+```
+
+Powers of 2, computed by the R version of `power`.
+
+:::::
+
+:::

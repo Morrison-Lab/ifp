@@ -15,6 +15,7 @@ $$ {#eq-fast-power-bound}
 {{< slidebreak >}}
 
 ::: proof
+#### The recurrence relation
 
 @exm-fast-power gives an initial value and a [recurrence relation](@mcs:def-recurrence-relation) for $M$:
 
@@ -22,14 +23,27 @@ $$ {#eq-fast-power-bound}
 - $M(n) = M(n/2) + 1$ when $n \ge 2$ is even;
 - $M(n) = M(n - 1) + 1$ when $n$ is odd.
 
-We use [strong induction](@mcs:def-strong-induction).
-Let $n \ge 1$ be an integer,
-and suppose @eq-fast-power-bound holds for every integer $m \in \set{1, \ldots, n - 1}$.
+The rest of the proof uses [strong induction](@mcs:def-strong-induction) on $n$:
+it shows that @eq-fast-power-bound holds for an [integer](@mcs:def-integers) $n \ge 1$
+when it holds for every integer $m \in \set{1, \ldots, n - 1}$.
 
-**Case $n = 1$.**
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="the case where n is 1"}
+
+The two sides of @eq-fast-power-bound are equal when $n = 1$:
 $M(1) = M(0) + 1 = 1$, and $2 \floor{\log_2 1} + 1 = 2 \cdot 0 + 1 = 1$.
 
-**Case $n$ even.**
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="the case where n is even"}
+
+Let $n \ge 2$ be even,
+and suppose @eq-fast-power-bound holds for every [integer](@mcs:def-integers) $m \in \set{1, \ldots, n - 1}$.
 Then $n/2 \in \set{1, \ldots, n - 1}$, so
 
 $$
@@ -49,7 +63,14 @@ M(n)
 \ea
 $$ {#eq-fast-power-even}
 
-**Case $n$ odd and $n \ge 3$.**
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="the case where n is odd and at least 3"}
+
+Let $n \ge 3$ be odd,
+and suppose @eq-fast-power-bound holds for every [integer](@mcs:def-integers) $m \in \set{1, \ldots, n - 1}$.
 Let $k = (n - 1)/2$.
 Then $k \in \set{1, \ldots, n - 1}$ and $n - 1 = 2k$ is even, so
 
@@ -61,20 +82,46 @@ M(n)
 \\&= \paren{M(k) + 1} + 1
 && \text{(recurrence relation, $n - 1$ even)}
 \\&= M(k) + 2
+&& \text{(arithmetic)}
 \\&\le \paren{2 \floor{\log_2 k} + 1} + 2
 && \text{(strong induction hypothesis)}
 \\&= 2 \paren{\floor{\log_2 k} + 1} + 1
+&& \text{(arithmetic)}.
+\ea
+$$ {#eq-fast-power-odd-first}
+
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="the case where n is odd, from k back to n"}
+
+For an odd [integer](@mcs:def-integers) $n \ge 3$ and $k = (n - 1)/2$, @eq-fast-power-odd-first gives
+
+$$
+\ba
+M(n)
+&\le 2 \paren{\floor{\log_2 k} + 1} + 1
+&& \text{(as just shown)}
 \\&= 2 \floor{\log_2 k + 1} + 1
 && \text{(adding 1 raises the floor by 1)}
 \\&= 2 \floor{\log_2 (2k)} + 1
 && \text{(since $\log_2 (2k) = \log_2 2 + \log_2 k$)}
 \\&= 2 \floor{\log_2 (n - 1)} + 1
+&& \text{(since $2k = n - 1$)}
 \\&\le 2 \floor{\log_2 n} + 1
 && \text{(since $n - 1 < n$)}.
 \ea
 $$ {#eq-fast-power-odd}
 
-In every case @eq-fast-power-bound holds for $n$,
-so by strong induction it holds for every integer $n \ge 1$.
+:::
+
+{{< slidebreak >}}
+
+::: {.proof name="conclusion"}
+
+The three cases, $n = 1$, $n$ even, and $n$ odd with $n \ge 3$, cover every [integer](@mcs:def-integers) $n \ge 1$.
+In each case @eq-fast-power-bound holds for $n$,
+so by [strong induction](@mcs:def-strong-induction) it holds for every integer $n \ge 1$.
 
 :::

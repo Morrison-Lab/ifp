@@ -20,14 +20,6 @@ error_text <- tryCatch(power(1, 100000), error = conditionMessage)
 writeLines(strwrap(paste("Error:", error_text), width = 60))
 ```
 
-`power_iter` from @sol-power-iter does the same number of multiplications,
-and `Tailcall()` replaces each call instead of nesting a new one:
-
-```{r}
-#| code-fold: show
-power_iter(1, 100000, 1)
-```
-
-<!-- no-figure: the example is one error message and one number -->
+<!-- no-figure: the example is one error message -->
 
 :::

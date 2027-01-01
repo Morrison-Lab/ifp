@@ -1,0 +1,8 @@
+::: {#rem-waiting-multiplications}
+#### Waiting multiplications in `power` and `fast-power`
+
+Every multiplication of [`power`](#exm-recursive-power) and of [`fast-power`](#exm-fast-power) waits for the base case,
+as @fig-fast-power-waiting shows for `fast-power`.
+So for each of those two [functions](#def-program-function), the most multiplications waiting at one step is the number of multiplications that it does.
+
+:::
