@@ -15,7 +15,7 @@ $$
 $$ {#eq-lambda-calculus-example}
 
 The first step replaces $x$ by $a$.
-The second replaces each $y$ in the [body](#def-function-body) $a$ by $b$,
+The second replaces each $y$ in the body $a$ by $b$,
 and there is none,
 so $b$ disappears.
 

@@ -7,10 +7,10 @@ A **lambda term** is an [expression](@mcs:def-expression)
 written in one of three forms
 [@barendregt2000introduction, definition 2.1; @wiktionary_lambda_term]:
 
-- a [variable](#def-variable), such as $x$;
+- a variable, such as $x$;
 - $\lambda x.\, M$,
   where $x$ is a variable and $M$ is a lambda term:
-  the function with [parameter](#def-parameter) $x$ and [body](#def-function-body) $M$;
+  the function with [parameter](#def-parameter) $x$ and body $M$;
 - $M\; N$,
   where $M$ and $N$ are lambda terms:
   the function $M$ applied to the [argument](@mcs:def-argument) $N$.
