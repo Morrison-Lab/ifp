@@ -1,6 +1,7 @@
 ::: {#sol-apply-max}
 
-`(apply max (list 3 9 2))` is `(max 3 9 2)`, which returns 9.
+`(apply max (list 3 9 2))` is `(max 3 9 2)`,
+which returns 9.
 Racket returns the same [value](@mcs:def-value):
 
 ```{racket}
