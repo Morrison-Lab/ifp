@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-31 16:23:04 (PST)
+Last modified: 2026-12-31 18:57:09 (PST)
 
 > **NOTE:**
 >
@@ -68,14 +68,15 @@ Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Values and reasoning in functional programming). The other two ideas behind [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) are about values and reasoning:
->
-> - Values do not change. A program makes new values instead of changing old ones, as [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") and [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in [Example: `map`](../chapters/mapping.llms.md#exm-map-filter) and [Example: `filter`](../chapters/mapping.llms.md#exm-filter) return new [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
-> - Programs are mathematics. A pure function is a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments, so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value).
+> *Remark 3* (The third idea: values do not change). The third idea behind [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is that values do not change. A program makes new values instead of changing old ones, as [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") and [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in [Example: `map`](../chapters/mapping.llms.md#exm-map-filter) and [Example: `filter`](../chapters/mapping.llms.md#exm-filter) return new [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) and leave their input alone. A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
 
 > **NOTE:**
 >
-> *Remark 4* (Where the ideas came from). The ideas of [Remark 2](#rem-fp-ideas) and [Remark 3](#rem-fp-ideas-values) are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#def-lambda-calculus) (defined on a later page) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation [\[3\]](#ref-church1936unsolvable). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) [\[4\]](#ref-mccarthy1960recursive), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
+> *Remark 4* (The fourth idea: programs are mathematics). The fourth idea behind [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is that [programs](#def-program) are mathematics. A [pure function](../chapters/pure-functions.llms.md#def-pure-function) is a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value).
+
+> **NOTE:**
+>
+> *Remark 5* (Where the ideas came from). The ideas of [Remark 2](#rem-fp-ideas), [Remark 3](#rem-fp-ideas-values), and [Remark 4](#rem-fp-ideas-mathematics) are older than electronic computers. [Alonzo Church](https://en.wikipedia.org/wiki/Alonzo_Church)’s [lambda calculus](../chapters/anonymous-functions.llms.md#def-lambda-calculus) (defined on a later page) is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, a claim now called the [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis), and used it to show that some problems cannot be solved by calculation [\[3\]](#ref-church1936unsolvable). [John McCarthy](https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist))’s language [Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)) [\[4\]](#ref-mccarthy1960recursive), the ancestor of [Scheme and Racket](#rem-scheme-racket), defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.
 
 > **NOTE:**
 >
@@ -179,7 +180,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> *Remark 5* (Two meanings of “statement”). In mathematics, a [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) is a sentence that is true or false. A [statement of a program](#def-program-statement) is a command, which is neither.
+> *Remark 6* (Two meanings of “statement”). In mathematics, a [statement](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition) is a sentence that is true or false. A [statement of a program](#def-program-statement) is a command, which is neither.
 
 > **NOTE:**
 >
@@ -314,11 +315,11 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> *Remark 6* (A Racket statement is also an expression). Racket’s guide calls a line such as [`(set! total 3)`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") an [expression](../chapters/writing-functions.llms.md#def-racket-expression), one whose result holds no information [\[14, Sec. 4.9\]](#ref-racketguide_assignment). These notes also call it a [statement](#def-program-statement), because a [program](#def-program) runs it for what it does.
+> *Remark 7* (A Racket statement is also an expression). Racket’s guide calls a line such as [`(set! total 3)`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") an [expression](../chapters/writing-functions.llms.md#def-racket-expression), one whose result holds no information [\[14, Sec. 4.9\]](#ref-racketguide_assignment). These notes also call it a [statement](#def-program-statement), because a [program](#def-program) runs it for what it does.
 
 > **NOTE:**
 >
-> *Remark 7* (Imperative programs have functions too). Many [imperative](#def-imperative-programming) [programs](#def-program) are split into [functions](../chapters/writing-functions.llms.md#def-program-function), whose code is made of [statements](#def-program-statement) [\[15\]](#ref-wikipedia_procedural_programming). Having functions does not make a program [functional](../chapters/pure-functions.llms.md#def-functional-programming). What matters is how the functions work: in a functional program they find values without [assignment](#def-assignment-statement), while an imperative program uses assignment often [\[1, Sec. 3.1.3\]](#ref-abelson1996structure).
+> *Remark 8* (Imperative programs have functions too). Many [imperative](#def-imperative-programming) [programs](#def-program) are split into [functions](../chapters/writing-functions.llms.md#def-program-function), whose code is made of [statements](#def-program-statement) [\[15\]](#ref-wikipedia_procedural_programming). Having functions does not make a program [functional](../chapters/pure-functions.llms.md#def-functional-programming). What matters is how the functions work: in a functional program they find values without [assignment](#def-assignment-statement), while an imperative program uses assignment often [\[1, Sec. 3.1.3\]](#ref-abelson1996structure).
 
 > **NOTE:**
 >
@@ -345,7 +346,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 >
 > **Example 8 (Changing a variable inside a function)**  
 >
-> This `add-all` has the same name and the same call as the Racket [function](../chapters/writing-functions.llms.md#def-program-function) in [Example 2](#exm-functional-total), but its code is [imperative](#def-imperative-programming):
+> This `add-all` has the same name and call as the Racket [function](../chapters/writing-functions.llms.md#def-program-function) in [Example 2](#exm-functional-total), but its code is [imperative](#def-imperative-programming):
 >
 > Show code
 >
@@ -359,7 +360,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; 8
 > ```
 >
-> Here `total` exists only inside the function, so nothing outside the function changes, and the call has no [side effect](../chapters/pure-functions.llms.md#def-side-effect). The two versions of `add-all` in Racket return the same value for the same [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and both are [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> Here `total` exists only inside the function, so the call has no [side effect](../chapters/pure-functions.llms.md#def-side-effect). The two versions of `add-all` in Racket return the same value for the same [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and both are [pure](../chapters/pure-functions.llms.md#def-pure-function).
 
 > **NOTE:**
 >
@@ -464,7 +465,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> *Remark 8* (Paradigms can overlap). The Racket [program](#def-program) in [Example 9](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 6](#exm-imperative-total) can change its `total`.
+> *Remark 9* (Paradigms can overlap). The Racket [program](#def-program) in [Example 9](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 6](#exm-imperative-total) can change its `total`.
 
 > **NOTE:**
 >
@@ -517,7 +518,7 @@ Table 1: How four paradigms add the numbers in a list.
 
 > **NOTE:**
 >
-> *Remark 9* (A language is not a paradigm). Most programming languages support more than one [paradigm](#def-programming-paradigm) [\[8\]](#ref-wikipedia_programming_paradigm). The four [programs](#def-program) that [Table 1](#tbl-paradigms) describes are all written in Racket, and three of them have versions in Python and in R. The fourth has only a Racket version, because neither Python nor R has [logic programming](#def-logic-programming) built in.
+> *Remark 10* (A language is not a paradigm). Most programming languages support more than one [paradigm](#def-programming-paradigm) [\[8\]](#ref-wikipedia_programming_paradigm). The four [programs](#def-program) that [Table 1](#tbl-paradigms) describes are all written in Racket, and three of them have versions in Python and in R. The fourth has only a Racket version, because neither Python nor R has [logic programming](#def-logic-programming) built in.
 
 > **NOTE:**
 >
@@ -531,7 +532,7 @@ Table 1: How four paradigms add the numbers in a list.
 
 > **NOTE:**
 >
-> *Remark 10* (One program can mix paradigms). Each of the four main [programs](#def-program) in this section was written to show one [paradigm](#def-programming-paradigm). A program can also use several at once, as [Remark 8](#rem-paradigm-overlap) says of the [object-oriented](#def-object-oriented-programming) one. The remark [Most programs mix the two styles](../chapters/conclusions.llms.md#rem-fp-mixed) describes a common way to mix them.
+> *Remark 11* (One program can mix paradigms). Each of the four main [programs](#def-program) in this section was written to show one [paradigm](#def-programming-paradigm). A program can also use several at once, as [Remark 9](#rem-paradigm-overlap) says of the [object-oriented](#def-object-oriented-programming) one. The remark [Most programs mix the two styles](../chapters/conclusions.llms.md#rem-fp-mixed) describes a common way to mix them.
 
 > **NOTE:**
 >
@@ -555,7 +556,7 @@ Table 1: How four paradigms add the numbers in a list.
 
 > **NOTE:**
 >
-> *Remark 11* (Teaching languages by paradigm). Krishnamurthi [\[22\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) is of four small [programs](#def-program), each written to show one style. It does not sort languages.
+> *Remark 12* (Teaching languages by paradigm). Krishnamurthi [\[22\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) is of four small [programs](#def-program), each written to show one style. It does not sort languages.
 
 What [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
@@ -601,7 +602,11 @@ The style is named after the design of most computers. The processor of such a c
 
 > **NOTE:**
 >
-> *Remark 12* (Backus’s case against the von Neumann style). [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the [von Neumann style](#def-von-neumann-style) [\[5\]](#ref-backus1978liberated). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and a world of [statements](#def-program-statement). The [assignment statement](#def-assignment-statement) makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in [Example 5](#exm-assignment-statement). That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.
+> *Remark 13* (Backus’s case against the von Neumann style). [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the [von Neumann style](#def-von-neumann-style) [\[5\]](#ref-backus1978liberated).
+
+> **NOTE:**
+>
+> *Remark 14* (Expressions and statements, in Backus’s criticism). John Backus said that most programming languages follow the design of the computer they run on [\[5\]](#ref-backus1978liberated), the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture). A [program](#def-program) in such a language changes the memory one word at a time, and splits into a world of [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and a world of [statements](#def-program-statement). The [assignment statement](#def-assignment-statement) makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in [Example 5](#exm-assignment-statement). That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.
 
 Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its ways to build large [programs](#def-program) from small ones.
 
@@ -632,7 +637,7 @@ Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its
 
 > **NOTE:**
 >
-> *Remark 13* (Backus’s combining forms). Backus’s alternative to the [von Neumann style](#def-von-neumann-style) was a style built on what he called [combining forms](#def-combining-form). Most of the combining forms that he chose build a [function](../chapters/writing-functions.llms.md#def-program-function) from other ones, so they are [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order), which a later page defines. The style has an algebra for transforming [programs](#def-program) “in much the same way one transforms equations in high school algebra” [\[5\]](#ref-backus1978liberated).
+> *Remark 15* (Backus’s combining forms). Backus’s alternative to the [von Neumann style](#def-von-neumann-style) was a style built on what he called [combining forms](#def-combining-form). Most of the combining forms that he chose build a [function](../chapters/writing-functions.llms.md#def-program-function) from other ones, so they are [higher-order functions](../chapters/higher-order-functions.llms.md#def-higher-order), which a later page defines. The style has an algebra for transforming [programs](#def-program) “in much the same way one transforms equations in high school algebra” [\[5\]](#ref-backus1978liberated).
 
 # 4 Navigating the chapters
 
@@ -659,7 +664,7 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> *Remark 14* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
+> *Remark 16* (Running Racket). This course writes its programs in [Racket](https://racket-lang.org/), a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line `#lang racket`. The [Racket Guide](https://docs.racket-lang.org/guide/) is the reference for anything these notes do not cover.
 
 > **NOTE:**
 >
@@ -669,14 +674,14 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> *Remark 15* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[25\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
+> *Remark 17* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[25\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
 >
 > - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
 
 > **NOTE:**
 >
-> *Remark 16* (Scheme brackets and tools). Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark, these matter when following the CS 107 lectures in Racket:
+> *Remark 18* (Scheme brackets and tools). Besides the differences in the [Scheme and Racket](#rem-scheme-racket) remark, these matter when following the CS 107 lectures in Racket:
 >
 > - Racket writes the cases of a [`cond`](../chapters/writing-functions.llms.md#def-cond) in square brackets, `[test a]`, where Scheme uses parentheses. Racket accepts both.
 > - CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.

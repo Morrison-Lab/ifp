@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:23:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 18:57:09 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -362,7 +362,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> Base cases and recursive calls</h1>
 
 </section><section class="slide level2"><p>A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.</p>
-<div id="exr-stars" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-stars" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Building a string of stars)</strong></span> A row of <code>n</code> stars, for a positive integer <code>n</code>, is one star followed by a row of <code>n - 1</code> stars. A row of no stars, for <code>n</code> equal to 0, is the empty string <code>""</code>.</p>
 <p>Racket’s <a href="https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29" class="racket-doc-link" title="string-append in the Racket documentation"><code>string-append</code></a> joins two strings into one: <a href="https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29" class="racket-doc-link" title="string-append in the Racket documentation"><code>(string-append "ab" "c")</code></a> returns <code>"abc"</code>.</p>
 <p>Define a Racket function <code>(stars n)</code> that returns a string of <code>n</code> stars, such as <code>"***"</code> for <code>n</code> equal to 3, by calling itself on <code>n - 1</code>.</p>

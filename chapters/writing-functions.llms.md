@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2026-12-31 16:23:04 (PST)
+Last modified: 2026-12-31 18:57:09 (PST)
 
 > **NOTE:**
 >
@@ -208,14 +208,18 @@ Last modified: 2026-12-31 16:23:04 (PST)
 > **Definition 4 (Program function, procedure)**  
 >
 > A **program function**, also called a **procedure**, **[subroutine](https://en.wiktionary.org/wiki/subroutine)**, **[routine](https://en.wiktionary.org/wiki/routine)**, or **[subprogram](https://en.wiktionary.org/wiki/subprogram)** [\[6\]](#ref-wikipedia_function_programming), [\[7\]](#ref-wiktionary_function), [\[8\]](#ref-wiktionary_procedure), is a named piece of code with parameters. Applying it to [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) runs the code, with each parameter standing for its argument, and the run may return a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value).
+
+> **NOTE:**
 >
-> A program function is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
+> *Remark 5* (Program functions and mathematical functions). A [program function](#def-program-function) is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
 > - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing or changing a variable outside it;
 > - its value can depend on more than its arguments, such as the time of day or a variable outside it;
 > - it can run forever, or stop with an error, and return no value.
+
+> **NOTE:**
 >
-> A [pure function](../chapters/pure-functions.llms.md#def-pure-function) (also defined on a later page) has no side effects and depends only on its arguments, so when it returns a value for every argument, it computes a mathematical function of them.
+> *Remark 6* (Pure functions and mathematical functions). A [pure function](../chapters/pure-functions.llms.md#def-pure-function) (defined on a later page) has no [side effects](../chapters/pure-functions.llms.md#def-side-effect) and depends only on its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument). So when it returns a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value) for every argument, it computes a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of them.
 
 > **NOTE:**
 >
@@ -275,7 +279,7 @@ Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
-> *Remark 5* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[10, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[11, Sec. 4.3\]](#ref-racketguide).
+> *Remark 7* (Names that mark a difference). Some languages use two of these names for different kinds of [program function](#def-program-function). In Ada, a subprogram is either a procedure or a function: a call of a procedure is a statement, while a call of a function is an expression and returns a value [\[10, Sec. 6\]](#ref-ada2022rm). Racket uses “function” and “procedure” as synonyms: its guide calls `(proc-expr arg-expr ...)` “a function call”, “also known as a procedure application” [\[11, Sec. 4.3\]](#ref-racketguide).
 
 > **NOTE:**
 >
@@ -319,7 +323,7 @@ Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[12\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
+> *Remark 8* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[12\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
 > summary(c(2, 4, 4, 5, 10))
@@ -478,7 +482,7 @@ Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application [evaluates all of its operands](#rem-evaluation), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one [branch](#def-branch) they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
+> *Remark 9* (`if` and `cond` are not applications). [`if`](#def-if-cond) and [`cond`](#def-cond) look like [applications](#def-racket-expression), but they are not: an application [evaluates all of its operands](#rem-evaluation), while [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") evaluate only the tests they need and the one [branch](#def-branch) they return. [`and`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29 "and in the Racket documentation"), [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") and [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") are not applications either.
 
 > **NOTE:**
 >
@@ -521,7 +525,7 @@ Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
-> *Remark 8* (The order of the tests matters). In `letter-grade` from [Exercise 6](#exr-letter-grade-parsons), the test for the highest bound has to come first, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
+> *Remark 10* (The order of the tests matters). In `letter-grade` from [Exercise 6](#exr-letter-grade-parsons), the test for the highest bound has to come first, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
 
 # Definitions on this page
 
