@@ -2,6 +2,7 @@
 #### Quicksort with two strict tests
 
 <!-- no-figure: a definition has nothing to plot -->
+<!-- check-example-placement: allow: this code is the changed quicksort that the exercise just answered asks about -->
 
 `quicksort-strict` is the `quicksort` of @sol-quicksort with `>` in place of `>=`:
 
