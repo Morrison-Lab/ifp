@@ -4,7 +4,7 @@
 <!-- one-point-remark-ok: the last paragraph gives the reason for the value above it -->
 
 This call [curries](#def-currying) `area` with the `curry-two` of @sol-curry-two,
-and then undoes the currying with the `uncurry-two` of @sol-uncurry-two:
+and undoes that with the `uncurry-two` of @sol-uncurry-two:
 
 :::: {.panel-tabset group="language"}
 
