@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:34:47 (PST)
+Last modified: 2027-01-01 09:46:16 (PST)
 
 > **NOTE:**
 >
@@ -95,8 +95,8 @@ Last modified: 2027-01-01 09:34:47 (PST)
 >
 > A **lambda term** is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) written in one of three forms [\[5\]](#ref-barendregt2000introduction), definition 2.1, [\[6\]](#ref-wiktionary_lambda_term):
 >
-> - a [variable](../chapters/functional-programming.llms.md#def-variable), such as $x$;
-> - $\lambda x.\, M$, where $x$ is a variable and $M$ is a lambda term: the function with [parameter](../chapters/writing-functions.llms.md#def-parameter) $x$ and [body](../chapters/writing-functions.llms.md#def-function-body) $M$;
+> - a variable, such as $x$;
+> - $\lambda x.\, M$, where $x$ is a variable and $M$ is a lambda term: the function with [parameter](../chapters/writing-functions.llms.md#def-parameter) $x$ and body $M$;
 > - $M\; N$, where $M$ and $N$ are lambda terms: the function $M$ applied to the [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) $N$.
 
 > **NOTE:**
@@ -107,7 +107,7 @@ Last modified: 2027-01-01 09:34:47 (PST)
 >
 > **Example 1 (Two groupings of the same symbols)**  
 >
-> The [lambda term](#def-lambda-term) $\lambda x.\, x\; y$ is a function, and its [body](../chapters/writing-functions.llms.md#def-function-body) is $x\; y$. The lambda term $(\lambda x.\, x)\; y$ is not: it applies the function $\lambda x.\, x$ to $y$.
+> The [lambda term](#def-lambda-term) $\lambda x.\, x\; y$ is a function, and its body is $x\; y$. The lambda term $(\lambda x.\, x)\; y$ is not: it applies the function $\lambda x.\, x$ to $y$.
 
 > **NOTE:**
 >
@@ -131,7 +131,7 @@ Last modified: 2027-01-01 09:34:47 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> The first step replaces $x$ by $a$. The second replaces each $y$ in the [body](../chapters/writing-functions.llms.md#def-function-body) $a$ by $b$, and there is none, so $b$ disappears.
+> The first step replaces $x$ by $a$. The second replaces each $y$ in the body $a$ by $b$, and there is none, so $b$ disappears.
 
 > **NOTE:**
 >

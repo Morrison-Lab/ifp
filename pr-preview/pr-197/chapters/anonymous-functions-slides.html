@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:34:47 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:46:16 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -420,9 +420,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <!-- def-prose-ok: the definition lists the forms of a notation, which an equation does not show -->
 <p>A <strong>lambda term</strong> is an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> written in one of three forms <span class="citation" data-cites="barendregt2000introduction wiktionary_lambda_term"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, definition 2.1, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <ul>
-<li>a <a href="../chapters/functional-programming.html#def-variable">variable</a>, such as <span class="math inline">\(x\)</span>;</li>
+<li>a variable, such as <span class="math inline">\(x\)</span>;</li>
 <li>
-<span class="math inline">\(\lambda x.\, M\)</span>, where <span class="math inline">\(x\)</span> is a variable and <span class="math inline">\(M\)</span> is a lambda term: the function with <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <span class="math inline">\(x\)</span> and <a href="../chapters/writing-functions.html#def-function-body">body</a> <span class="math inline">\(M\)</span>;</li>
+<span class="math inline">\(\lambda x.\, M\)</span>, where <span class="math inline">\(x\)</span> is a variable and <span class="math inline">\(M\)</span> is a lambda term: the function with <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <span class="math inline">\(x\)</span> and body <span class="math inline">\(M\)</span>;</li>
 <li>
 <span class="math inline">\(M\; N\)</span>, where <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> are lambda terms: the function <span class="math inline">\(M\)</span> applied to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> <span class="math inline">\(N\)</span>.</li>
 </ul>
@@ -433,7 +433,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="exm-lambda-term" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Two groupings of the same symbols)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about how a line of notation is read -->
-<p>The <a href="#/def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, x\; y\)</span> is a function, and its <a href="../chapters/writing-functions.html#def-function-body">body</a> is <span class="math inline">\(x\; y\)</span>. The lambda term <span class="math inline">\((\lambda x.\, x)\; y\)</span> is not: it applies the function <span class="math inline">\(\lambda x.\, x\)</span> to <span class="math inline">\(y\)</span>.</p>
+<p>The <a href="#/def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, x\; y\)</span> is a function, and its body is <span class="math inline">\(x\; y\)</span>. The lambda term <span class="math inline">\((\lambda x.\, x)\; y\)</span> is not: it applies the function <span class="math inline">\(\lambda x.\, x\)</span> to <span class="math inline">\(y\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-beta-reduction" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Beta reduction)</strong></span> <strong>Beta reduction</strong> is the step that replaces a <a href="#/def-lambda-term">lambda term</a> of the form <span class="math inline">\((\lambda x.\, M)\; N\)</span>, a function applied to an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, by the <a href="../chapters/writing-functions.html#def-function-body">body</a> of the function with the argument in place of the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <span class="citation" data-cites="church1936unsolvable wiktionary_beta_reduction"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>:</p>
@@ -453,7 +453,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 &amp;\to a
 \end{aligned}
 \tag{2}\]</span></span></p>
-<p>The first step replaces <span class="math inline">\(x\)</span> by <span class="math inline">\(a\)</span>. The second replaces each <span class="math inline">\(y\)</span> in the <a href="../chapters/writing-functions.html#def-function-body">body</a> <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span>, and there is none, so <span class="math inline">\(b\)</span> disappears.</p>
+<p>The first step replaces <span class="math inline">\(x\)</span> by <span class="math inline">\(a\)</span>. The second replaces each <span class="math inline">\(y\)</span> in the body <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span>, and there is none, so <span class="math inline">\(b\)</span> disappears.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lambda-calculus-racket" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The same two beta reductions in Racket)</strong></span> With the numbers 1 and 2 in place of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the <a href="#/def-lambda-term">lambda term</a> of <a href="#/exm-lambda-calculus" class="quarto-xref">Example&nbsp;2</a> returns its first <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>:</p>
