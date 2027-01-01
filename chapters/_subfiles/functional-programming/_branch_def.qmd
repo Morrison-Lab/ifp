@@ -1,0 +1,9 @@
+::: {#def-branch}
+#### Branch
+
+<!-- def-prose-ok: a part of a program's text has no mathematical form -->
+
+A **branch** is one of the pieces of code
+that a [program](#def-program) chooses between by the result of a test [@wiktionary_branch].
+
+:::

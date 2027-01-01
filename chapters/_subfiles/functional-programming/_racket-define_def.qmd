@@ -14,7 +14,7 @@ defines a function named `f` with **parameters** `x1`, ..., `xn`:
 names that stand for its [arguments](@mcs:def-argument).
 To evaluate an application `(f a1 ... an)`,
 Racket evaluates the arguments `a1`, ..., `an`,
-replaces each parameter in `body` by the value of its argument,
+replaces each parameter in the [body](#def-function-body) by the value of its argument,
 and evaluates the result.
 The value of the application is the [value](@mcs:def-value) of `f` at those arguments.
 

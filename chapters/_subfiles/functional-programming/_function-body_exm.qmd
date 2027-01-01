@@ -1,0 +1,15 @@
+::: {#exm-function-body}
+#### The body of `greet`
+
+<!-- no-figure: the example points at two lines of code -->
+
+In @exm-program-function,
+the [body](#def-function-body) of `greet` is its second and third lines:
+
+- `(displayln "Welcome!")`
+- `(string-append "Hi, " name)`
+
+The first line, `(define (greet name)`, is not part of the body.
+It names the function and its input.
+
+:::

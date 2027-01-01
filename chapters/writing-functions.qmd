@@ -105,6 +105,14 @@ Its examples and exercises were written for this course, not taken from either b
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_function-body_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_function-body_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_program-function-names_rem.qmd >}}
 
 {{< slidebreak >}}
@@ -162,6 +170,10 @@ Its examples and exercises were written for this course, not taken from either b
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_absolute-value-call_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_branch_def.qmd >}}
 
 {{< slidebreak >}}
 

@@ -4,7 +4,7 @@
 <!-- no-figure: the point is where the code makes its variable, which no plot of values shows -->
 
 This `add-all` has the same name and the same call as the Racket [function](#def-program-function) in @exm-functional-total, <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
-but its body is [imperative](#def-imperative-programming):
+but its code is [imperative](#def-imperative-programming):
 
 ```{racket}
 #| code-fold: show

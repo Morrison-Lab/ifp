@@ -1,0 +1,10 @@
+::: {#def-function-body}
+#### Body of a function
+
+<!-- def-prose-ok: a part of a program's text has no mathematical form -->
+
+The **body** of a [program function](#def-program-function) is the part of its definition that runs
+when the function is applied
+[@abelson1996structure, section 1.1.4; @wiktionary_body].
+
+:::

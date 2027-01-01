@@ -11,11 +11,7 @@ The function `adder` takes a number `d` and returns a function:
 
 `(adder 3)` returns the function $x \mapsto x + 3$,
 which still knows that `d` is 3 after `adder` has returned.
-So `adder` is a [higher-order function](#def-higher-order), and its value can be used anywhere a function can:
-
-- applied to an argument;
-- passed to `twice` from @exr-twice;
-- passed to `map` in the later @exm-map-filter. <!-- check-forward-crossrefs: allow: the bullet says the example comes on a later page -->
+The returned function and the [variable](#def-variable) `d` form a [closure](#def-closure).
 
 ::: {.content-hidden when-format="revealjs"}
 
@@ -46,12 +42,5 @@ The function that `(adder 3)` returns adds 3 to each input.
 :::
 
 :::
-
-```{racket}
-#| code-fold: false
-((adder 3) 4)
-(twice (adder 3) 10)
-(map (adder 1) (list 5 7 9))
-```
 
 :::
