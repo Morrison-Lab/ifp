@@ -3,7 +3,7 @@
 
 <!-- no-figure: a three-element list needs no drawing -->
 
-Racket's `(list 5 7 9)` makes the [list](@mcs:def-list) of 5, 7 and 9,
+Racket's `(list 5 7 9)` makes the [list](@mcs:def-list) of 5, 7, and 9,
 which Racket prints with a quote mark in front:
 
 ```{racket}
