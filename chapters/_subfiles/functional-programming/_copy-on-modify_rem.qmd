@@ -1,7 +1,8 @@
 ::: {#rem-copy-on-modify}
 #### R copies the whole vector
 
-An R vector is one block of memory, so in @exm-list-update R copies all of `xs` to make `ys`,
+An R vector is one block of memory,
+so in @exm-list-update R copies all of `xs` to make `ys`,
 and the two share nothing.
 Even the assignment `ys[2] <- 70` leaves any other name for the old vector unchanged,
 because R copies a vector before it changes one that is shared,
