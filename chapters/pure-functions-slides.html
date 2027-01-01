@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 19:08:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 20:47:49 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -388,7 +388,7 @@
 <li>it returns the same value whenever it is called with the same arguments, and</li>
 <li>it has no <a href="#/def-side-effect">side effects</a>.</li>
 </ul>
-<p>A pure function computes a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> of its arguments.</p>
+<p>A pure function that returns a value for every argument computes a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> of its arguments.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pure-impure-box" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A pure way and an impure way to count)</strong></span> <a href="#/fig-pure-impure-box" class="quarto-xref">Figure&nbsp;1</a> draws two Python calls that give the next ID. <code>next_after(count)</code> returns <code>count + 1</code>, which depends only on its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, so it is a <a href="#/def-pure-function">pure function</a>. <code>next_id()</code> from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> reads and changes <code>count</code>, a <a href="#/def-side-effect">side effect</a>.</p>

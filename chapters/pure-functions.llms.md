@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 19:08:50 (PST)
+Last modified: 2026-12-31 20:47:49 (PST)
 
 > **NOTE:**
 >
@@ -64,7 +64,7 @@ Last modified: 2026-12-31 19:08:50 (PST)
 > - it returns the same value whenever it is called with the same arguments, and
 > - it has no [side effects](#def-side-effect).
 >
-> A pure function computes a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments.
+> A pure function that returns a value for every argument computes a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its arguments.
 
 > **NOTE:**
 >
