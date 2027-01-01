@@ -13,7 +13,7 @@ so that both the small and the large counts can be read.
 #| label: grid-paths-growth-plot
 #| echo: false
 #| fig-width: 6
-#| fig-height: 3
+#| fig-height: 2.6
 #| fig-alt: >-
 #|   Two curves against n, from 1 to 8, on a logarithmic vertical axis.
 #|   The number of calls rises along a nearly straight line,
@@ -58,10 +58,5 @@ ggplot2::ggplot(
 The calls that evaluate `(paths n n)`, and how many are different.
 
 ::::
-
-For `n` equal to 8,
-`paths` makes only `r call_counts$count[16]` different calls,
-but it repeats them
-until there are `r format(call_counts$count[8], big.mark = ",")` calls in all.
 
 :::

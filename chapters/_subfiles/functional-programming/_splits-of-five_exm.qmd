@@ -1,0 +1,16 @@
+::: {#exm-splits-of-five}
+#### The ways to split 5 into parts
+
+<!-- check-example-placement: allow: the example shows what the exercise after it asks to count -->
+<!-- no-figure: the example is a list of sums -->
+
+There are 5 ways to split 5 into parts that are at most 3,
+when the order of the parts does not matter:
+
+- 3 + 2
+- 3 + 1 + 1
+- 2 + 2 + 1
+- 2 + 1 + 1 + 1
+- 1 + 1 + 1 + 1 + 1
+
+:::

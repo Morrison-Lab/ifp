@@ -1,0 +1,10 @@
+::: {#rem-grid-paths-additions}
+#### Nine additions fill the table
+
+Filling in @tbl-grid-paths takes 9 additions,
+one for each entry that is not a base case.
+No entry is worked out twice,
+unlike the calls in @fig-grid-paths-tree.
+The last entry of the table says that `(paths 3 3)` is `r paths(3, 3)`.
+
+:::

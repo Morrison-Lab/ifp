@@ -13,7 +13,7 @@ and each time its answer is worked out from the beginning.
 #| label: grid-paths-tree-plot
 #| echo: false
 #| fig-width: 8.5
-#| fig-height: 3.8
+#| fig-height: 3.1
 #| fig-alt: >-
 #|   A tree of calls whose root is paths 2 2.
 #|   Its children are paths 1 2 and paths 2 1.

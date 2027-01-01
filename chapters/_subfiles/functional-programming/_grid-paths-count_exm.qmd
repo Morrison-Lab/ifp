@@ -1,0 +1,14 @@
+::: {#exm-grid-paths-count}
+#### The number of paths across a grid
+
+<!-- check-example-placement: allow: the example comes first, so that the definition of a tree-recursive process can point to a function the reader knows -->
+<!-- no-figure: the example names a count -->
+
+A path across a grid goes one square right or one square down at each step.
+Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high,
+where both are whole numbers that are at least 0.
+
+@fig-grid-paths shows 6 paths across a grid that is two squares wide and two squares high,
+so `(paths 2 2)` is 6.
+
+:::
