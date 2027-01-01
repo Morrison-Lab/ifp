@@ -1,9 +1,9 @@
 ::: {#rem-fp-tracked-state}
 #### State that changes
 
-A [program](#def-program) that tracks something that changes,
-such as a bank balance or the board in a game,
-must pass the current state into each function and return the new state,
+A [program](#def-program) that never changes a value can still track something that changes,
+such as a bank balance or the board in a game.
+It must pass the current state into each function and return the new state,
 which takes more code than changing a [variable](#def-variable).
 @hudak1989conception names input, output, and state-oriented computation
 among the open research areas of functional languages.
