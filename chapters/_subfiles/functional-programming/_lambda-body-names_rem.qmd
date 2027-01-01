@@ -2,6 +2,6 @@
 #### Names that the body of a `lambda` can use
 
 The [body](#def-function-body) of a [`lambda` expression](#def-lambda) may use any name defined where the expression appears,
-as the body of the `lambda` in the `pair-with` function of @exr-pair-with uses `y`, a [parameter](#def-racket-define) of `pair-with`.
+as the body of the `lambda` in the `pair-with` function of @exr-pair-with uses `y`, a [parameter](#def-parameter) of `pair-with`.
 
 :::
