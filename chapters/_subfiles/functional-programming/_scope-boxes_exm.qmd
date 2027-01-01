@@ -2,7 +2,7 @@
 #### The names that each body can use
 
 @fig-scope-boxes shows the names that the two [bodies](#def-function-body) in @exm-two-item-total can use.
-`tax-rate` is a [parameter](#def-racket-define) of `two-item-total`.
+`tax-rate` is a [parameter](#def-parameter) of `two-item-total`.
 Its [scope](#def-scope) includes the body of `with-tax`.
 
 ::::: {#fig-scope-boxes}

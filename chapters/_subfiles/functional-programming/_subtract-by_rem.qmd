@@ -2,7 +2,7 @@
 #### A function that subtracts 10
 
 A [curried](#def-currying) function fixes its first argument first,
-so a function that subtracts 10 needs the two [parameters](#def-racket-define) of the `curried-minus` of @exr-curried-minus in the other order:
+so a function that subtracts 10 needs the two [parameters](#def-parameter) of the `curried-minus` of @exr-curried-minus in the other order:
 
 :::: {.panel-tabset group="language"}
 

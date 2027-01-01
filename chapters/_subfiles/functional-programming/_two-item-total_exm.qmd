@@ -4,7 +4,7 @@
 <!-- no-figure: the box is one definition and one number -->
 
 `two-item-total` adds a sales tax to two prices, and returns their total.
-Its [nested function](#def-nested-function) `with-tax` has one [parameter](#def-racket-define), `price`,
+Its [nested function](#def-nested-function) `with-tax` has one [parameter](#def-parameter), `price`,
 and uses the outer parameter `tax-rate`:
 
 ::::: {.panel-tabset group="language"}

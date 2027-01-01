@@ -1,7 +1,7 @@
 ::: {#sol-scaled-volume}
 
 Define the helper inside `scaled-volume`.
-The helper then does not need its own [parameter](#def-racket-define) for the factor,
+The helper then does not need its own [parameter](#def-parameter) for the factor,
 because its [body](#def-function-body) is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`.
 The new version is `scaled-volume2`,
 since `scaled-volume` is taken:
