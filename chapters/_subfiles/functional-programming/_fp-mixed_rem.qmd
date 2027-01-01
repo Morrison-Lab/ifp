@@ -7,7 +7,8 @@ Few languages force one style.
 Racket allows changing a [variable](#def-variable) with [`set!`](https://docs.racket-lang.org/reference/set_.html),
 as in [imperative programming](#def-imperative-programming)
 and [impure functions](#exm-program-function).
-A few do: [Haskell](https://www.haskell.org/) keeps every [function pure](#def-pure-function),
+[Haskell](https://www.haskell.org/) does force one style:
+it keeps every [function pure](#def-pure-function),
 and marks in each function's type whether it does input or output.
 
 A common way to mix the styles is to write the logic of a program as pure functions,

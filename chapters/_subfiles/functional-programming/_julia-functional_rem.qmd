@@ -1,7 +1,7 @@
 ::: {#rem-julia-functional}
 #### Functional tools in Julia
 
-In [Julia](https://julialang.org/), [functions](#def-program-function) are values too:
+In [Julia](https://julialang.org/), [functions](#def-program-function) are values:
 the manual covers [anonymous functions](https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions),
 [composition and piping](https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping) with `∘` and `|>`,
 and [applying a function to each element](https://docs.julialang.org/en/v1/manual/functions/#man-vectorized) with a dot, as in `f.(xs)`.

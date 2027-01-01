@@ -5,8 +5,9 @@
 
 - extra time;
 - extra memory;
-- more code for input, output, and state;
+- more code to track state that changes;
 - errors in deep [recursion](@mcs:def-recursive-algorithm);
-- time to learn the style.
+- time to learn the style;
+- awkward code for [algorithms](@mcs:def-algorithm) that are sequences of changes.
 
 :::
