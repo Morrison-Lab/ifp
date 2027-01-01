@@ -1,0 +1,17 @@
+::: {#exm-tail-position}
+#### Expressions in tail position and elsewhere
+
+<!-- no-figure: the example sorts the expressions in two lines of code -->
+
+- In `(define (f n) (g (h n)))`, the call of `g` is in [tail position](#def-tail-position).
+  The call of `h` is not,
+  since `g` still has to run on its value.
+- In the [body](#def-function-body) `(if (= n 0) 1 (* n (fact (- n 1))))` of `fact` from @exm-fact,
+  both [branches](#def-branch) are in tail position,
+  since the function returns the value of the branch that runs.
+  The test `(= n 0)` is not,
+  since `if` still has to choose a branch after it.
+  The call `(fact (- n 1))` is not either,
+  since its value still has to be multiplied by `n`.
+
+:::
