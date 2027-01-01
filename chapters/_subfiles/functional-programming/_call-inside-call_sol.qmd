@@ -1,0 +1,16 @@
+::: {#sol-call-inside-call}
+
+(a).
+Work from the inside out:
+`(double 3)` is 6, then `(+ 1 6)` is 7, and then `(double 7)` is 14.
+
+```{racket}
+#| code-fold: show
+(double (+ 1 (double 3)))
+```
+
+- Choice (b) doubles 3 twice and then adds 1.
+- Choice (c) skips the inner call, and finds `(double (+ 1 3))`.
+- Choice (d) stops before the outer call.
+
+:::
