@@ -20,7 +20,7 @@ format:
 This page follows section 2.2.3, "Sequences as Conventional Interfaces", of @abelson1996structure,
 and section "Reducing Sequences" of chapter 6, "Filter, Map, and Reduce", of @mailund2023functional.
 Its examples and exercises were written for this course, not taken from either book.
-The exercise uses `apply`, which hands a whole list to a function at once;
+The first example and two of the exercises use `apply`, which hands a whole list to a function at once;
 a fold, such as Racket's `foldl`, is still to come.
 :::
 

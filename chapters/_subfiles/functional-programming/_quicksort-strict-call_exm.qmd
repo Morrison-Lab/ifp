@@ -4,7 +4,7 @@
 <!-- no-figure: the example is the two short lists that two calls return -->
 
 In `quicksort-strict` from @exm-quicksort-strict, an element equal to the [pivot](#def-pivot) passes neither test.
-So it loses one 3 from the [list](@mcs:def-list) of 3, 1, 3, and 2.
+So `quicksort-strict` loses one 3 from the [list](@mcs:def-list) of 3, 1, 3, and 2.
 The `quicksort` of @sol-quicksort keeps both:
 
 ::: {.panel-tabset group="language"}

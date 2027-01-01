@@ -3,6 +3,6 @@
 
 `(spread L)` is to return the largest element of a nonempty [list](@mcs:def-list) `L` of numbers minus its smallest element.
 
-Define `spread` in Racket, using `apply`, `max`, and `min`.
+Define `spread` in Racket, using `apply` from @exm-apply-list, `max`, and `min`.
 
 :::
