@@ -1,0 +1,8 @@
+::: {#rem-program-function-pure}
+#### Pure functions compute mathematical functions
+
+A [pure function](#def-pure-function) (defined on a later page) has no [side effects](#def-side-effect) and depends only on its [arguments](@mcs:def-argument). <!-- check-forward-crossrefs: allow: the sentence says the definitions are on a later page -->
+So when it returns a [value](@mcs:def-value) for every argument,
+it computes a mathematical [function](@mcs:def-function) of them.
+
+:::

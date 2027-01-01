@@ -28,6 +28,8 @@ The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.ht
 
 A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_stars_exr.qmd >}}
 
 {{< slidebreak >}}

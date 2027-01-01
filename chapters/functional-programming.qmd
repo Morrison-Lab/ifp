@@ -58,6 +58,10 @@ one of several styles in which to write a [program](#def-program).
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_fp-ideas-mathematics_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fp-origins_rem.qmd >}}
 
 {{< slidebreak >}}
@@ -215,6 +219,10 @@ Such a piece is called a *word*.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_backus-critique_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_backus-two-worlds_rem.qmd >}}
 
 {{< slidebreak >}}
 
