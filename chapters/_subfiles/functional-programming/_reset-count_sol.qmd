@@ -30,7 +30,9 @@ c(stuck(), stuck(), stuck())
 
 ::::
 
-Each call of `stuck` makes a new `count`, starts it at 0, and adds 1.
+Each call of `stuck` makes a new `count`,
+starts it at 0,
+and adds 1.
 In @exm-make-counter, `count` is made once,
 by the call of `make-counter`.
 
