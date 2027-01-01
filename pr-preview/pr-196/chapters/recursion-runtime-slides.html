@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:23:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:36:12 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -365,7 +365,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="exm-recursive-power" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> &nbsp;</p>
 <!-- no-figure: the next example plots the values -->
-<p>For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one branch of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>.</p>
+<p>For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -419,7 +419,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-power-count" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Counting multiplications in <code>power</code>)</strong></span> <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> defines <code>power</code>. To see the multiplications that a call does, replace each call of <code>power</code> with its body.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Counting multiplications in <code>power</code>)</strong></span> <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> defines <code>power</code>. To see the multiplications that a call does, replace each call of <code>power</code> with its <a href="../chapters/writing-functions.html#def-function-body">body</a>.</p>
 <p>How many multiplications does <code>(power 2 1000)</code> do?</p>
 </div>
 </section><section class="slide level2"><div id="sol-power-count" class="proof solution">
@@ -463,7 +463,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <p>Define a function <code>(power-iter b n acc)</code> that returns <span class="math inline">\(b^n\)</span> times <code>acc</code>, and whose <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a> is a <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-power-iter" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Multiply <code>acc</code> by <code>b</code> before the recursive call, so that nothing is left to do after it:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Multiply <code>acc</code> by <code>b</code> before the <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a>, so that nothing is left to do after it:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-3" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
@@ -552,7 +552,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <p><span class="theorem-title"><strong>Example 5 (Powers by squaring)</strong></span> &nbsp;</p>
 <!-- no-figure: the next example plots the exponent in each call -->
 <!-- check-example-placement: allow: the example introduces the method that the section studies -->
-<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#/rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a branch of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even.</p>
+<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#/rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-4" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
@@ -616,7 +616,7 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 </section><section class="slide level2"><div id="exm-fast-power-steps" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The steps of <code>(fast-power 2 10)</code>)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is a list of steps written as code -->
-<p>Replacing each call of <code>fast-power</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> with its body gives these steps.</p>
+<p>Replacing each call of <code>fast-power</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> gives these steps.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-5" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>

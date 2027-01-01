@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -30,7 +30,7 @@ Two functions can return the same value and take very different amounts of time.
 >
 > **Example 1 (Powers by repeated multiplication)**  
 >
-> For a number $b$ and a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $n$, the power $b^n$ is 1 when $n = 0$, and $b \cdot b^{n-1}$ when $n \ge 1$. Each of those two facts becomes one branch of `power`, as in the [recursive factorial](../chapters/recursive-functions.llms.md#exm-fact).
+> For a number $b$ and a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $n$, the power $b^n$ is 1 when $n = 0$, and $b \cdot b^{n-1}$ when $n \ge 1$. Each of those two facts becomes one [branch](../chapters/writing-functions.llms.md#def-branch) of `power`, as in the [recursive factorial](../chapters/recursive-functions.llms.md#exm-fact).
 >
 > ## Racket
 >
@@ -71,7 +71,7 @@ Two functions can return the same value and take very different amounts of time.
 
 > **NOTE:**
 >
-> **Exercise 1 (Counting multiplications in `power`)** [Example 1](#exm-recursive-power) defines `power`. To see the multiplications that a call does, replace each call of `power` with its body.
+> **Exercise 1 (Counting multiplications in `power`)** [Example 1](#exm-recursive-power) defines `power`. To see the multiplications that a call does, replace each call of `power` with its [body](../chapters/writing-functions.llms.md#def-function-body).
 >
 > How many multiplications does `(power 2 1000)` do?
 
@@ -119,7 +119,7 @@ A recursive function also uses memory, for the operations that wait until a call
 
 > **NOTE:**
 >
-> *Solution 2*. Multiply `acc` by `b` before the recursive call, so that nothing is left to do after it:
+> *Solution 2*. Multiply `acc` by `b` before the [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call), so that nothing is left to do after it:
 >
 > ## Racket
 >
@@ -201,7 +201,7 @@ A function that halves its input reaches the base case in far fewer steps than o
 >
 > **Example 5 (Powers by squaring)**  
 >
-> Each of the two facts about $b^n$ for $n \ge 1$ in [Remark 2](#rem-squaring-powers) becomes a branch of `fast-power`. Racket’s [`(even? n)`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation") returns true when $n$ is even.
+> Each of the two facts about $b^n$ for $n \ge 1$ in [Remark 2](#rem-squaring-powers) becomes a [branch](../chapters/writing-functions.llms.md#def-branch) of `fast-power`. Racket’s [`(even? n)`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation") returns true when $n$ is even.
 >
 > ## Racket
 >
@@ -253,7 +253,7 @@ A function that halves its input reaches the base case in far fewer steps than o
 >
 > **Example 7 (The steps of `(fast-power 2 10)`)**  
 >
-> Replacing each call of `fast-power` from [Example 5](#exm-fast-power) with its body gives these steps.
+> Replacing each call of `fast-power` from [Example 5](#exm-fast-power) with its [body](../chapters/writing-functions.llms.md#def-function-body) gives these steps.
 >
 > ## Racket
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -47,13 +47,13 @@ Last modified: 2027-01-01 09:23:56 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 1](#sol-next-id). What it returns depends on the variable `count`, which is not an argument and which each call changes.
+> *Solution 2*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 1](#sol-next-id). What it returns depends on the [variable](../chapters/functional-programming.llms.md#def-variable) `count`, which is not an argument and which each call changes.
 
 > **NOTE:**
 >
 > **Definition 1 (Side effect)**  
 >
-> A **side effect** of a piece of code is any change it makes to something outside it, besides returning a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), such as changing a variable that was made outside it, printing, or writing a file [\[3\]](#ref-wiktionary_side_effect). `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
+> A **side effect** of a piece of code is any change it makes to something outside it, besides returning a [value](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value), such as changing a [variable](../chapters/functional-programming.llms.md#def-variable) that was made outside it, printing, or writing a file [\[3\]](#ref-wiktionary_side_effect). `next_id` in [Exercise 1](#exr-next-id) has a side effect: it changes `count`.
 
 > **NOTE:**
 >
@@ -96,7 +96,7 @@ Last modified: 2027-01-01 09:23:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change variables [\[5\]](#ref-wiktionary_functional_programming), [\[6\]](#ref-wikipedia_functional_programming).
+> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change [variables](../chapters/functional-programming.llms.md#def-variable) [\[5\]](#ref-wiktionary_functional_programming), [\[6\]](#ref-wikipedia_functional_programming).
 
 > **NOTE:**
 >
@@ -110,13 +110,13 @@ Last modified: 2027-01-01 09:23:56 (PST)
 >
 > **Example 2 (A call that cannot be replaced by its value)**  
 >
-> The Python function `next_id` in [Exercise 1](#exr-next-id) changes a variable, so it is not [pure](#def-pure-function), and `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2.
+> The Python function `next_id` in [Exercise 1](#exr-next-id) changes a [variable](../chapters/functional-programming.llms.md#def-variable), so it is not [pure](#def-pure-function), and `next_id() + next_id()` cannot be simplified to `2 * next_id()`. On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$, but `2 * next_id()` returns 2.
 >
 > Racket can also change a variable, with `set!`, but this course does not use it.
 
 > **NOTE:**
 >
-> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[8\]](#ref-abelson1986sicpvideos).
+> Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a [variable](../chapters/functional-programming.llms.md#def-variable) with `set!` breaks that, in [Lecture 5A, from 1:43 to 10:30](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=103s) [\[8\]](#ref-abelson1986sicpvideos).
 
 # Definitions on this page
 

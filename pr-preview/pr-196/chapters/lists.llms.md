@@ -16,7 +16,7 @@ Building lists with cons and walking them with first and rest
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -108,7 +108,7 @@ Racket’s [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%2
 >
 > **Exercise 1 (Finding the element at a position)** Positions in a list are counted from 0, so the list [`(list 10 20 30)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") holds 20 at position 1. Assume that `n` is less than the length of `xs`.
 >
-> Define a Racket function `(element-at xs n)` that returns the element at position `n` of the list `xs`, taking the list apart with [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") and a recursive call of `element-at`, not with [`list-ref`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29 "list-ref in the Racket documentation").
+> Define a Racket function `(element-at xs n)` that returns the element at position `n` of the list `xs`, taking the list apart with [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") and a [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) of `element-at`, not with [`list-ref`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29 "list-ref in the Racket documentation").
 
 > **NOTE:**
 >

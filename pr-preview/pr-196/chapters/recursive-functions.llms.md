@@ -16,7 +16,7 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -36,7 +36,7 @@ A [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-rec
 
 > **NOTE:**
 >
-> *Solution 1*. The two facts in [Exercise 1](#exr-stars) become the two branches of an [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"):
+> *Solution 1*. The two facts in [Exercise 1](#exr-stars) become the two [branches](../chapters/writing-functions.llms.md#def-branch) of an [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"):
 >
 > Show code
 >
@@ -95,7 +95,7 @@ A [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-rec
 
 > **NOTE:**
 >
-> **Example 3 (A recursive factorial)** The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one branch of a recursive function, and [Figure 1](#fig-fact-values) shows how fast the values grow.
+> **Example 3 (A recursive factorial)** The [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, ${{4}!} = 4 \cdot {{3}!}$. Each of those two facts becomes one [branch](../chapters/writing-functions.llms.md#def-branch) of a recursive function, and [Figure 1](#fig-fact-values) shows how fast the values grow.
 >
 > ## Racket
 >
@@ -132,7 +132,7 @@ A [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-rec
 
 > **NOTE:**
 >
-> **Example 4 (The process that computes** ${{4}!}$) Replacing each call of `fact` from [Example 3](#exm-fact) with its body shows the steps, and [Figure 2](#fig-fact-waiting) counts the multiplications waiting at each one.
+> **Example 4 (The process that computes** ${{4}!}$) Replacing each call of `fact` from [Example 3](#exm-fact) with its [body](../chapters/writing-functions.llms.md#def-function-body) shows the steps, and [Figure 2](#fig-fact-waiting) counts the multiplications waiting at each one.
 >
 > ## Racket
 >

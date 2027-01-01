@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -43,7 +43,7 @@ Last modified: 2027-01-01 09:23:56 (PST)
 >
 > 1.  Applying it to 7 returns 49.
 > 2.  [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the doubling function to each element, and returns `'(2 4 6)`.
-> 3.  In the body of `pair-with`, `y` is `"a"`, so [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
+> 3.  In the [body](../chapters/writing-functions.llms.md#def-function-body) of `pair-with`, `y` is `"a"`, so [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
 
 > **NOTE:**
 >
@@ -111,7 +111,7 @@ Last modified: 2027-01-01 09:23:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Beta reduction)** **Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$, a function applied to an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), by the body of the function with the argument in place of the [parameter](../chapters/writing-functions.llms.md#def-parameter) [\[7, Sec. 2\]](#ref-church1936unsolvable), [\[8\]](#ref-wiktionary_beta_reduction):
+> **Definition 3 (Beta reduction)** **Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$, a function applied to an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), by the [body](../chapters/writing-functions.llms.md#def-function-body) of the function with the argument in place of the [parameter](../chapters/writing-functions.llms.md#def-parameter) [\[7, Sec. 2\]](#ref-church1936unsolvable), [\[8\]](#ref-wiktionary_beta_reduction):
 >
 > $$(\lambda x.\, M)\; N \;\to\; M[x := N]
 > \tag{1}$$
@@ -195,7 +195,7 @@ Last modified: 2027-01-01 09:23:56 (PST)
 >
 > *Remark 6* (Racket evaluates the argument first).
 >
-> When Racket replaces a [parameter](../chapters/writing-functions.llms.md#def-parameter) by its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), as in [Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution), it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](../chapters/writing-functions.llms.md#def-evaluate). The [lambda calculus](#def-lambda-calculus) does not require that order [\[5, Ch. 4\]](#ref-barendregt2000introduction). In the next [expression](../chapters/writing-functions.llms.md#def-racket-expression), replacing `x` at once would give 5, because the body has no `x`. Racket evaluates [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") first, and stops with an error:
+> When Racket replaces a [parameter](../chapters/writing-functions.llms.md#def-parameter) by its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), as in [Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution), it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](../chapters/writing-functions.llms.md#def-evaluate). The [lambda calculus](#def-lambda-calculus) does not require that order [\[5, Ch. 4\]](#ref-barendregt2000introduction). In the next [expression](../chapters/writing-functions.llms.md#def-racket-expression), replacing `x` at once would give 5, because the [body](../chapters/writing-functions.llms.md#def-function-body) has no `x`. Racket evaluates [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") first, and stops with an error:
 >
 > Show code
 >

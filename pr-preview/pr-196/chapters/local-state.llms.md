@@ -16,7 +16,7 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -34,7 +34,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > **Example 1 (A function that makes counters)**  
 >
-> `make-counter` takes no arguments. It names a variable `count`, and it returns a [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that changes `count`:
+> `make-counter` takes no arguments. It names a [variable](../chapters/functional-programming.llms.md#def-variable) `count`, and it returns a [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that changes `count`:
 >
 > ## Racket
 >
@@ -96,13 +96,13 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 > #> [1] 1 2 3
 > ```
 >
-> The call of `make-counter` is over before the first call of `ticket`. Still, `ticket` keeps the variable `count`, as `(adder 3)` in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) keeps `d`.
+> The call of `make-counter` is over before the first call of `ticket`. Still, `ticket` keeps the [variable](../chapters/functional-programming.llms.md#def-variable) `count`, as `(adder 3)` in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) keeps `d`.
 
 > **NOTE:**
 >
 > **Definition 1 (Local state variable)**  
 >
-> A **local state variable** of a [program function](../chapters/writing-functions.llms.md#def-program-function) is a variable that
+> A **local state variable** of a [program function](../chapters/writing-functions.llms.md#def-program-function) is a [variable](../chapters/functional-programming.llms.md#def-variable) that
 >
 > - the function changes when it is applied,
 > - keeps its value from one call to the next, and
@@ -150,7 +150,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 
 > **NOTE:**
 >
-> Gerald Jay Sussman writes `make-counter`, a function that returns a function that changes a variable it captured, and draws its environments, in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) [\[2\]](#ref-abelson1986sicpvideos).
+> Gerald Jay Sussman writes `make-counter`, a function that returns a function that changes a [variable](../chapters/functional-programming.llms.md#def-variable) it captured, and draws its environments, in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) [\[2\]](#ref-abelson1986sicpvideos).
 
 > **NOTE:**
 >
@@ -282,7 +282,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 
 # 2 Calls whose order matters
 
-A function with a [local state variable](#def-local-state) is not [pure](../chapters/pure-functions.llms.md#def-pure-function), because changing the variable is a [side effect](../chapters/pure-functions.llms.md#def-side-effect).
+A function with a [local state variable](#def-local-state) is not [pure](../chapters/pure-functions.llms.md#def-pure-function), because changing the [variable](../chapters/functional-programming.llms.md#def-variable) is a [side effect](../chapters/pure-functions.llms.md#def-side-effect).
 
 > **NOTE:**
 >
@@ -318,13 +318,13 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 
 > **NOTE:**
 >
-> **Exercise 3 (The largest number without changing a variable)** The function `wettest` from [Exercise 2](#exr-largest-so-far) changes a variable at every call. A [pure function](../chapters/pure-functions.llms.md#def-pure-function) can find the last value that `wettest` returns, if the [program](../chapters/functional-programming.llms.md#def-program) gives it all the numbers at once as a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). [`(first numbers)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") returns the first element of a list, and [`(rest numbers)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") returns the list of the other elements.
+> **Exercise 3 (The largest number without changing a variable)** The function `wettest` from [Exercise 2](#exr-largest-so-far) changes a [variable](../chapters/functional-programming.llms.md#def-variable) at every call. A [pure function](../chapters/pure-functions.llms.md#def-pure-function) can find the last value that `wettest` returns, if the [program](../chapters/functional-programming.llms.md#def-program) gives it all the numbers at once as a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). [`(first numbers)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") returns the first element of a list, and [`(rest numbers)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") returns the list of the other elements.
 >
 > Define a pure function `(largest-from start numbers)`, which returns the largest of `start` and the elements of the list `numbers`.
 
 > **NOTE:**
 >
-> *Solution 3*. What `wettest` keeps in a variable, `largest-from` passes to its next call as an argument:
+> *Solution 3*. What `wettest` keeps in a [variable](../chapters/functional-programming.llms.md#def-variable), `largest-from` passes to its next call as an argument:
 >
 > ## Racket
 >

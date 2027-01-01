@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -38,7 +38,7 @@ Last modified: 2027-01-01 09:23:56 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. As [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define) says, replacing `f` and `x` in the body `(f (f x))` turns `(twice add-three 10)` into `(add-three (add-three 10))`, which is `(add-three 13)`, which returns 16.
+> *Solution 1*. As [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define) says, replacing `f` and `x` in the [body](../chapters/writing-functions.llms.md#def-function-body) `(f (f x))` turns `(twice add-three 10)` into `(add-three (add-three 10))`, which is `(add-three 13)`, which returns 16.
 >
 > Racket returns the same value:
 >
@@ -53,7 +53,7 @@ Last modified: 2027-01-01 09:23:56 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. Replacing `f` with `h` and `x` with 4 in the body `(f (f x))` gives `(h (h 4))`. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code) is $h(x) = x^2 - 2x$, so $h(4) = 16 - 8 = 8$ and $h(8) = 64 - 16 = 48$. So `(twice h 4)` returns 48.
+> *Solution 2*. Replacing `f` with `h` and `x` with 4 in the [body](../chapters/writing-functions.llms.md#def-function-body) `(f (f x))` gives `(h (h 4))`. The [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) `h` from [Exercise: Reading a definition](../chapters/writing-functions.llms.md#exr-formula-from-code) is $h(x) = x^2 - 2x$, so $h(4) = 16 - 8 = 8$ and $h(8) = 64 - 16 = 48$. So `(twice h 4)` returns 48.
 >
 > Racket returns the same value:
 >

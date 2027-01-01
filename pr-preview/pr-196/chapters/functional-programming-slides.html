@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:23:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:36:12 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><!-- Runs each `python` chunk as a program of its own, with the system's python3.
@@ -610,7 +610,7 @@ Include this file once, near the top of a chapter, before its first python chunk
 </section><section class="slide level2"><div id="def-imperative-programming" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Imperative programming)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a style of programming has no mathematical form -->
-<p><strong>Imperative programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a sequence of <a href="#/def-program-statement">statements</a> <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. Running the program carries out the statements in order, and each statement can change the values of variables.</p>
+<p><strong>Imperative programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a sequence of <a href="#/def-program-statement">statements</a> <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. Running the program carries out the statements in order, and each statement can change the values of <a href="#/def-variable">variables</a>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exm-imperative-total" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Adding a list by changing a variable)</strong></span> This <a href="#/def-imperative-programming">imperative</a> <a href="#/def-program">program</a> adds the numbers in a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>. It starts <code>total</code> at 0, and changes <code>total</code> once for each number. <a href="#/fig-imperative-total" class="quarto-xref">Figure&nbsp;1</a> shows the values that <code>total</code> takes.</p>
@@ -750,7 +750,7 @@ Figure&nbsp;1: The value of <code>total</code> at the start and after each numbe
 <span id="cb11-8"><a aria-label="8"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Each call changes <code>total</code>, a variable outside the function. That change is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and the <code>!</code> in the name warns about it.</p>
+<p>Each call changes <code>total</code>, a <a href="#/def-variable">variable</a> outside the function. That change is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and the <code>!</code> in the name warns about it.</p>
 </div>
 </section><section class="slide level2"><div id="exm-imperative-add-all" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Changing a variable inside a function)</strong></span> &nbsp;</p>
@@ -925,7 +925,7 @@ Figure&nbsp;1: The value of <code>total</code> at the start and after each numbe
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-paradigm-overlap" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (Paradigms can overlap). </span>The Racket <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;9</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the variable <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the Racket program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> can change its <code>total</code>.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Paradigms can overlap). </span>The Racket <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;9</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the <a href="#/def-variable">variable</a> <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the Racket program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> can change its <code>total</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-logic-programming" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Logic programming)</strong></span> &nbsp;</p>
@@ -1003,7 +1003,8 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <tr class="even">
 <td style="text-align: left;"><a href="#/def-imperative-programming">Imperative</a></td>
 <td style="text-align: left;"><a href="#/def-program-statement">statements</a></td>
-<td style="text-align: left;">changes a variable</td>
+<td style="text-align: left;">changes a <a href="#/def-variable">variable</a>
+</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="#/def-object-oriented-programming">Object-oriented</a></td>
@@ -1061,7 +1062,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 </section></section><section><section id="sec-von-neumann-style" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Criticizing the von Neumann style</h1>
 
-</section><section class="slide level2"><p>The <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> changes a variable once for each number. Such changes are typical of one style of <a href="#/def-imperative-programming">imperative programming</a>. <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> criticized that style.</p>
+</section><section class="slide level2"><p>The <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> changes a <a href="#/def-variable">variable</a> once for each number. Such changes are typical of one style of <a href="#/def-imperative-programming">imperative programming</a>. <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> criticized that style.</p>
 <div id="def-control-statement" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Control statement)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a kind of command has no mathematical form -->
@@ -1079,7 +1080,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's article rests on the paper cited here -->
 <p>The <strong>von Neumann style</strong> is the kind of <a href="#/def-imperative-programming">imperative programming</a> that follows the design of the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann computer</a>. In this style <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5, Secs. 3, 4]</a></span>:</p>
 <ul>
-<li>a variable stands for a place in the memory;</li>
+<li>a <a href="#/def-variable">variable</a> stands for a place in the memory;</li>
 <li>an <a href="#/def-assignment-statement">assignment statement</a> replaces what is in that place;</li>
 <li>
 <a href="#/def-control-statement">control statements</a> decide what runs next.</li>
@@ -1090,7 +1091,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <!-- no-figure: the example sorts two programs by style, so it has no data, model, or shape to draw -->
 <p>The Racket <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> is in the <a href="#/def-von-neumann-style">von Neumann style</a>:</p>
 <ul>
-<li>its variable <code>total</code> is a place in the memory;</li>
+<li>its <a href="#/def-variable">variable</a> <code>total</code> is a place in the memory;</li>
 <li>its <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line is an <a href="#/def-assignment-statement">assignment statement</a>, which puts one new number in that place;</li>
 <li>its <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> is a <a href="#/def-control-statement">control statement</a>, which repeats the <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line for each number.</li>
 </ul>

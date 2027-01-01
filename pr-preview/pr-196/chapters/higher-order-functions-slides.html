@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:23:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:36:12 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -375,7 +375,7 @@ take from earlier pages. -->
 <p>Evaluate <code>(twice add-three 10)</code> by hand.</p>
 </div>
 </section><section class="slide level2"><div id="sol-twice" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>As <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a> says, replacing <code>f</code> and <code>x</code> in the body <code>(f (f x))</code> turns <code>(twice add-three 10)</code> into <code>(add-three (add-three 10))</code>, which is <code>(add-three 13)</code>, which returns 16.</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>As <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a> says, replacing <code>f</code> and <code>x</code> in the <a href="../chapters/writing-functions.html#def-function-body">body</a> <code>(f (f x))</code> turns <code>(twice add-three 10)</code> into <code>(add-three (add-three 10))</code>, which is <code>(add-three 13)</code>, which returns 16.</p>
 <p>Racket returns the same value:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span>twice add-three <span class="dv">10</span><span class="op">)</span></span>
@@ -386,7 +386,7 @@ take from earlier pages. -->
 <p><span class="theorem-title"><strong>Exercise 2 (Applying a function twice)</strong></span> Continuing from <a href="#/exr-twice" class="quarto-xref">Exercise&nbsp;1</a>, evaluate <code>(twice h 4)</code> by hand, with <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-twice-h" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the body <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Replacing <code>f</code> with <code>h</code> and <code>x</code> with 4 in the <a href="../chapters/writing-functions.html#def-function-body">body</a> <code>(f (f x))</code> gives <code>(h (h 4))</code>. The <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <code>h</code> from <a href="../chapters/writing-functions.html#exr-formula-from-code">Exercise: Reading a definition</a> is <span class="math inline">\(h(x) = x^2 - 2x\)</span>, so <span class="math inline">\(h(4) = 16 - 8 = 8\)</span> and <span class="math inline">\(h(8) = 64 - 16 = 48\)</span>. So <code>(twice h 4)</code> returns 48.</p>
 <p>Racket returns the same value:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span>twice h <span class="dv">4</span><span class="op">)</span></span>

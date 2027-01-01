@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -69,7 +69,7 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 
 > **NOTE:**
 >
-> **Example 3 (A factorial that carries its product along)** This version of the [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) passes the product so far, `acc`, to each call, so that its recursive call is a [tail call](#def-tail-call). [Figure 1](#fig-fact-iter-acc) shows `acc` at each call of `(fact-iter 4 1)`.
+> **Example 3 (A factorial that carries its product along)** This version of the [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) passes the product so far, `acc`, to each call, so that its [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) is a [tail call](#def-tail-call). [Figure 1](#fig-fact-iter-acc) shows `acc` at each call of `(fact-iter 4 1)`.
 >
 > ## Racket
 >
@@ -115,7 +115,7 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 
 > **NOTE:**
 >
-> **Example 4 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 3](#exm-fact-iter) with its body shows the steps. Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. [Figure 2](#fig-waiting-compare) compares them with those of the [recursive `fact`](../chapters/recursive-functions.llms.md).
+> **Example 4 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 3](#exm-fact-iter) with its [body](../chapters/writing-functions.llms.md#def-function-body) shows the steps. Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. [Figure 2](#fig-waiting-compare) compares them with those of the [recursive `fact`](../chapters/recursive-functions.llms.md).
 >
 > ## Racket
 >
@@ -174,7 +174,7 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 
 > **NOTE:**
 >
-> *Solution 1*. Put the header first, then the test for an empty list, then the value `total` for that case, then the recursive call. Racket then returns 6:
+> *Solution 1*. Put the header first, then the test for an empty list, then the value `total` for that case, then the [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call). Racket then returns 6:
 >
 > Show code
 >
@@ -191,13 +191,13 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 
 > **NOTE:**
 >
-> *Remark 3* (The order of the lines is unique). In [Solution 1](#sol-sum-list-acc-parsons), no other order works. The recursive call has to come last, since its closing parentheses end the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and the definition. The line [`(if (empty? xs)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") opens the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"), so it comes before both of its branches. That leaves `total` between the test and the recursive call, as the branch [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns when the list is empty.
+> *Remark 3* (The order of the lines is unique). In [Solution 1](#sol-sum-list-acc-parsons), no other order works. The [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) has to come last, since its closing parentheses end the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") and the definition. The line [`(if (empty? xs)`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") opens the [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"), so it comes before both of its [branches](../chapters/writing-functions.llms.md#def-branch). That leaves `total` between the test and the recursive call, as the branch [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") returns when the list is empty.
 
 > **NOTE:**
 >
 > Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in [Lecture 1B, from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s) [\[9\]](#ref-abelson1986sicpvideos).
 >
-> Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [\[10\]](#ref-hutton2020tail).
+> Graham Hutton rewrites factorial and Fibonacci with an [accumulator](#def-accumulator) so that they are tail recursive, in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [\[10\]](#ref-hutton2020tail).
 
 > **NOTE:**
 >

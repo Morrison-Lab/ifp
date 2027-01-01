@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:23:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:36:12 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -373,12 +373,12 @@
 <p><span class="theorem-title"><strong>Exercise 2 (Is the ID counter a function?)</strong></span> Continuing from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a>, is there a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(f\)</span> with no arguments whose value is what <code>next_id()</code> returns every time it is called?</p>
 </div>
 </section><section class="slide level2"><div id="sol-next-id-function" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the <a href="../chapters/functional-programming.html#def-variable">variable</a> <code>count</code>, which is not an argument and which each call changes.</p>
 </div>
 </section><section class="slide level2"><div id="def-side-effect" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a side effect is a property of how code runs, which has no equation -->
-<p>A <strong>side effect</strong> of a piece of code is any change it makes to something outside it, besides returning a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>, such as changing a variable that was made outside it, printing, or writing a file <span class="citation" data-cites="wiktionary_side_effect"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <code>count</code>.</p>
+<p>A <strong>side effect</strong> of a piece of code is any change it makes to something outside it, besides returning a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">value</a>, such as changing a <a href="../chapters/functional-programming.html#def-variable">variable</a> that was made outside it, printing, or writing a file <span class="citation" data-cites="wiktionary_side_effect"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> has a side effect: it changes <code>count</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-pure-function" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Pure function)</strong></span> &nbsp;</p>
@@ -426,7 +426,7 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 <span class="header-section-number">2</span> Programming with pure functions</h1>
 
 </section><section class="slide level2"><div id="def-functional-programming" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change variables <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change <a href="../chapters/functional-programming.html#def-variable">variables</a> <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 <!-- def-prose-ok: a style of programming has no equation -->
 </div>
 <div class="videos">
@@ -438,11 +438,11 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 </section><section class="slide level2"><div id="exm-replace-impure" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A call that cannot be replaced by its value)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the values of two expressions -->
-<p>The Python function <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> changes a variable, so it is not <a href="#/def-pure-function">pure</a>, and <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2.</p>
+<p>The Python function <code>next_id</code> in <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a> changes a <a href="../chapters/functional-programming.html#def-variable">variable</a>, so it is not <a href="#/def-pure-function">pure</a>, and <code>next_id() + next_id()</code> cannot be simplified to <code>2 * next_id()</code>. On a fresh start, <code>next_id() + next_id()</code> returns 3, from <span class="math inline">\(1 + 2\)</span>, but <code>2 * next_id()</code> returns 2.</p>
 <p>Racket can also change a variable, with <code>set!</code>, but this course does not use it.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a variable with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>Gerald Jay Sussman explains why the programs written so far can be understood by substitution, and why changing a <a href="../chapters/functional-programming.html#def-variable">variable</a> with <code>set!</code> breaks that, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=103s">Lecture 5A, from 1:43 to 10:30</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

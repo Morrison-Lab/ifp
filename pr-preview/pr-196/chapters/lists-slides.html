@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:23:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:36:12 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -476,7 +476,7 @@ Figure&nbsp;2: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def
 
 </section><section class="slide level2"><div id="exr-list-ref" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Finding the element at a position)</strong></span> Positions in a list are counted from 0, so the list <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 10 20 30)</code></a> holds 20 at position 1. Assume that <code>n</code> is less than the length of <code>xs</code>.</p>
-<p>Define a Racket function <code>(element-at xs n)</code> that returns the element at position <code>n</code> of the list <code>xs</code>, taking the list apart with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a> and a recursive call of <code>element-at</code>, not with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29" class="racket-doc-link" title="list-ref in the Racket documentation"><code>list-ref</code></a>.</p>
+<p>Define a Racket function <code>(element-at xs n)</code> that returns the element at position <code>n</code> of the list <code>xs</code>, taking the list apart with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a> and a <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a> of <code>element-at</code>, not with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list-ref%29%29" class="racket-doc-link" title="list-ref in the Racket documentation"><code>list-ref</code></a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-list-ref" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>Position 0 is the first element. Position <code>n</code> of <code>xs</code> is position <code>n - 1</code> of the rest of <code>xs</code>, so each call moves one pair along the list and one step down in <code>n</code>:</p>

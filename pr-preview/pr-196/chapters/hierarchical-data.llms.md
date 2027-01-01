@@ -16,7 +16,7 @@ Nested lists as trees, and functions that walk them
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -121,7 +121,7 @@ A list whose elements may themselves be lists is a tree; a function that recurs 
 
 > **NOTE:**
 >
-> *Remark 1* (Stopping without a written base case). `map-nested` has no test for an empty list, yet its recursion stops. Each recursive call takes a list that sits inside the list before it, so the calls reach a list that holds no lists, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") makes no calls of `map-nested` there. An empty list is one such list: [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") returns it unchanged, as a call with [`add1`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29 "add1 in the Racket documentation") shows, since [`(add1 n)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29 "add1 in the Racket documentation") is `n + 1`:
+> *Remark 1* (Stopping without a written base case). `map-nested` has no test for an empty list, yet its recursion stops. Each [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) takes a list that sits inside the list before it, so the calls reach a list that holds no lists, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") makes no calls of `map-nested` there. An empty list is one such list: [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") returns it unchanged, as a call with [`add1`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29 "add1 in the Racket documentation") shows, since [`(add1 n)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29 "add1 in the Racket documentation") is `n + 1`:
 >
 > Show code
 >

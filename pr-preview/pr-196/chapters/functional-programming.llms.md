@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2027-01-01 09:23:56 (PST)
+Last modified: 2027-01-01 11:36:12 (PST)
 
 > **NOTE:**
 >
@@ -251,7 +251,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 >
 > **Definition 6 (Imperative programming)**  
 >
-> **Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of [statements](#def-program-statement) [\[13\]](#ref-wiktionary_imperative_programming). Running the program carries out the statements in order, and each statement can change the values of variables.
+> **Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of [statements](#def-program-statement) [\[13\]](#ref-wiktionary_imperative_programming). Running the program carries out the statements in order, and each statement can change the values of [variables](#def-variable).
 
 > **NOTE:**
 >
@@ -340,7 +340,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; 8
 > ```
 >
-> Each call changes `total`, a variable outside the function. That change is a [side effect](../chapters/pure-functions.llms.md#def-side-effect), and the `!` in the name warns about it.
+> Each call changes `total`, a [variable](#def-variable) outside the function. That change is a [side effect](../chapters/pure-functions.llms.md#def-side-effect), and the `!` in the name warns about it.
 
 > **NOTE:**
 >
@@ -465,7 +465,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> *Remark 9* (Paradigms can overlap). The Racket [program](#def-program) in [Example 9](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 6](#exm-imperative-total) can change its `total`.
+> *Remark 9* (Paradigms can overlap). The Racket [program](#def-program) in [Example 9](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the [variable](#def-variable) `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 6](#exm-imperative-total) can change its `total`.
 
 > **NOTE:**
 >
@@ -510,7 +510,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 | [Paradigm](#def-programming-paradigm) | A [program](#def-program) consists of | To find the total, the program |
 |:---|:---|:---|
 | [Functional](../chapters/pure-functions.llms.md#def-functional-programming) | functions, and an [expression](../chapters/writing-functions.llms.md#def-racket-expression) | evaluates the expression |
-| [Imperative](#def-imperative-programming) | [statements](#def-program-statement) | changes a variable |
+| [Imperative](#def-imperative-programming) | [statements](#def-program-statement) | changes a [variable](#def-variable) |
 | [Object-oriented](#def-object-oriented-programming) | classes, and [statements](#def-program-statement) | changes an object’s data |
 | [Logic](#def-logic-programming) | facts, rules, and a question | deduces the answer |
 
@@ -562,7 +562,7 @@ What [functional programming](../chapters/pure-functions.llms.md#def-functional-
 
 # 3 Criticizing the von Neumann style
 
-The [program](#def-program) in [Example 6](#exm-imperative-total) changes a variable once for each number. Such changes are typical of one style of [imperative programming](#def-imperative-programming). Backus [\[5\]](#ref-backus1978liberated) criticized that style.
+The [program](#def-program) in [Example 6](#exm-imperative-total) changes a [variable](#def-variable) once for each number. Such changes are typical of one style of [imperative programming](#def-imperative-programming). Backus [\[5\]](#ref-backus1978liberated) criticized that style.
 
 > **NOTE:**
 >
@@ -584,7 +584,7 @@ The style is named after the design of most computers. The processor of such a c
 >
 > The **von Neumann style** is the kind of [imperative programming](#def-imperative-programming) that follows the design of the [von Neumann computer](https://en.wikipedia.org/wiki/Von_Neumann_architecture). In this style [\[5, Secs. 3, 4\]](#ref-backus1978liberated):
 >
-> - a variable stands for a place in the memory;
+> - a [variable](#def-variable) stands for a place in the memory;
 > - an [assignment statement](#def-assignment-statement) replaces what is in that place;
 > - [control statements](#def-control-statement) decide what runs next.
 
@@ -594,7 +594,7 @@ The style is named after the design of most computers. The processor of such a c
 >
 > The Racket [program](#def-program) in [Example 6](#exm-imperative-total) is in the [von Neumann style](#def-von-neumann-style):
 >
-> - its variable `total` is a place in the memory;
+> - its [variable](#def-variable) `total` is a place in the memory;
 > - its [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line is an [assignment statement](#def-assignment-statement), which puts one new number in that place;
 > - its [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") is a [control statement](#def-control-statement), which repeats the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line for each number.
 >
