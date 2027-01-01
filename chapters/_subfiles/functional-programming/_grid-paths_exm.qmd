@@ -5,7 +5,8 @@
 <!-- no-figure: the value of the function is one number -->
 
 The function `paths` follows the two cases of @exm-grid-paths-cases:
-it gives 1 when `right` or `down` is 0,
+it gives 1
+when `right` or `down` is 0,
 and otherwise it adds the two smaller counts.
 In R, `||` means "or",
 as `or` does in Racket:

@@ -4,7 +4,7 @@
 <!-- check-example-placement: allow: the example comes first, so that the definition of a tree-recursive process can point to a function the reader knows -->
 <!-- no-figure: the example names a count -->
 
-A path across a grid goes from the top left corner to the bottom right corner.
+A [path across a grid](https://en.wikipedia.org/wiki/Lattice_path) goes from the top left corner to the bottom right corner.
 Each step goes one square right or one square down.
 Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high,
 where both are whole numbers that are at least 0.
