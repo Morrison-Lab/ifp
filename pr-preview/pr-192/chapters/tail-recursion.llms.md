@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2027-01-01 00:17:27 (PST)
+Last modified: 2027-01-01 00:52:43 (PST)
 
 > **NOTE:**
 >
@@ -149,13 +149,13 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 >
 > **Definition 4 (Accumulator)**  
 >
-> An **accumulator** of a [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) function is a [parameter](../chapters/writing-functions.llms.md#def-racket-define) that carries the result so far from each call of the function to the next one [\[8\]](#ref-wiktionary_accumulator).
+> An **accumulator** of a [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) function is a [parameter](../chapters/writing-functions.llms.md#def-parameter) that carries the result so far from each call of the function to the next one [\[8\]](#ref-wiktionary_accumulator).
 
 > **NOTE:**
 >
 > **Example 5 (The accumulator of `fact-iter`)**  
 >
-> In [Example 3](#exm-fact-iter), `acc` is an [accumulator](#def-accumulator). As [Figure 1](#fig-fact-iter-acc) shows, it carries the product so far from each call to the next, and the last call returns it. The other [parameter](../chapters/writing-functions.llms.md#def-racket-define), `n`, is not an accumulator, since it counts the numbers that are left to multiply.
+> In [Example 3](#exm-fact-iter), `acc` is an [accumulator](#def-accumulator). As [Figure 1](#fig-fact-iter-acc) shows, it carries the product so far from each call to the next, and the last call returns it. The other [parameter](../chapters/writing-functions.llms.md#def-parameter), `n`, is not an accumulator, since it counts the numbers that are left to multiply.
 
 > **NOTE:**
 >

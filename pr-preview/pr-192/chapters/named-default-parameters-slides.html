@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:17:27 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:52:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -366,7 +366,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <div id="def-default-argument" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Default argument)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the definition is about how a call is written, which an equation does not show -->
-<p>A <strong>default argument</strong> is a value that a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> of a function takes when a call leaves out the argument for it <span class="citation" data-cites="wikipedia_default_argument"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+<p>A <strong>default argument</strong> is a value that a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of a function takes when a call leaves out the argument for it <span class="citation" data-cites="wikipedia_default_argument"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
 <ul>
 <li>In Racket, <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x [y e]) body)</code></a> gives <code>y</code> the value of <code>e</code> as its default argument.</li>
 <li>In R, <code>f &lt;- function(x, y = e) body</code> gives <code>y</code> a default argument too.</li>
@@ -427,7 +427,7 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-box-area" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (A default that depends on another argument)</strong></span> A <a href="#/def-default-argument">default argument</a> can use the <a href="../chapters/writing-functions.html#def-racket-define">parameters</a> written before it. For a rectangle of width 3 and height 5, <code>(box-area 3 5)</code> is to return the area, 15. For a square, the width is enough, so <code>(box-area 3)</code> is to return 9.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (A default that depends on another argument)</strong></span> A <a href="#/def-default-argument">default argument</a> can use the <a href="../chapters/writing-functions.html#def-parameter">parameters</a> written before it. For a rectangle of width 3 and height 5, <code>(box-area 3 5)</code> is to return the area, 15. For a square, the width is enough, so <code>(box-area 3)</code> is to return 9.</p>
 <p>Define <code>box-area</code> in Racket with one <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a>, and without <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> or <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-box-area" class="proof solution">
@@ -471,12 +471,12 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <div id="def-named-parameter" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Named parameter)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the definition is about how a call is written, which an equation does not show -->
-<p>A <strong>named parameter</strong> is a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> whose argument a call can mark with a name, so that the place of the argument in the call does not matter <span class="citation" data-cites="wikipedia_named_parameter wiktionary_named_parameter"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+<p>A <strong>named parameter</strong> is a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> whose argument a call can mark with a name, so that the place of the argument in the call does not matter <span class="citation" data-cites="wikipedia_named_parameter wiktionary_named_parameter"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-named-parameter-languages" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Named parameters in Racket and in R). </span>The two languages mark a <a href="#/def-named-parameter">named parameter</a> differently:</p>
 <ul>
-<li>In Racket, the name is a keyword, which starts with <code>#:</code>. The keyword goes before the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> in the definition, and before its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> in a call.</li>
+<li>In Racket, the name is a keyword, which starts with <code>#:</code>. The keyword goes before the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> in the definition, and before its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> in a call.</li>
 <li>In R, the name is the parameter’s own name. A call of a function like the ones on this page can name any of its parameters: <code>y = 5</code> gives the argument 5 to the parameter <code>y</code>.</li>
 </ul>
 </div>
@@ -517,7 +517,7 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-speed-keywords" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (A keyword and its parameter). </span>In the Racket definition of <code>speed</code> in <a href="#/exm-speed" class="quarto-xref">Example&nbsp;3</a>, <code>#:time time</code> holds two names. The keyword <code>#:time</code> is what a call writes, and <code>time</code> is the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that the body uses.</p>
+<p><span class="proof-title"><em>Remark 2</em> (A keyword and its parameter). </span>In the Racket definition of <code>speed</code> in <a href="#/exm-speed" class="quarto-xref">Example&nbsp;3</a>, <code>#:time time</code> holds two names. The keyword <code>#:time</code> is what a call writes, and <code>time</code> is the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> that the body uses.</p>
 </div>
 </section><section class="slide level2"><div id="exm-speed-no-names" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Leaving out the names)</strong></span> &nbsp;</p>
@@ -541,7 +541,7 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <span id="cb7-8"><a aria-label="8"></a><span class="co">;    2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Neither keyword <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> has a default, so a call must write both keywords.</p>
+<p>Neither keyword <a href="../chapters/writing-functions.html#def-parameter">parameter</a> has a default, so a call must write both keywords.</p>
 </div>
 <div id="tabset-4-2">
 <div class="cell">
@@ -549,13 +549,13 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <span id="cb8-2"><a aria-label="2"></a><span class="co">#&gt; [1] 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>R matches the two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> to the <a href="../chapters/writing-functions.html#def-racket-define">parameters</a> by their order.</p>
+<p>R matches the two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> to the <a href="../chapters/writing-functions.html#def-parameter">parameters</a> by their order.</p>
 </div>
 </div>
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-named-calls" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (One argument with a name and one without)</strong></span> An R call can name some arguments and not others. For a function like the one below, R first gives each named argument to its <a href="../chapters/writing-functions.html#def-racket-define">parameter</a>. Then it gives the other arguments, in order, to the parameters that are left. This function has two parameters:</p>
+<p><span class="theorem-title"><strong>Exercise 2 (One argument with a name and one without)</strong></span> An R call can name some arguments and not others. For a function like the one below, R first gives each named argument to its <a href="../chapters/writing-functions.html#def-parameter">parameter</a>. Then it gives the other arguments, in order, to the parameters that are left. This function has two parameters:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>take_away <span class="ot">&lt;-</span> <span class="cf">function</span>(start, amount) {</span>
 <span id="cb9-2"><a aria-label="2"></a>  start <span class="sc">-</span> amount</span>
@@ -565,7 +565,7 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <p>What does <code>take_away(amount = 10, 3)</code> return?</p>
 </div>
 </section><section class="slide level2"><div id="sol-named-calls" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>The call in <a href="#/exr-named-calls" class="quarto-xref">Exercise&nbsp;2</a> names one argument, which makes <code>amount</code> 10. The 3 goes to the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that is left, <code>start</code>, although it is second in the call. So the call returns <span class="math inline">\(3 - 10 = -7\)</span>:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>The call in <a href="#/exr-named-calls" class="quarto-xref">Exercise&nbsp;2</a> names one argument, which makes <code>amount</code> 10. The 3 goes to the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> that is left, <code>start</code>, although it is second in the call. So the call returns <span class="math inline">\(3 - 10 = -7\)</span>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>take_away <span class="ot">&lt;-</span> <span class="cf">function</span>(start, amount) {</span>
 <span id="cb10-2"><a aria-label="2"></a>  start <span class="sc">-</span> amount</span>
@@ -579,7 +579,7 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <p>With no names, as in the second call, <code>start</code> is the first argument.</p>
 </div>
 </section><section class="slide level2"><div id="exr-label-price" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Named parameters with defaults)</strong></span> A keyword can also come before a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that has a <a href="#/def-default-argument">default argument</a>, as in <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x #:name [y e]) body)</code></a>. A shop sells most items one at a time, and with no discount. For three items at 8 dollars each and 4 dollars off the total, <code>(total 8 #:count 3 #:discount 4)</code> is to return 20. The call <code>(total 8)</code> is to return 8, and <code>(total 8 #:discount 1)</code> is to return 7.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Named parameters with defaults)</strong></span> A keyword can also come before a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> that has a <a href="#/def-default-argument">default argument</a>, as in <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x #:name [y e]) body)</code></a>. A shop sells most items one at a time, and with no discount. For three items at 8 dollars each and 4 dollars off the total, <code>(total 8 #:count 3 #:discount 4)</code> is to return 20. The call <code>(total 8)</code> is to return 8, and <code>(total 8 #:discount 1)</code> is to return 7.</p>
 <p>Define <code>total</code> in Racket so that all three calls return these values.</p>
 </div>
 </section><section class="slide level2"><div id="sol-label-price" class="proof solution">

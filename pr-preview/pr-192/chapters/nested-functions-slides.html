@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:17:27 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:52:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -470,17 +470,17 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 <!-- def-prose-ok: a region of program text has no mathematical form -->
 <p>The <strong>scope</strong> of a name is the part of a <a href="../chapters/functional-programming.html#def-program">program</a> where the name stands for what one definition gave it <span class="citation" data-cites="abelson1996structure wikipedia_scope wiktionary_scope"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.1.8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 <ul>
-<li>The scope of a function’s <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> is the body of that function.</li>
+<li>The scope of a function’s <a href="../chapters/writing-functions.html#def-parameter">parameter</a> is the body of that function.</li>
 <li>In Racket, the scope of a <a href="#/def-nested-function">nested function</a>’s name is the body of the function around it. In R, it is the part of that body after the line that defines the nested function.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-scope-nested" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Parameters that a nested function can use). </span>The body of a function includes every function nested in it, so a <a href="#/def-nested-function">nested function</a> can use the <a href="../chapters/writing-functions.html#def-racket-define">parameters</a> of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Parameters that a nested function can use). </span>The body of a function includes every function nested in it, so a <a href="#/def-nested-function">nested function</a> can use the <a href="../chapters/writing-functions.html#def-parameter">parameters</a> of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-item-total" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A nested function that uses an outer parameter)</strong></span> &nbsp;</p>
 <!-- no-figure: the box is one definition and one number -->
-<p><code>two-item-total</code> adds a sales tax to two prices, and returns their total. Its <a href="#/def-nested-function">nested function</a> <code>with-tax</code> has one <a href="../chapters/writing-functions.html#def-racket-define">parameter</a>, <code>price</code>, and uses the outer parameter <code>tax-rate</code>:</p>
+<p><code>two-item-total</code> adds a sales tax to two prices, and returns their total. Its <a href="#/def-nested-function">nested function</a> <code>with-tax</code> has one <a href="../chapters/writing-functions.html#def-parameter">parameter</a>, <code>price</code>, and uses the outer parameter <code>tax-rate</code>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-3" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
@@ -515,7 +515,7 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-scope-boxes" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The names that each body can use)</strong></span> <a href="#/fig-scope-boxes" class="quarto-xref">Figure&nbsp;2</a> shows the names that the two <a href="../chapters/writing-functions.html#def-function-body">bodies</a> in <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> can use. <code>tax-rate</code> is a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> of <code>two-item-total</code>. Its <a href="#/def-scope">scope</a> includes the body of <code>with-tax</code>.</p>
+<p><span class="theorem-title"><strong>Example 4 (The names that each body can use)</strong></span> <a href="#/fig-scope-boxes" class="quarto-xref">Figure&nbsp;2</a> shows the names that the two <a href="../chapters/writing-functions.html#def-function-body">bodies</a> in <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> can use. <code>tax-rate</code> is a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of <code>two-item-total</code>. Its <a href="#/def-scope">scope</a> includes the body of <code>with-tax</code>.</p>
 <div id="fig-scope-boxes" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-scope-boxes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. The inner body can use the names in both boxes.
@@ -535,7 +535,7 @@ Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. Th
 </section><section class="slide level2"><div id="exm-two-item-total-steps" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Replacing the outer parameters first)</strong></span> &nbsp;</p>
 <!-- no-figure: the box is one step of a calculation, written as code -->
-<p>Evaluating <code>(two-item-total 10 20 1/10)</code> from <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> starts as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>: each <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> in the body is replaced by its argument, everywhere in the parameter’s <a href="#/def-scope">scope</a>. The scope of <code>tax-rate</code> includes the definition of <code>with-tax</code>, where <code>tax-rate</code> becomes <code>1/10</code>, the exact fraction one tenth:</p>
+<p>Evaluating <code>(two-item-total 10 20 1/10)</code> from <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> starts as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>: each <a href="../chapters/writing-functions.html#def-parameter">parameter</a> in the body is replaced by its argument, everywhere in the parameter’s <a href="#/def-scope">scope</a>. The scope of <code>tax-rate</code> includes the definition of <code>with-tax</code>, where <code>tax-rate</code> becomes <code>1/10</code>, the exact fraction one tenth:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>with-tax price<span class="op">)</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  <span class="op">(*</span> price <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span>/10<span class="op">)))</span></span>
 <span id="cb8-3"><a aria-label="3"></a><span class="op">(+</span> <span class="op">(</span>with-tax <span class="dv">10</span><span class="op">)</span> <span class="op">(</span>with-tax <span class="dv">20</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -594,10 +594,10 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 </div>
 </div>
 </div>
-<p>Rewrite <code>scaled-volume</code> so that the helper is a <a href="#/def-nested-function">nested function</a> with only one <a href="../chapters/writing-functions.html#def-racket-define">parameter</a>.</p>
+<p>Rewrite <code>scaled-volume</code> so that the helper is a <a href="#/def-nested-function">nested function</a> with only one <a href="../chapters/writing-functions.html#def-parameter">parameter</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-scaled-volume" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Define the helper inside <code>scaled-volume</code>. The helper then does not need its own <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> for the factor, because its <a href="../chapters/writing-functions.html#def-function-body">body</a> is in the <a href="#/def-scope">scope</a> of the parameter <code>factor</code> of <code>scaled-volume</code>. The new version is <code>scaled-volume2</code>, since <code>scaled-volume</code> is taken:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>Define the helper inside <code>scaled-volume</code>. The helper then does not need its own <a href="../chapters/writing-functions.html#def-parameter">parameter</a> for the factor, because its <a href="../chapters/writing-functions.html#def-function-body">body</a> is in the <a href="#/def-scope">scope</a> of the parameter <code>factor</code> of <code>scaled-volume</code>. The new version is <code>scaled-volume2</code>, since <code>scaled-volume</code> is taken:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-5" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
@@ -636,7 +636,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 
 </section><section class="slide level2"><p>A <a href="#/def-nested-function">nested function</a> can reuse a name that the function around it already uses.</p>
 </section><section class="slide level2"><div id="exr-same-name" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Two parameters with the same name)</strong></span> In this code, the outer function and the <a href="#/def-nested-function">nested function</a> each have a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> named <code>x</code>:</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Two parameters with the same name)</strong></span> In this code, the outer function and the <a href="#/def-nested-function">nested function</a> each have a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> named <code>x</code>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-6" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-6-1">Racket</a></li>
@@ -691,17 +691,17 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 </div>
 </div>
 </div>
-<p>Inside <code>g</code>, the name <code>x</code> stands for the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> of <code>g</code>, so <code>(g 2)</code> is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 10 2)</code></a>, which is 20. In the last line of <code>f</code>, outside <code>g</code>, the name <code>x</code> stands for the parameter of <code>f</code>, which is 1. So replacing the parameter of <code>f</code> by 1 changes only that last line, and the sum is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 20)</code></a>.</p>
+<p>Inside <code>g</code>, the name <code>x</code> stands for the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of <code>g</code>, so <code>(g 2)</code> is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 10 2)</code></a>, which is 20. In the last line of <code>f</code>, outside <code>g</code>, the name <code>x</code> stands for the parameter of <code>f</code>, which is 1. So replacing the parameter of <code>f</code> by 1 changes only that last line, and the sum is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 20)</code></a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-shadowing" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Shadowing)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a relation between parts of a program has no mathematical form -->
 <!-- wiktionary-link: wrong-sense: shadowing -->
 <!-- wiktionary-link: no-entry: shadowing -->
-<p><strong>Shadowing</strong> is defining a name again inside the <a href="#/def-scope">scope</a> of an earlier definition of it <span class="citation" data-cites="wikipedia_shadowing wiktionary_shadow"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Listing a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> counts as defining its name. In the scope of the inner definition, the name stands for what that definition gave it, and the inner definition is said to shadow the outer one. So the scope of the outer definition leaves out the scope of the inner one.</p>
+<p><strong>Shadowing</strong> is defining a name again inside the <a href="#/def-scope">scope</a> of an earlier definition of it <span class="citation" data-cites="wikipedia_shadowing wiktionary_shadow"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Listing a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> counts as defining its name. In the scope of the inner definition, the name stands for what that definition gave it, and the inner definition is said to shadow the outer one. So the scope of the outer definition leaves out the scope of the inner one.</p>
 </div>
 </section><section class="slide level2"><div id="exm-shadowing" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (The parameter <code>x</code> of <code>g</code>)</strong></span> In <a href="#/exr-same-name" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> <code>x</code> of <code>g</code> <a href="#/def-shadowing">shadows</a> the parameter <code>x</code> of <code>f</code>. <a href="#/fig-shadowing" class="quarto-xref">Figure&nbsp;4</a> shows which parameter <code>x</code> stands for in each part of <code>f</code>.</p>
+<p><span class="theorem-title"><strong>Example 7 (The parameter <code>x</code> of <code>g</code>)</strong></span> In <a href="#/exr-same-name" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>x</code> of <code>g</code> <a href="#/def-shadowing">shadows</a> the parameter <code>x</code> of <code>f</code>. <a href="#/fig-shadowing" class="quarto-xref">Figure&nbsp;4</a> shows which parameter <code>x</code> stands for in each part of <code>f</code>.</p>
 <div id="fig-shadowing" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-shadowing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: What <code>x</code> stands for in each part of <code>f</code>.
