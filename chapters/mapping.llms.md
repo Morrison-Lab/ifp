@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:49:44 (PST)
+Last modified: 2027-01-01 00:10:07 (PST)
 
 > **NOTE:**
 >
@@ -22,14 +22,20 @@ Last modified: 2026-12-31 23:49:44 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (`map`)**  
+> **Example 1 (A list of three numbers)**  
 >
-> Racket’s [`(list 5 7 9)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:
+> Racket’s [`(list 5 7 9)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") makes the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of 5, 7, and 9, which Racket prints with a quote mark in front:
+>
+> Show code
 >
 > ``` racket
 > (list 5 7 9)
 > ; '(5 7 9)
 > ```
+
+> **NOTE:**
+>
+> **Example 2 (`map`)**  
 >
 > The built-in [higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order) [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") works on [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list): [`(map f L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies `f` to each element of the list `L`, and returns the list of results. Applied to `add-three` from [Exercise: A function as an argument](../chapters/higher-order-functions.llms.md#exr-twice), it returns:
 >
@@ -44,7 +50,7 @@ Last modified: 2026-12-31 23:49:44 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (`filter`)**  
+> **Example 3 (`filter`)**  
 >
 > The built-in [higher-order function](../chapters/higher-order-functions.llms.md#def-higher-order) [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") also works on [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list): [`(filter p L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns the list of the elements `x` of `L` for which `(p x)` is true. Applied to Racket’s test [`even?`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation"), it returns:
 >
@@ -55,7 +61,7 @@ Last modified: 2026-12-31 23:49:44 (PST)
 > ; '(6 8)
 > ```
 >
-> Like [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in [Example 1](#exm-map-filter), [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") does not change `L`. It returns a new list.
+> Like [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") in [Example 2](#exm-map-filter), [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") does not change `L`. It returns a new list.
 
 > **NOTE:**
 >
@@ -79,7 +85,7 @@ Last modified: 2026-12-31 23:49:44 (PST)
 
 > **NOTE:**
 >
-> *Solution 1*. Only the call needs `square` defined, so either definition may come first. This order defines `square` first, since `squares-of-evens` uses it. In `squares-of-evens`, [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the even elements, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") squares the list that [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns, as in [Example 2](#exm-filter) and [Example 1](#exm-map-filter):
+> *Solution 1*. Only the call needs `square` defined, so either definition may come first. This order defines `square` first, since `squares-of-evens` uses it. In `squares-of-evens`, [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the even elements, and [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") squares the list that [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") returns, as in [Example 3](#exm-filter) and [Example 2](#exm-map-filter). The last line calls it on the list from the exercise:
 >
 > Show code
 >
@@ -90,18 +96,14 @@ Last modified: 2026-12-31 23:49:44 (PST)
 > (define (squares-of-evens L)
 >   (map square
 >        (filter even? L)))
-> ```
 >
-> Swapping the two calls, as [`(filter even? (map square L))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"), also returns 4 and 16 here, since a whole number and its square are both even or both odd, but it squares every element first.
->
-> Racket returns the list of 4 and 16:
->
-> Show code
->
-> ``` racket
 > (squares-of-evens (list 1 2 3 4))
 > ; '(4 16)
 > ```
+
+> **NOTE:**
+>
+> *Remark 1* (Squaring before filtering). In [Solution 1](#sol-squares-of-evens-parsons), `squares-of-evens` filters first and squares second. Swapping the two calls gives [`(filter even? (map square L))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"), which returns the same [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), since a whole number and its square are both even or both odd. The swapped version squares every element of `L`, and the version in [Solution 1](#sol-squares-of-evens-parsons) squares only the even ones.
 
 # References
 

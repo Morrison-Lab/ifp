@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 23:49:44 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:10:07 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -354,17 +354,23 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
+<!-- check-page-figures: allow: each example is a short list and the list that one call returns -->
 <!-- The racket engine replays only this page's earlier chunks,
 so this hidden chunk repeats the definitions that the examples below
 take from earlier pages. -->
-<div id="exm-map-filter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (<code>map</code>)</strong></span> &nbsp;</p>
-<!-- no-figure: a three-element list and its image under map need no drawing -->
-<p>Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 5 7 9)</code></a> makes the list of 5, 7 and 9, which Racket prints with a quote mark in front:</p>
+<div id="exm-racket-list" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A list of three numbers)</strong></span> &nbsp;</p>
+<!-- no-figure: a three-element list needs no drawing -->
+<p>Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 5 7 9)</code></a> makes the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> of 5, 7, and 9, which Racket prints with a quote mark in front:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">)</span></span>
 <span id="cb1-2"><a aria-label="2"></a><span class="co">; '(5 7 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
+</div>
+</section><section class="slide level2"><div id="exm-map-filter" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (<code>map</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: a three-element list and its image under map need no drawing -->
 <p>The built-in <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order function</a> <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> works on <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a>: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>(map f L)</code></a> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results. Applied to <code>add-three</code> from <a href="../chapters/higher-order-functions.html#exr-twice">Exercise: A function as an argument</a>, it returns:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> add-three <span class="op">(</span><span class="kw">list</span> <span class="dv">5</span> <span class="dv">7</span> <span class="dv">9</span><span class="op">))</span></span>
@@ -374,7 +380,7 @@ take from earlier pages. -->
 <p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> does not change <code>L</code>. It returns a new list.</p>
 </div>
 </section><section class="slide level2"><div id="exm-filter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (<code>filter</code>)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (<code>filter</code>)</strong></span> &nbsp;</p>
 <!-- no-figure: a four-element list and the elements kept need no drawing -->
 <p>The built-in <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order function</a> <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> also works on <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a>: <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>(filter p L)</code></a> returns the list of the elements <code>x</code> of <code>L</code> for which <code>(p x)</code> is true. Applied to Racket’s test <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>even?</code></a>, it returns:</p>
 <div class="cell">
@@ -382,9 +388,9 @@ take from earlier pages. -->
 <span id="cb3-2"><a aria-label="2"></a><span class="co">; '(6 8)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Like <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> in <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;1</a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> does not change <code>L</code>. It returns a new list.</p>
+<p>Like <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> in <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;2</a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> does not change <code>L</code>. It returns a new list.</p>
 </div>
-<div class="videos">
+</section><section class="slide level2"><div class="videos">
 <p>Harold Abelson writes a function that scales every element of a list, then names the general pattern <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a>, in <a href="https://www.youtube.com/watch?v=PEwZL3H2oKg&amp;t=1051s">Lecture 3A, from 17:31</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-squares-of-evens-parsons" class="theorem exercise">
@@ -400,23 +406,22 @@ take from earlier pages. -->
 <p>Give an order of these lines that makes <code>(squares-of-evens (list 1 2 3 4))</code> return the list of 4 and 16.</p>
 </div>
 </section><section class="slide level2"><div id="sol-squares-of-evens-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Only the call needs <code>square</code> defined, so either definition may come first. This order defines <code>square</code> first, since <code>squares-of-evens</code> uses it. In <code>squares-of-evens</code>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the even elements, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> squares the list that <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> returns, as in <a href="#/exm-filter" class="quarto-xref">Example&nbsp;2</a> and <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;1</a>:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>Only the call needs <code>square</code> defined, so either definition may come first. This order defines <code>square</code> first, since <code>squares-of-evens</code> uses it. In <code>squares-of-evens</code>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the even elements, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> squares the list that <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> returns, as in <a href="#/exm-filter" class="quarto-xref">Example&nbsp;3</a> and <a href="#/exm-map-filter" class="quarto-xref">Example&nbsp;2</a>. The last line calls it on the list from the exercise:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>square x<span class="op">)</span></span>
 <span id="cb5-2"><a aria-label="2"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
 <span id="cb5-3"><a aria-label="3"></a></span>
 <span id="cb5-4"><a aria-label="4"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>squares-of-evens L<span class="op">)</span></span>
 <span id="cb5-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">map</span> square</span>
-<span id="cb5-6"><a aria-label="6"></a>       <span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> L<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-6"><a aria-label="6"></a>       <span class="op">(</span><span class="kw">filter</span> <span class="kw">even?</span> L<span class="op">)))</span></span>
+<span id="cb5-7"><a aria-label="7"></a></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="op">(</span>squares-of-evens <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">))</span></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="co">; '(4 16)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Swapping the two calls, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>(filter even? (map square L))</code></a>, also returns 4 and 16 here, since a whole number and its square are both even or both odd, but it squares every element first.</p>
-<p>Racket returns the list of 4 and 16:</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span>squares-of-evens <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">))</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="co">; '(4 16)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 </div>
+</section><section class="slide level2"><div id="rem-squares-of-evens-order" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Squaring before filtering). </span>In <a href="#/sol-squares-of-evens-parsons" class="quarto-xref">Solution&nbsp;1</a>, <code>squares-of-evens</code> filters first and squares second. Swapping the two calls gives <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>(filter even? (map square L))</code></a>, which returns the same <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, since a whole number and its square are both even or both odd. The swapped version squares every element of <code>L</code>, and the version in <a href="#/sol-squares-of-evens-parsons" class="quarto-xref">Solution&nbsp;1</a> squares only the even ones.</p>
 </div>
 </section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

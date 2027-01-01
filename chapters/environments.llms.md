@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:49:44 (PST)
+Last modified: 2027-01-01 00:10:07 (PST)
 
 > **NOTE:**
 >
@@ -24,8 +24,10 @@ Last modified: 2026-12-31 23:49:44 (PST)
 > ```
 >
 > evaluates `e1`, …, `en`, gives each value its name, and returns the value of `body`, which can use those names. The names last only inside `body`.
+
+> **NOTE:**
 >
-> A [`let`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) is shorthand for applying a [`lambda` expression](../chapters/anonymous-functions.llms.md#def-lambda): it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So [`(let ([s (+ 1 2)]) (* s s))`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
+> *Remark 1* (`let` as a `lambda` applied to its values). A [`let`](#def-let) [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) is shorthand for applying a [`lambda` expression](../chapters/anonymous-functions.llms.md#def-lambda): [`(let ([name1 e1] ... [namen en]) body)`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") has the same value as `((lambda (name1 ... namen) body) e1 ... en)`. So [`(let ([s (+ 1 2)]) (* s s))`](https://docs.racket-lang.org/reference/let.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._let%29%29 "let in the Racket documentation") and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
 
 > **NOTE:**
 >

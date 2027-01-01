@@ -16,7 +16,7 @@ Keeping the elements that pass a test, and sorting with two filters
 
 Published
 
-Last modified: 2026-12-31 23:49:44 (PST)
+Last modified: 2027-01-01 00:10:07 (PST)
 
 > **NOTE:**
 >
@@ -38,7 +38,7 @@ A search through a range of integers is a [`filter`](https://docs.racket-lang.or
 
 > **NOTE:**
 >
-> *Solution 1*. A positive integer `d` [divides](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-divides) `n` exactly when dividing `n` by `d` leaves the remainder 0. So [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps each `d` that passes that test, and [Figure 1](#fig-divisors) shows which ones it keeps for `n` equal to 12:
+> *Solution 1*. A positive integer `d` [divides](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-divides) `n` exactly when dividing `n` by `d` leaves the remainder 0. So [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps each `d` that passes that test:
 >
 > ## Racket
 >
@@ -63,6 +63,12 @@ A search through a range of integers is a [`filter`](https://docs.racket-lang.or
 > divisors(12)
 > #> [1]  1  2  3  4  6 12
 > ```
+
+> **NOTE:**
+>
+> **Example 1 (The divisors that `filter` keeps)**  
+>
+> [Figure 1](#fig-divisors) shows which [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) from 1 to 12 the [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") in [Solution 1](#sol-divisors) keeps when `n` is 12.
 >
 > [![A row of twelve squares numbered 1 to 12. The squares 1, 2, 3, 4, 6, and 12 are blue, for kept, and the other six are pale orange, for dropped.](filtering_files/figure-html/divisors-plot-1.png)](filtering_files/figure-html/divisors-plot-1.png "Figure 1: The integers from 1 to 12, and the ones that (divisors 12) keeps.")
 >
@@ -88,7 +94,7 @@ Comparing the other elements of a list with one of them splits them in two: the 
 
 > **NOTE:**
 >
-> *Solution 2*. In sorted order, an element of `scores` goes before 4 when it is less than 4, so the first [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") below returns those elements. The second [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"), with the opposite test, returns the elements that go after 4. Both filters read [`(rest scores)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation"), which leaves out the first element, 4 itself:
+> *Solution 2*. In sorted order, an element of `scores` goes before 4 when it is less than 4, so the first [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") below returns the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of those elements. The second [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"), with the opposite test, returns the elements that go after 4. Both filters read [`(rest scores)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation"), which leaves out the first element, 4 itself:
 >
 > ## Racket
 >
@@ -112,8 +118,6 @@ Comparing the other elements of a list with one of them splits them in two: the 
 > Filter(function(x) x >= 4, scores[-1])
 > #> [1]  5  8  7 12
 > ```
->
-> Neither [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is sorted yet, because [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the elements in the order it finds them.
 
 > **NOTE:**
 >
@@ -127,11 +131,11 @@ Comparing the other elements of a list with one of them splits them in two: the 
 
 > **NOTE:**
 >
-> **Example 1 (The pivot 4)**  
+> **Example 2 (The pivot 4)**  
 >
 > In [Solution 2](#sol-pivot-split), the [pivot](#def-pivot) is 4. The elements 1, 3, and 0 go before it, and the elements 5, 8, 7, and 12 go after it.
 
-Splitting each of the two lists again, in the same way, sorts the whole list.
+Neither list in [Solution 2](#sol-pivot-split) is sorted yet, because [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") keeps the elements in the order it finds them. Splitting each of the two lists again, in the same way, sorts the whole list.
 
 > **NOTE:**
 >
@@ -146,7 +150,7 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 
 > **NOTE:**
 >
-> **Example 2 (The calls that sort eight numbers)** [Figure 2](#fig-quicksort-calls) draws every [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) that [quicksort](#def-quicksort) sorts on the way to sorting `scores`, when each [pivot](#def-pivot) is the first element of its list. Under each list that it splits are the two lists from the split, which leave out the pivot. A list with no elements or one element is not split.
+> **Example 3 (The calls that sort eight numbers)** [Figure 2](#fig-quicksort-calls) draws every [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) that [quicksort](#def-quicksort) sorts on the way to sorting `scores`, when each [pivot](#def-pivot) is the first element of its list. Under each list that it splits are the two lists from the split, which leave out the pivot. A list with no elements or one element is not split.
 >
 > [![A tree whose root is the list 4 1 5 3 8 7 0 12. Its children are 1 3 0 and 5 8 7 12. The children of 1 3 0 are 0 and 3. The children of 5 8 7 12 are an empty list and 8 7 12, and the children of 8 7 12 are 7 and 12.](filtering_files/figure-html/quicksort-calls-plot-1.png)](filtering_files/figure-html/quicksort-calls-plot-1.png "Figure 2: The lists that quicksort sorts, starting from scores.")
 >
@@ -226,7 +230,15 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 
 > **NOTE:**
 >
-> *Solution 4*. `quicksort` would return the sorted [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) with one 3 missing. The first 3 is the [pivot](#def-pivot), and the other 3 is neither less than 3 nor greater than 3, so both filters drop it:
+> *Solution 4*. `quicksort` would return the sorted [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) with one 3 missing. The first 3 is the [pivot](#def-pivot), and the other 3 is neither less than 3 nor greater than 3, so both filters drop it.
+>
+> With [`>=`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29 ">= in the Racket documentation") in the second [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation"), as in [Solution 3](#sol-quicksort), every other element passes exactly one of the two tests, so none is lost.
+
+> **NOTE:**
+>
+> **Example 4 (Quicksort with two strict tests)**  
+>
+> `quicksort-strict` is the `quicksort` of [Solution 3](#sol-quicksort) with [`>`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29 "> in the Racket documentation") in place of [`>=`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29 ">= in the Racket documentation"):
 >
 > ## Racket
 >
@@ -243,10 +255,6 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 >                 (list p)
 >                 (quicksort-strict
 >                  (filter (lambda (x) (> x p)) others))))))
-> (quicksort-strict (list 3 1 3 2))
-> ; '(1 2 3)
-> (quicksort (list 3 1 3 2))
-> ; '(1 2 3 3)
 > ```
 >
 > ## R
@@ -266,13 +274,35 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 >     quicksort_strict(Filter(function(y) y > p, others))
 >   )
 > }
+> ```
+
+> **NOTE:**
+>
+> **Example 5 (The repeated number that strict tests lose)**  
+>
+> In `quicksort-strict` from [Example 4](#exm-quicksort-strict), an element equal to the [pivot](#def-pivot) passes neither test. So `quicksort-strict` loses one 3 from the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of 3, 1, 3, and 2. The `quicksort` of [Solution 3](#sol-quicksort) keeps both:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (quicksort-strict (list 3 1 3 2))
+> ; '(1 2 3)
+> (quicksort (list 3 1 3 2))
+> ; '(1 2 3 3)
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
 > quicksort_strict(c(3, 1, 3, 2))
 > #> [1] 1 2 3
 > quicksort(c(3, 1, 3, 2))
 > #> [1] 1 2 3 3
 > ```
->
-> With [`>=`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29 ">= in the Racket documentation"), every other element passes exactly one of the two tests, so none is lost.
 
 # Definitions on this page
 

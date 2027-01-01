@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 23:49:44 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:10:07 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -369,7 +369,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Define <code>divisors</code> in Racket, using <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-divisors" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>A positive integer <code>d</code> <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-divides" class="cross-site-xref">divides</a> <code>n</code> exactly when dividing <code>n</code> by <code>d</code> leaves the remainder 0. So <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps each <code>d</code> that passes that test, and <a href="#/fig-divisors" class="quarto-xref">Figure&nbsp;1</a> shows which ones it keeps for <code>n</code> equal to 12:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>A positive integer <code>d</code> <a href="https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-divides" class="cross-site-xref">divides</a> <code>n</code> exactly when dividing <code>n</code> by <code>d</code> leaves the remainder 0. So <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps each <code>d</code> that passes that test:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -398,6 +398,11 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
+</div>
+</section><section class="slide level2"><div id="exm-divisors-twelve" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The divisors that <code>filter</code> keeps)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: it draws the value that the solution above it prints -->
+<p><a href="#/fig-divisors" class="quarto-xref">Figure&nbsp;1</a> shows which <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integers</a> from 1 to 12 the <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> in <a href="#/sol-divisors" class="quarto-xref">Solution&nbsp;1</a> keeps when <code>n</code> is 12.</p>
 <div id="fig-divisors" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-divisors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The integers from 1 to 12, and the ones that <code>(divisors 12)</code> keeps.
@@ -428,7 +433,7 @@ Figure&nbsp;1: The integers from 1 to 12, and the ones that <code>(divisors 12)<
 <p>Give a <a href="../chapters/writing-functions.html#def-racket-expression">Racket expression</a> that uses <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> to return the list of those elements.</p>
 </div>
 </section><section class="slide level2"><div id="sol-pivot-split" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>In sorted order, an element of <code>scores</code> goes before 4 when it is less than 4, so the first <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> below returns those elements. The second <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>, with the opposite test, returns the elements that go after 4. Both filters read <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest scores)</code></a>, which leaves out the first element, 4 itself:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>In sorted order, an element of <code>scores</code> goes before 4 when it is less than 4, so the first <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> below returns the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> of those elements. The second <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>, with the opposite test, returns the elements that go after 4. Both filters read <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest scores)</code></a>, which leaves out the first element, 4 itself:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
@@ -456,7 +461,6 @@ Figure&nbsp;1: The integers from 1 to 12, and the ones that <code>(divisors 12)<
 </div>
 </div>
 </div>
-<p>Neither <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> is sorted yet, because <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the elements in the order it finds them.</p>
 </div>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
@@ -477,11 +481,11 @@ Figure&nbsp;1: The integers from 1 to 12, and the ones that <code>(divisors 12)<
 <p>In sorting a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, a <strong>pivot</strong> is an element of the list with which the other elements are compared, to split them into the ones that go before it and the ones that go after it <span class="citation" data-cites="wikipedia_quicksort"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-pivot" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The pivot 4)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 2 (The pivot 4)</strong></span> &nbsp;</p>
 <!-- no-figure: the split is two short lists, which the solution above it prints -->
 <p>In <a href="#/sol-pivot-split" class="quarto-xref">Solution&nbsp;2</a>, the <a href="#/def-pivot">pivot</a> is 4. The elements 1, 3, and 0 go before it, and the elements 5, 8, 7, and 12 go after it.</p>
 </div>
-</section><section class="slide level2"><p>Splitting each of the two lists again, in the same way, sorts the whole list.</p>
+</section><section class="slide level2"><p>Neither list in <a href="#/sol-pivot-split" class="quarto-xref">Solution&nbsp;2</a> is sorted yet, because <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> keeps the elements in the order it finds them. Splitting each of the two lists again, in the same way, sorts the whole list.</p>
 </section><section class="slide level2 scrollable"><div id="def-quicksort" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Quicksort)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: quicksort is an algorithm, so its steps define it -->
@@ -494,7 +498,7 @@ Figure&nbsp;1: The integers from 1 to 12, and the ones that <code>(divisors 12)<
 </ol>
 </div>
 </section><section class="slide level2"><div id="exm-quicksort-calls" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The calls that sort eight numbers)</strong></span> <a href="#/fig-quicksort-calls" class="quarto-xref">Figure&nbsp;2</a> draws every <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> that <a href="#/def-quicksort">quicksort</a> sorts on the way to sorting <code>scores</code>, when each <a href="#/def-pivot">pivot</a> is the first element of its list. Under each list that it splits are the two lists from the split, which leave out the pivot. A list with no elements or one element is not split.</p>
+<p><span class="theorem-title"><strong>Example 3 (The calls that sort eight numbers)</strong></span> <a href="#/fig-quicksort-calls" class="quarto-xref">Figure&nbsp;2</a> draws every <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> that <a href="#/def-quicksort">quicksort</a> sorts on the way to sorting <code>scores</code>, when each <a href="#/def-pivot">pivot</a> is the first element of its list. Under each list that it splits are the two lists from the split, which leave out the pivot. A list with no elements or one element is not split.</p>
 <div id="fig-quicksort-calls" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-quicksort-calls-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The lists that <a href="#/def-quicksort">quicksort</a> sorts, starting from <code>scores</code>.
@@ -588,7 +592,14 @@ Figure&nbsp;2: The lists that <a href="#/def-quicksort">quicksort</a> sorts, sta
 <p>What would <code>(quicksort (list 3 1 3 2))</code> return?</p>
 </div>
 </section><section class="slide level2"><div id="sol-quicksort-repeats" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><code>quicksort</code> would return the sorted <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> with one 3 missing. The first 3 is the <a href="#/def-pivot">pivot</a>, and the other 3 is neither less than 3 nor greater than 3, so both filters drop it:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><code>quicksort</code> would return the sorted <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> with one 3 missing. The first 3 is the <a href="#/def-pivot">pivot</a>, and the other 3 is neither less than 3 nor greater than 3, so both filters drop it.</p>
+<p>With <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29" class="racket-doc-link" title=">= in the Racket documentation"><code>&gt;=</code></a> in the second <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a>, as in <a href="#/sol-quicksort" class="quarto-xref">Solution&nbsp;3</a>, every other element passes exactly one of the two tests, so none is lost.</p>
+</div>
+</section><section class="slide level2"><div id="exm-quicksort-strict" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Quicksort with two strict tests)</strong></span> &nbsp;</p>
+<!-- no-figure: a definition has nothing to plot -->
+<!-- check-example-placement: allow: this code is the changed quicksort that the exercise just answered asks about -->
+<p><code>quicksort-strict</code> is the <code>quicksort</code> of <a href="#/sol-quicksort" class="quarto-xref">Solution&nbsp;3</a> with <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29" class="racket-doc-link" title="> in the Racket documentation"><code>&gt;</code></a> in place of <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29" class="racket-doc-link" title=">= in the Racket documentation"><code>&gt;=</code></a>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-4" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
@@ -606,11 +617,7 @@ Figure&nbsp;2: The lists that <a href="#/def-quicksort">quicksort</a> sorts, sta
 <span id="cb8-7"><a aria-label="7"></a>                 <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&lt;</span> x p<span class="op">))</span> others<span class="op">))</span></span>
 <span id="cb8-8"><a aria-label="8"></a>                <span class="op">(</span><span class="kw">list</span> p<span class="op">)</span></span>
 <span id="cb8-9"><a aria-label="9"></a>                <span class="op">(</span>quicksort-strict</span>
-<span id="cb8-10"><a aria-label="10"></a>                 <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&gt;</span> x p<span class="op">))</span> others<span class="op">))))))</span></span>
-<span id="cb8-11"><a aria-label="11"></a><span class="op">(</span>quicksort-strict <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb8-12"><a aria-label="12"></a><span class="co">; '(1 2 3)</span></span>
-<span id="cb8-13"><a aria-label="13"></a><span class="op">(</span>quicksort <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
-<span id="cb8-14"><a aria-label="14"></a><span class="co">; '(1 2 3 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-10"><a aria-label="10"></a>                 <span class="op">(</span><span class="kw">filter</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(&gt;</span> x p<span class="op">))</span> others<span class="op">))))))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -627,17 +634,43 @@ Figure&nbsp;2: The lists that <a href="#/def-quicksort">quicksort</a> sorts, sta
 <span id="cb9-9"><a aria-label="9"></a>    p,</span>
 <span id="cb9-10"><a aria-label="10"></a>    <span class="fu">quicksort_strict</span>(<span class="fu">Filter</span>(<span class="cf">function</span>(y) y <span class="sc">&gt;</span> p, others))</span>
 <span id="cb9-11"><a aria-label="11"></a>  )</span>
-<span id="cb9-12"><a aria-label="12"></a>}</span>
-<span id="cb9-13"><a aria-label="13"></a><span class="fu">quicksort_strict</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>))</span>
-<span id="cb9-14"><a aria-label="14"></a><span class="co">#&gt; [1] 1 2 3</span></span>
-<span id="cb9-15"><a aria-label="15"></a><span class="fu">quicksort</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>))</span>
-<span id="cb9-16"><a aria-label="16"></a><span class="co">#&gt; [1] 1 2 3 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-12"><a aria-label="12"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>With <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e~3d%29%29" class="racket-doc-link" title=">= in the Racket documentation"><code>&gt;=</code></a>, every other element passes exactly one of the two tests, so none is lost.</p>
+</div>
+</section><section class="slide level2"><div id="exm-quicksort-strict-call" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (The repeated number that strict tests lose)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is the two short lists that two calls return -->
+<p>In <code>quicksort-strict</code> from <a href="#/exm-quicksort-strict" class="quarto-xref">Example&nbsp;4</a>, an element equal to the <a href="#/def-pivot">pivot</a> passes neither test. So <code>quicksort-strict</code> loses one 3 from the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> of 3, 1, 3, and 2. The <code>quicksort</code> of <a href="#/sol-quicksort" class="quarto-xref">Solution&nbsp;3</a> keeps both:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
+<li><a href="#tabset-5-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span>quicksort-strict <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">; '(1 2 3)</span></span>
+<span id="cb10-3"><a aria-label="3"></a><span class="op">(</span>quicksort <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb10-4"><a aria-label="4"></a><span class="co">; '(1 2 3 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">quicksort_strict</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>))</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="co">#&gt; [1] 1 2 3</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="fu">quicksort</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">2</span>))</span>
+<span id="cb11-4"><a aria-label="4"></a><span class="co">#&gt; [1] 1 2 3 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

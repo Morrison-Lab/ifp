@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 23:49:44 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:10:07 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -373,7 +373,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-tip" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A tip with a usual rate)</strong></span> <code>tip</code> takes a restaurant bill and a rate, and returns the tip. Its <a href="#/def-default-argument">default argument</a> for the rate is 0.2, so a call can give the bill alone:</p>
+<p><span class="theorem-title"><strong>Example 1 (A tip with a usual rate)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example draws the tips -->
+<p><code>tip</code> takes a restaurant bill and a rate, and returns the tip. Its <a href="#/def-default-argument">default argument</a> for the rate is 0.2, so a call can give the bill alone:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -405,7 +407,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p><a href="#/fig-tip" class="quarto-xref">Figure&nbsp;1</a> shows both ways to call it, for bills from 0 to 100 dollars.</p>
+</div>
+</section><section class="slide level2"><div id="exm-tip-lines" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Tips at the usual rate and at another rate)</strong></span> <a href="#/fig-tip" class="quarto-xref">Figure&nbsp;1</a> shows what the <code>tip</code> of <a href="#/exm-tip" class="quarto-xref">Example&nbsp;1</a> returns for bills from 0 to 100 dollars, with and without a rate in the call.</p>
 <div id="fig-tip" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-tip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill. The dashed line leaves out the rate, so <code>tip</code> uses its default, 0.2. The solid line gives the rate 0.15.
@@ -468,13 +472,16 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <p><span class="theorem-title"><strong>Definition 2 (Named parameter)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the definition is about how a call is written, which an equation does not show -->
 <p>A <strong>named parameter</strong> is a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> whose argument a call can mark with a name, so that the place of the argument in the call does not matter <span class="citation" data-cites="wikipedia_named_parameter wiktionary_named_parameter"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-named-parameter-languages" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Named parameters in Racket and in R). </span>The two languages mark a <a href="#/def-named-parameter">named parameter</a> differently:</p>
 <ul>
-<li>In Racket, the name is a keyword, which starts with <code>#:</code>. The keyword goes before the parameter in the definition, and before its argument in a call.</li>
+<li>In Racket, the name is a keyword, which starts with <code>#:</code>. The keyword goes before the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> in the definition, and before its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> in a call.</li>
 <li>In R, the name is the parameter’s own name. A call of a function like the ones on this page can name any of its parameters: <code>y = 5</code> gives the argument 5 to the parameter <code>y</code>.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-speed" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Naming the distance and the time)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (Naming the distance and the time)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is about how a call is written, and its values are two equal numbers -->
 <p>If <code>speed</code> told its two arguments apart by their order, a reader of <code>(speed 10 2)</code> could not tell which number is the distance. With <a href="#/def-named-parameter">named parameters</a>, the call says so, and the two arguments can come in either order:</p>
 <div class="panel-tabset" data-group="language">
@@ -493,31 +500,56 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 <span id="cb5-6"><a aria-label="6"></a><span class="co">; 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In <code>#:time time</code>, the keyword <code>#:time</code> is what a call writes, and <code>time</code> is the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that the body uses. A call of this <code>speed</code> must write both keywords:</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span>speed <span class="dv">10</span> <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="co">; speed: arity mismatch;</span></span>
-<span id="cb6-3"><a aria-label="3"></a><span class="co">;  the expected number of arguments does not match the given number</span></span>
-<span id="cb6-4"><a aria-label="4"></a><span class="co">;   expected: 0 plus arguments with keywords #:distance and #:time</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="co">;   given: 2</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">;   arguments...:</span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="co">;    10</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="co">;    2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
 </div>
 <div id="tabset-3-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>speed <span class="ot">&lt;-</span> <span class="cf">function</span>(distance, time) {</span>
-<span id="cb7-2"><a aria-label="2"></a>  distance <span class="sc">/</span> time</span>
-<span id="cb7-3"><a aria-label="3"></a>}</span>
-<span id="cb7-4"><a aria-label="4"></a><span class="fu">speed</span>(<span class="at">distance =</span> <span class="dv">10</span>, <span class="at">time =</span> <span class="dv">2</span>)</span>
-<span id="cb7-5"><a aria-label="5"></a><span class="co">#&gt; [1] 5</span></span>
-<span id="cb7-6"><a aria-label="6"></a><span class="fu">speed</span>(<span class="at">time =</span> <span class="dv">2</span>, <span class="at">distance =</span> <span class="dv">10</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a><span class="co">#&gt; [1] 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>speed <span class="ot">&lt;-</span> <span class="cf">function</span>(distance, time) {</span>
+<span id="cb6-2"><a aria-label="2"></a>  distance <span class="sc">/</span> time</span>
+<span id="cb6-3"><a aria-label="3"></a>}</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="fu">speed</span>(<span class="at">distance =</span> <span class="dv">10</span>, <span class="at">time =</span> <span class="dv">2</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; [1] 5</span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="fu">speed</span>(<span class="at">time =</span> <span class="dv">2</span>, <span class="at">distance =</span> <span class="dv">10</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a><span class="co">#&gt; [1] 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>R also allows the call <code>speed(10, 2)</code>, which goes by order.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-speed-keywords" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (A keyword and its parameter). </span>In the Racket definition of <code>speed</code> in <a href="#/exm-speed" class="quarto-xref">Example&nbsp;3</a>, <code>#:time time</code> holds two names. The keyword <code>#:time</code> is what a call writes, and <code>time</code> is the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that the body uses.</p>
+</div>
+</section><section class="slide level2"><div id="exm-speed-no-names" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Leaving out the names)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one call, which gives an error in Racket and a number in R -->
+<p>This call of the <code>speed</code> in <a href="#/exm-speed" class="quarto-xref">Example&nbsp;3</a> leaves out the names:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
+<li><a href="#tabset-4-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span>speed <span class="dv">10</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="co">; speed: arity mismatch;</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co">;  the expected number of arguments does not match the given number</span></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="co">;   expected: 0 plus arguments with keywords #:distance and #:time</span></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co">;   given: 2</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">;   arguments...:</span></span>
+<span id="cb7-7"><a aria-label="7"></a><span class="co">;    10</span></span>
+<span id="cb7-8"><a aria-label="8"></a><span class="co">;    2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Neither keyword <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> has a default, so a call must write both keywords.</p>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">speed</span>(<span class="dv">10</span>, <span class="dv">2</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co">#&gt; [1] 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>R matches the two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a> to the <a href="../chapters/writing-functions.html#def-racket-define">parameters</a> by their order.</p>
 </div>
 </div>
 </div>
@@ -525,9 +557,9 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 </section><section class="slide level2"><div id="exr-named-calls" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (One argument with a name and one without)</strong></span> An R call can name some arguments and not others. For a function like the one below, R first gives each named argument to its <a href="../chapters/writing-functions.html#def-racket-define">parameter</a>. Then it gives the other arguments, in order, to the parameters that are left. This function has two parameters:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>take_away <span class="ot">&lt;-</span> <span class="cf">function</span>(start, amount) {</span>
-<span id="cb8-2"><a aria-label="2"></a>  start <span class="sc">-</span> amount</span>
-<span id="cb8-3"><a aria-label="3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>take_away <span class="ot">&lt;-</span> <span class="cf">function</span>(start, amount) {</span>
+<span id="cb9-2"><a aria-label="2"></a>  start <span class="sc">-</span> amount</span>
+<span id="cb9-3"><a aria-label="3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>What does <code>take_away(amount = 10, 3)</code> return?</p>
@@ -535,13 +567,13 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 </section><section class="slide level2"><div id="sol-named-calls" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>The call in <a href="#/exr-named-calls" class="quarto-xref">Exercise&nbsp;2</a> names one argument, which makes <code>amount</code> 10. The 3 goes to the <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that is left, <code>start</code>, although it is second in the call. So the call returns <span class="math inline">\(3 - 10 = -7\)</span>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>take_away <span class="ot">&lt;-</span> <span class="cf">function</span>(start, amount) {</span>
-<span id="cb9-2"><a aria-label="2"></a>  start <span class="sc">-</span> amount</span>
-<span id="cb9-3"><a aria-label="3"></a>}</span>
-<span id="cb9-4"><a aria-label="4"></a><span class="fu">take_away</span>(<span class="at">amount =</span> <span class="dv">10</span>, <span class="dv">3</span>)</span>
-<span id="cb9-5"><a aria-label="5"></a><span class="co">#&gt; [1] -7</span></span>
-<span id="cb9-6"><a aria-label="6"></a><span class="fu">take_away</span>(<span class="dv">10</span>, <span class="dv">3</span>)</span>
-<span id="cb9-7"><a aria-label="7"></a><span class="co">#&gt; [1] 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>take_away <span class="ot">&lt;-</span> <span class="cf">function</span>(start, amount) {</span>
+<span id="cb10-2"><a aria-label="2"></a>  start <span class="sc">-</span> amount</span>
+<span id="cb10-3"><a aria-label="3"></a>}</span>
+<span id="cb10-4"><a aria-label="4"></a><span class="fu">take_away</span>(<span class="at">amount =</span> <span class="dv">10</span>, <span class="dv">3</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a><span class="co">#&gt; [1] -7</span></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="fu">take_away</span>(<span class="dv">10</span>, <span class="dv">3</span>)</span>
+<span id="cb10-7"><a aria-label="7"></a><span class="co">#&gt; [1] 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>With no names, as in the second call, <code>start</code> is the first argument.</p>
@@ -553,41 +585,43 @@ Figure&nbsp;1: The tip that the function <code>tip</code> returns for each bill.
 </section><section class="slide level2"><div id="sol-label-price" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>In <a href="#/exr-label-price" class="quarto-xref">Exercise&nbsp;3</a>, most sales have a count of 1 and a discount of 0, so 1 and 0 are the <a href="#/def-default-argument">default arguments</a>:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-4" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
-<li><a href="#tabset-4-2">R</a></li>
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
+<li><a href="#tabset-5-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-4-1">
+<div id="tabset-5-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>total price #:count <span class="op">[</span>count <span class="dv">1</span><span class="op">]</span> #:discount <span class="op">[</span>discount <span class="dv">0</span><span class="op">])</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  <span class="op">(-</span> <span class="op">(*</span> count price<span class="op">)</span> discount<span class="op">))</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="op">(</span>total <span class="dv">8</span><span class="op">)</span></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="co">; 8</span></span>
-<span id="cb10-5"><a aria-label="5"></a><span class="op">(</span>total <span class="dv">8</span> #:discount <span class="dv">1</span><span class="op">)</span></span>
-<span id="cb10-6"><a aria-label="6"></a><span class="co">; 7</span></span>
-<span id="cb10-7"><a aria-label="7"></a><span class="op">(</span>total <span class="dv">8</span> #:count <span class="dv">3</span> #:discount <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb10-8"><a aria-label="8"></a><span class="co">; 20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>total price #:count <span class="op">[</span>count <span class="dv">1</span><span class="op">]</span> #:discount <span class="op">[</span>discount <span class="dv">0</span><span class="op">])</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="op">(-</span> <span class="op">(*</span> count price<span class="op">)</span> discount<span class="op">))</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="op">(</span>total <span class="dv">8</span><span class="op">)</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="co">; 8</span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="op">(</span>total <span class="dv">8</span> #:discount <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb11-6"><a aria-label="6"></a><span class="co">; 7</span></span>
+<span id="cb11-7"><a aria-label="7"></a><span class="op">(</span>total <span class="dv">8</span> #:count <span class="dv">3</span> #:discount <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb11-8"><a aria-label="8"></a><span class="co">; 20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-4-2">
+<div id="tabset-5-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>total <span class="ot">&lt;-</span> <span class="cf">function</span>(price, <span class="at">count =</span> <span class="dv">1</span>, <span class="at">discount =</span> <span class="dv">0</span>) {</span>
-<span id="cb11-2"><a aria-label="2"></a>  count <span class="sc">*</span> price <span class="sc">-</span> discount</span>
-<span id="cb11-3"><a aria-label="3"></a>}</span>
-<span id="cb11-4"><a aria-label="4"></a><span class="fu">total</span>(<span class="dv">8</span>)</span>
-<span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt; [1] 8</span></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="fu">total</span>(<span class="dv">8</span>, <span class="at">discount =</span> <span class="dv">1</span>)</span>
-<span id="cb11-7"><a aria-label="7"></a><span class="co">#&gt; [1] 7</span></span>
-<span id="cb11-8"><a aria-label="8"></a><span class="fu">total</span>(<span class="dv">8</span>, <span class="at">count =</span> <span class="dv">3</span>, <span class="at">discount =</span> <span class="dv">4</span>)</span>
-<span id="cb11-9"><a aria-label="9"></a><span class="co">#&gt; [1] 20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>total <span class="ot">&lt;-</span> <span class="cf">function</span>(price, <span class="at">count =</span> <span class="dv">1</span>, <span class="at">discount =</span> <span class="dv">0</span>) {</span>
+<span id="cb12-2"><a aria-label="2"></a>  count <span class="sc">*</span> price <span class="sc">-</span> discount</span>
+<span id="cb12-3"><a aria-label="3"></a>}</span>
+<span id="cb12-4"><a aria-label="4"></a><span class="fu">total</span>(<span class="dv">8</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a><span class="co">#&gt; [1] 8</span></span>
+<span id="cb12-6"><a aria-label="6"></a><span class="fu">total</span>(<span class="dv">8</span>, <span class="at">discount =</span> <span class="dv">1</span>)</span>
+<span id="cb12-7"><a aria-label="7"></a><span class="co">#&gt; [1] 7</span></span>
+<span id="cb12-8"><a aria-label="8"></a><span class="fu">total</span>(<span class="dv">8</span>, <span class="at">count =</span> <span class="dv">3</span>, <span class="at">discount =</span> <span class="dv">4</span>)</span>
+<span id="cb12-9"><a aria-label="9"></a><span class="co">#&gt; [1] 20</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>The <a href="#/def-named-parameter">named parameters</a> let a call give the discount and leave out the count. If the Racket definition had no keywords, as in <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (total price [count 1] [discount 0]) ...)</code></a>, then a call that gives the discount would have to give the count too, as in <code>(total 8 1 1)</code>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-label-price-keywords" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Keywords in the definition of <code>total</code>). </span>The <a href="#/def-named-parameter">named parameters</a> of <code>total</code> in <a href="#/sol-label-price" class="quarto-xref">Solution&nbsp;3</a> let a call give the discount and leave out the count. If the Racket definition had no keywords, as in <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (total price [count 1] [discount 0]) ...)</code></a>, then a call that gives the discount would have to give the count too, as in <code>(total 8 1 1)</code>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

@@ -16,7 +16,7 @@ Calls that leave arguments out, or say which is which
 
 Published
 
-Last modified: 2026-12-31 23:49:44 (PST)
+Last modified: 2027-01-01 00:10:07 (PST)
 
 > **NOTE:**
 >
@@ -39,7 +39,9 @@ Many calls of a function use the same value for one of its arguments.
 
 > **NOTE:**
 >
-> **Example 1 (A tip with a usual rate)** `tip` takes a restaurant bill and a rate, and returns the tip. Its [default argument](#def-default-argument) for the rate is 0.2, so a call can give the bill alone:
+> **Example 1 (A tip with a usual rate)**  
+>
+> `tip` takes a restaurant bill and a rate, and returns the tip. Its [default argument](#def-default-argument) for the rate is 0.2, so a call can give the bill alone:
 >
 > ## Racket
 >
@@ -67,8 +69,10 @@ Many calls of a function use the same value for one of its arguments.
 > tip(50, 0.15)
 > #> [1] 7.5
 > ```
+
+> **NOTE:**
 >
-> [Figure 1](#fig-tip) shows both ways to call it, for bills from 0 to 100 dollars.
+> **Example 2 (Tips at the usual rate and at another rate)** [Figure 1](#fig-tip) shows what the `tip` of [Example 1](#exm-tip) returns for bills from 0 to 100 dollars, with and without a rate in the call.
 >
 > [![Two straight lines through the origin, tip in dollars against bill in dollars. The dashed line for (tip bill) reaches 20 at a bill of 100. The solid line for (tip bill 0.15) reaches 15.](named-default-parameters_files/figure-html/tip-plot-1.png)](named-default-parameters_files/figure-html/tip-plot-1.png "Figure 1: The tip that the function tip returns for each bill. The dashed line leaves out the rate, so tip uses its default, 0.2. The solid line gives the rate 0.15.")
 >
@@ -120,13 +124,17 @@ When a function has several arguments, names make a call easier to read.
 > **Definition 2 (Named parameter)**  
 >
 > A **named parameter** is a [parameter](../chapters/writing-functions.llms.md#def-racket-define) whose argument a call can mark with a name, so that the place of the argument in the call does not matter [\[3\]](#ref-wikipedia_named_parameter), [\[4\]](#ref-wiktionary_named_parameter).
+
+> **NOTE:**
 >
-> - In Racket, the name is a keyword, which starts with `#:`. The keyword goes before the parameter in the definition, and before its argument in a call.
+> *Remark 1* (Named parameters in Racket and in R). The two languages mark a [named parameter](#def-named-parameter) differently:
+>
+> - In Racket, the name is a keyword, which starts with `#:`. The keyword goes before the [parameter](../chapters/writing-functions.llms.md#def-racket-define) in the definition, and before its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) in a call.
 > - In R, the name is the parameter’s own name. A call of a function like the ones on this page can name any of its parameters: `y = 5` gives the argument 5 to the parameter `y`.
 
 > **NOTE:**
 >
-> **Example 2 (Naming the distance and the time)**  
+> **Example 3 (Naming the distance and the time)**  
 >
 > If `speed` told its two arguments apart by their order, a reader of `(speed 10 2)` could not tell which number is the distance. With [named parameters](#def-named-parameter), the call says so, and the two arguments can come in either order:
 >
@@ -143,7 +151,31 @@ When a function has several arguments, names make a call easier to read.
 > ; 5
 > ```
 >
-> In `#:time time`, the keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-racket-define) that the body uses. A call of this `speed` must write both keywords:
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> speed <- function(distance, time) {
+>   distance / time
+> }
+> speed(distance = 10, time = 2)
+> #> [1] 5
+> speed(time = 2, distance = 10)
+> #> [1] 5
+> ```
+
+> **NOTE:**
+>
+> *Remark 2* (A keyword and its parameter). In the Racket definition of `speed` in [Example 3](#exm-speed), `#:time time` holds two names. The keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-racket-define) that the body uses.
+
+> **NOTE:**
+>
+> **Example 4 (Leaving out the names)**  
+>
+> This call of the `speed` in [Example 3](#exm-speed) leaves out the names:
+>
+> ## Racket
 >
 > Show code
 >
@@ -158,21 +190,18 @@ When a function has several arguments, names make a call easier to read.
 > ;    2
 > ```
 >
+> Neither keyword [parameter](../chapters/writing-functions.llms.md#def-racket-define) has a default, so a call must write both keywords.
+>
 > ## R
 >
 > Show code
 >
 > ``` downlit
-> speed <- function(distance, time) {
->   distance / time
-> }
-> speed(distance = 10, time = 2)
-> #> [1] 5
-> speed(time = 2, distance = 10)
+> speed(10, 2)
 > #> [1] 5
 > ```
 >
-> R also allows the call `speed(10, 2)`, which goes by order.
+> R matches the two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) to the [parameters](../chapters/writing-functions.llms.md#def-racket-define) by their order.
 
 > **NOTE:**
 >
@@ -246,8 +275,10 @@ When a function has several arguments, names make a call easier to read.
 > total(8, count = 3, discount = 4)
 > #> [1] 20
 > ```
+
+> **NOTE:**
 >
-> The [named parameters](#def-named-parameter) let a call give the discount and leave out the count. If the Racket definition had no keywords, as in [`(define (total price [count 1] [discount 0]) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"), then a call that gives the discount would have to give the count too, as in `(total 8 1 1)`.
+> *Remark 3* (Keywords in the definition of `total`). The [named parameters](#def-named-parameter) of `total` in [Solution 3](#sol-label-price) let a call give the discount and leave out the count. If the Racket definition had no keywords, as in [`(define (total price [count 1] [discount 0]) ...)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"), then a call that gives the discount would have to give the count too, as in `(total 8 1 1)`.
 
 # Definitions on this page
 
