@@ -3,6 +3,6 @@
 
 In the Racket definition of `speed` in @exm-speed, `#:time time` holds two names.
 The keyword `#:time` is what a call writes,
-and `time` is the [parameter](#def-racket-define) that the body uses.
+and `time` is the [parameter](#def-parameter) that the body uses.
 
 :::

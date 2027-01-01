@@ -10,7 +10,7 @@ written in one of three forms
 - a variable, such as $x$;
 - $\lambda x.\, M$,
   where $x$ is a variable and $M$ is a lambda term:
-  the function with [parameter](#def-racket-define) $x$ and body $M$;
+  the function with [parameter](#def-parameter) $x$ and body $M$;
 - $M\; N$,
   where $M$ and $N$ are lambda terms:
   the function $M$ applied to the [argument](@mcs:def-argument) $N$.
