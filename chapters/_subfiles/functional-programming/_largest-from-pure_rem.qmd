@@ -1,0 +1,8 @@
+::: {#rem-largest-from-pure}
+#### State passed as an argument
+
+The `largest-from` of @sol-state-as-argument changes no [variable](#def-variable),
+and its value depends only on its [arguments](@mcs:def-argument),
+so it is [pure](#def-pure-function).
+
+:::

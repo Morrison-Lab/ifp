@@ -3,10 +3,9 @@
 
 <!-- no-figure: the example compares the values of two short expressions -->
 
-For a number $x$, $x - x = 0$.
-Here `clicker` is a counter from `make-counter` in @exm-make-counter.
-It can return different values each time it is called,
-so the difference of two calls of `clicker` need not be 0:
+`clicker` is a counter from `make-counter` in @exm-make-counter.
+For a number $x$, $x - x = 0$,
+but two calls of `clicker` return different values:
 
 :::: {.panel-tabset group="language"}
 
@@ -30,7 +29,5 @@ clicker() - clicker()
 
 The first call returns 1 and the second returns 2,
 so the difference is $1 - 2 = -1$.
-Swapping the two calls would give $2 - 1 = 1$,
-so the difference depends on the order of the calls.
 
 :::

@@ -1,0 +1,32 @@
+::: {#exm-ticket}
+#### A function that counts its own calls
+
+<!-- no-figure: the box is three calls and the counts 1, 2, and 3 -->
+
+`ticket` is a counter that `make-counter` from @exm-make-counter makes:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define ticket (make-counter))
+(list (ticket) (ticket) (ticket))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+ticket <- make_counter()
+c(ticket(), ticket(), ticket())
+```
+
+::::
+
+The call of `make-counter` is over before the first call of `ticket`.
+Still, `ticket` keeps the variable `count`,
+as `(adder 3)` in @exm-adder keeps `d`.
+
+:::

@@ -1,0 +1,31 @@
+::: {#rem-uncurry-curry}
+#### Currying and then undoing it
+
+<!-- one-point-remark-ok: the last paragraph gives the reason for the value above it -->
+
+This call [curries](#def-currying) `area` with the `curry-two` of @sol-curry-two,
+and undoes that with the `uncurry-two` of @sol-uncurry-two:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+((uncurry-two (curry-two area)) 3 5)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+uncurry_two(curry_two(area))(3, 5)
+```
+
+::::
+
+The [function](#def-program-function) that `uncurry-two` returns gives the same values as `area`,
+because `((uncurry-two (curry-two f)) x y)` is `(((curry-two f) x) y)`,
+which is `(f x y)`.
+
+:::

@@ -1,0 +1,42 @@
+::: {#exm-scope-boxes}
+#### The names that each body can use
+
+@fig-scope-boxes shows the names that the two [bodies](#def-function-body) in @exm-two-item-total can use.
+`tax-rate` is a [parameter](#def-parameter) of `two-item-total`.
+Its [scope](#def-scope) includes the body of `with-tax`.
+
+::::: {#fig-scope-boxes}
+
+```{r}
+#| label: scope-boxes-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.4
+#| out-width: 48%
+#| fig-alt: >-
+#|   Two boxes, one inside the other.
+#|   The outer box is the body of two-item-total,
+#|   where the names a, b, tax-rate and with-tax can be used.
+#|   The inner box is the body of with-tax,
+#|   where the name price can be used too.
+old_par <- par(mar = rep(0.2, 4))
+plot(
+  NULL,
+  xlim = c(0, 10), ylim = c(0, 6),
+  axes = FALSE, xlab = "", ylab = ""
+)
+rect(0.1, 0.1, 9.9, 5.9, col = "#deebf7")
+rect(1, 0.6, 9, 3.2, col = "#fdd0a2")
+text(0.5, 5.3, "body of two-item-total", adj = 0, font = 2)
+text(0.5, 4.2, "a, b, tax-rate, with-tax", adj = 0, family = "mono")
+text(1.4, 2.5, "body of with-tax", adj = 0, font = 2)
+text(1.4, 1.4, "price", adj = 0, family = "mono")
+par(old_par)
+```
+
+The names defined in each body of `two-item-total`.
+The inner body can use the names in both boxes.
+
+:::::
+
+:::

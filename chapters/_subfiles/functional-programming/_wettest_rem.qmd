@@ -1,0 +1,31 @@
+::: {#rem-wettest}
+#### The largest of three numbers, one call at a time
+
+<!-- one-point-remark-ok: the last paragraph explains the values above it -->
+
+`wettest` is a function that the `make-largest` of @sol-largest-so-far returns:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define wettest (make-largest 0))
+(list (wettest 12) (wettest 9) (wettest 15))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+wettest <- make_largest(0)
+c(wettest(12), wettest(9), wettest(15))
+```
+
+::::
+
+`wettest` does not keep the numbers themselves.
+The largest one so far is all that the next call needs.
+
+:::

@@ -26,7 +26,6 @@ circle_area(3)
 
 ::::
 
-So another part of the [program](#def-program) can use the name `circle-area` for something else,
-and the two do not interfere.
+So the rest of the [program](#def-program) can reuse that name.
 
 :::

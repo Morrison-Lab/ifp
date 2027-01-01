@@ -1,0 +1,28 @@
+::: {#exm-area-lambda-map}
+#### The same areas with a `lambda`
+
+<!-- no-figure: the example is one call and the three numbers that it returns -->
+
+`area` from @exm-curried-area takes two [arguments](@mcs:def-argument),
+so it cannot be the `f` in `(map f L)`.
+A [`lambda`](#def-lambda) that fixes the width gives the areas that @exm-curried-map found:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(map (lambda (height) (area 3 height)) (list 1 2 5))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+vapply(c(1, 2, 5), function(height) area(3, height), numeric(1))
+```
+
+::::
+
+:::

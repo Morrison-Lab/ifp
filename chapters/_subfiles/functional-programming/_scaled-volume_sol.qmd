@@ -1,8 +1,10 @@
 ::: {#sol-scaled-volume}
 
 Define the helper inside `scaled-volume`.
-The nested helper does not need its own [parameter](#def-parameter) for the factor,
-because its body is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`:
+The helper then does not need its own [parameter](#def-parameter) for the factor,
+because its [body](#def-function-body) is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`.
+The new version is `scaled-volume2`,
+since `scaled-volume` is taken:
 
 :::: {.panel-tabset group="language"}
 
@@ -31,8 +33,5 @@ scaled_volume2(1, 2, 3, 2)
 ```
 
 ::::
-
-The new version is named `scaled-volume2` here only
-because this page already defines `scaled-volume`.
 
 :::

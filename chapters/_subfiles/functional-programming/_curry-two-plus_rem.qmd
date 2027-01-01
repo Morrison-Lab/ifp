@@ -1,0 +1,30 @@
+::: {#rem-curry-two-plus}
+#### Currying `+`
+
+<!-- one-point-remark-ok: the last paragraph explains the R code above it -->
+
+The `curry-two` of @sol-curry-two also works on `+`,
+which is a [function](@mcs:def-function) of two numbers here:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(((curry-two +) 1) 2)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+curry_two(`+`)(1)(2)
+```
+
+::::
+
+In R, `+` is a function too.
+Backquotes around its name let it be passed as an [argument](@mcs:def-argument).
+
+:::

@@ -19,8 +19,8 @@ format:
 ## Source
 
 The notes on [local state variables](#def-local-state) follow section 3.1.1 of @abelson1996structure.
-@exm-make-counter and @exm-two-counters use the counter from Lecture 5A of @abelson1986sicpvideos, with new code.
-The other example, the exercises, and the figure were written for this course.
+The counter in the examples is from Lecture 5A of @abelson1986sicpvideos, with new code.
+The exercises and the figure were written for this course.
 :::
 
 ::: {.callout-note}
@@ -37,7 +37,17 @@ The function and `d` form a [closure](#def-closure).
 A closure that also changes its [variable](#def-variable), with Racket's `set!` or R's `<<-`,
 remembers values between calls, as an object does.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_make-counter_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_make-counter-order_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_ticket_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -46,6 +56,10 @@ remembers values between calls, as an object does.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_two-counters_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_two-counters-calls_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -72,12 +86,22 @@ in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s)
 
 {{< include _subfiles/functional-programming/_largest-so-far_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_wettest_rem.qmd >}}
+
 # Calls whose order matters {#sec-calls-whose-order-matters}
 
 A function with a [local state variable](#def-local-state) is not [pure](#def-pure-function),
 because changing the variable is a [side effect](#def-side-effect).
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_state-order_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_state-order-swap_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -86,6 +110,10 @@ because changing the variable is a [side effect](#def-side-effect).
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_state-as-argument_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_largest-from-pure_rem.qmd >}}
 
 # References {.unnumbered}
 
