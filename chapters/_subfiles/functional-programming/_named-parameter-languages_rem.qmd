@@ -1,0 +1,13 @@
+::: {#rem-named-parameter-languages}
+#### Named parameters in Racket and in R
+
+The two languages mark a [named parameter](#def-named-parameter) differently:
+
+- In Racket, the name is a keyword, which starts with `#:`.
+  The keyword goes before the [parameter](#def-racket-define) in the definition,
+  and before its [argument](@mcs:def-argument) in a call.
+- In R, the name is the parameter's own name.
+  A call of a function like the ones on this page can name any of its parameters:
+  `y = 5` gives the argument 5 to the parameter `y`.
+
+:::

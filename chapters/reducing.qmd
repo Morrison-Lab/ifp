@@ -24,11 +24,35 @@ The exercise uses `apply`, which hands a whole list to a function at once;
 a fold, such as Racket's `foldl`, is still to come.
 :::
 
+{{< include _subfiles/functional-programming/_apply-list_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_apply-max_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_apply-max_sol.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_spread_exr.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_spread_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_spread-no-recursion_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_spread-by-hand_exr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_spread-by-hand_sol.qmd >}}
 
 
 # References {.unnumbered}

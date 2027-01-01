@@ -1,0 +1,7 @@
+::: {#rem-spread-no-recursion}
+#### `spread` without recursion
+
+The `spread` in @sol-spread needs no [recursion](@mcs:def-recursive-algorithm): `max` and `min` already take any number of [arguments](@mcs:def-argument),
+and `apply` hands each of them the whole [list](@mcs:def-list).
+
+:::

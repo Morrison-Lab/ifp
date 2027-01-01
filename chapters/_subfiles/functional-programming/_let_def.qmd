@@ -15,10 +15,6 @@ gives each value its name,
 and returns the value of `body`, which can use those names.
 The names last only inside `body`.
 
-A `let` [expression](@mcs:def-expression) is shorthand for applying a [`lambda` expression](#def-lambda):
-it has the same value as `((lambda (name1 ... namen) body) e1 ... en)`.
-So `(let ([s (+ 1 2)]) (* s s))` and `((lambda (s) (* s s)) (+ 1 2))` both return 9.
-
 <!-- def-prose-ok: a syntax form is shown as a code template, which an equation does not show -->
 
 :::

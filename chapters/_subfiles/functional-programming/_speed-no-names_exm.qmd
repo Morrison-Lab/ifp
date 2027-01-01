@@ -1,0 +1,31 @@
+::: {#exm-speed-no-names}
+#### Leaving out the names
+
+<!-- no-figure: the example is one call, which gives an error in Racket and a number in R -->
+
+This call of the `speed` in @exm-speed leaves out the names:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+#| error: true
+(speed 10 2)
+```
+
+Each [parameter](#def-racket-define) has a keyword, so a call must write both keywords.
+
+## R
+
+```{r}
+#| code-fold: show
+speed(10, 2)
+```
+
+R matches the two [arguments](@mcs:def-argument) to the [parameters](#def-racket-define) by their order.
+
+::::
+
+:::

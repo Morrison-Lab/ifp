@@ -7,7 +7,8 @@ since `squares-of-evens` uses it.
 In `squares-of-evens`,
 `filter` keeps the even elements,
 and `map` squares the list that `filter` returns,
-as in @exm-filter and @exm-map-filter:
+as in @exm-filter and @exm-map-filter.
+The last line calls it on the list from the exercise:
 
 ```{racket}
 #| code-fold: show
@@ -17,16 +18,7 @@ as in @exm-filter and @exm-map-filter:
 (define (squares-of-evens L)
   (map square
        (filter even? L)))
-```
 
-Swapping the two calls, as `(filter even? (map square L))`, also returns 4 and 16 here,
-since a whole number and its square are both even or both odd,
-but it squares every element first.
-
-Racket returns the list of 4 and 16:
-
-```{racket}
-#| code-fold: show
 (squares-of-evens (list 1 2 3 4))
 ```
 

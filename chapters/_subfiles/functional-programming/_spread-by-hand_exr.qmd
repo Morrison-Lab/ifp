@@ -1,0 +1,6 @@
+::: {#exr-spread-by-hand}
+#### Evaluating `spread`
+
+[Evaluate](#def-evaluate) `(spread (list 4 -1 7 2))` by hand, with the `spread` from @sol-spread.
+
+:::
