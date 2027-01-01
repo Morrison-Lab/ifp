@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 19:23:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:59:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -361,7 +361,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section><section id="sec-base-cases-recursive-calls" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Base cases and recursive calls</h1>
 
-</section><section class="slide level2"><p>A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.</p>
+</section><section class="slide level2"><p>A <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursive</a> function answers some inputs directly, and answers the others from its own answers to smaller inputs.</p>
 </section><section class="slide level2"><div id="exr-stars" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Building a string of stars)</strong></span> A row of <code>n</code> stars, for a positive integer <code>n</code>, is one star followed by a row of <code>n - 1</code> stars. A row of no stars, for <code>n</code> equal to 0, is the empty string <code>""</code>.</p>
 <p>Racket’s <a href="https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29" class="racket-doc-link" title="string-append in the Racket documentation"><code>string-append</code></a> joins two strings into one: <a href="https://docs.racket-lang.org/reference/strings.html#%28def._%28%28quote._~23~25kernel%29._string-append%29%29" class="racket-doc-link" title="string-append in the Racket documentation"><code>(string-append "ab" "c")</code></a> returns <code>"abc"</code>.</p>
@@ -385,16 +385,42 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </details>
 </div>
 </div>
+</section><section class="slide level2"><div id="def-recursive-call" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Recursive call)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: where a call sits in a program has no mathematical form -->
+<!-- wiktionary-link: no-entry: recursive call -->
+<p>A <strong>recursive call</strong> is a call that a <a href="../chapters/writing-functions.html#def-program-function">program function</a> makes to itself, either directly or through a chain of calls to other <a href="../chapters/writing-functions.html#def-program-function">program functions</a> that ends by calling the first function again <span class="citation" data-cites="abelson1996structure wikipedia_recursion_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.2.1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-recursive-call" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The recursive call in <code>stars</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example sorts two calls in one line of code -->
+<p>The <a href="../chapters/writing-functions.html#def-function-body">body</a> of <code>stars</code> in <a href="#/sol-stars" class="quarto-xref">Solution&nbsp;1</a> holds the call <code>(stars (- n 1))</code>. This call is <a href="#/def-recursive-call">recursive</a>, since <code>stars</code> calls itself there. A call <code>(stars 4)</code> typed at the prompt is not recursive, since the call does not come from <code>stars</code>.</p>
+</div>
+</section><section class="slide level2"><div id="def-recursive-case" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Recursive case)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a part of a program's text has no mathematical form -->
+<!-- wiktionary-link: no-entry: recursive case -->
+<p>A <strong>recursive case</strong> of a <a href="../chapters/writing-functions.html#def-program-function">program function</a> is a case in which the function makes a <a href="#/def-recursive-call">recursive call</a> <span class="citation" data-cites="wikipedia_recursion_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-recursive-case" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The two cases of <code>stars</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example sorts two branches of one function -->
+<p>In <a href="#/sol-stars" class="quarto-xref">Solution&nbsp;1</a>, <code>stars</code> has two cases:</p>
+<ul>
+<li>When <code>n</code> is 0, <code>stars</code> returns <code>""</code> and makes no <a href="#/def-recursive-call">recursive call</a>, so this case is a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">base case</a>.</li>
+<li>When <code>n</code> is positive, <code>stars</code> calls itself on <code>n - 1</code>, so this case is a <a href="#/def-recursive-case">recursive case</a>.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="rem-stars-questions" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (The three questions, answered for <code>stars</code>). </span>The <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#rem-racket-recursion" class="cross-site-xref">three questions for writing a recursive function</a> remark applies to <code>stars</code> in <a href="#/sol-stars" class="quarto-xref">Solution&nbsp;1</a>:</p>
 <ul>
 <li>the base case answers <code>""</code> for the input 0;</li>
-<li>the recursive call is <code>(stars (- n 1))</code>, on an input one smaller;</li>
+<li>the <a href="#/def-recursive-call">recursive call</a> is <code>(stars (- n 1))</code>, on an input one smaller;</li>
 <li>the combination joins one star to the front of the result of the recursive call.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-fact" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A recursive factorial)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one branch of a recursive function, and <a href="#/fig-fact-values" class="quarto-xref">Figure&nbsp;1</a> shows how fast the values grow.</p>
+<p><span class="theorem-title"><strong>Example 3 (A recursive factorial)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one branch of a recursive function, and <a href="#/fig-fact-values" class="quarto-xref">Figure&nbsp;1</a> shows how fast the values grow.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
@@ -449,7 +475,7 @@ Figure&nbsp;1: The values of <code>fact</code> from 0 to 5, computed by the R ve
 </div></div>
 </div>
 </section><section class="slide level2"><div id="exm-factorial-process" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> Replacing each call of <code>fact</code> from <a href="#/exm-fact" class="quarto-xref">Example&nbsp;1</a> with its body shows the steps, and <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> counts the multiplications waiting at each one.</p>
+<p><span class="theorem-title"><strong>Example 4 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> Replacing each call of <code>fact</code> from <a href="#/exm-fact" class="quarto-xref">Example&nbsp;3</a> with its body shows the steps, and <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> counts the multiplications waiting at each one.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
@@ -507,11 +533,11 @@ Figure&nbsp;2: The multiplications waiting at each Racket step of <code>(fact 4)
 <span class="header-section-number">2</span> Linear recursive processes</h1>
 
 </section><section class="slide level2"><div id="def-linear-recursive-process" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Linear recursive process)</strong></span> A <strong>linear recursive process</strong> is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case <span class="citation" data-cites="abelson1996structure wiktionary_linear wiktionary_recursive wiktionary_process"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.2.1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. The length of the chain grows linearly with the input.</p>
-<p><code>(fact 4)</code> in <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;2</a> is a linear recursive process: its longest <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> holds one waiting operation for each call that has not returned, as <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Linear recursive process)</strong></span> A <strong>linear recursive process</strong> is a computation that builds up a chain of operations it cannot do yet, one for each call of a function on a smaller input, and does them only after the calls reach a base case <span class="citation" data-cites="abelson1996structure wiktionary_linear wiktionary_recursive wiktionary_process"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.2.1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. The length of the chain grows linearly with the input.</p>
+<p><code>(fact 4)</code> in <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;4</a> is a linear recursive process: its longest <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> holds one waiting operation for each call that has not returned, as <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
 </div>
 </section><section class="slide level2"><div id="exr-stars-trace" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (The steps of <code>(stars 3)</code>)</strong></span> <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;2</a> shows the steps that Racket takes to compute <code>(fact 4)</code>, replacing one call of <code>fact</code> or doing one multiplication in each step.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (The steps of <code>(stars 3)</code>)</strong></span> <a href="#/exm-factorial-process" class="quarto-xref">Example&nbsp;4</a> shows the steps that Racket takes to compute <code>(fact 4)</code>, replacing one call of <code>fact</code> or doing one multiplication in each step.</p>
 <p>List the steps that Racket takes to compute <code>(stars 3)</code> with the function <code>stars</code> from <a href="#/sol-stars" class="quarto-xref">Solution&nbsp;1</a>, replacing one call of <code>stars</code> or joining two strings in each step.</p>
 </div>
 </section><section class="slide level2"><div id="sol-stars-trace" class="proof solution">
@@ -532,8 +558,8 @@ Figure&nbsp;2: The multiplications waiting at each Racket step of <code>(fact 4)
 </div>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Matthew Flatt writes functions that process lists in <a href="https://www.youtube.com/watch?v=9eH4mX_GfOM">Processing lists</a> (5 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
-<p>David Brailsford explains recursion with factorial and shows the stack that keeps track of the calls, in <a href="https://www.youtube.com/watch?v=Mv9NEXX1VHc">What on Earth is Recursion?</a> (10 min) <span class="citation" data-cites="brailsford2014recursion"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Matthew Flatt writes functions that process lists in <a href="https://www.youtube.com/watch?v=9eH4mX_GfOM">Processing lists</a> (5 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>David Brailsford explains recursion with factorial and shows the stack that keeps track of the calls, in <a href="https://www.youtube.com/watch?v=Mv9NEXX1VHc">What on Earth is Recursion?</a> (10 min) <span class="citation" data-cites="brailsford2014recursion"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
@@ -547,28 +573,33 @@ Figure&nbsp;2: The multiplications waiting at each Racket step of <code>(fact 4)
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
-<div id="ref-wiktionary_linear" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_recursion_computer_science" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Recursion (computer science) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Recursion_(computer_science)">https://en.wikipedia.org/wiki/Recursion_(computer_science)</a>
+</div>
+</div>
+<div id="ref-wiktionary_linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Linear — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/linear">https://en.wiktionary.org/wiki/linear</a>
 </div>
 </div>
 <div id="ref-wiktionary_recursive" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Recursive — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/recursive">https://en.wiktionary.org/wiki/recursive</a>
 </div>
 </div>
 <div id="ref-wiktionary_process" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Process — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/process">https://en.wiktionary.org/wiki/process</a>
 </div>
 </div>
 <div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">M. Flatt, <span>“How to design programs <span>‘light’</span> videos.”</span> University of Utah, 2014. Available: <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a>
 </div>
 </div>
 <div id="ref-brailsford2014recursion" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">D. Brailsford, <span>“What on earth is recursion?”</span> Computerphile, YouTube, 2014. Available: <a href="https://www.youtube.com/watch?v=Mv9NEXX1VHc">https://www.youtube.com/watch?v=Mv9NEXX1VHc</a>
 </div>
 </div>

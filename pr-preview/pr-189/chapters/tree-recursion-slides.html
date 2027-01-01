@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 19:23:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:59:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -361,7 +361,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section><section id="sec-calls-that-branch" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Calls that branch</h1>
 
-</section><section class="slide level2"><p>A function that calls itself more than once in its recursive case builds a tree of calls rather than a chain.</p>
+</section><section class="slide level2"><p>A function that calls itself more than once in its <a href="../chapters/recursive-functions.html#def-recursive-case">recursive case</a> builds a tree of calls rather than a chain.</p>
 <div id="exm-grid-paths" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Counting the paths across a grid)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example comes first, so that the definition after it can point to a function the reader knows -->
@@ -449,7 +449,7 @@ Figure&nbsp;2: The calls that evaluate <code>(paths 2 2)</code>, with the repeat
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-tree-recursion-memory" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Time follows the whole tree, and memory follows one branch). </span>A <a href="#/def-tree-recursive-process">tree-recursive process</a> takes time for every call in its tree. It does not need memory for all of them at once. When a call returns, the computer keeps only its value. So the calls that are open at any moment lie on one branch, from the root down to the call being evaluated <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.2.2]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Memory holds one path of the tree, not all of it). </span>A <a href="#/def-tree-recursive-process">tree-recursive process</a> takes time for every call in its tree. It does not need memory for all of them at once. When a call returns, the computer keeps only its value. So the calls that are open at any moment lie on one <a href="https://morrison-lab.github.io/dsc/chapters/walks.html#def-graph-path" class="cross-site-xref">path</a>, from the root down to the call being evaluated <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.2.2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Gerald Jay Sussman traces the tree of calls that the recursive Fibonacci function makes, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=2252s">Lecture 1B, from 37:32</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
@@ -457,7 +457,7 @@ Figure&nbsp;2: The calls that evaluate <code>(paths 2 2)</code>, with the repeat
 </section></section><section><section id="sec-repeated-calls" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Repeated calls</h1>
 
-</section><section class="slide level2"><p>The branches of the tree can make the same call many times.</p>
+</section><section class="slide level2"><p>Different parts of the <a href="https://morrison-lab.github.io/dsc/chapters/trees.html#def-tree" class="cross-site-xref">tree</a> can make the same call many times.</p>
 <div id="exr-grid-paths-repeats" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Counting a repeated call)</strong></span> In <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a>, <code>(paths 2 2)</code> leads to <code>(paths 1 1)</code> twice. A larger grid repeats more calls.</p>
 <p>How many times does evaluating <code>(paths 3 3)</code> call <code>(paths 1 1)</code>?</p>

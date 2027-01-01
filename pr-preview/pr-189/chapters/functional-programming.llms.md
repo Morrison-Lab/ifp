@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-31 19:23:25 (PST)
+Last modified: 2026-12-31 23:59:43 (PST)
 
 > **NOTE:**
 >
@@ -72,7 +72,7 @@ Last modified: 2026-12-31 19:23:25 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (The fourth idea: programs are mathematics). The fourth idea behind [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is that [programs](#def-program) are mathematics. A [pure function](../chapters/pure-functions.llms.md#def-pure-function) is a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value).
+> *Remark 4* (The fourth idea: programs are mathematics). The fourth idea behind [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) is that [programs](#def-program) are mathematics. A [pure function](../chapters/pure-functions.llms.md#def-pure-function) that returns a value for every [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) computes a [mathematical function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function), so [the reasoning of algebra and proof applies to programs](../chapters/pure-functions.llms.md#rem-replace-by-value) built from them.
 
 > **NOTE:**
 >

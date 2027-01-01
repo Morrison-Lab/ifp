@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 19:23:25 (PST)
+Last modified: 2026-12-31 23:59:43 (PST)
 
 > **NOTE:**
 >
@@ -86,7 +86,7 @@ The [Introduction](../chapters/functional-programming.llms.md) page stated [four
 >
 >   Each of these is a [side effect](../chapters/pure-functions.llms.md#def-side-effect). A program that tracks something that changes, such as a bank balance or the board in a game, must pass the current state into each function and return the new state, which takes more code than changing a variable. Hudak [\[3\]](#ref-hudak1989conception) lists input, output and state-oriented computation among the open research areas of functional languages.
 >
-> - Deep recursion. A loop written as recursion makes one nested call per step. A language that does not reuse memory for [tail calls](../chapters/tail-recursion.llms.md) keeps every step’s call open until the steps after it finish, so a long input can use up the [call stack](https://en.wikipedia.org/wiki/Call_stack), the memory set aside for calls. R is one such language: it stops with an error once evaluation nests deeper than its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html) allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) of R 4.4 and later. Racket [reuses that memory for tail calls](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29). An error deep in a recursion also prints a long list of nested calls to read.
+> - Deep recursion. A loop written as recursion makes one nested call per step. A language that does not reuse memory for [tail calls](../chapters/tail-recursion.llms.md) keeps every step’s call open until the steps after it finish, so a long input can use up the memory set aside for the [call stack](../chapters/tail-recursion.llms.md#def-call-stack). R is one such language: it stops with an error once evaluation nests deeper than its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html) allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) of R 4.4 and later. Racket [reuses that memory for tail calls](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29). An error deep in a recursion also prints a long list of nested calls to read.
 >
 > - Learning. A programmer used to changing variables in loops can find these unfamiliar at first:
 >
