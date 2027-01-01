@@ -16,7 +16,7 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2026-12-31 16:15:59 (PST)
+Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ Last modified: 2026-12-31 16:15:59 (PST)
 
 # 1 Remembering between calls
 
-The function that `(adder 3)` returns in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) still knows `d` after `adder` has returned. Such a function is called a [closure](../chapters/closures.llms.md). If it also changes the variable, with Racket’s [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") or R’s `<<-`, it remembers values between calls, as an object does.
+The function that `(adder 3)` returns in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) still knows `d` after `adder` has returned. The function and `d` form a [closure](../chapters/closures.llms.md#def-closure). A closure that also changes its [variable](../chapters/functional-programming.llms.md#def-variable), with Racket’s [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") or R’s `<<-`, remembers values between calls, as an object does.
 
 > **NOTE:**
 >

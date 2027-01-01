@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:15:59 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 16:23:04 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -357,13 +357,24 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <!-- The racket engine replays only this page's earlier chunks,
 so this hidden chunk repeats the definitions that the examples below
 take from earlier pages. -->
-<div id="exm-adder" class="theorem example">
+<p>A function made inside another function can still use the outer function’s <a href="../chapters/functional-programming.html#def-variable">variables</a>, even after the outer function has returned.</p>
+<div id="def-closure" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Closure)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a value that a program makes has no mathematical form -->
+<p>A <strong>closure</strong> is a function in a <a href="../chapters/functional-programming.html#def-program">program</a>, with or without a name, together with the <a href="../chapters/functional-programming.html#def-variable">variables</a> that its <a href="../chapters/writing-functions.html#def-function-body">body</a> uses but that were made outside it <span class="citation" data-cites="wikipedia_closure_computer_programming wiktionary_closure"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-adder" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A function that returns a function)</strong></span> The function <code>adder</code> takes a number <code>d</code> and returns a function:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>adder d<span class="op">)</span></span>
 <span id="cb1-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(+</span> x d<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><code>(adder 3)</code> returns the function <span class="math inline">\(x \mapsto x + 3\)</span>, which still knows that <code>d</code> is 3 after <code>adder</code> has returned. So <code>adder</code> is a <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order function</a>, and its value can be used anywhere a function can:</p>
+<p><code>(adder 3)</code> returns the function <span class="math inline">\(x \mapsto x + 3\)</span>, which still knows that <code>d</code> is 3 after <code>adder</code> has returned. The returned function and the <a href="../chapters/functional-programming.html#def-variable">variable</a> <code>d</code> form a <a href="#/def-closure">closure</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-adder-uses" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Using the function that <code>adder</code> returns)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is three calls and their values -->
+<p>Since <code>adder</code> in <a href="#/exm-adder" class="quarto-xref">Example&nbsp;1</a> returns a function, it is a <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order function</a>. The function that it returns can be used anywhere a function can:</p>
 <ul>
 <li>applied to an argument;</li>
 <li>passed to <code>twice</code> from <a href="../chapters/higher-order-functions.html#exr-twice">Exercise: A function as an argument</a>;</li>
@@ -379,8 +390,8 @@ take from earlier pages. -->
 <span id="cb2-6"><a aria-label="6"></a><span class="co">; '(6 8 10)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="videos">
-<p>Gerald Jay Sussman writes <code>average-damp</code>, a function that takes a function and returns a new one, in <a href="https://www.youtube.com/watch?v=eJeMOEiHv8c&amp;t=2133s">Lecture 2A, from 35:33</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+</section><section class="slide level2"><div class="videos">
+<p>Gerald Jay Sussman writes <code>average-damp</code>, a function that takes a function and returns a new one, in <a href="https://www.youtube.com/watch?v=eJeMOEiHv8c&amp;t=2133s">Lecture 2A, from 35:33</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
@@ -394,8 +405,18 @@ take from earlier pages. -->
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
-<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_closure_computer_programming" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Closure (computer programming) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Closure_(computer_programming)">https://en.wikipedia.org/wiki/Closure_(computer_programming)</a>
+</div>
+</div>
+<div id="ref-wiktionary_closure" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Closure — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/closure">https://en.wiktionary.org/wiki/closure</a>
+</div>
+</div>
+<div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>
 </div>
 </div>

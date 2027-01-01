@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2026-12-31 16:15:59 (PST)
+Last modified: 2026-12-31 16:23:04 (PST)
 
 > **NOTE:**
 >
@@ -93,7 +93,7 @@ This section compares four [paradigms](#def-programming-paradigm), with one main
 
 > **NOTE:**
 >
-> **Example 2 (Adding a list by evaluating an expression)** In this [functional](../chapters/pure-functions.llms.md#def-functional-programming) [program](#def-program), the function `add-all` adds the first number of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) to the total of the rest. No variable changes. The call works out the sum $3 + (1 + (4 + 0))$.
+> **Example 2 (Adding a list by evaluating an expression)** In this [functional](../chapters/pure-functions.llms.md#def-functional-programming) [program](#def-program), the function `add-all` adds the first number of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) to the total of the rest. No [variable](#def-variable) changes. The call works out the sum $3 + (1 + (4 + 0))$.
 >
 > ## Racket
 >
@@ -183,25 +183,78 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> **Definition 4 (Assignment statement)**  
+> **Definition 4 (Variable)**  
 >
-> An **assignment statement** is a [statement](#def-program-statement) that gives a variable a value, in place of any value the variable had [\[11\]](#ref-wikipedia_assignment_computer_science).
+> A **variable** of a [program](#def-program) is a name for a value, or for a place whose value the program can replace [\[1, Sec. 3.1.3\]](#ref-abelson1996structure), [\[11\]](#ref-wiktionary_variable).
 
 > **NOTE:**
 >
-> **Example 4 (An expression inside a statement)**  
+> **Example 4 (A variable whose value changes)**  
+>
+> This [program](#def-program) defines one [variable](#def-variable), `price`, which stands first for 5 and then for 6:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (define price 5)
+> (+ price 2)
+> ; 7
+> (set! price 6)
+> (+ price 2)
+> ; 8
+> ```
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> price = 5
+> print(price + 2)
+> price = 6
+> print(price + 2)
+> #> 7
+> #> 8
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> price <- 5
+> price + 2
+> #> [1] 7
+> price <- 6
+> price + 2
+> #> [1] 8
+> ```
+>
+> The code that adds 2 to `price` appears twice, and its value is different the second time.
+
+> **NOTE:**
+>
+> **Definition 5 (Assignment statement)**  
+>
+> An **assignment statement** is a [statement](#def-program-statement) that gives a [variable](#def-variable) a value, in place of any value the variable had [\[12\]](#ref-wikipedia_assignment_computer_science).
+
+> **NOTE:**
+>
+> **Example 5 (An expression inside a statement)**  
 >
 > In the language Python, the line `total = total + 3` is an [assignment statement](#def-assignment-statement). Its right side, `total + 3`, is an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression): it stands for a value, and changes nothing. The whole line is a [statement](#def-program-statement): it changes `total` to that value. The `=` does not claim that its two sides are equal. If `total` is 5, the line changes it to 8.
 
 > **NOTE:**
 >
-> **Definition 5 (Imperative programming)**  
+> **Definition 6 (Imperative programming)**  
 >
-> **Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of [statements](#def-program-statement) [\[12\]](#ref-wiktionary_imperative_programming). Running the program carries out the statements in order, and each statement can change the values of variables.
+> **Imperative programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a sequence of [statements](#def-program-statement) [\[13\]](#ref-wiktionary_imperative_programming). Running the program carries out the statements in order, and each statement can change the values of variables.
 
 > **NOTE:**
 >
-> **Example 5 (Adding a list by changing a variable)** This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). It starts `total` at 0, and changes `total` once for each number. [Figure 2](#fig-imperative-total) shows the values that `total` takes.
+> **Example 6 (Adding a list by changing a variable)** This [imperative](#def-imperative-programming) [program](#def-program) adds the numbers in a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). It starts `total` at 0, and changes `total` once for each number. [Figure 2](#fig-imperative-total) shows the values that `total` takes.
 >
 > ## Racket
 >
@@ -215,7 +268,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; 8
 > ```
 >
-> 1.  [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") makes a new variable, `total`, whose value is 0.
+> 1.  [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") makes a new [variable](#def-variable), `total`, whose value is 0.
 > 2.  [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") runs the rest of its code once for each item of the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and calls the item `number`.
 > 3.  [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") replaces the value of `total` with the sum of `total` and `number`. The `!` marks a name that changes something [\[9, Sec. 6.6\]](#ref-racketstyle).
 > 4.  This line shows the value of `total`.
@@ -232,7 +285,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > #> 8
 > ```
 >
-> 1.  `=` makes a new variable, `total`, whose value is 0.
+> 1.  `=` makes a new [variable](#def-variable), `total`, whose value is 0.
 > 2.  `for` runs the indented line once for each item of the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and calls the item `number`.
 > 3.  This line replaces the value of `total` with the sum of `total` and `number`.
 > 4.  This line shows the value of `total`.
@@ -250,7 +303,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > #> [1] 8
 > ```
 >
-> 1.  `<-` makes a new variable, `total`, whose value is 0.
+> 1.  `<-` makes a new [variable](#def-variable), `total`, whose value is 0.
 > 2.  [`c()`](https://rdrr.io/r/base/c.html) puts the numbers in a *vector*. A vector is R’s basic kind of sequence. `for` runs the code in braces once for each number, and calls it `number`.
 > 3.  This line replaces the value of `total` with the sum of `total` and `number`.
 > 4.  This line shows the value of `total`.
@@ -261,15 +314,15 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> *Remark 6* (A Racket statement is also an expression). Racket’s guide calls a line such as [`(set! total 3)`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") an [expression](../chapters/writing-functions.llms.md#def-racket-expression), one whose result holds no information [\[13, Sec. 4.9\]](#ref-racketguide_assignment). These notes also call it a [statement](#def-program-statement), because a [program](#def-program) runs it for what it does.
+> *Remark 6* (A Racket statement is also an expression). Racket’s guide calls a line such as [`(set! total 3)`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") an [expression](../chapters/writing-functions.llms.md#def-racket-expression), one whose result holds no information [\[14, Sec. 4.9\]](#ref-racketguide_assignment). These notes also call it a [statement](#def-program-statement), because a [program](#def-program) runs it for what it does.
 
 > **NOTE:**
 >
-> *Remark 7* (Imperative programs have functions too). Many [imperative](#def-imperative-programming) [programs](#def-program) are split into [functions](../chapters/writing-functions.llms.md#def-program-function), whose code is made of [statements](#def-program-statement) [\[14\]](#ref-wikipedia_procedural_programming). Having functions does not make a program [functional](../chapters/pure-functions.llms.md#def-functional-programming). What matters is how the functions work: in a functional program they find values without [assignment](#def-assignment-statement), while an imperative program uses assignment often [\[1, Sec. 3.1.3\]](#ref-abelson1996structure).
+> *Remark 7* (Imperative programs have functions too). Many [imperative](#def-imperative-programming) [programs](#def-program) are split into [functions](../chapters/writing-functions.llms.md#def-program-function), whose code is made of [statements](#def-program-statement) [\[15\]](#ref-wikipedia_procedural_programming). Having functions does not make a program [functional](../chapters/pure-functions.llms.md#def-functional-programming). What matters is how the functions work: in a functional program they find values without [assignment](#def-assignment-statement), while an imperative program uses assignment often [\[1, Sec. 3.1.3\]](#ref-abelson1996structure).
 
 > **NOTE:**
 >
-> **Example 6 (A function that changes a variable outside it)**  
+> **Example 7 (A function that changes a variable outside it)**  
 >
 > This [imperative](#def-imperative-programming) [program](#def-program) puts its [assignment statement](#def-assignment-statement) in a [function](../chapters/writing-functions.llms.md#def-program-function), `add!`:
 >
@@ -290,9 +343,9 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> **Example 7 (Changing a variable inside a function)**  
+> **Example 8 (Changing a variable inside a function)**  
 >
-> This `add-all` has the same name and the same call as the Racket [function](../chapters/writing-functions.llms.md#def-program-function) in [Example 2](#exm-functional-total), but its body is [imperative](#def-imperative-programming):
+> This `add-all` has the same name and the same call as the Racket [function](../chapters/writing-functions.llms.md#def-program-function) in [Example 2](#exm-functional-total), but its code is [imperative](#def-imperative-programming):
 >
 > Show code
 >
@@ -310,13 +363,13 @@ The program for the next paradigm is made of commands, which are called [stateme
 
 > **NOTE:**
 >
-> **Definition 6 (Object-oriented programming)**  
+> **Definition 7 (Object-oriented programming)**  
 >
-> **Object-oriented programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is built from objects [\[15\]](#ref-wiktionary_object_oriented_programming). Each object holds some data and has methods, which are functions that use the data [\[16\]](#ref-wikipedia_object_oriented_programming). Running the program creates objects and calls their methods.
+> **Object-oriented programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is built from objects [\[16\]](#ref-wiktionary_object_oriented_programming). Each object holds some data and has methods, which are functions that use the data [\[17\]](#ref-wikipedia_object_oriented_programming). Running the program creates objects and calls their methods.
 
 > **NOTE:**
 >
-> **Example 8 (Adding a list with an object)**  
+> **Example 9 (Adding a list with an object)**  
 >
 > In this [object-oriented](#def-object-oriented-programming) [program](#def-program), `tally` is an object.
 >
@@ -341,7 +394,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; 8
 > ```
 >
-> 1.  A `%` at the end of a name marks a class, which describes the data and methods that its objects have [\[17\]](#ref-racketguide_classes).
+> 1.  A `%` at the end of a name marks a class, which describes the data and methods that its objects have [\[18\]](#ref-racketguide_classes).
 > 2.  [`class`](https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._class%29%29 "class in the Racket documentation") makes a class that starts from [`object%`](https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29 "object% in the Racket documentation"), the class that every other one builds on.
 > 3.  [`super-new`](https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._super-new%29%29 "super-new in the Racket documentation") sets up the part of each object that comes from [`object%`](https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29 "object% in the Racket documentation").
 > 4.  Each object gets its own `total`.
@@ -405,23 +458,23 @@ The program for the next paradigm is made of commands, which are called [stateme
 > 1.  `setRefClass()` makes a class, which describes the data and methods that its objects have.
 > 2.  Each object gets its own `total`, which is a number.
 > 3.  `methods` holds the methods, each written as a [function](../chapters/writing-functions.llms.md#def-program-function).
-> 4.  `<<-` changes the `total` of the object. A `<-` here would make a new variable inside the method instead.
+> 4.  `<<-` changes the `total` of the object. A `<-` here would make a new [variable](#def-variable) inside the method instead.
 > 5.  `new` makes an object of the class, whose `total` starts at 0.
 > 6.  `$` calls a method of an object: here, `add` with the input `number`, and `get_total` with none.
 
 > **NOTE:**
 >
-> *Remark 8* (Paradigms can overlap). The Racket [program](#def-program) in [Example 8](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 5](#exm-imperative-total) can change its `total`.
+> *Remark 8* (Paradigms can overlap). The Racket [program](#def-program) in [Example 9](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and also [imperative](#def-imperative-programming), because [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes the variable `total`. Only the methods of `tally` can reach that variable, while any later line of the Racket program in [Example 6](#exm-imperative-total) can change its `total`.
 
 > **NOTE:**
 >
-> **Definition 7 (Logic programming)**  
+> **Definition 8 (Logic programming)**  
 >
-> **Logic programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a set of facts and rules, written as sentences of logic [\[18\]](#ref-wiktionary_logic_programming). Running the program answers a question by deducing the answer from the facts and rules [\[19\]](#ref-wikipedia_logic_programming).
+> **Logic programming** is a [programming paradigm](#def-programming-paradigm) in which a [program](#def-program) is a set of facts and rules, written as sentences of logic [\[19\]](#ref-wiktionary_logic_programming). Running the program answers a question by deducing the answer from the facts and rules [\[20\]](#ref-wikipedia_logic_programming).
 
 > **NOTE:**
 >
-> **Example 9 (Adding a list by asking a question)**  
+> **Example 10 (Adding a list by asking a question)**  
 >
 > This [logic](#def-logic-programming) [program](#def-program) uses Racket’s library [Racklog](https://docs.racket-lang.org/racklog/) to state a fact and a rule:
 >
@@ -443,7 +496,7 @@ The program for the next paradigm is made of commands, which are called [stateme
 > ; '((t . 8))
 > ```
 >
-> 1.  [`require`](https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29 "require in the Racket documentation") loads the library, which supplies `%rel`, `%is`, and `%which` [\[20, Secs. 2, 12\]](#ref-racklog).
+> 1.  [`require`](https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29 "require in the Racket documentation") loads the library, which supplies `%rel`, `%is`, and `%which` [\[21, Secs. 2, 12\]](#ref-racklog).
 > 2.  A `%` at the start marks a name from Racklog, and this [program](#def-program) follows that habit for `%total`.
 > 3.  `%rel` holds the fact and the rule, each in its own square brackets. The names `x`, `xs`, `r`, and `t` stand for values that are not known yet.
 > 4.  The fact: the total of the empty [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) is 0. Each pair of square brackets starts with a list and its total, inside parentheses.
@@ -468,13 +521,13 @@ Table 1: How four paradigms add the numbers in a list.
 
 > **NOTE:**
 >
-> **Example 10 (Three paradigms in R)**  
+> **Example 11 (Three paradigms in R)**  
 >
 > R supports several [paradigms](#def-programming-paradigm):
 >
 > - `add_all` in the R version of [Example 2](#exm-functional-total) is [functional](../chapters/pure-functions.llms.md#def-functional-programming), and so is `lapply(list(4, 9), sqrt)`, which passes the function `sqrt` to another function;
-> - the loop in the R version of [Example 5](#exm-imperative-total) is [imperative](#def-imperative-programming);
-> - the class in the R version of [Example 8](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and so is the call of `summary` in [Remark: Methods](../chapters/writing-functions.llms.md#rem-method), which runs a method that depends on the class of its input.
+> - the loop in the R version of [Example 6](#exm-imperative-total) is [imperative](#def-imperative-programming);
+> - the class in the R version of [Example 9](#exm-object-total) is [object-oriented](#def-object-oriented-programming), and so is the call of `summary` in [Remark: Methods](../chapters/writing-functions.llms.md#rem-method), which runs a method that depends on the class of its input.
 
 > **NOTE:**
 >
@@ -482,7 +535,7 @@ Table 1: How four paradigms add the numbers in a list.
 
 > **NOTE:**
 >
-> **Example 11 (A program in two styles)**  
+> **Example 12 (A program in two styles)**  
 >
 > This [program](#def-program) adds the squares of 3, 1, and 4:
 >
@@ -498,35 +551,35 @@ Table 1: How four paradigms add the numbers in a list.
 > ; 26
 > ```
 >
-> `square` is in the [functional](../chapters/pure-functions.llms.md#def-functional-programming) style: it is a [pure function](../chapters/pure-functions.llms.md#def-pure-function), and its code is one [expression](../chapters/writing-functions.llms.md#def-racket-expression) that changes no variable. The rest is [imperative](#def-imperative-programming): its loop changes `total`.
+> `square` is in the [functional](../chapters/pure-functions.llms.md#def-functional-programming) style: it is a [pure function](../chapters/pure-functions.llms.md#def-pure-function), and its code is one [expression](../chapters/writing-functions.llms.md#def-racket-expression) that changes no [variable](#def-variable). The rest is [imperative](#def-imperative-programming): its loop changes `total`.
 
 > **NOTE:**
 >
-> *Remark 11* (Teaching languages by paradigm). Krishnamurthi [\[21\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) is of four small [programs](#def-program), each written to show one style. It does not sort languages.
+> *Remark 11* (Teaching languages by paradigm). Krishnamurthi [\[22\]](#ref-krishnamurthi2008teaching) argues that courses should stop teaching languages by [paradigm](#def-programming-paradigm), because the designers of modern languages do not respect the categories. The comparison in [Table 1](#tbl-paradigms) is of four small [programs](#def-program), each written to show one style. It does not sort languages.
 
 What [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) does well and what it does less well are compared in the section [Why functional programming?](../chapters/conclusions.llms.md#sec-why-functional-programming), once the notes have taught the ideas that the comparison uses.
 
 # 3 Criticizing the von Neumann style
 
-The [program](#def-program) in [Example 5](#exm-imperative-total) changes a variable once for each number. Such changes are typical of one style of [imperative programming](#def-imperative-programming). Backus [\[5\]](#ref-backus1978liberated) criticized that style.
+The [program](#def-program) in [Example 6](#exm-imperative-total) changes a variable once for each number. Such changes are typical of one style of [imperative programming](#def-imperative-programming). Backus [\[5\]](#ref-backus1978liberated) criticized that style.
 
 > **NOTE:**
 >
-> **Definition 8 (Control statement)**  
+> **Definition 9 (Control statement)**  
 >
-> A **control statement** is a [statement](#def-program-statement) that decides which statement runs next [\[22\]](#ref-wikipedia_control_flow).
+> A **control statement** is a [statement](#def-program-statement) that decides which statement runs next [\[23\]](#ref-wikipedia_control_flow).
 
 > **NOTE:**
 >
-> **Example 12 (One command that repeats another)**  
+> **Example 13 (One command that repeats another)**  
 >
-> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in the Racket [program](#def-program) in [Example 5](#exm-imperative-total) is a [control statement](#def-control-statement). It decides that the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line runs next as long as a number is left, and that the last line runs after the last number.
+> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in the Racket [program](#def-program) in [Example 6](#exm-imperative-total) is a [control statement](#def-control-statement). It decides that the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line runs next as long as a number is left, and that the last line runs after the last number.
 
 The style is named after the design of most computers. The processor of such a computer reaches the memory through a connection that carries one small piece of data, of a fixed size, at a time [\[5, Sec. 3\]](#ref-backus1978liberated). Such a piece is called a *word*.
 
 > **NOTE:**
 >
-> **Definition 9 (Von Neumann style)**  
+> **Definition 10 (Von Neumann style)**  
 >
 > The **von Neumann style** is the kind of [imperative programming](#def-imperative-programming) that follows the design of the [von Neumann computer](https://en.wikipedia.org/wiki/Von_Neumann_architecture). In this style [\[5, Secs. 3, 4\]](#ref-backus1978liberated):
 >
@@ -536,9 +589,9 @@ The style is named after the design of most computers. The processor of such a c
 
 > **NOTE:**
 >
-> **Example 13 (Two ways to add a list)**  
+> **Example 14 (Two ways to add a list)**  
 >
-> The Racket [program](#def-program) in [Example 5](#exm-imperative-total) is in the [von Neumann style](#def-von-neumann-style):
+> The Racket [program](#def-program) in [Example 6](#exm-imperative-total) is in the [von Neumann style](#def-von-neumann-style):
 >
 > - its variable `total` is a place in the memory;
 > - its [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line is an [assignment statement](#def-assignment-statement), which puts one new number in that place;
@@ -548,25 +601,25 @@ The style is named after the design of most computers. The processor of such a c
 
 > **NOTE:**
 >
-> *Remark 12* (Backus’s case against the von Neumann style). [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the [von Neumann style](#def-von-neumann-style) [\[5\]](#ref-backus1978liberated). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and a world of [statements](#def-program-statement). The [assignment statement](#def-assignment-statement) makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in [Example 4](#exm-assignment-statement). That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.
+> *Remark 12* (Backus’s case against the von Neumann style). [John Backus](https://en.wikipedia.org/wiki/John_Backus), who led the team that designed [Fortran](https://en.wikipedia.org/wiki/Fortran), argued for [functional programming](../chapters/pure-functions.llms.md#def-functional-programming) in his 1977 [Turing Award](https://en.wikipedia.org/wiki/Turing_Award) lecture, whose title asks whether programming can be liberated from the [von Neumann style](#def-von-neumann-style) [\[5\]](#ref-backus1978liberated). Most languages, he said, follow the design of the computer they run on, the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture): a program changes the memory one word at a time, and splits into a world of [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) and a world of [statements](#def-program-statement). The [assignment statement](#def-assignment-statement) makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in [Example 5](#exm-assignment-statement). That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.
 
 Backus [\[5, Sec. 7\]](#ref-backus1978liberated) judged a language partly by its ways to build large [programs](#def-program) from small ones.
 
 > **NOTE:**
 >
-> **Definition 10 (Combining form)**  
+> **Definition 11 (Combining form)**  
 >
 > A **combining form** is an operation that builds a new [program](#def-program), or a new part of a program, from existing ones [\[5, Sec. 7\]](#ref-backus1978liberated).
 
 > **NOTE:**
 >
-> **Example 14 (Combining statements)**  
+> **Example 15 (Combining statements)**  
 >
-> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in the Racket [program](#def-program) in [Example 5](#exm-imperative-total) is a [combining form](#def-combining-form). It builds a command that adds all of the numbers from a command that adds one number. Backus names `for`, `while`, and `if` as combining forms for [statements](#def-program-statement) in languages of the [von Neumann style](#def-von-neumann-style) [\[5, Sec. 7\]](#ref-backus1978liberated).
+> The [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") in the Racket [program](#def-program) in [Example 6](#exm-imperative-total) is a [combining form](#def-combining-form). It builds a command that adds all of the numbers from a command that adds one number. Backus names `for`, `while`, and `if` as combining forms for [statements](#def-program-statement) in languages of the [von Neumann style](#def-von-neumann-style) [\[5, Sec. 7\]](#ref-backus1978liberated).
 
 > **NOTE:**
 >
-> **Example 15 (Composing two functions)**  
+> **Example 16 (Composing two functions)**  
 >
 > [Composition](https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition) is a [combining form](#def-combining-form) too: it builds a new function from two others. Racket’s [`compose`](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._compose%29%29 "compose in the Racket documentation") builds the function that applies its second function and then its first. Here it combines [`sqrt`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._sqrt%29%29 "sqrt in the Racket documentation"), the square root, with [`add1`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29 "add1 in the Racket documentation"), which adds 1, and applies the new function to 8:
 >
@@ -610,13 +663,13 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[23\]](#ref-flatt2014htdplight).
+> Matthew Flatt introduces Racket’s notation and DrRacket in [Racket notation and DrRacket](https://www.youtube.com/watch?v=nDnmfUr4vNQ) (8 min) [\[24\]](#ref-flatt2014htdplight).
 
 # 6 Scheme and Racket
 
 > **NOTE:**
 >
-> *Remark 15* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[24\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
+> *Remark 15* (Scheme and Racket). Racket grew out of Scheme. Stanford’s [CS 107, *Programming Paradigms*](https://see.stanford.edu/Course/CS107) taught Scheme in its Spring 2008 offering [\[25\]](#ref-cain2008cs107videos), and most of the Scheme code in its lectures runs in Racket with few changes:
 >
 > - Scheme’s [`car`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29 "car in the Racket documentation") and [`cdr`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29 "cdr in the Racket documentation") return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation").
 > - A Scheme file needs no first line. A Racket file starts with `#lang racket`.
@@ -630,7 +683,7 @@ Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1
 
 > **NOTE:**
 >
-> Stanford’s [CS 107 lectures](https://see.stanford.edu/Course/CS107) from Spring 2008 are free to watch. Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[24\]](#ref-cain2008cs107videos).
+> Stanford’s [CS 107 lectures](https://see.stanford.edu/Course/CS107) from Spring 2008 are free to watch. Jerry Cain introduces Scheme, its lists and its first recursive functions in [CS 107 Lecture 19](https://www.youtube.com/watch?v=_cV8NWQCxnE) [\[25\]](#ref-cain2008cs107videos).
 
 What builds on this page in CSCI 201: arrows lead from this page's topics, in bold, to later topics. A dashed arrow is an inferred link: the later topic uses the earlier one, but no syllabus or catalog description links them. Each box's color names the notes site that teaches it: blue for Math for Computer Science, green for Introduction to Functional Programming, and orange for Discrete Structures for Computing. See the [full topic map](https://morrison-lab.github.io/csci201/chapters/topic-map.html).
 
@@ -661,13 +714,14 @@ flowchart TB
 - [Definition 1 (Program)](#def-program)
 - [Definition 2 (Programming paradigm)](#def-programming-paradigm)
 - [Definition 3 (Statement)](#def-program-statement)
-- [Definition 4 (Assignment statement)](#def-assignment-statement)
-- [Definition 5 (Imperative programming)](#def-imperative-programming)
-- [Definition 6 (Object-oriented programming)](#def-object-oriented-programming)
-- [Definition 7 (Logic programming)](#def-logic-programming)
-- [Definition 8 (Control statement)](#def-control-statement)
-- [Definition 9 (Von Neumann style)](#def-von-neumann-style)
-- [Definition 10 (Combining form)](#def-combining-form)
+- [Definition 4 (Variable)](#def-variable)
+- [Definition 5 (Assignment statement)](#def-assignment-statement)
+- [Definition 6 (Imperative programming)](#def-imperative-programming)
+- [Definition 7 (Object-oriented programming)](#def-object-oriented-programming)
+- [Definition 8 (Logic programming)](#def-logic-programming)
+- [Definition 9 (Control statement)](#def-control-statement)
+- [Definition 10 (Von Neumann style)](#def-von-neumann-style)
+- [Definition 11 (Combining form)](#def-combining-form)
 
 # References
 
@@ -713,57 +767,61 @@ Wiktionary contributors, “Statement — Wiktionary, the free dictionary.” 20
 
 \[11\]
 
-Wikipedia contributors, “Assignment (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Assignment_(computer_science)>
+Wiktionary contributors, “Variable — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/variable>
 
 \[12\]
 
-Wiktionary contributors, “Imperative programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/imperative_programming>
+Wikipedia contributors, “Assignment (computer science) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Assignment_(computer_science)>
 
 \[13\]
 
-M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/set_.html>
+Wiktionary contributors, “Imperative programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/imperative_programming>
 
 \[14\]
 
-Wikipedia contributors, “Procedural programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Procedural_programming>
+M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/set_.html>
 
 \[15\]
 
-Wiktionary contributors, “Object-oriented programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/object-oriented_programming>
+Wikipedia contributors, “Procedural programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Procedural_programming>
 
 \[16\]
 
-Wikipedia contributors, “Object-oriented programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Object-oriented_programming>
+Wiktionary contributors, “Object-oriented programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/object-oriented_programming>
 
 \[17\]
 
-M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/classes.html>
+Wikipedia contributors, “Object-oriented programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Object-oriented_programming>
 
 \[18\]
 
-Wiktionary contributors, “Logic programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logic_programming>
+M. Flatt, R. B. Findler, and PLT, *The Racket guide*. 2026. Available: <https://docs.racket-lang.org/guide/classes.html>
 
 \[19\]
 
-Wikipedia contributors, “Logic programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logic_programming>
+Wiktionary contributors, “Logic programming — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/logic_programming>
 
 \[20\]
 
-D. Sitaram, *Racklog: Prolog-style logic programming*. 2026. Available: <https://docs.racket-lang.org/racklog/>
+Wikipedia contributors, “Logic programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Logic_programming>
 
 \[21\]
 
-S. Krishnamurthi, “Teaching programming languages in a post-Linnaean age,” *ACM SIGPLAN Notices*, vol. 43, no. 11, pp. 81–83, 2008, doi: [10.1145/1480828.1480846](https://doi.org/10.1145/1480828.1480846).
+D. Sitaram, *Racklog: Prolog-style logic programming*. 2026. Available: <https://docs.racket-lang.org/racklog/>
 
 \[22\]
 
-Wikipedia contributors, “Control flow — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Control_flow>
+S. Krishnamurthi, “Teaching programming languages in a post-Linnaean age,” *ACM SIGPLAN Notices*, vol. 43, no. 11, pp. 81–83, 2008, doi: [10.1145/1480828.1480846](https://doi.org/10.1145/1480828.1480846).
 
 \[23\]
 
-M. Flatt, “How to design programs ‘light’ videos.” University of Utah, 2014. Available: <https://users.cs.utah.edu/~mflatt/htdp-lite/>
+Wikipedia contributors, “Control flow — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Control_flow>
 
 \[24\]
+
+M. Flatt, “How to design programs ‘light’ videos.” University of Utah, 2014. Available: <https://users.cs.utah.edu/~mflatt/htdp-lite/>
+
+\[25\]
 
 J. Cain, “Programming paradigms (Stanford CS107), lectures 19–23.” Stanford Engineering Everywhere, 2008. Available: <https://see.stanford.edu/Course/CS107>
 
