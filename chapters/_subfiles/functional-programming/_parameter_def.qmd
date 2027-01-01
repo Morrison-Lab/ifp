@@ -3,7 +3,7 @@
 
 <!-- def-prose-ok: a part of a program's text has no mathematical form -->
 
-A **parameter** of a [program function](#def-program-function) is a name in its definition
+A **parameter** of a [program function](#def-program-function) is a [variable](#def-variable) in its definition
 that stands for one of its [arguments](@mcs:def-argument) in its [body](#def-function-body)
 [@abelson1996structure, section 1.1.4; @wiktionary_parameter].
 
