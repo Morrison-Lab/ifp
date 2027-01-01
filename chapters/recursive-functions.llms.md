@@ -16,7 +16,7 @@ Base cases, recursive calls, and the processes they generate
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -36,7 +36,7 @@ A [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-rec
 
 > **NOTE:**
 >
-> *Solution 1*. The two facts in [Exercise 1](#exr-stars) become the two branches of an [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"):
+> *Solution 1*. The two facts in [Exercise 1](#exr-stars) become the two [branches](../chapters/writing-functions.llms.md#def-branch) of an [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation"):
 >
 > Show code
 >

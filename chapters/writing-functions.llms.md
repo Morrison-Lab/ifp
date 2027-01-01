@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -213,7 +213,7 @@ Last modified: 2027-01-01 09:22:41 (PST)
 >
 > *Remark 5* (Program functions and mathematical functions). A [program function](#def-program-function) is not always a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in the mathematical sense:
 >
-> - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing or changing a variable outside it;
+> - it can have [side effects](../chapters/pure-functions.llms.md#def-side-effect) (defined on a later page), such as printing or changing a [variable](../chapters/functional-programming.llms.md#def-variable) outside it;
 > - its value can depend on more than its arguments, such as the time of day or a variable outside it;
 > - it can run forever, or stop with an error, and return no value.
 

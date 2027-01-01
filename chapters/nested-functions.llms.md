@@ -16,7 +16,7 @@ Functions defined inside other functions
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -84,7 +84,7 @@ A function can need a helper that no other function uses.
 > #> [1] 25.13274
 > ```
 >
-> In R, `name <- function(parameters) { body }` defines a function, which returns the value of the last [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in its body.
+> In R, `name <- function(parameters) { body }` defines a function, which returns the value of the last [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in its [body](../chapters/writing-functions.llms.md#def-function-body).
 
 > **NOTE:**
 >
@@ -125,12 +125,12 @@ A [nested function](#def-nested-function) can use the names of the function arou
 >
 > The **scope** of a name is the part of a [program](../chapters/functional-programming.llms.md#def-program) where the name stands for what one definition gave it [\[1, Sec. 1.1.8\]](#ref-abelson1996structure), [\[4\]](#ref-wikipedia_scope), [\[5\]](#ref-wiktionary_scope).
 >
-> - The scope of a function’s [parameter](../chapters/writing-functions.llms.md#def-parameter) is the body of that function.
+> - The scope of a function’s [parameter](../chapters/writing-functions.llms.md#def-parameter) is the [body](../chapters/writing-functions.llms.md#def-function-body) of that function.
 > - In Racket, the scope of a [nested function](#def-nested-function)’s name is the body of the function around it. In R, it is the part of that body after the line that defines the nested function.
 
 > **NOTE:**
 >
-> *Remark 2* (Parameters that a nested function can use). The body of a function includes every function nested in it, so a [nested function](#def-nested-function) can use the [parameters](../chapters/writing-functions.llms.md#def-parameter) of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.
+> *Remark 2* (Parameters that a nested function can use). The [body of a function](../chapters/writing-functions.llms.md#def-function-body) includes every function nested in it, so a [nested function](#def-nested-function) can use the [parameters](../chapters/writing-functions.llms.md#def-parameter) of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.
 
 > **NOTE:**
 >
@@ -172,13 +172,13 @@ A [nested function](#def-nested-function) can use the names of the function arou
 >
 > [![Two boxes, one inside the other. The outer box is the body of two-item-total, where the names a, b, tax-rate and with-tax can be used. The inner box is the body of with-tax, where the name price can be used too.](nested-functions_files/figure-html/scope-boxes-plot-1.png)](nested-functions_files/figure-html/scope-boxes-plot-1.png "Figure 2: The names defined in each body of two-item-total. The inner body can use the names in both boxes.")
 >
-> Figure 2: The names defined in each body of `two-item-total`. The inner body can use the names in both boxes.
+> Figure 2: The names defined in each [body](../chapters/writing-functions.llms.md#def-function-body) of `two-item-total`. The inner body can use the names in both boxes.
 
 > **NOTE:**
 >
 > **Example 5 (Replacing the outer parameters first)**  
 >
-> Evaluating `(two-item-total 10 20 1/10)` from [Example 3](#exm-two-item-total) starts as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define): each [parameter](../chapters/writing-functions.llms.md#def-parameter) in the body is replaced by its argument, everywhere in the parameter’s [scope](#def-scope). The scope of `tax-rate` includes the definition of `with-tax`, where `tax-rate` becomes `1/10`, the exact fraction one tenth:
+> Evaluating `(two-item-total 10 20 1/10)` from [Example 3](#exm-two-item-total) starts as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define): each [parameter](../chapters/writing-functions.llms.md#def-parameter) in the [body](../chapters/writing-functions.llms.md#def-function-body) is replaced by its argument, everywhere in the parameter’s [scope](#def-scope). The scope of `tax-rate` includes the definition of `with-tax`, where `tax-rate` becomes `1/10`, the exact fraction one tenth:
 >
 > ``` racket
 > (define (with-tax price)
@@ -192,7 +192,7 @@ A [nested function](#def-nested-function) can use the names of the function arou
 >
 > [![Five boxes from top to bottom, joined by arrows: (+ (with-tax 10) (with-tax 20)), (+ (\* 10 (+ 1 1/10)) (\* 20 (+ 1 1/10))), (+ (\* 10 11/10) (\* 20 11/10)), (+ 11 22), and 33. The arrows are labeled "replace price by 10 and by 20", "(+ 1 1/10) is 11/10", "multiply in each part", and "(+ 11 22) is 33".](nested-functions_files/figure-html/two-item-total-steps-plot-1.png)](nested-functions_files/figure-html/two-item-total-steps-plot-1.png "Figure 3: The steps that evaluate the body of two-item-total.")
 >
-> Figure 3: The steps that evaluate the body of `two-item-total`.
+> Figure 3: The steps that evaluate the [body](../chapters/writing-functions.llms.md#def-function-body) of `two-item-total`.
 
 > **NOTE:**
 >

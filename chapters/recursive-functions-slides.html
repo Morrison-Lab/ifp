@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -368,7 +368,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>Define a Racket function <code>(stars n)</code> that returns a string of <code>n</code> stars, such as <code>"***"</code> for <code>n</code> equal to 3, by calling itself on <code>n - 1</code>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-stars" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>The two facts in <a href="#/exr-stars" class="quarto-xref">Exercise&nbsp;1</a> become the two branches of an <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>The two facts in <a href="#/exr-stars" class="quarto-xref">Exercise&nbsp;1</a> become the two <a href="../chapters/writing-functions.html#def-branch">branches</a> of an <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>stars n<span class="op">)</span></span>
 <span id="cb1-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(=</span> n <span class="dv">0</span><span class="op">)</span></span>

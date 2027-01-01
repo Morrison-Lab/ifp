@@ -16,7 +16,7 @@ Functional programming in Racket and R
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -562,7 +562,7 @@ What [functional programming](../chapters/pure-functions.llms.md#def-functional-
 
 # 3 Criticizing the von Neumann style
 
-The [program](#def-program) in [Example 6](#exm-imperative-total) changes a variable once for each number. Such changes are typical of one style of [imperative programming](#def-imperative-programming). Backus [\[5\]](#ref-backus1978liberated) criticized that style.
+The [program](#def-program) in [Example 6](#exm-imperative-total) changes a [variable](#def-variable) once for each number. Such changes are typical of one style of [imperative programming](#def-imperative-programming). Backus [\[5\]](#ref-backus1978liberated) criticized that style.
 
 > **NOTE:**
 >
@@ -584,7 +584,7 @@ The style is named after the design of most computers. The processor of such a c
 >
 > The **von Neumann style** is the kind of [imperative programming](#def-imperative-programming) that follows the design of the [von Neumann computer](https://en.wikipedia.org/wiki/Von_Neumann_architecture). In this style [\[5, Secs. 3, 4\]](#ref-backus1978liberated):
 >
-> - a variable stands for a place in the memory;
+> - a [variable](#def-variable) stands for a place in the memory;
 > - an [assignment statement](#def-assignment-statement) replaces what is in that place;
 > - [control statements](#def-control-statement) decide what runs next.
 
@@ -594,7 +594,7 @@ The style is named after the design of most computers. The processor of such a c
 >
 > The Racket [program](#def-program) in [Example 6](#exm-imperative-total) is in the [von Neumann style](#def-von-neumann-style):
 >
-> - its variable `total` is a place in the memory;
+> - its [variable](#def-variable) `total` is a place in the memory;
 > - its [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line is an [assignment statement](#def-assignment-statement), which puts one new number in that place;
 > - its [`for`](https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29 "for in the Racket documentation") is a [control statement](#def-control-statement), which repeats the [`set!`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") line for each number.
 >

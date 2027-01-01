@@ -16,7 +16,7 @@ Calls that leave arguments out, or say which is which
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -167,7 +167,7 @@ When a function has several arguments, names make a call easier to read.
 
 > **NOTE:**
 >
-> *Remark 2* (A keyword and its parameter). In the Racket definition of `speed` in [Example 3](#exm-speed), `#:time time` holds two names. The keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-parameter) that the body uses.
+> *Remark 2* (A keyword and its parameter). In the Racket definition of `speed` in [Example 3](#exm-speed), `#:time time` holds two names. The keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-parameter) that the [body](../chapters/writing-functions.llms.md#def-function-body) uses.
 
 > **NOTE:**
 >

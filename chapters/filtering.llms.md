@@ -16,7 +16,7 @@ Keeping the elements that pass a test, and sorting with two filters
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -214,13 +214,13 @@ Neither list in [Solution 2](#sol-pivot-split) is sorted yet, because [`filter`
 >
 > *Remark 1* (Leaving out the pivot makes the recursion stop).
 >
-> In [Solution 3](#sol-quicksort), the two filters read `others`, which leaves out the [pivot](#def-pivot), so each recursive call gets a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) shorter than `L`. A list can only get shorter so many times before it has one element or none, and then `quicksort` returns without calling itself.
+> In [Solution 3](#sol-quicksort), the two filters read `others`, which leaves out the [pivot](#def-pivot), so each [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) gets a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) shorter than `L`. A list can only get shorter so many times before it has one element or none, and then `quicksort` returns without calling itself.
 >
 > If the second [`filter`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29 "filter in the Racket documentation") read `L` instead, it would keep the pivot, and sorting [`(list 1 2)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") would call `quicksort` on [`(list 1 2)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") again, without end.
 
 > **NOTE:**
 >
-> *Remark 2* (Proving that quicksort sorts every list). In [Solution 3](#sol-quicksort), both recursive calls get lists shorter than `L`, so a proof that `quicksort` sorts every [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of numbers can use [strong induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction) on the length of the list: the proof for `L` may assume that both calls sort their lists.
+> *Remark 2* (Proving that quicksort sorts every list). In [Solution 3](#sol-quicksort), both [recursive calls](../chapters/recursive-functions.llms.md#def-recursive-call) get lists shorter than `L`, so a proof that `quicksort` sorts every [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of numbers can use [strong induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction) on the length of the list: the proof for `L` may assume that both calls sort their lists.
 
 > **NOTE:**
 >

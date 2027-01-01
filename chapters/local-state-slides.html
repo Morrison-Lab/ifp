@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -445,7 +445,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p>The call of <code>make-counter</code> is over before the first call of <code>ticket</code>. Still, <code>ticket</code> keeps the variable <code>count</code>, as <code>(adder 3)</code> in <a href="../chapters/closures.html#exm-adder">Example: A function that returns a function</a> keeps <code>d</code>.</p>
+<p>The call of <code>make-counter</code> is over before the first call of <code>ticket</code>. Still, <code>ticket</code> keeps the <a href="../chapters/functional-programming.html#def-variable">variable</a> <code>count</code>, as <code>(adder 3)</code> in <a href="../chapters/closures.html#exm-adder">Example: A function that returns a function</a> keeps <code>d</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-local-state" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Local state variable)</strong></span> &nbsp;</p>
@@ -510,7 +510,7 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 </div>
 </div>
 </section><section class="slide level2"><div class="videos">
-<p>Gerald Jay Sussman writes <code>make-counter</code>, a function that returns a function that changes a variable it captured, and draws its environments, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=2863s">Lecture 5A, from 47:43</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+<p>Gerald Jay Sussman writes <code>make-counter</code>, a function that returns a function that changes a <a href="../chapters/functional-programming.html#def-variable">variable</a> it captured, and draws its environments, in <a href="https://www.youtube.com/watch?v=dO1aqPBJCPg&amp;t=2863s">Lecture 5A, from 47:43</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-reset-count" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (A counter that does not count)</strong></span> Each call of <code>stuck</code> was meant to return the next number, starting from 1:</p>
@@ -652,7 +652,7 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 </section></section><section><section id="sec-calls-whose-order-matters" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Calls whose order matters</h1>
 
-</section><section class="slide level2"><p>A function with a <a href="#/def-local-state">local state variable</a> is not <a href="../chapters/pure-functions.html#def-pure-function">pure</a>, because changing the variable is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>.</p>
+</section><section class="slide level2"><p>A function with a <a href="#/def-local-state">local state variable</a> is not <a href="../chapters/pure-functions.html#def-pure-function">pure</a>, because changing the <a href="../chapters/functional-programming.html#def-variable">variable</a> is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>.</p>
 </section><section class="slide level2"><div id="exm-state-order" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The same call with different values)</strong></span> &nbsp;</p>
 <!-- no-figure: the example compares the values of two short expressions -->
@@ -687,11 +687,11 @@ Figure&nbsp;1: The <code>count</code> of two counters made by <code>make-counter
 <p><span class="proof-title"><em>Remark 3</em> (The order of two calls). </span>In <a href="#/exm-state-order" class="quarto-xref">Example&nbsp;5</a>, the first call of <code>clicker</code> returns 1 and the second returns 2. If the subtraction took the value of the second call minus the value of the first, the difference would be <span class="math inline">\(2 - 1 = 1\)</span> and not <span class="math inline">\(1 - 2 = -1\)</span>. So the difference depends on the order of the calls.</p>
 </div>
 </section><section class="slide level2"><div id="exr-state-as-argument" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (The largest number without changing a variable)</strong></span> The function <code>wettest</code> from <a href="#/exr-largest-so-far" class="quarto-xref">Exercise&nbsp;2</a> changes a variable at every call. A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> can find the last value that <code>wettest</code> returns, if the <a href="../chapters/functional-programming.html#def-program">program</a> gives it all the numbers at once as a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>(first numbers)</code></a> returns the first element of a list, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest numbers)</code></a> returns the list of the other elements.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (The largest number without changing a variable)</strong></span> The function <code>wettest</code> from <a href="#/exr-largest-so-far" class="quarto-xref">Exercise&nbsp;2</a> changes a <a href="../chapters/functional-programming.html#def-variable">variable</a> at every call. A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> can find the last value that <code>wettest</code> returns, if the <a href="../chapters/functional-programming.html#def-program">program</a> gives it all the numbers at once as a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>(first numbers)</code></a> returns the first element of a list, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest numbers)</code></a> returns the list of the other elements.</p>
 <p>Define a pure function <code>(largest-from start numbers)</code>, which returns the largest of <code>start</code> and the elements of the list <code>numbers</code>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-state-as-argument" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>What <code>wettest</code> keeps in a variable, <code>largest-from</code> passes to its next call as an argument:</p>
+<p><span class="proof-title"><em>Solution 3</em>. </span>What <code>wettest</code> keeps in a <a href="../chapters/functional-programming.html#def-variable">variable</a>, <code>largest-from</code> passes to its next call as an argument:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-9" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-9-1">Racket</a></li>

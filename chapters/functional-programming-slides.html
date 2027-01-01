@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><!-- Runs each `python` chunk as a program of its own, with the system's python3.
@@ -1061,7 +1061,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 </section></section><section><section id="sec-von-neumann-style" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Criticizing the von Neumann style</h1>
 
-</section><section class="slide level2"><p>The <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> changes a variable once for each number. Such changes are typical of one style of <a href="#/def-imperative-programming">imperative programming</a>. <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> criticized that style.</p>
+</section><section class="slide level2"><p>The <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> changes a <a href="#/def-variable">variable</a> once for each number. Such changes are typical of one style of <a href="#/def-imperative-programming">imperative programming</a>. <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> criticized that style.</p>
 <div id="def-control-statement" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Control statement)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a kind of command has no mathematical form -->
@@ -1079,7 +1079,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's article rests on the paper cited here -->
 <p>The <strong>von Neumann style</strong> is the kind of <a href="#/def-imperative-programming">imperative programming</a> that follows the design of the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann computer</a>. In this style <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5, Secs. 3, 4]</a></span>:</p>
 <ul>
-<li>a variable stands for a place in the memory;</li>
+<li>a <a href="#/def-variable">variable</a> stands for a place in the memory;</li>
 <li>an <a href="#/def-assignment-statement">assignment statement</a> replaces what is in that place;</li>
 <li>
 <a href="#/def-control-statement">control statements</a> decide what runs next.</li>
@@ -1090,7 +1090,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <!-- no-figure: the example sorts two programs by style, so it has no data, model, or shape to draw -->
 <p>The Racket <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> is in the <a href="#/def-von-neumann-style">von Neumann style</a>:</p>
 <ul>
-<li>its variable <code>total</code> is a place in the memory;</li>
+<li>its <a href="#/def-variable">variable</a> <code>total</code> is a place in the memory;</li>
 <li>its <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line is an <a href="#/def-assignment-statement">assignment statement</a>, which puts one new number in that place;</li>
 <li>its <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> is a <a href="#/def-control-statement">control statement</a>, which repeats the <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line for each number.</li>
 </ul>

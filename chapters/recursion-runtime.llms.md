@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ Two functions can return the same value and take very different amounts of time.
 
 > **NOTE:**
 >
-> **Example 1 (Powers by repeated multiplication)** For a number $b$ and a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $n$, the power $b^n$ is 1 when $n = 0$, and $b \cdot b^{n-1}$ when $n \ge 1$. Each of those two facts becomes one branch of `power`, as in the [recursive factorial](../chapters/recursive-functions.llms.md#exm-fact). [Figure 1](#fig-power-values) shows some of its values.
+> **Example 1 (Powers by repeated multiplication)** For a number $b$ and a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $n$, the power $b^n$ is 1 when $n = 0$, and $b \cdot b^{n-1}$ when $n \ge 1$. Each of those two facts becomes one [branch](../chapters/writing-functions.llms.md#def-branch) of `power`, as in the [recursive factorial](../chapters/recursive-functions.llms.md#exm-fact). [Figure 1](#fig-power-values) shows some of its values.
 >
 > ## Racket
 >

@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -363,7 +363,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 
 </section><section class="slide level2"><p>Two functions can return the same value and take very different amounts of time. To compare them, count how many times each one does its main operation.</p>
 <div id="exm-recursive-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one branch of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>. <a href="#/fig-power-values" class="quarto-xref">Figure&nbsp;1</a> shows some of its values.</p>
+<p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>. <a href="#/fig-power-values" class="quarto-xref">Figure&nbsp;1</a> shows some of its values.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">

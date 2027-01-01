@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:22:41 (PST)
+Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
@@ -195,7 +195,7 @@ Last modified: 2027-01-01 09:22:41 (PST)
 >
 > *Remark 6* (Racket evaluates the argument first).
 >
-> When Racket replaces a [parameter](../chapters/writing-functions.llms.md#def-parameter) by its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), as in [Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution), it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](../chapters/writing-functions.llms.md#def-evaluate). The [lambda calculus](#def-lambda-calculus) does not require that order [\[5, Ch. 4\]](#ref-barendregt2000introduction). In the next [expression](../chapters/writing-functions.llms.md#def-racket-expression), replacing `x` at once would give 5, because the body has no `x`. Racket evaluates [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") first, and stops with an error:
+> When Racket replaces a [parameter](../chapters/writing-functions.llms.md#def-parameter) by its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), as in [Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution), it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](../chapters/writing-functions.llms.md#def-evaluate). The [lambda calculus](#def-lambda-calculus) does not require that order [\[5, Ch. 4\]](#ref-barendregt2000introduction). In the next [expression](../chapters/writing-functions.llms.md#def-racket-expression), replacing `x` at once would give 5, because the [body](../chapters/writing-functions.llms.md#def-function-body) has no `x`. Racket evaluates [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") first, and stops with an error:
 >
 > Show code
 >
