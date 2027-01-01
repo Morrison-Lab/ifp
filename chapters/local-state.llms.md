@@ -16,11 +16,11 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2027-01-01 02:27:49 (PST)
+Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
-> The notes on [local state variables](#def-local-state) follow section 3.1.1 of Abelson et al. [\[1\]](#ref-abelson1996structure). [Example 1](#exm-make-counter) and [Example 2](#exm-two-counters) use the counter from Lecture 5A of Abelson and Sussman [\[2\]](#ref-abelson1986sicpvideos), with new code. The other example, the exercises, and the figure were written for this course.
+> The notes on [local state variables](#def-local-state) follow section 3.1.1 of Abelson et al. [\[1\]](#ref-abelson1996structure). The counter in the examples is from Lecture 5A of Abelson and Sussman [\[2\]](#ref-abelson1986sicpvideos), with new code. The exercises and the figure were written for this course.
 
 > **NOTE:**
 >
@@ -32,7 +32,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 
 > **NOTE:**
 >
-> **Example 1 (A function that counts its own calls)**  
+> **Example 1 (A function that makes counters)**  
 >
 > `make-counter` takes no arguments. It names a variable `count`, and it returns a [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that changes `count`:
 >
@@ -46,13 +46,6 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >     (lambda ()
 >       (set! count (+ count 1))
 >       count)))
-> (define ticket (make-counter))
-> (ticket)
-> ; 1
-> (ticket)
-> ; 2
-> (ticket)
-> ; 3
 > ```
 >
 > [`(set! count (+ count 1))`](https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29 "set! in the Racket documentation") changes `count` to the value of [`(+ count 1)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation").
@@ -69,18 +62,41 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >     count
 >   }
 > }
-> ticket <- make_counter()
-> ticket()
-> #> [1] 1
-> ticket()
-> #> [1] 2
-> ticket()
-> #> [1] 3
 > ```
 >
 > `count <<- count + 1` changes the `count` that already exists outside the inner function. With `<-` in its place, the inner function would make a new variable `count` of its own at each call, and every call would return 1.
+
+> **NOTE:**
 >
-> The body of the inner function holds two [expressions](../chapters/writing-functions.llms.md#def-racket-expression). They are evaluated in order, and the function returns the value of the last one. The call of `make-counter` is over before the first call of `ticket`. Still, `ticket` keeps the variable `count`, as `(adder 3)` in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) keeps `d`.
+> *Remark 1* (Two expressions in one body). In `make-counter` from [Example 1](#exm-make-counter), the [body](../chapters/writing-functions.llms.md#def-function-body) of the inner [function](../chapters/writing-functions.llms.md#def-program-function) holds two [expressions](../chapters/writing-functions.llms.md#def-racket-expression). They are evaluated in order, and the function returns the value of the last one.
+
+> **NOTE:**
+>
+> **Example 2 (A function that counts its own calls)**  
+>
+> `ticket` is a counter that `make-counter` from [Example 1](#exm-make-counter) makes:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (define ticket (make-counter))
+> (list (ticket) (ticket) (ticket))
+> ; '(1 2 3)
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> ticket <- make_counter()
+> c(ticket(), ticket(), ticket())
+> #> [1] 1 2 3
+> ```
+>
+> The call of `make-counter` is over before the first call of `ticket`. Still, `ticket` keeps the variable `count`, as `(adder 3)` in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) keeps `d`.
 
 > **NOTE:**
 >
@@ -98,7 +114,9 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 
 > **NOTE:**
 >
-> **Example 2 (Two counters that do not share a count)** In [Example 1](#exm-make-counter), `count` is a [local state variable](#def-local-state) of `ticket`. Each call of `make-counter` makes a new `count`, so two counters count separately:
+> **Example 3 (Two counters that do not share a count)**  
+>
+> In [Example 2](#exm-ticket), `count` is a [local state variable](#def-local-state) of `ticket`. Each call of `make-counter` makes a new `count`, so two counters count separately:
 >
 > ## Racket
 >
@@ -107,14 +125,8 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 > ``` racket
 > (define door-a (make-counter))
 > (define door-b (make-counter))
-> (door-a)
-> ; 1
-> (door-a)
-> ; 2
-> (door-b)
-> ; 1
-> (door-a)
-> ; 3
+> (list (door-a) (door-a) (door-b) (door-a))
+> ; '(1 2 1 3)
 > ```
 >
 > ## R
@@ -124,17 +136,13 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 > ``` downlit
 > door_a <- make_counter()
 > door_b <- make_counter()
-> door_a()
-> #> [1] 1
-> door_a()
-> #> [1] 2
-> door_b()
-> #> [1] 1
-> door_a()
-> #> [1] 3
+> c(door_a(), door_a(), door_b(), door_a())
+> #> [1] 1 2 1 3
 > ```
+
+> **NOTE:**
 >
-> [Figure 1](#fig-two-counters) shows the two counts after each call.
+> **Example 4 (The two counts after each call)** [Figure 1](#fig-two-counters) shows the counts of `door-a` and `door-b` after each call in [Example 3](#exm-two-counters).
 >
 > [![Step chart of two counts against the number of calls made, from 0 to 4. The count of door-a goes 0, 1, 2, 2, 3. The count of door-b goes 0, 0, 0, 1, 1.](local-state_files/figure-html/two-counters-plot-1.png)](local-state_files/figure-html/two-counters-plot-1.png "Figure 1: The count of two counters made by make-counter, after each of the calls (door-a), (door-a), (door-b), and (door-a). A call changes only the count of the counter that was called.")
 >
@@ -206,7 +214,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 > #> [1] 1 1 1
 > ```
 >
-> Here `count` is made inside the function that is called again and again. So each call makes a new `count`, starts it at 0, and adds 1. In [Example 1](#exm-make-counter), `count` is made once, by the call of `make-counter`.
+> Each call of `stuck` makes a new `count`, starts it at 0, and adds 1. In [Example 1](#exm-make-counter), `count` is made once, by the call of `make-counter`.
 
 > **NOTE:**
 >
@@ -228,13 +236,6 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >     (lambda (x)
 >       (set! largest (max largest x))
 >       largest)))
-> (define wettest (make-largest 0))
-> (wettest 12)
-> ; 12
-> (wettest 9)
-> ; 12
-> (wettest 15)
-> ; 15
 > ```
 >
 > ## R
@@ -249,16 +250,35 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >     largest
 >   }
 > }
-> wettest <- make_largest(0)
-> wettest(12)
-> #> [1] 12
-> wettest(9)
-> #> [1] 12
-> wettest(15)
-> #> [1] 15
+> ```
+
+> **NOTE:**
+>
+> *Remark 2* (The largest of three numbers, one call at a time).
+>
+> `wettest` is a function that the `make-largest` of [Solution 2](#sol-largest-so-far) returns:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (define wettest (make-largest 0))
+> (list (wettest 12) (wettest 9) (wettest 15))
+> ; '(12 12 15)
 > ```
 >
-> The function does not keep the numbers themselves. The largest one so far is all that the next call needs.
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> wettest <- make_largest(0)
+> c(wettest(12), wettest(9), wettest(15))
+> #> [1] 12 12 15
+> ```
+>
+> `wettest` does not keep the numbers themselves. The largest one so far is all that the next call needs.
 
 # 2 Calls whose order matters
 
@@ -266,9 +286,9 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 
 > **NOTE:**
 >
-> **Example 3 (The same call with different values)**  
+> **Example 5 (The same call with different values)**  
 >
-> For a number $x$, $x - x = 0$. Here `clicker` is a counter from `make-counter` in [Example 1](#exm-make-counter). It can return different values each time it is called, so the difference of two calls of `clicker` need not be 0:
+> `clicker` is a counter from `make-counter` in [Example 1](#exm-make-counter). For a number $x$, $x - x = 0$, but two calls of `clicker` return different values:
 >
 > ## Racket
 >
@@ -290,7 +310,11 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 > #> [1] -1
 > ```
 >
-> The first call returns 1 and the second returns 2, so the difference is $1 - 2 = -1$. Swapping the two calls would give $2 - 1 = 1$, so the difference depends on the order of the calls.
+> The first call returns 1 and the second returns 2, so the difference is $1 - 2 = -1$.
+
+> **NOTE:**
+>
+> *Remark 3* (The order of two calls). In [Example 5](#exm-state-order), the first call of `clicker` returns 1 and the second returns 2. If the subtraction took the value of the second call minus the value of the first, the difference would be $2 - 1 = 1$ and not $1 - 2 = -1$. So the difference depends on the order of the calls.
 
 > **NOTE:**
 >
@@ -332,7 +356,11 @@ A function with a [local state variable](#def-local-state) is not [pure](../chap
 > #> [1] 15
 > ```
 >
-> The [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) call has a larger or equal `start`, and one number fewer to look at. The function changes no variable, and its value depends only on its arguments, so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
+> The [recursive](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) call has a larger or equal `start`, and one number fewer to look at.
+
+> **NOTE:**
+>
+> *Remark 4* (State passed as an argument). The `largest-from` of [Solution 3](#sol-state-as-argument) changes no [variable](../chapters/functional-programming.llms.md#def-variable), and its value depends only on its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so it is [pure](../chapters/pure-functions.llms.md#def-pure-function).
 
 # Definitions on this page
 

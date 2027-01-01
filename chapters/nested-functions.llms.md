@@ -16,7 +16,7 @@ Functions defined inside other functions
 
 Published
 
-Last modified: 2027-01-01 02:27:49 (PST)
+Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
@@ -43,7 +43,17 @@ A function can need a helper that no other function uses.
 
 > **NOTE:**
 >
-> **Example 1 (The area of a ring)** The ring in [Figure 1](#fig-ring) is the region between two circles with the same center. Its area is the area of the outer circle minus the area of the inner one. The [nested function](#def-nested-function) `circle-area` finds the area of a circle from its radius `r`. Racket and R both name the number $\pi$ [`pi`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29 "pi in the Racket documentation"). In R, `name <- function(parameters) { body }` defines a function, which returns the value of the last [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in its body.
+> **Example 1 (A ring between two circles)** The ring in [Figure 1](#fig-ring) is the region between two circles with the same center. Its area is the area of the outer circle minus the area of the inner one: $9 \pi - \pi = 8 \pi \approx 25.13$.
+>
+> [![A shaded ring between an outer circle of radius 3 and an inner circle of radius 1 with the same center. An arrow from the center to each circle marks its radius.](nested-functions_files/figure-html/ring-plot-1.png)](nested-functions_files/figure-html/ring-plot-1.png "Figure 1: A ring with outer radius 3 and inner radius 1.")
+>
+> Figure 1: A ring with outer radius 3 and inner radius 1.
+
+> **NOTE:**
+>
+> **Example 2 (A function for the area of a ring)**  
+>
+> `ring-area` finds the area of a ring ([Example 1](#exm-ring)) from its two radii. The [nested function](#def-nested-function) `circle-area` finds the area of a circle from its radius `r`. Racket and R both name $\pi$ [`pi`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29 "pi in the Racket documentation").
 >
 > ## Racket
 >
@@ -74,17 +84,13 @@ A function can need a helper that no other function uses.
 > #> [1] 25.13274
 > ```
 >
-> [![A shaded ring between an outer circle of radius 3 and an inner circle of radius 1 with the same center. An arrow from the center to each circle marks its radius.](nested-functions_files/figure-html/ring-plot-1.png)](nested-functions_files/figure-html/ring-plot-1.png "Figure 1: A ring with outer radius 3 and inner radius 1.")
->
-> Figure 1: A ring with outer radius 3 and inner radius 1.
->
-> The area is $9 \pi - \pi = 8 \pi \approx 25.13$.
+> In R, `name <- function(parameters) { body }` defines a function, which returns the value of the last [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in its body.
 
 > **NOTE:**
 >
 > *Remark 1* (Code outside a function cannot use the names of its nested functions).
 >
-> Calling `circle-area` from [Example 1](#exm-ring-area) outside `ring-area` stops with an error:
+> Calling `circle-area` from [Example 2](#exm-ring-area) outside `ring-area` stops with an error:
 >
 > ## Racket
 >
@@ -107,7 +113,7 @@ A function can need a helper that no other function uses.
 > #> ! could not find function "circle_area"
 > ```
 >
-> So another part of the [program](../chapters/functional-programming.llms.md#def-program) can use the name `circle-area` for something else, and the two do not interfere.
+> So the rest of the [program](../chapters/functional-programming.llms.md#def-program) can reuse that name.
 
 # 2 Scope
 
@@ -121,12 +127,16 @@ A [nested function](#def-nested-function) can use the names of the function arou
 >
 > - The scope of a function’s [parameter](../chapters/writing-functions.llms.md#def-parameter) is the body of that function.
 > - In Racket, the scope of a [nested function](#def-nested-function)’s name is the body of the function around it. In R, it is the part of that body after the line that defines the nested function.
->
-> The body of a function includes every function nested in it, so a nested function can use the parameters of the function around it. There is one exception: when the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.
 
 > **NOTE:**
 >
-> **Example 2 (A nested function that uses an outer parameter)** `two-item-total` adds a sales tax to the prices of two items, and returns their total. Its [nested function](#def-nested-function) `with-tax` has only the [parameter](../chapters/writing-functions.llms.md#def-parameter) `price`. It also uses `tax-rate`, a parameter of `two-item-total`, whose [scope](#def-scope) includes the body of `with-tax`, as [Figure 2](#fig-scope-boxes) shows.
+> *Remark 2* (Parameters that a nested function can use). The body of a function includes every function nested in it, so a [nested function](#def-nested-function) can use the [parameters](../chapters/writing-functions.llms.md#def-parameter) of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.
+
+> **NOTE:**
+>
+> **Example 3 (A nested function that uses an outer parameter)**  
+>
+> `two-item-total` adds a sales tax to two prices, and returns their total. Its [nested function](#def-nested-function) `with-tax` has one [parameter](../chapters/writing-functions.llms.md#def-parameter), `price`, and uses the outer parameter `tax-rate`:
 >
 > ## Racket
 >
@@ -155,24 +165,30 @@ A [nested function](#def-nested-function) can use the names of the function arou
 > two_item_total(10, 20, 1 / 10)
 > #> [1] 33
 > ```
+
+> **NOTE:**
+>
+> **Example 4 (The names that each body can use)** [Figure 2](#fig-scope-boxes) shows the names that the two [bodies](../chapters/writing-functions.llms.md#def-function-body) in [Example 3](#exm-two-item-total) can use. `tax-rate` is a [parameter](../chapters/writing-functions.llms.md#def-parameter) of `two-item-total`. Its [scope](#def-scope) includes the body of `with-tax`.
 >
 > [![Two boxes, one inside the other. The outer box is the body of two-item-total, where the names a, b, tax-rate and with-tax can be used. The inner box is the body of with-tax, where the name price can be used too.](nested-functions_files/figure-html/scope-boxes-plot-1.png)](nested-functions_files/figure-html/scope-boxes-plot-1.png "Figure 2: The names defined in each body of two-item-total. The inner body can use the names in both boxes.")
 >
 > Figure 2: The names defined in each body of `two-item-total`. The inner body can use the names in both boxes.
->
-> In Racket, `1/10` is the exact fraction one tenth.
 
 > **NOTE:**
 >
-> **Example 3 (Replacing the outer parameters first)** Evaluating `(two-item-total 10 20 1/10)` from [Example 2](#exm-two-item-total) starts as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define): each [parameter](../chapters/writing-functions.llms.md#def-parameter) in the body is replaced by its argument, everywhere in the parameter’s [scope](#def-scope). The scope of `tax-rate` includes the definition of `with-tax`, where `tax-rate` becomes `1/10`:
+> **Example 5 (Replacing the outer parameters first)**  
+>
+> Evaluating `(two-item-total 10 20 1/10)` from [Example 3](#exm-two-item-total) starts as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define): each [parameter](../chapters/writing-functions.llms.md#def-parameter) in the body is replaced by its argument, everywhere in the parameter’s [scope](#def-scope). The scope of `tax-rate` includes the definition of `with-tax`, where `tax-rate` becomes `1/10`, the exact fraction one tenth:
 >
 > ``` racket
 > (define (with-tax price)
 >   (* price (+ 1 1/10)))
 > (+ (with-tax 10) (with-tax 20))
 > ```
+
+> **NOTE:**
 >
-> [Figure 3](#fig-two-item-total-steps) shows the rest of the steps.
+> **Example 6 (Evaluating the body of `two-item-total`)** [Figure 3](#fig-two-item-total-steps) shows the steps that follow the replacement in [Example 5](#exm-two-item-total-steps).
 >
 > [![Five boxes from top to bottom, joined by arrows: (+ (with-tax 10) (with-tax 20)), (+ (\* 10 (+ 1 1/10)) (\* 20 (+ 1 1/10))), (+ (\* 10 11/10) (\* 20 11/10)), (+ 11 22), and 33. The arrows are labeled "replace price by 10 and by 20", "(+ 1 1/10) is 11/10", "multiply in each part", and "(+ 11 22) is 33".](nested-functions_files/figure-html/two-item-total-steps-plot-1.png)](nested-functions_files/figure-html/two-item-total-steps-plot-1.png "Figure 3: The steps that evaluate the body of two-item-total.")
 >
@@ -190,9 +206,7 @@ A [nested function](#def-nested-function) can use the names of the function arou
 > (define (scale side factor)
 >   (* side factor))
 > (define (scaled-volume x y z factor)
->   (* (scale x factor)
->      (scale y factor)
->      (scale z factor)))
+>   (* (scale x factor) (scale y factor) (scale z factor)))
 > (scaled-volume 1 2 3 2)
 > ; 48
 > ```
@@ -218,7 +232,7 @@ A [nested function](#def-nested-function) can use the names of the function arou
 
 > **NOTE:**
 >
-> *Solution 1*. Define the helper inside `scaled-volume`. The nested helper does not need its own [parameter](../chapters/writing-functions.llms.md#def-parameter) for the factor, because its body is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`:
+> *Solution 1*. Define the helper inside `scaled-volume`. The helper then does not need its own [parameter](../chapters/writing-functions.llms.md#def-parameter) for the factor, because its [body](../chapters/writing-functions.llms.md#def-function-body) is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`. The new version is `scaled-volume2`, since `scaled-volume` is taken:
 >
 > ## Racket
 >
@@ -247,8 +261,6 @@ A [nested function](#def-nested-function) can use the names of the function arou
 > scaled_volume2(1, 2, 3, 2)
 > #> [1] 48
 > ```
->
-> The new version is named `scaled-volume2` here only because this page already defines `scaled-volume`.
 
 # 3 Names defined twice
 
@@ -316,7 +328,7 @@ A [nested function](#def-nested-function) can reuse a name that the function aro
 
 > **NOTE:**
 >
-> **Example 4 (The parameter `x` of `g`)** In [Exercise 2](#exr-same-name), the [parameter](../chapters/writing-functions.llms.md#def-parameter) `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`. [Figure 4](#fig-shadowing) shows which parameter `x` stands for in each part of `f`.
+> **Example 7 (The parameter `x` of `g`)** In [Exercise 2](#exr-same-name), the [parameter](../chapters/writing-functions.llms.md#def-parameter) `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`. [Figure 4](#fig-shadowing) shows which parameter `x` stands for in each part of `f`.
 >
 > [![Two boxes, one inside the other. The outer box is the body of f, where x is the parameter of f. It holds the line (+ x (g 2)). The inner box is the body of g, where x is the parameter of g. It holds the line (\* 10 x).](nested-functions_files/figure-html/shadowing-plot-1.png)](nested-functions_files/figure-html/shadowing-plot-1.png "Figure 4: What x stands for in each part of f.")
 >
@@ -324,7 +336,7 @@ A [nested function](#def-nested-function) can reuse a name that the function aro
 
 > **TIP:**
 >
-> A [nested function](#def-nested-function) fits a helper that only one function uses, as `with-tax` in [Example 2](#exm-two-item-total) does. A helper that several functions use has to be defined outside them. Defining a helper outside also lets you test it by itself, since code outside the function cannot use the name of a nested one.
+> A [nested function](#def-nested-function) fits a helper that only one function uses, as `with-tax` in [Example 3](#exm-two-item-total) does. A helper that several functions use has to be defined outside them. Defining a helper outside also lets you test it by itself, since code outside the function cannot use the name of a nested one.
 
 # Definitions on this page
 

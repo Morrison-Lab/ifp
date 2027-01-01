@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 02:27:49 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -362,13 +362,15 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> One argument at a time</h1>
 
 </section><section class="slide level2"><p>Some functions take one argument, and return a function that takes the next one.</p>
-<div id="def-currying" class="theorem definition">
+</section><section class="slide level2"><div id="def-currying" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Currying)</strong></span> Let <span class="math inline">\(f\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of two arguments, one from a set <span class="math inline">\(X\)</span> and one from a set <span class="math inline">\(Y\)</span>. <strong>Currying</strong> <span class="math inline">\(f\)</span> is making the function <span class="math inline">\(g\)</span> that takes an <span class="math inline">\(x \in X\)</span> and returns a function of <span class="math inline">\(y \in Y\)</span>, where</p>
 <p><span id="eq-currying"><span class="math display">\[g(x)(y) = f(x, y) \tag{1}\]</span></span></p>
 <p>for every <span class="math inline">\(x \in X\)</span> and every <span class="math inline">\(y \in Y\)</span> <span class="citation" data-cites="wikipedia_currying wiktionary_currying"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. The function <span class="math inline">\(g\)</span> is called the curried form of <span class="math inline">\(f\)</span>. It is a <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order function</a>, because its value is a function.</p>
 </div>
 </section><section class="slide level2"><div id="exm-curried-area" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The area of a rectangle, one side at a time)</strong></span> <code>area</code> takes the width and the height of a rectangle together. Its <a href="#/def-currying">curried</a> form, <code>curried-area</code>, takes only the width. It returns a function that takes the height:</p>
+<p><span class="theorem-title"><strong>Example 1 (The area of a rectangle, one side at a time)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is two short definitions and the value 15, twice -->
+<p><code>area</code> takes the width and the height of a rectangle together. Its <a href="#/def-currying">curried</a> form, <code>curried-area</code>, takes only the width. It returns a function that takes the height:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -405,7 +407,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<p><a href="#/fig-curried-area" class="quarto-xref">Figure&nbsp;1</a> shows the two calls. <code>(curried-area 3)</code> remembers that the width is 3, as <code>(adder 3)</code> in <a href="../chapters/closures.html#exm-adder">Example: A function that returns a function</a> remembers that <code>d</code> is 3.</p>
+</div>
+</section><section class="slide level2"><div id="exm-curried-area-calls" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (One step and two steps to an area)</strong></span> <a href="#/fig-curried-area" class="quarto-xref">Figure&nbsp;1</a> shows the two calls of <a href="#/exm-curried-area" class="quarto-xref">Example&nbsp;1</a>. <code>(curried-area 3)</code> remembers that the width is 3, as <code>(adder 3)</code> in <a href="../chapters/closures.html#exm-adder">Example: A function that returns a function</a> remembers that <code>d</code> is 3.</p>
 <div id="fig-curried-area" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-curried-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5. Arrows lead from arguments to functions, and from functions to what they return. <code>(area 3 5)</code> (first row) takes both sides at once. <code>((curried-area 3) 5)</code> (second row) first makes the function <code>(curried-area 3)</code>, which then takes the 5.
@@ -437,7 +441,10 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 <li>
 <code>curried-area</code> has only one parameter, <code>width</code>, so it cannot take the height in the same call.</li>
 </ul>
-<p><code>(curried-area 3)</code> returns a function. Racket and R report these two errors:</p>
+<p><code>(curried-area 3)</code> returns a function.</p>
+</div>
+</section><section class="slide level2"><div id="rem-area-one-side" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The error from <code>area</code> with one side). </span>This call gives the <code>area</code> of <a href="#/sol-number-of-arguments" class="quarto-xref">Solution&nbsp;1</a> only its first <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
@@ -453,23 +460,41 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 <span id="cb3-5"><a aria-label="5"></a><span class="co">;   given: 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span>curried-area <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="co">; curried-area: arity mismatch;</span></span>
-<span id="cb4-3"><a aria-label="3"></a><span class="co">;  the expected number of arguments does not match the given number</span></span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co">;   expected: 1</span></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="co">;   given: 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
 </div>
 <div id="tabset-2-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">area</span>(<span class="dv">3</span>)</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="co">#&gt; Error in `area()`:</span></span>
-<span id="cb5-3"><a aria-label="3"></a><span class="co">#&gt; ! argument "height" is missing, with no default</span></span>
-<span id="cb5-4"><a aria-label="4"></a><span class="fu">curried_area</span>(<span class="dv">3</span>, <span class="dv">5</span>)</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; Error in `curried_area()`:</span></span>
-<span id="cb5-6"><a aria-label="6"></a><span class="co">#&gt; ! unused argument (5)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">area</span>(<span class="dv">3</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">#&gt; Error in `area()`:</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="co">#&gt; ! argument "height" is missing, with no default</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-curried-area-two-sides" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (The error from <code>curried-area</code> with two sides). </span>In <a href="#/sol-number-of-arguments" class="quarto-xref">Solution&nbsp;1</a>, <code>curried-area</code> has one <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> too many:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
+<li><a href="#tabset-3-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span>curried-area <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="co">; curried-area: arity mismatch;</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="co">;  the expected number of arguments does not match the given number</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co">;   expected: 1</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="co">;   given: 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">curried_area</span>(<span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="co">#&gt; Error in `curried_area()`:</span></span>
+<span id="cb6-3"><a aria-label="3"></a><span class="co">#&gt; ! unused argument (5)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -487,49 +512,6 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 </section><section class="slide level2"><div id="sol-curry-two" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>In <a href="#/exr-curry-two" class="quarto-xref">Exercise&nbsp;2</a>, <code>f</code> is a function of two arguments. By <a href="#/eq-currying" class="quarto-xref">Equation&nbsp;1</a>, the value of <code>(curry-two f)</code> takes an <code>x</code> and returns a function of <code>y</code>, whose value is <code>(f x y)</code>. So the definition has one <a href="../chapters/anonymous-functions.html#def-lambda"><code>lambda</code></a> for <code>x</code>, and another one inside it for <code>y</code>:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-3" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
-<li><a href="#tabset-3-2">R</a></li>
-</ul>
-<div class="tab-content" data-group="language">
-<div id="tabset-3-1">
-<div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>curry-two f<span class="op">)</span></span>
-<span id="cb6-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span></span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>y<span class="op">)</span></span>
-<span id="cb6-4"><a aria-label="4"></a>      <span class="op">(</span>f x y<span class="op">))))</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="op">(((</span>curry-two area<span class="op">)</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">; 15</span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="op">(((</span>curry-two <span class="op">+)</span> <span class="dv">1</span><span class="op">)</span> <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</div>
-<div id="tabset-3-2">
-<div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>curry_two <span class="ot">&lt;-</span> <span class="cf">function</span>(f) {</span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="cf">function</span>(x) {</span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="cf">function</span>(y) <span class="fu">f</span>(x, y)</span>
-<span id="cb7-4"><a aria-label="4"></a>  }</span>
-<span id="cb7-5"><a aria-label="5"></a>}</span>
-<span id="cb7-6"><a aria-label="6"></a><span class="fu">curry_two</span>(area)(<span class="dv">3</span>)(<span class="dv">5</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a><span class="co">#&gt; [1] 15</span></span>
-<span id="cb7-8"><a aria-label="8"></a><span class="fu">curry_two</span>(<span class="st">`</span><span class="at">+</span><span class="st">`</span>)(<span class="dv">1</span>)(<span class="dv">2</span>)</span>
-<span id="cb7-9"><a aria-label="9"></a><span class="co">#&gt; [1] 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</div>
-</div>
-</div>
-<p>In R, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> is a function too. Backquotes around its name let it be passed as an argument.</p>
-</div>
-</section><section class="slide level2"><div id="exr-uncurry-two" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Undoing currying)</strong></span> <a href="#/def-currying">Currying</a> can be undone. Suppose that <code>g</code> is the <a href="#/def-currying">curried</a> form of some function of two arguments.</p>
-<p>Define <code>(uncurry-two g)</code>, which returns that function of two arguments.</p>
-</div>
-</section><section class="slide level2"><div id="sol-uncurry-two" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>The function that <a href="#/exr-uncurry-two" class="quarto-xref">Exercise&nbsp;3</a> asks for takes a function <code>g</code>. It returns a function that takes <code>x</code> and <code>y</code> together and passes them to <code>g</code> one at a time:</p>
-<div class="panel-tabset" data-group="language">
 <ul id="tabset-4" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
 <li><a href="#tabset-4-2">R</a></li>
@@ -537,52 +519,34 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 <div class="tab-content" data-group="language">
 <div id="tabset-4-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>uncurry-two g<span class="op">)</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x y<span class="op">)</span></span>
-<span id="cb8-3"><a aria-label="3"></a>    <span class="op">((</span>g x<span class="op">)</span> y<span class="op">)))</span></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="op">((</span>uncurry-two curried-area<span class="op">)</span> <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb8-5"><a aria-label="5"></a><span class="co">; 15</span></span>
-<span id="cb8-6"><a aria-label="6"></a><span class="op">((</span>uncurry-two <span class="op">(</span>curry-two area<span class="op">))</span> <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb7-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>curry-two f<span class="op">)</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span></span>
+<span id="cb7-3"><a aria-label="3"></a>    <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>y<span class="op">)</span></span>
+<span id="cb7-4"><a aria-label="4"></a>      <span class="op">(</span>f x y<span class="op">))))</span></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="op">(((</span>curry-two area<span class="op">)</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-4-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>uncurry_two <span class="ot">&lt;-</span> <span class="cf">function</span>(g) {</span>
-<span id="cb9-2"><a aria-label="2"></a>  <span class="cf">function</span>(x, y) <span class="fu">g</span>(x)(y)</span>
-<span id="cb9-3"><a aria-label="3"></a>}</span>
-<span id="cb9-4"><a aria-label="4"></a><span class="fu">uncurry_two</span>(curried_area)(<span class="dv">3</span>, <span class="dv">5</span>)</span>
-<span id="cb9-5"><a aria-label="5"></a><span class="co">#&gt; [1] 15</span></span>
-<span id="cb9-6"><a aria-label="6"></a><span class="fu">uncurry_two</span>(<span class="fu">curry_two</span>(area))(<span class="dv">3</span>, <span class="dv">5</span>)</span>
-<span id="cb9-7"><a aria-label="7"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>curry_two <span class="ot">&lt;-</span> <span class="cf">function</span>(f) {</span>
+<span id="cb8-2"><a aria-label="2"></a>  <span class="cf">function</span>(x) {</span>
+<span id="cb8-3"><a aria-label="3"></a>    <span class="cf">function</span>(y) <span class="fu">f</span>(x, y)</span>
+<span id="cb8-4"><a aria-label="4"></a>  }</span>
+<span id="cb8-5"><a aria-label="5"></a>}</span>
+<span id="cb8-6"><a aria-label="6"></a><span class="fu">curry_two</span>(area)(<span class="dv">3</span>)(<span class="dv">5</span>)</span>
+<span id="cb8-7"><a aria-label="7"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>The last line <a href="#/def-currying">curries</a> <code>area</code>, and then undoes the currying. The result returns the same values as <code>area</code>, because <code>((uncurry-two (curry-two f)) x y)</code> is <code>(((curry-two f) x) y)</code>, which is <code>(f x y)</code>.</p>
 </div>
-</section><section class="slide level2"><div id="rem-racket-curry" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Racket’s own <code>curry</code>). </span></p>
-<!-- one-point-remark-ok: the remark makes one point, about one built-in function -->
-<p>Racket has a built-in function <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Ffunction..rkt%29._curry%29%29" class="racket-doc-link" title="curry in the Racket documentation"><code>curry</code></a>. For a function that takes exactly two arguments, as <code>area</code> does, it does what <code>curry-two</code> from <a href="#/sol-curry-two" class="quarto-xref">Solution&nbsp;2</a> does. It also accepts both arguments in one call, which the <a href="#/def-currying">curried</a> form does not:</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(((</span>curry area<span class="op">)</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="co">; 15</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="op">((</span>curry area<span class="op">)</span> <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</div>
-</section></section><section><section id="sec-curried-arguments" class="title-slide slide level1 center" data-number="3"><h1>
-<span class="header-section-number">3</span> Curried functions as arguments</h1>
-
-</section><section class="slide level2"><p>A <a href="#/def-currying">curried</a> function helps when another function needs a function of one argument.</p>
-<div id="exm-curried-map" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The areas of several rectangles)</strong></span> &nbsp;</p>
-<!-- no-figure: the example compares two ways to write one call, and prints the same three numbers for both -->
-<p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>(map f L)</code></a> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results, so <code>f</code> has to be a function of one argument. The <a href="#/def-currying">curried</a> function <code>curried-area</code> from <a href="#/exm-curried-area" class="quarto-xref">Example&nbsp;1</a> makes one. <code>(curried-area 3)</code> gives the area of a rectangle of width 3, here for the heights 1, 2, and 5. <code>area</code> itself takes two arguments, so it cannot be <code>f</code> here. A <a href="../chapters/anonymous-functions.html#def-lambda"><code>lambda</code></a> that fixes the width gives the same result:</p>
+</section><section class="slide level2"><div id="rem-curry-two-plus" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Currying <code>+</code>). </span></p>
+<!-- one-point-remark-ok: the last paragraph explains the R code above it -->
+<p>The <code>curry-two</code> of <a href="#/sol-curry-two" class="quarto-xref">Solution&nbsp;2</a> also works on <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a>, which is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of two numbers here:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-5" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
@@ -591,28 +555,28 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 <div class="tab-content" data-group="language">
 <div id="tabset-5-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>curried-area <span class="dv">3</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">))</span></span>
-<span id="cb11-2"><a aria-label="2"></a><span class="co">; '(3 6 15)</span></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>height<span class="op">)</span> <span class="op">(</span>area <span class="dv">3</span> height<span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">))</span></span>
-<span id="cb11-4"><a aria-label="4"></a><span class="co">; '(3 6 15)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(((</span>curry-two <span class="op">+)</span> <span class="dv">1</span><span class="op">)</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-5-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>), <span class="fu">curried_area</span>(<span class="dv">3</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="co">#&gt; [1]  3  6 15</span></span>
-<span id="cb12-3"><a aria-label="3"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>), <span class="cf">function</span>(height) <span class="fu">area</span>(<span class="dv">3</span>, height), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb12-4"><a aria-label="4"></a><span class="co">#&gt; [1]  3  6 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">curry_two</span>(<span class="st">`</span><span class="at">+</span><span class="st">`</span>)(<span class="dv">1</span>)(<span class="dv">2</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">#&gt; [1] 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>R’s <code>vapply</code> applies a function to each element of a vector, and <code>numeric(1)</code> says that each result is one number.</p>
+<p>In R, <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> is a function too. Backquotes around its name let it be passed as an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>.</p>
 </div>
-</section><section class="slide level2"><div id="exr-curried-minus" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Subtracting with a curried function)</strong></span> The function <code>curried-minus</code> is the <a href="#/def-currying">curried</a> form of subtraction:</p>
+</section><section class="slide level2"><div id="exr-uncurry-two" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Undoing currying)</strong></span> <a href="#/def-currying">Currying</a> can be undone. Suppose that <code>g</code> is the <a href="#/def-currying">curried</a> form of some function of two arguments.</p>
+<p>Define <code>(uncurry-two g)</code>, which returns that function of two arguments.</p>
+</div>
+</section><section class="slide level2"><div id="sol-uncurry-two" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The function that <a href="#/exr-uncurry-two" class="quarto-xref">Exercise&nbsp;3</a> asks for takes a function <code>g</code>. It returns a function that takes <code>x</code> and <code>y</code> together and passes them to <code>g</code> one at a time:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-6" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-6-1">Racket</a></li>
@@ -621,16 +585,146 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 <div class="tab-content" data-group="language">
 <div id="tabset-6-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>curried-minus x<span class="op">)</span></span>
-<span id="cb13-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>y<span class="op">)</span> <span class="op">(-</span> x y<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>uncurry-two g<span class="op">)</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x y<span class="op">)</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="op">((</span>g x<span class="op">)</span> y<span class="op">)))</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="op">((</span>uncurry-two curried-area<span class="op">)</span> <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-6-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>curried_minus <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb14-2"><a aria-label="2"></a>  <span class="cf">function</span>(y) x <span class="sc">-</span> y</span>
-<span id="cb14-3"><a aria-label="3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>uncurry_two <span class="ot">&lt;-</span> <span class="cf">function</span>(g) {</span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="cf">function</span>(x, y) <span class="fu">g</span>(x)(y)</span>
+<span id="cb12-3"><a aria-label="3"></a>}</span>
+<span id="cb12-4"><a aria-label="4"></a><span class="fu">uncurry_two</span>(curried_area)(<span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-uncurry-curry" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Currying and then undoing it). </span></p>
+<!-- one-point-remark-ok: the last paragraph gives the reason for the value above it -->
+<p>This call <a href="#/def-currying">curries</a> <code>area</code> with the <code>curry-two</code> of <a href="#/sol-curry-two" class="quarto-xref">Solution&nbsp;2</a>, and undoes that with the <code>uncurry-two</code> of <a href="#/sol-uncurry-two" class="quarto-xref">Solution&nbsp;3</a>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">Racket</a></li>
+<li><a href="#tabset-7-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-7-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">((</span>uncurry-two <span class="op">(</span>curry-two area<span class="op">))</span> <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-7-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">uncurry_two</span>(<span class="fu">curry_two</span>(area))(<span class="dv">3</span>, <span class="dv">5</span>)</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="co">#&gt; [1] 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>The <a href="../chapters/writing-functions.html#def-program-function">function</a> that <code>uncurry-two</code> returns gives the same values as <code>area</code>, because <code>((uncurry-two (curry-two f)) x y)</code> is <code>(((curry-two f) x) y)</code>, which is <code>(f x y)</code>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-racket-curry" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Racket’s own <code>curry</code>). </span></p>
+<!-- one-point-remark-ok: the remark makes one point, about one built-in function -->
+<p>Racket has a built-in function <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Ffunction..rkt%29._curry%29%29" class="racket-doc-link" title="curry in the Racket documentation"><code>curry</code></a>. For a function that takes exactly two arguments, as <code>area</code> does, it does what <code>curry-two</code> from <a href="#/sol-curry-two" class="quarto-xref">Solution&nbsp;2</a> does. It also accepts both arguments in one call, which the <a href="#/def-currying">curried</a> form does not:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(((</span>curry area<span class="op">)</span> <span class="dv">3</span><span class="op">)</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="co">; 15</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="op">((</span>curry area<span class="op">)</span> <span class="dv">3</span> <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="co">; 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</section></section><section><section id="sec-curried-arguments" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Curried functions as arguments</h1>
+
+</section><section class="slide level2"><p>A <a href="#/def-currying">curried</a> function helps when another function needs a function of one argument.</p>
+</section><section class="slide level2"><div id="exm-curried-map" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The areas of several rectangles)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one call and the three numbers that it returns -->
+<p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>(map f L)</code></a> applies <code>f</code> to each element of the list <code>L</code>, and returns the list of results, so <code>f</code> has to be a function of one argument. The <a href="#/def-currying">curried</a> function <code>curried-area</code> from <a href="#/exm-curried-area" class="quarto-xref">Example&nbsp;1</a> makes one. <code>(curried-area 3)</code> gives the area of a rectangle of width 3, here for the heights 1, 2, and 5:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-8" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-8-1">Racket</a></li>
+<li><a href="#tabset-8-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-8-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>curried-area <span class="dv">3</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">))</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="co">; '(3 6 15)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-8-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>), <span class="fu">curried_area</span>(<span class="dv">3</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb17-2"><a aria-label="2"></a><span class="co">#&gt; [1]  3  6 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>R’s <code>vapply</code> applies a function to each element of a vector, and <code>numeric(1)</code> says that each result is one number.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-area-lambda-map" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The same areas with a <code>lambda</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one call and the three numbers that it returns -->
+<p><code>area</code> from <a href="#/exm-curried-area" class="quarto-xref">Example&nbsp;1</a> takes two <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, so it cannot be the <code>f</code> in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>(map f L)</code></a>. A <a href="../chapters/anonymous-functions.html#def-lambda"><code>lambda</code></a> that fixes the width gives the areas that <a href="#/exm-curried-map" class="quarto-xref">Example&nbsp;3</a> found:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-9" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-9-1">Racket</a></li>
+<li><a href="#tabset-9-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-9-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>height<span class="op">)</span> <span class="op">(</span>area <span class="dv">3</span> height<span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">))</span></span>
+<span id="cb18-2"><a aria-label="2"></a><span class="co">; '(3 6 15)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-9-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>), <span class="cf">function</span>(height) <span class="fu">area</span>(<span class="dv">3</span>, height), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb19-2"><a aria-label="2"></a><span class="co">#&gt; [1]  3  6 15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-curried-minus" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Subtracting with a curried function)</strong></span> The function <code>curried-minus</code> is the <a href="#/def-currying">curried</a> form of subtraction:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-10" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-10-1">Racket</a></li>
+<li><a href="#tabset-10-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-10-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb20-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>curried-minus x<span class="op">)</span></span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>y<span class="op">)</span> <span class="op">(-</span> x y<span class="op">)))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-10-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>curried_minus <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb21-2"><a aria-label="2"></a>  <span class="cf">function</span>(y) x <span class="sc">-</span> y</span>
+<span id="cb21-3"><a aria-label="3"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -641,50 +735,53 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 </section><section class="slide level2"><div id="sol-curried-minus" class="proof solution">
 <p><span class="proof-title"><em>Solution 4</em>. </span>In <a href="#/exr-curried-minus" class="quarto-xref">Exercise&nbsp;4</a>, <code>(curried-minus 10)</code> is the function of <code>y</code> whose value is <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29" class="racket-doc-link" title="- in the Racket documentation"><code>(- 10 y)</code></a>. So the call returns the list of 9, 8, and 7:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-7" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-7-1">Racket</a></li>
-<li><a href="#tabset-7-2">R</a></li>
+<ul id="tabset-11" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-11-1">Racket</a></li>
+<li><a href="#tabset-11-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-7-1">
+<div id="tabset-11-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>curried-minus <span class="dv">10</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
-<span id="cb15-2"><a aria-label="2"></a><span class="co">; '(9 8 7)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb22-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>curried-minus <span class="dv">10</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
+<span id="cb22-2"><a aria-label="2"></a><span class="co">; '(9 8 7)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-7-2">
+<div id="tabset-11-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="fu">curried_minus</span>(<span class="dv">10</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="co">#&gt; [1] 9 8 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), <span class="fu">curried_minus</span>(<span class="dv">10</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb23-2"><a aria-label="2"></a><span class="co">#&gt; [1] 9 8 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>The function <code>(curried-minus 10)</code> subtracts its argument from 10, not 10 from its argument. A <a href="#/def-currying">curried</a> function fixes its first argument first, so a function that subtracts 10 needs the two <a href="../chapters/writing-functions.html#def-parameter">parameters</a> in the other order:</p>
+<p>The function <code>(curried-minus 10)</code> subtracts its argument from 10, not 10 from its argument.</p>
+</div>
+</section><section class="slide level2"><div id="rem-subtract-by" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (A function that subtracts 10). </span>A <a href="#/def-currying">curried</a> function fixes its first argument first, so a function that subtracts 10 needs the two <a href="../chapters/writing-functions.html#def-parameter">parameters</a> of the <code>curried-minus</code> of <a href="#/exr-curried-minus" class="quarto-xref">Exercise&nbsp;4</a> in the other order:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-8" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-8-1">Racket</a></li>
-<li><a href="#tabset-8-2">R</a></li>
+<ul id="tabset-12" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-12-1">Racket</a></li>
+<li><a href="#tabset-12-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-8-1">
+<div id="tabset-12-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>subtract-by y<span class="op">)</span></span>
-<span id="cb17-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(-</span> x y<span class="op">)))</span></span>
-<span id="cb17-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>subtract-by <span class="dv">10</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">11</span> <span class="dv">12</span> <span class="dv">13</span><span class="op">))</span></span>
-<span id="cb17-4"><a aria-label="4"></a><span class="co">; '(1 2 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb24-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>subtract-by y<span class="op">)</span></span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(-</span> x y<span class="op">)))</span></span>
+<span id="cb24-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span>subtract-by <span class="dv">10</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">11</span> <span class="dv">12</span> <span class="dv">13</span><span class="op">))</span></span>
+<span id="cb24-4"><a aria-label="4"></a><span class="co">; '(1 2 3)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-8-2">
+<div id="tabset-12-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>subtract_by <span class="ot">&lt;-</span> <span class="cf">function</span>(y) {</span>
-<span id="cb18-2"><a aria-label="2"></a>  <span class="cf">function</span>(x) x <span class="sc">-</span> y</span>
-<span id="cb18-3"><a aria-label="3"></a>}</span>
-<span id="cb18-4"><a aria-label="4"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">13</span>), <span class="fu">subtract_by</span>(<span class="dv">10</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb18-5"><a aria-label="5"></a><span class="co">#&gt; [1] 1 2 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>subtract_by <span class="ot">&lt;-</span> <span class="cf">function</span>(y) {</span>
+<span id="cb25-2"><a aria-label="2"></a>  <span class="cf">function</span>(x) x <span class="sc">-</span> y</span>
+<span id="cb25-3"><a aria-label="3"></a>}</span>
+<span id="cb25-4"><a aria-label="4"></a><span class="fu">vapply</span>(<span class="fu">c</span>(<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">13</span>), <span class="fu">subtract_by</span>(<span class="dv">10</span>), <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb25-5"><a aria-label="5"></a><span class="co">#&gt; [1] 1 2 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>

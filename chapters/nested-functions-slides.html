@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 02:27:49 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -372,10 +372,28 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-4"><a aria-label="4"></a>  outer-result<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The body of <code>outer</code> is everything after its first line, so it includes the definition of <code>inner</code>. The expression <code>outer-result</code> can use the name <code>inner</code>. Code outside <code>outer</code> cannot.</p>
 </div>
+</section><section class="slide level2"><div id="exm-ring" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A ring between two circles)</strong></span> The ring in <a href="#/fig-ring" class="quarto-xref">Figure&nbsp;1</a> is the region between two circles with the same center. Its area is the area of the outer circle minus the area of the inner one: <span class="math inline">\(9 \pi - \pi = 8 \pi \approx 25.13\)</span>.</p>
+<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
+</figcaption><div aria-describedby="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="nested-functions_files/figure-html/ring-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A ring with outer radius 3 and inner radius 1."><img data-src="nested-functions_files/figure-html/ring-plot-1.png" style="width:31.0%" alt="A shaded ring between an outer circle of radius 3 and an inner circle of radius 1 with the same center. An arrow from the center to each circle marks its radius."></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="exm-ring-area" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The area of a ring)</strong></span> The ring in <a href="#/fig-ring" class="quarto-xref">Figure&nbsp;1</a> is the region between two circles with the same center. Its area is the area of the outer circle minus the area of the inner one. The <a href="#/def-nested-function">nested function</a> <code>circle-area</code> finds the area of a circle from its radius <code>r</code>. Racket and R both name the number <span class="math inline">\(\pi\)</span> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29" class="racket-doc-link" title="pi in the Racket documentation"><code>pi</code></a>. In R, <code>name &lt;- function(parameters) { body }</code> defines a function, which returns the value of the last <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> in its body.</p>
-<div class="columns">
-<div class="column" style="width:65%;">
+<p><span class="theorem-title"><strong>Example 2 (A function for the area of a ring)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is one definition and one number -->
+<p><code>ring-area</code> finds the area of a ring (<a href="#/exm-ring" class="quarto-xref">Example&nbsp;1</a>) from its two radii. The <a href="#/def-nested-function">nested function</a> <code>circle-area</code> finds the area of a circle from its radius <code>r</code>. Racket and R both name <span class="math inline">\(\pi\)</span> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29" class="racket-doc-link" title="pi in the Racket documentation"><code>pi</code></a>.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -406,33 +424,16 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb3-8"><a aria-label="8"></a><span class="co">#&gt; [1] 25.13274</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>In R, <code>name &lt;- function(parameters) { body }</code> defines a function, which returns the value of the last <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> in its body.</p>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:35%;">
-<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
-</figcaption><div aria-describedby="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="nested-functions_files/figure-html/ring-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A ring with outer radius 3 and inner radius 1."><img data-src="nested-functions_files/figure-html/ring-plot-1.png" style="width:95.0%" alt="A shaded ring between an outer circle of radius 3 and an inner circle of radius 1 with the same center. An arrow from the center to each circle marks its radius."></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div></div>
-<p>The area is <span class="math inline">\(9 \pi - \pi = 8 \pi \approx 25.13\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-circle-area-hidden" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Code outside a function cannot use the names of its nested functions). </span></p>
 <!-- one-point-remark-ok: the error shows the point, and the last sentence says why it helps -->
 <!-- no-figure: circle-area is a function name here, and the remark claims nothing about circles -->
-<p>Calling <code>circle-area</code> from <a href="#/exm-ring-area" class="quarto-xref">Example&nbsp;1</a> outside <code>ring-area</code> stops with an error:</p>
+<p>Calling <code>circle-area</code> from <a href="#/exm-ring-area" class="quarto-xref">Example&nbsp;2</a> outside <code>ring-area</code> stops with an error:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-2" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
@@ -458,13 +459,13 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 </div>
 </div>
 </div>
-<p>So another part of the <a href="../chapters/functional-programming.html#def-program">program</a> can use the name <code>circle-area</code> for something else, and the two do not interfere.</p>
+<p>So the rest of the <a href="../chapters/functional-programming.html#def-program">program</a> can reuse that name.</p>
 </div>
 </section></section><section><section id="sec-scope" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Scope</h1>
 
 </section><section class="slide level2"><p>A <a href="#/def-nested-function">nested function</a> can use the names of the function around it.</p>
-<div id="def-scope" class="theorem definition">
+</section><section class="slide level2"><div id="def-scope" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Scope)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a region of program text has no mathematical form -->
 <p>The <strong>scope</strong> of a name is the part of a <a href="../chapters/functional-programming.html#def-program">program</a> where the name stands for what one definition gave it <span class="citation" data-cites="abelson1996structure wikipedia_scope wiktionary_scope"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 1.1.8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
@@ -472,12 +473,14 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 <li>The scope of a function’s <a href="../chapters/writing-functions.html#def-parameter">parameter</a> is the body of that function.</li>
 <li>In Racket, the scope of a <a href="#/def-nested-function">nested function</a>’s name is the body of the function around it. In R, it is the part of that body after the line that defines the nested function.</li>
 </ul>
-<p>The body of a function includes every function nested in it, so a nested function can use the parameters of the function around it. There is one exception: when the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.</p>
+</div>
+</section><section class="slide level2"><div id="rem-scope-nested" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Parameters that a nested function can use). </span>The body of a function includes every function nested in it, so a <a href="#/def-nested-function">nested function</a> can use the <a href="../chapters/writing-functions.html#def-parameter">parameters</a> of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-item-total" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A nested function that uses an outer parameter)</strong></span> <code>two-item-total</code> adds a sales tax to the prices of two items, and returns their total. Its <a href="#/def-nested-function">nested function</a> <code>with-tax</code> has only the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>price</code>. It also uses <code>tax-rate</code>, a parameter of <code>two-item-total</code>, whose <a href="#/def-scope">scope</a> includes the body of <code>with-tax</code>, as <a href="#/fig-scope-boxes" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
+<p><span class="theorem-title"><strong>Example 3 (A nested function that uses an outer parameter)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is one definition and one number -->
+<p><code>two-item-total</code> adds a sales tax to two prices, and returns their total. Its <a href="#/def-nested-function">nested function</a> <code>with-tax</code> has one <a href="../chapters/writing-functions.html#def-parameter">parameter</a>, <code>price</code>, and uses the outer parameter <code>tax-rate</code>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-3" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
@@ -510,7 +513,9 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 </div>
 </div>
 </div>
-</div><div class="column" style="width:45%;">
+</div>
+</section><section class="slide level2"><div id="exm-scope-boxes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The names that each body can use)</strong></span> <a href="#/fig-scope-boxes" class="quarto-xref">Figure&nbsp;2</a> shows the names that the two <a href="../chapters/writing-functions.html#def-function-body">bodies</a> in <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> can use. <code>tax-rate</code> is a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of <code>two-item-total</code>. Its <a href="#/def-scope">scope</a> includes the body of <code>with-tax</code>.</p>
 <div id="fig-scope-boxes" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-scope-boxes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. The inner body can use the names in both boxes.
@@ -518,7 +523,7 @@ Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. Th
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nested-functions_files/figure-html/scope-boxes-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The names defined in each body of two-item-total. The inner body can use the names in both boxes."><img data-src="nested-functions_files/figure-html/scope-boxes-plot-1.png" style="width:95.0%" alt="Two boxes, one inside the other. The outer box is the body of two-item-total, where the names a, b, tax-rate and with-tax can be used. The inner box is the body of with-tax, where the name price can be used too."></a></p>
+<figure><p><a href="nested-functions_files/figure-html/scope-boxes-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The names defined in each body of two-item-total. The inner body can use the names in both boxes."><img data-src="nested-functions_files/figure-html/scope-boxes-plot-1.png" style="width:48.0%" alt="Two boxes, one inside the other. The outer box is the body of two-item-total, where the names a, b, tax-rate and with-tax can be used. The inner box is the body of with-tax, where the name price can be used too."></a></p>
 </figure>
 </div>
 </div>
@@ -526,15 +531,17 @@ Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. Th
 </div>
 </figure>
 </div>
-</div></div>
-<p>In Racket, <code>1/10</code> is the exact fraction one tenth.</p>
 </div>
 </section><section class="slide level2"><div id="exm-two-item-total-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Replacing the outer parameters first)</strong></span> Evaluating <code>(two-item-total 10 20 1/10)</code> from <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;2</a> starts as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>: each <a href="../chapters/writing-functions.html#def-parameter">parameter</a> in the body is replaced by its argument, everywhere in the parameter’s <a href="#/def-scope">scope</a>. The scope of <code>tax-rate</code> includes the definition of <code>with-tax</code>, where <code>tax-rate</code> becomes <code>1/10</code>:</p>
+<p><span class="theorem-title"><strong>Example 5 (Replacing the outer parameters first)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is one step of a calculation, written as code -->
+<p>Evaluating <code>(two-item-total 10 20 1/10)</code> from <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> starts as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>: each <a href="../chapters/writing-functions.html#def-parameter">parameter</a> in the body is replaced by its argument, everywhere in the parameter’s <a href="#/def-scope">scope</a>. The scope of <code>tax-rate</code> includes the definition of <code>with-tax</code>, where <code>tax-rate</code> becomes <code>1/10</code>, the exact fraction one tenth:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>with-tax price<span class="op">)</span></span>
 <span id="cb8-2"><a aria-label="2"></a>  <span class="op">(*</span> price <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span>/10<span class="op">)))</span></span>
 <span id="cb8-3"><a aria-label="3"></a><span class="op">(+</span> <span class="op">(</span>with-tax <span class="dv">10</span><span class="op">)</span> <span class="op">(</span>with-tax <span class="dv">20</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><a href="#/fig-two-item-total-steps" class="quarto-xref">Figure&nbsp;3</a> shows the rest of the steps.</p>
+</div>
+</section><section class="slide level2"><div id="exm-with-tax-steps" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Evaluating the body of <code>two-item-total</code>)</strong></span> <a href="#/fig-two-item-total-steps" class="quarto-xref">Figure&nbsp;3</a> shows the steps that follow the replacement in <a href="#/exm-two-item-total-steps" class="quarto-xref">Example&nbsp;5</a>.</p>
 <div id="fig-two-item-total-steps" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-item-total-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
@@ -542,7 +549,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The steps that evaluate the body of two-item-total."><img data-src="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" style="width:85.0%" alt="Five boxes from top to bottom, joined by arrows: (+ (with-tax 10) (with-tax 20)), (+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10))), (+ (* 10 11/10) (* 20 11/10)), (+ 11 22), and 33. The arrows are labeled &quot;replace price by 10 and by 20&quot;, &quot;(+ 1 1/10) is 11/10&quot;, &quot;multiply in each part&quot;, and &quot;(+ 11 22) is 33&quot;."></a></p>
+<figure><p><a href="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The steps that evaluate the body of two-item-total."><img data-src="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" style="width:68.0%" alt="Five boxes from top to bottom, joined by arrows: (+ (with-tax 10) (with-tax 20)), (+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10))), (+ (* 10 11/10) (* 20 11/10)), (+ 11 22), and 33. The arrows are labeled &quot;replace price by 10 and by 20&quot;, &quot;(+ 1 1/10) is 11/10&quot;, &quot;multiply in each part&quot;, and &quot;(+ 11 22) is 33&quot;."></a></p>
 </figure>
 </div>
 </div>
@@ -564,11 +571,9 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>scale side factor<span class="op">)</span></span>
 <span id="cb9-2"><a aria-label="2"></a>  <span class="op">(*</span> side factor<span class="op">))</span></span>
 <span id="cb9-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>scaled-volume x y z factor<span class="op">)</span></span>
-<span id="cb9-4"><a aria-label="4"></a>  <span class="op">(*</span> <span class="op">(</span>scale x factor<span class="op">)</span></span>
-<span id="cb9-5"><a aria-label="5"></a>     <span class="op">(</span>scale y factor<span class="op">)</span></span>
-<span id="cb9-6"><a aria-label="6"></a>     <span class="op">(</span>scale z factor<span class="op">)))</span></span>
-<span id="cb9-7"><a aria-label="7"></a><span class="op">(</span>scaled-volume <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb9-8"><a aria-label="8"></a><span class="co">; 48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="op">(*</span> <span class="op">(</span>scale x factor<span class="op">)</span> <span class="op">(</span>scale y factor<span class="op">)</span> <span class="op">(</span>scale z factor<span class="op">)))</span></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="op">(</span>scaled-volume <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="co">; 48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -592,7 +597,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <p>Rewrite <code>scaled-volume</code> so that the helper is a <a href="#/def-nested-function">nested function</a> with only one <a href="../chapters/writing-functions.html#def-parameter">parameter</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-scaled-volume" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Define the helper inside <code>scaled-volume</code>. The nested helper does not need its own <a href="../chapters/writing-functions.html#def-parameter">parameter</a> for the factor, because its body is in the <a href="#/def-scope">scope</a> of the parameter <code>factor</code> of <code>scaled-volume</code>:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>Define the helper inside <code>scaled-volume</code>. The helper then does not need its own <a href="../chapters/writing-functions.html#def-parameter">parameter</a> for the factor, because its <a href="../chapters/writing-functions.html#def-function-body">body</a> is in the <a href="#/def-scope">scope</a> of the parameter <code>factor</code> of <code>scaled-volume</code>. The new version is <code>scaled-volume2</code>, since <code>scaled-volume</code> is taken:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-5" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
@@ -625,13 +630,12 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 </div>
 </div>
 </div>
-<p>The new version is named <code>scaled-volume2</code> here only because this page already defines <code>scaled-volume</code>.</p>
 </div>
 </section></section><section><section id="sec-shadowing" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Names defined twice</h1>
 
 </section><section class="slide level2"><p>A <a href="#/def-nested-function">nested function</a> can reuse a name that the function around it already uses.</p>
-<div id="exr-same-name" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-same-name" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Two parameters with the same name)</strong></span> In this code, the outer function and the <a href="#/def-nested-function">nested function</a> each have a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> named <code>x</code>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-6" class="panel-tabset-tabby">
@@ -697,7 +701,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <p><strong>Shadowing</strong> is defining a name again inside the <a href="#/def-scope">scope</a> of an earlier definition of it <span class="citation" data-cites="wikipedia_shadowing wiktionary_shadow"><a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Listing a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> counts as defining its name. In the scope of the inner definition, the name stands for what that definition gave it, and the inner definition is said to shadow the outer one. So the scope of the outer definition leaves out the scope of the inner one.</p>
 </div>
 </section><section class="slide level2"><div id="exm-shadowing" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The parameter <code>x</code> of <code>g</code>)</strong></span> In <a href="#/exr-same-name" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>x</code> of <code>g</code> <a href="#/def-shadowing">shadows</a> the parameter <code>x</code> of <code>f</code>. <a href="#/fig-shadowing" class="quarto-xref">Figure&nbsp;4</a> shows which parameter <code>x</code> stands for in each part of <code>f</code>.</p>
+<p><span class="theorem-title"><strong>Example 7 (The parameter <code>x</code> of <code>g</code>)</strong></span> In <a href="#/exr-same-name" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>x</code> of <code>g</code> <a href="#/def-shadowing">shadows</a> the parameter <code>x</code> of <code>f</code>. <a href="#/fig-shadowing" class="quarto-xref">Figure&nbsp;4</a> shows which parameter <code>x</code> stands for in each part of <code>f</code>.</p>
 <div id="fig-shadowing" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-shadowing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: What <code>x</code> stands for in each part of <code>f</code>.
@@ -723,7 +727,7 @@ Figure&nbsp;4: What <code>x</code> stands for in each part of <code>f</code>.
 <p><strong>Choosing where to define a helper</strong></p>
 </div>
 <div class="callout-content">
-<p>A <a href="#/def-nested-function">nested function</a> fits a helper that only one function uses, as <code>with-tax</code> in <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;2</a> does. A helper that several functions use has to be defined outside them. Defining a helper outside also lets you test it by itself, since code outside the function cannot use the name of a nested one.</p>
+<p>A <a href="#/def-nested-function">nested function</a> fits a helper that only one function uses, as <code>with-tax</code> in <a href="#/exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> does. A helper that several functions use has to be defined outside them. Defining a helper outside also lets you test it by itself, since code outside the function cannot use the name of a nested one.</p>
 </div>
 </div>
 </div>

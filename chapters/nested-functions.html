@@ -208,46 +208,6 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","pi":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -268,19 +228,55 @@ div.callout-solution .callout-toggle::before {  background-image: url('data:imag
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-videos.callout {
-  border-left-color: #283593;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -306,35 +302,39 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   content: '\f518' !important;
   background-image: none;
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-videos.callout {
+  border-left-color: #283593;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-proof.callout {
+  border-left-color: #37474F;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-remark.callout {
-  border-left-color: #AD1457;
+div.callout-cor.callout {
+  border-left-color: #00838F;
 }
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
 }
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1135,7 +1135,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 02:27:49 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
     </div>
   </div>
   
@@ -1190,10 +1190,37 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
+<div id="exm-ring" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A ring between two circles)</strong></span> The ring in <a href="#fig-ring" class="quarto-xref">Figure&nbsp;1</a> is the region between two circles with the same center. Its area is the area of the outer circle minus the area of the inner one: <span class="math inline">\(9 \pi - \pi = 8 \pi \approx 25.13\)</span>.</p>
+<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
+</figcaption><div aria-describedby="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="nested-functions_files/figure-html/ring-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A ring with outer radius 3 and inner radius 1."><img src="nested-functions_files/figure-html/ring-plot-1.png" class="img-fluid figure-img" style="width:31.0%" alt="A shaded ring between an outer circle of radius 3 and an inner circle of radius 1 with the same center. An arrow from the center to each circle marks its radius."></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
 <div id="exm-ring-area" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (The area of a ring)</strong></span> The ring in <a href="#fig-ring" class="quarto-xref">Figure&nbsp;1</a> is the region between two circles with the same center. Its area is the area of the outer circle minus the area of the inner one. The <a href="#def-nested-function">nested function</a> <code>circle-area</code> finds the area of a circle from its radius <code>r</code>. Racket and R both name the number <span class="math inline">\(\pi\)</span> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29" class="racket-doc-link" title="pi in the Racket documentation"><code>pi</code></a>. In R, <code>name &lt;- function(parameters) { body }</code> defines a function, which returns the value of the last <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> in its body.</p>
-<div class="columns">
-<div class="column" style="width:65%;">
+<p><span class="theorem-title"><strong>Example 2 (A function for the area of a ring)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is one definition and one number -->
+<p><code>ring-area</code> finds the area of a ring (<a href="#exm-ring" class="quarto-xref">Example&nbsp;1</a>) from its two radii. The <a href="#def-nested-function">nested function</a> <code>circle-area</code> finds the area of a circle from its radius <code>r</code>. Racket and R both name <span class="math inline">\(\pi\)</span> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28lib._racket%2Fmath..rkt%29._pi%29%29" class="racket-doc-link" title="pi in the Racket documentation"><code>pi</code></a>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Racket</a></li>
@@ -1224,28 +1251,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span><span class="co">#&gt; [1] 25.13274</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>In R, <code>name &lt;- function(parameters) { body }</code> defines a function, which returns the value of the last <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> in its body.</p>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:35%;">
-<div id="fig-ring" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
-</figcaption><div aria-describedby="fig-ring-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="nested-functions_files/figure-html/ring-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: A ring with outer radius 3 and inner radius 1."><img src="nested-functions_files/figure-html/ring-plot-1.png" class="img-fluid figure-img" style="width:95.0%" alt="A shaded ring between an outer circle of radius 3 and an inner circle of radius 1 with the same center. An arrow from the center to each circle marks its radius."></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
-</div>
-</div>
-<p>The area is <span class="math inline">\(9 \pi - \pi = 8 \pi \approx 25.13\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1260,7 +1269,7 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 <p><span class="proof-title"><em>Remark 1</em> (Code outside a function cannot use the names of its nested functions). </span></p>
 <!-- one-point-remark-ok: the error shows the point, and the last sentence says why it helps -->
 <!-- no-figure: circle-area is a function name here, and the remark claims nothing about circles -->
-<p>Calling <code>circle-area</code> from <a href="#exm-ring-area" class="quarto-xref">Example&nbsp;1</a> outside <code>ring-area</code> stops with an error:</p>
+<p>Calling <code>circle-area</code> from <a href="#exm-ring-area" class="quarto-xref">Example&nbsp;2</a> outside <code>ring-area</code> stops with an error:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Racket</a></li>
@@ -1286,7 +1295,7 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 </div>
 </div>
 </div>
-<p>So another part of the <a href="../chapters/functional-programming.html#def-program">program</a> can use the name <code>circle-area</code> for something else, and the two do not interfere.</p>
+<p>So the rest of the <a href="../chapters/functional-programming.html#def-program">program</a> can reuse that name.</p>
 </div>
 </div>
 </div>
@@ -1308,7 +1317,18 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 <li>The scope of a function’s <a href="../chapters/writing-functions.html#def-parameter">parameter</a> is the body of that function.</li>
 <li>In Racket, the scope of a <a href="#def-nested-function">nested function</a>’s name is the body of the function around it. In R, it is the part of that body after the line that defines the nested function.</li>
 </ul>
-<p>The body of a function includes every function nested in it, so a nested function can use the parameters of the function around it. There is one exception: when the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-scope-nested" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Parameters that a nested function can use). </span>The body of a function includes every function nested in it, so a <a href="#def-nested-function">nested function</a> can use the <a href="../chapters/writing-functions.html#def-parameter">parameters</a> of the function around it. There is one exception. When the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.</p>
 </div>
 </div>
 </div>
@@ -1320,9 +1340,9 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 </div>
 <div class="callout-body-container">
 <div id="exm-two-item-total" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A nested function that uses an outer parameter)</strong></span> <code>two-item-total</code> adds a sales tax to the prices of two items, and returns their total. Its <a href="#def-nested-function">nested function</a> <code>with-tax</code> has only the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>price</code>. It also uses <code>tax-rate</code>, a parameter of <code>two-item-total</code>, whose <a href="#def-scope">scope</a> includes the body of <code>with-tax</code>, as <a href="#fig-scope-boxes" class="quarto-xref">Figure&nbsp;2</a> shows.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
+<p><span class="theorem-title"><strong>Example 3 (A nested function that uses an outer parameter)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is one definition and one number -->
+<p><code>two-item-total</code> adds a sales tax to two prices, and returns their total. Its <a href="#def-nested-function">nested function</a> <code>with-tax</code> has one <a href="../chapters/writing-functions.html#def-parameter">parameter</a>, <code>price</code>, and uses the outer parameter <code>tax-rate</code>:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Racket</a></li>
@@ -1355,7 +1375,18 @@ Figure&nbsp;1: A ring with outer radius 3 and inner radius 1.
 </div>
 </div>
 </div>
-</div><div class="column" style="width:45%;">
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-scope-boxes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The names that each body can use)</strong></span> <a href="#fig-scope-boxes" class="quarto-xref">Figure&nbsp;2</a> shows the names that the two <a href="../chapters/writing-functions.html#def-function-body">bodies</a> in <a href="#exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> can use. <code>tax-rate</code> is a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of <code>two-item-total</code>. Its <a href="#def-scope">scope</a> includes the body of <code>with-tax</code>.</p>
 <div id="fig-scope-boxes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-scope-boxes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. The inner body can use the names in both boxes.
@@ -1363,7 +1394,7 @@ Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. Th
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="nested-functions_files/figure-html/scope-boxes-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The names defined in each body of two-item-total. The inner body can use the names in both boxes."><img src="nested-functions_files/figure-html/scope-boxes-plot-1.png" class="img-fluid figure-img" style="width:95.0%" alt="Two boxes, one inside the other. The outer box is the body of two-item-total, where the names a, b, tax-rate and with-tax can be used. The inner box is the body of with-tax, where the name price can be used too."></a></p>
+<figure class="figure"><p><a href="nested-functions_files/figure-html/scope-boxes-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The names defined in each body of two-item-total. The inner body can use the names in both boxes."><img src="nested-functions_files/figure-html/scope-boxes-plot-1.png" class="img-fluid figure-img" style="width:48.0%" alt="Two boxes, one inside the other. The outer box is the body of two-item-total, where the names a, b, tax-rate and with-tax can be used. The inner box is the body of with-tax, where the name price can be used too."></a></p>
 </figure>
 </div>
 </div>
@@ -1371,9 +1402,6 @@ Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. Th
 </div>
 </figure>
 </div>
-</div>
-</div>
-<p>In Racket, <code>1/10</code> is the exact fraction one tenth.</p>
 </div>
 </div>
 </div>
@@ -1385,11 +1413,24 @@ Figure&nbsp;2: The names defined in each body of <code>two-item-total</code>. Th
 </div>
 <div class="callout-body-container">
 <div id="exm-two-item-total-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Replacing the outer parameters first)</strong></span> Evaluating <code>(two-item-total 10 20 1/10)</code> from <a href="#exm-two-item-total" class="quarto-xref">Example&nbsp;2</a> starts as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>: each <a href="../chapters/writing-functions.html#def-parameter">parameter</a> in the body is replaced by its argument, everywhere in the parameter’s <a href="#def-scope">scope</a>. The scope of <code>tax-rate</code> includes the definition of <code>with-tax</code>, where <code>tax-rate</code> becomes <code>1/10</code>:</p>
+<p><span class="theorem-title"><strong>Example 5 (Replacing the outer parameters first)</strong></span> &nbsp;</p>
+<!-- no-figure: the box is one step of a calculation, written as code -->
+<p>Evaluating <code>(two-item-total 10 20 1/10)</code> from <a href="#exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> starts as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>: each <a href="../chapters/writing-functions.html#def-parameter">parameter</a> in the body is replaced by its argument, everywhere in the parameter’s <a href="#def-scope">scope</a>. The scope of <code>tax-rate</code> includes the definition of <code>with-tax</code>, where <code>tax-rate</code> becomes <code>1/10</code>, the exact fraction one tenth:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>with-tax price<span class="op">)</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(*</span> price <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span>/10<span class="op">)))</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="op">(+</span> <span class="op">(</span>with-tax <span class="dv">10</span><span class="op">)</span> <span class="op">(</span>with-tax <span class="dv">20</span><span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><a href="#fig-two-item-total-steps" class="quarto-xref">Figure&nbsp;3</a> shows the rest of the steps.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-with-tax-steps" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Evaluating the body of <code>two-item-total</code>)</strong></span> <a href="#fig-two-item-total-steps" class="quarto-xref">Figure&nbsp;3</a> shows the steps that follow the replacement in <a href="#exm-two-item-total-steps" class="quarto-xref">Example&nbsp;5</a>.</p>
 <div id="fig-two-item-total-steps" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-item-total-steps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
@@ -1397,7 +1438,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The steps that evaluate the body of two-item-total."><img src="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" class="img-fluid figure-img" style="width:85.0%" alt="Five boxes from top to bottom, joined by arrows: (+ (with-tax 10) (with-tax 20)), (+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10))), (+ (* 10 11/10) (* 20 11/10)), (+ 11 22), and 33. The arrows are labeled &quot;replace price by 10 and by 20&quot;, &quot;(+ 1 1/10) is 11/10&quot;, &quot;multiply in each part&quot;, and &quot;(+ 11 22) is 33&quot;."></a></p>
+<figure class="figure"><p><a href="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The steps that evaluate the body of two-item-total."><img src="nested-functions_files/figure-html/two-item-total-steps-plot-1.png" class="img-fluid figure-img" style="width:68.0%" alt="Five boxes from top to bottom, joined by arrows: (+ (with-tax 10) (with-tax 20)), (+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10))), (+ (* 10 11/10) (* 20 11/10)), (+ 11 22), and 33. The arrows are labeled &quot;replace price by 10 and by 20&quot;, &quot;(+ 1 1/10) is 11/10&quot;, &quot;multiply in each part&quot;, and &quot;(+ 11 22) is 33&quot;."></a></p>
 </figure>
 </div>
 </div>
@@ -1428,11 +1469,9 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>scale side factor<span class="op">)</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(*</span> side factor<span class="op">))</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>scaled-volume x y z factor<span class="op">)</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">(*</span> <span class="op">(</span>scale x factor<span class="op">)</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>     <span class="op">(</span>scale y factor<span class="op">)</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>     <span class="op">(</span>scale z factor<span class="op">)))</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>scaled-volume <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">; 48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">(*</span> <span class="op">(</span>scale x factor<span class="op">)</span> <span class="op">(</span>scale y factor<span class="op">)</span> <span class="op">(</span>scale z factor<span class="op">)))</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>scaled-volume <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">; 48</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1471,7 +1510,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-scaled-volume" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>Define the helper inside <code>scaled-volume</code>. The nested helper does not need its own <a href="../chapters/writing-functions.html#def-parameter">parameter</a> for the factor, because its body is in the <a href="#def-scope">scope</a> of the parameter <code>factor</code> of <code>scaled-volume</code>:</p>
+<p><span class="proof-title"><em>Solution 1</em>. </span>Define the helper inside <code>scaled-volume</code>. The helper then does not need its own <a href="../chapters/writing-functions.html#def-parameter">parameter</a> for the factor, because its <a href="../chapters/writing-functions.html#def-function-body">body</a> is in the <a href="#def-scope">scope</a> of the parameter <code>factor</code> of <code>scaled-volume</code>. The new version is <code>scaled-volume2</code>, since <code>scaled-volume</code> is taken:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Racket</a></li>
@@ -1504,7 +1543,6 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 </div>
 </div>
 </div>
-<p>The new version is named <code>scaled-volume2</code> here only because this page already defines <code>scaled-volume</code>.</p>
 </div>
 </div>
 </div>
@@ -1617,7 +1655,7 @@ Figure&nbsp;3: The steps that evaluate the body of <code>two-item-total</code>.
 </div>
 <div class="callout-body-container">
 <div id="exm-shadowing" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The parameter <code>x</code> of <code>g</code>)</strong></span> In <a href="#exr-same-name" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>x</code> of <code>g</code> <a href="#def-shadowing">shadows</a> the parameter <code>x</code> of <code>f</code>. <a href="#fig-shadowing" class="quarto-xref">Figure&nbsp;4</a> shows which parameter <code>x</code> stands for in each part of <code>f</code>.</p>
+<p><span class="theorem-title"><strong>Example 7 (The parameter <code>x</code> of <code>g</code>)</strong></span> In <a href="#exr-same-name" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="../chapters/writing-functions.html#def-parameter">parameter</a> <code>x</code> of <code>g</code> <a href="#def-shadowing">shadows</a> the parameter <code>x</code> of <code>f</code>. <a href="#fig-shadowing" class="quarto-xref">Figure&nbsp;4</a> shows which parameter <code>x</code> stands for in each part of <code>f</code>.</p>
 <div id="fig-shadowing" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-shadowing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: What <code>x</code> stands for in each part of <code>f</code>.
@@ -1647,7 +1685,7 @@ Figure&nbsp;4: What <code>x</code> stands for in each part of <code>f</code>.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A <a href="#def-nested-function">nested function</a> fits a helper that only one function uses, as <code>with-tax</code> in <a href="#exm-two-item-total" class="quarto-xref">Example&nbsp;2</a> does. A helper that several functions use has to be defined outside them. Defining a helper outside also lets you test it by itself, since code outside the function cannot use the name of a nested one.</p>
+<p>A <a href="#def-nested-function">nested function</a> fits a helper that only one function uses, as <code>with-tax</code> in <a href="#exm-two-item-total" class="quarto-xref">Example&nbsp;3</a> does. A helper that several functions use has to be defined outside them. Defining a helper outside also lets you test it by itself, since code outside the function cannot use the name of a nested one.</p>
 </div>
 </div>
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
@@ -1696,7 +1734,7 @@ Figure&nbsp;4: What <code>x</code> stands for in each part of <code>f</code>.
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-nested-function":"chapters/_subfiles/functional-programming/_nested-function_def.qmd","def-scope":"chapters/_subfiles/functional-programming/_scope_def.qmd","def-shadowing":"chapters/_subfiles/functional-programming/_shadowing_def.qmd","exm-ring-area":"chapters/_subfiles/functional-programming/_ring-area_exm.qmd","exm-shadowing":"chapters/_subfiles/functional-programming/_shadowing_exm.qmd","exm-two-item-total":"chapters/_subfiles/functional-programming/_two-item-total_exm.qmd","exm-two-item-total-steps":"chapters/_subfiles/functional-programming/_two-item-total-steps_exm.qmd","exr-same-name":"chapters/_subfiles/functional-programming/_same-name_exr.qmd","exr-scaled-volume":"chapters/_subfiles/functional-programming/_scaled-volume_exr.qmd","rem-circle-area-hidden":"chapters/_subfiles/functional-programming/_circle-area-hidden_rem.qmd","sol-same-name":"chapters/_subfiles/functional-programming/_same-name_sol.qmd","sol-scaled-volume":"chapters/_subfiles/functional-programming/_scaled-volume_sol.qmd"},"page":"chapters/nested-functions.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-nested-function":"chapters/_subfiles/functional-programming/_nested-function_def.qmd","def-scope":"chapters/_subfiles/functional-programming/_scope_def.qmd","def-shadowing":"chapters/_subfiles/functional-programming/_shadowing_def.qmd","exm-ring":"chapters/_subfiles/functional-programming/_ring_exm.qmd","exm-ring-area":"chapters/_subfiles/functional-programming/_ring-area_exm.qmd","exm-scope-boxes":"chapters/_subfiles/functional-programming/_scope-boxes_exm.qmd","exm-shadowing":"chapters/_subfiles/functional-programming/_shadowing_exm.qmd","exm-two-item-total":"chapters/_subfiles/functional-programming/_two-item-total_exm.qmd","exm-two-item-total-steps":"chapters/_subfiles/functional-programming/_two-item-total-steps_exm.qmd","exm-with-tax-steps":"chapters/_subfiles/functional-programming/_with-tax-steps_exm.qmd","exr-same-name":"chapters/_subfiles/functional-programming/_same-name_exr.qmd","exr-scaled-volume":"chapters/_subfiles/functional-programming/_scaled-volume_exr.qmd","rem-circle-area-hidden":"chapters/_subfiles/functional-programming/_circle-area-hidden_rem.qmd","rem-scope-nested":"chapters/_subfiles/functional-programming/_scope-nested_rem.qmd","sol-same-name":"chapters/_subfiles/functional-programming/_same-name_sol.qmd","sol-scaled-volume":"chapters/_subfiles/functional-programming/_scaled-volume_sol.qmd"},"page":"chapters/nested-functions.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3360,60 +3398,80 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb17-32"><a href="#cb17-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-33"><a href="#cb17-33" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-34"><a href="#cb17-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ring-area_exm.qmd &gt;}}</span>
+<span id="cb17-35"><a href="#cb17-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ring_exm.qmd &gt;}}</span>
 <span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-37"><a href="#cb17-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-38"><a href="#cb17-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_circle-area-hidden_rem.qmd &gt;}}</span>
+<span id="cb17-39"><a href="#cb17-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_ring-area_exm.qmd &gt;}}</span>
 <span id="cb17-40"><a href="#cb17-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a><span class="fu"># Scope {#sec-scope}</span></span>
+<span id="cb17-41"><a href="#cb17-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-42"><a href="#cb17-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">nested function</span><span class="co">](#def-nested-function)</span> can use the names of the function around it.</span>
+<span id="cb17-43"><a href="#cb17-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_circle-area-hidden_rem.qmd &gt;}}</span>
 <span id="cb17-44"><a href="#cb17-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scope_def.qmd &gt;}}</span>
+<span id="cb17-45"><a href="#cb17-45" aria-hidden="true" tabindex="-1"></a><span class="fu"># Scope {#sec-scope}</span></span>
 <span id="cb17-46"><a href="#cb17-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-47"><a href="#cb17-47" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">nested function</span><span class="co">](#def-nested-function)</span> can use the names of the function around it.</span>
 <span id="cb17-48"><a href="#cb17-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-49"><a href="#cb17-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_two-item-total_exm.qmd &gt;}}</span>
+<span id="cb17-49"><a href="#cb17-49" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-50"><a href="#cb17-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-51"><a href="#cb17-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-51"><a href="#cb17-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scope_def.qmd &gt;}}</span>
 <span id="cb17-52"><a href="#cb17-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-53"><a href="#cb17-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_two-item-total-steps_exm.qmd &gt;}}</span>
+<span id="cb17-53"><a href="#cb17-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-54"><a href="#cb17-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-55"><a href="#cb17-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-55"><a href="#cb17-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scope-nested_rem.qmd &gt;}}</span>
 <span id="cb17-56"><a href="#cb17-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-57"><a href="#cb17-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scaled-volume_exr.qmd &gt;}}</span>
+<span id="cb17-57"><a href="#cb17-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-58"><a href="#cb17-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-59"><a href="#cb17-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-59"><a href="#cb17-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_two-item-total_exm.qmd &gt;}}</span>
 <span id="cb17-60"><a href="#cb17-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-61"><a href="#cb17-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scaled-volume_sol.qmd &gt;}}</span>
+<span id="cb17-61"><a href="#cb17-61" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-62"><a href="#cb17-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-63"><a href="#cb17-63" aria-hidden="true" tabindex="-1"></a><span class="fu"># Names defined twice {#sec-shadowing}</span></span>
+<span id="cb17-63"><a href="#cb17-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scope-boxes_exm.qmd &gt;}}</span>
 <span id="cb17-64"><a href="#cb17-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-65"><a href="#cb17-65" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">nested function</span><span class="co">](#def-nested-function)</span> can reuse a name that the function around it already uses.</span>
+<span id="cb17-65"><a href="#cb17-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-66"><a href="#cb17-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-67"><a href="#cb17-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-name_exr.qmd &gt;}}</span>
+<span id="cb17-67"><a href="#cb17-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_two-item-total-steps_exm.qmd &gt;}}</span>
 <span id="cb17-68"><a href="#cb17-68" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-69"><a href="#cb17-69" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-70"><a href="#cb17-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-71"><a href="#cb17-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-name_sol.qmd &gt;}}</span>
+<span id="cb17-71"><a href="#cb17-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_with-tax-steps_exm.qmd &gt;}}</span>
 <span id="cb17-72"><a href="#cb17-72" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-73"><a href="#cb17-73" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-74"><a href="#cb17-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-75"><a href="#cb17-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_shadowing_def.qmd &gt;}}</span>
+<span id="cb17-75"><a href="#cb17-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scaled-volume_exr.qmd &gt;}}</span>
 <span id="cb17-76"><a href="#cb17-76" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-77"><a href="#cb17-77" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-78"><a href="#cb17-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-79"><a href="#cb17-79" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_shadowing_exm.qmd &gt;}}</span>
+<span id="cb17-79"><a href="#cb17-79" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_scaled-volume_sol.qmd &gt;}}</span>
 <span id="cb17-80"><a href="#cb17-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-81"><a href="#cb17-81" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-81"><a href="#cb17-81" aria-hidden="true" tabindex="-1"></a><span class="fu"># Names defined twice {#sec-shadowing}</span></span>
 <span id="cb17-82"><a href="#cb17-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-83"><a href="#cb17-83" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_when-to-nest_tip.qmd &gt;}}</span>
+<span id="cb17-83"><a href="#cb17-83" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">nested function</span><span class="co">](#def-nested-function)</span> can reuse a name that the function around it already uses.</span>
 <span id="cb17-84"><a href="#cb17-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-85"><a href="#cb17-85" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb17-85"><a href="#cb17-85" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb17-86"><a href="#cb17-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-87"><a href="#cb17-87" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb17-88"><a href="#cb17-88" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb17-87"><a href="#cb17-87" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-name_exr.qmd &gt;}}</span>
+<span id="cb17-88"><a href="#cb17-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-89"><a href="#cb17-89" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-90"><a href="#cb17-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-91"><a href="#cb17-91" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-name_sol.qmd &gt;}}</span>
+<span id="cb17-92"><a href="#cb17-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-93"><a href="#cb17-93" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-94"><a href="#cb17-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-95"><a href="#cb17-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_shadowing_def.qmd &gt;}}</span>
+<span id="cb17-96"><a href="#cb17-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-97"><a href="#cb17-97" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-98"><a href="#cb17-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-99"><a href="#cb17-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_shadowing_exm.qmd &gt;}}</span>
+<span id="cb17-100"><a href="#cb17-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-101"><a href="#cb17-101" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb17-102"><a href="#cb17-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-103"><a href="#cb17-103" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_when-to-nest_tip.qmd &gt;}}</span>
+<span id="cb17-104"><a href="#cb17-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-105"><a href="#cb17-105" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb17-106"><a href="#cb17-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-107"><a href="#cb17-107" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb17-108"><a href="#cb17-108" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

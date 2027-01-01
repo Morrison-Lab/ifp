@@ -16,7 +16,7 @@ Taking arguments one at a time
 
 Published
 
-Last modified: 2027-01-01 02:27:49 (PST)
+Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
@@ -36,7 +36,9 @@ Some functions take one argument, and return a function that takes the next one.
 
 > **NOTE:**
 >
-> **Example 1 (The area of a rectangle, one side at a time)** `area` takes the width and the height of a rectangle together. Its [curried](#def-currying) form, `curried-area`, takes only the width. It returns a function that takes the height:
+> **Example 1 (The area of a rectangle, one side at a time)**  
+>
+> `area` takes the width and the height of a rectangle together. Its [curried](#def-currying) form, `curried-area`, takes only the width. It returns a function that takes the height:
 >
 > ## Racket
 >
@@ -69,8 +71,10 @@ Some functions take one argument, and return a function that takes the next one.
 > curried_area(3)(5)
 > #> [1] 15
 > ```
+
+> **NOTE:**
 >
-> [Figure 1](#fig-curried-area) shows the two calls. `(curried-area 3)` remembers that the width is 3, as `(adder 3)` in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) remembers that `d` is 3.
+> **Example 2 (One step and two steps to an area)** [Figure 1](#fig-curried-area) shows the two calls of [Example 1](#exm-curried-area). `(curried-area 3)` remembers that the width is 3, as `(adder 3)` in [Example: A function that returns a function](../chapters/closures.llms.md#exm-adder) remembers that `d` is 3.
 >
 > [![Two rows of boxes joined by arrows. In the top row, 3 and 5 enter the box area together, and 15 comes out. In the bottom row, 3 enters the box curried-area, which returns a second box, the function (curried-area 3). Then 5 enters that box, and 15 comes out.](currying_files/figure-html/curried-area-plot-1.png)](currying_files/figure-html/curried-area-plot-1.png "Figure 1: Two ways to find the area of a rectangle of width 3 and height 5. Arrows lead from arguments to functions, and from functions to what they return. (area 3 5) (first row) takes both sides at once. ((curried-area 3) 5) (second row) first makes the function (curried-area 3), which then takes the 5.")
 >
@@ -93,7 +97,11 @@ Some functions take one argument, and return a function that takes the next one.
 > - `area` has two [parameters](../chapters/writing-functions.llms.md#def-parameter), so it needs both sides at once;
 > - `curried-area` has only one parameter, `width`, so it cannot take the height in the same call.
 >
-> `(curried-area 3)` returns a function. Racket and R report these two errors:
+> `(curried-area 3)` returns a function.
+
+> **NOTE:**
+>
+> *Remark 1* (The error from `area` with one side). This call gives the `area` of [Solution 1](#sol-number-of-arguments) only its first [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument):
 >
 > ## Racket
 >
@@ -106,6 +114,22 @@ Some functions take one argument, and return a function that takes the next one.
 > ;   expected: 2
 > ;   given: 1
 > ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> area(3)
+> #> Error in `area()`:
+> #> ! argument "height" is missing, with no default
+> ```
+
+> **NOTE:**
+>
+> *Remark 2* (The error from `curried-area` with two sides). In [Solution 1](#sol-number-of-arguments), `curried-area` has one [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) too many:
+>
+> ## Racket
 >
 > Show code
 >
@@ -122,9 +146,6 @@ Some functions take one argument, and return a function that takes the next one.
 > Show code
 >
 > ``` downlit
-> area(3)
-> #> Error in `area()`:
-> #> ! argument "height" is missing, with no default
 > curried_area(3, 5)
 > #> Error in `curried_area()`:
 > #> ! unused argument (5)
@@ -155,8 +176,6 @@ One function can [curry](#def-currying) any function of two arguments, and anoth
 >       (f x y))))
 > (((curry-two area) 3) 5)
 > ; 15
-> (((curry-two +) 1) 2)
-> ; 3
 > ```
 >
 > ## R
@@ -171,11 +190,33 @@ One function can [curry](#def-currying) any function of two arguments, and anoth
 > }
 > curry_two(area)(3)(5)
 > #> [1] 15
+> ```
+
+> **NOTE:**
+>
+> *Remark 3* (Currying `+`).
+>
+> The `curry-two` of [Solution 2](#sol-curry-two) also works on [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation"), which is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two numbers here:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (((curry-two +) 1) 2)
+> ; 3
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
 > curry_two(`+`)(1)(2)
 > #> [1] 3
 > ```
 >
-> In R, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is a function too. Backquotes around its name let it be passed as an argument.
+> In R, [`+`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is a function too. Backquotes around its name let it be passed as an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument).
 
 > **NOTE:**
 >
@@ -197,8 +238,6 @@ One function can [curry](#def-currying) any function of two arguments, and anoth
 >     ((g x) y)))
 > ((uncurry-two curried-area) 3 5)
 > ; 15
-> ((uncurry-two (curry-two area)) 3 5)
-> ; 15
 > ```
 >
 > ## R
@@ -211,15 +250,37 @@ One function can [curry](#def-currying) any function of two arguments, and anoth
 > }
 > uncurry_two(curried_area)(3, 5)
 > #> [1] 15
+> ```
+
+> **NOTE:**
+>
+> *Remark 4* (Currying and then undoing it).
+>
+> This call [curries](#def-currying) `area` with the `curry-two` of [Solution 2](#sol-curry-two), and undoes that with the `uncurry-two` of [Solution 3](#sol-uncurry-two):
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> ((uncurry-two (curry-two area)) 3 5)
+> ; 15
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
 > uncurry_two(curry_two(area))(3, 5)
 > #> [1] 15
 > ```
 >
-> The last line [curries](#def-currying) `area`, and then undoes the currying. The result returns the same values as `area`, because `((uncurry-two (curry-two f)) x y)` is `(((curry-two f) x) y)`, which is `(f x y)`.
+> The [function](../chapters/writing-functions.llms.md#def-program-function) that `uncurry-two` returns gives the same values as `area`, because `((uncurry-two (curry-two f)) x y)` is `(((curry-two f) x) y)`, which is `(f x y)`.
 
 > **NOTE:**
 >
-> *Remark 1* (Racket’s own `curry`).
+> *Remark 5* (Racket’s own `curry`).
 >
 > Racket has a built-in function [`curry`](https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Ffunction..rkt%29._curry%29%29 "curry in the Racket documentation"). For a function that takes exactly two arguments, as `area` does, it does what `curry-two` from [Solution 2](#sol-curry-two) does. It also accepts both arguments in one call, which the [curried](#def-currying) form does not:
 >
@@ -238,9 +299,9 @@ A [curried](#def-currying) function helps when another function needs a function
 
 > **NOTE:**
 >
-> **Example 2 (The areas of several rectangles)**  
+> **Example 3 (The areas of several rectangles)**  
 >
-> [`(map f L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies `f` to each element of the list `L`, and returns the list of results, so `f` has to be a function of one argument. The [curried](#def-currying) function `curried-area` from [Example 1](#exm-curried-area) makes one. `(curried-area 3)` gives the area of a rectangle of width 3, here for the heights 1, 2, and 5. `area` itself takes two arguments, so it cannot be `f` here. A [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that fixes the width gives the same result:
+> [`(map f L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies `f` to each element of the list `L`, and returns the list of results, so `f` has to be a function of one argument. The [curried](#def-currying) function `curried-area` from [Example 1](#exm-curried-area) makes one. `(curried-area 3)` gives the area of a rectangle of width 3, here for the heights 1, 2, and 5:
 >
 > ## Racket
 >
@@ -248,8 +309,6 @@ A [curried](#def-currying) function helps when another function needs a function
 >
 > ``` racket
 > (map (curried-area 3) (list 1 2 5))
-> ; '(3 6 15)
-> (map (lambda (height) (area 3 height)) (list 1 2 5))
 > ; '(3 6 15)
 > ```
 >
@@ -260,11 +319,33 @@ A [curried](#def-currying) function helps when another function needs a function
 > ``` downlit
 > vapply(c(1, 2, 5), curried_area(3), numeric(1))
 > #> [1]  3  6 15
-> vapply(c(1, 2, 5), function(height) area(3, height), numeric(1))
-> #> [1]  3  6 15
 > ```
 >
 > R’s `vapply` applies a function to each element of a vector, and `numeric(1)` says that each result is one number.
+
+> **NOTE:**
+>
+> **Example 4 (The same areas with a `lambda`)**  
+>
+> `area` from [Example 1](#exm-curried-area) takes two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so it cannot be the `f` in [`(map f L)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation"). A [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that fixes the width gives the areas that [Example 3](#exm-curried-map) found:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (map (lambda (height) (area 3 height)) (list 1 2 5))
+> ; '(3 6 15)
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> vapply(c(1, 2, 5), function(height) area(3, height), numeric(1))
+> #> [1]  3  6 15
+> ```
 
 > **NOTE:**
 >
@@ -313,7 +394,11 @@ A [curried](#def-currying) function helps when another function needs a function
 > #> [1] 9 8 7
 > ```
 >
-> The function `(curried-minus 10)` subtracts its argument from 10, not 10 from its argument. A [curried](#def-currying) function fixes its first argument first, so a function that subtracts 10 needs the two [parameters](../chapters/writing-functions.llms.md#def-parameter) in the other order:
+> The function `(curried-minus 10)` subtracts its argument from 10, not 10 from its argument.
+
+> **NOTE:**
+>
+> *Remark 6* (A function that subtracts 10). A [curried](#def-currying) function fixes its first argument first, so a function that subtracts 10 needs the two [parameters](../chapters/writing-functions.llms.md#def-parameter) of the `curried-minus` of [Exercise 4](#exr-curried-minus) in the other order:
 >
 > ## Racket
 >
