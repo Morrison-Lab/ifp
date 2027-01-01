@@ -13,7 +13,7 @@
   among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
 - Dorai Sitaram's [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/),
   free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from.
-  Its Chapters 2 to 6 cover data types, procedures, conditionals, local variables and recursion,
+  Its Chapters 2 to 6 cover data types, procedures, conditionals, local [variables](#def-variable) and recursion,
   including mapping a procedure across a list;
   its later chapters go on to macros, continuations and other features this course does not use.
 - [*A Data-Centric Introduction to Computing*](https://dcic-world.org/),

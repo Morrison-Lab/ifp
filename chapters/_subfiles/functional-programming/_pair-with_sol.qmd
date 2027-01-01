@@ -5,7 +5,7 @@ written in place without a name.
 
 1. Applying it to 7 returns 49.
 2. `map` applies the doubling function to each element, and returns `'(2 4 6)`.
-3. In the body of `pair-with`, `y` is `"a"`,
+3. In the [body](#def-function-body) of `pair-with`, `y` is `"a"`,
    so `map` applies the function $x \mapsto (x, \text{"a"})$ to each element,
    and returns `'((1 "a") (2 "a") (3 "a"))`.
 

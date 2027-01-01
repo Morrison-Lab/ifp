@@ -4,7 +4,7 @@
 <!-- one-point-remark-ok: every paragraph is about mixing functional and imperative code -->
 
 Few languages force one style.
-Racket allows changing a variable with [`set!`](https://docs.racket-lang.org/reference/set_.html),
+Racket allows changing a [variable](#def-variable) with [`set!`](https://docs.racket-lang.org/reference/set_.html),
 as in [imperative programming](#def-imperative-programming)
 and [impure functions](#exm-program-function).
 Most mainstream languages, in turn, have borrowed the main tools of functional programming:
