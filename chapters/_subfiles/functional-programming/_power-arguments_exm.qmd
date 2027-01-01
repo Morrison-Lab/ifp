@@ -12,7 +12,7 @@ in fewer calls than the `power` of @exm-recursive-power.
 #| label: power-arguments-plot
 #| echo: false
 #| fig-width: 4
-#| fig-height: 2.6
+#| fig-height: 2.3
 #| out-width: 60%
 #| fig-alt: >-
 #|   The argument n against the call number, starting from n = 10.
