@@ -193,7 +193,7 @@ once the notes have taught the ideas that the comparison uses.
 
 # Criticizing the von Neumann style {#sec-von-neumann-style}
 
-The [program](#def-program) in @exm-imperative-total changes a variable once for each number.
+The [program](#def-program) in @exm-imperative-total changes a [variable](#def-variable) once for each number.
 Such changes are typical of one style of [imperative programming](#def-imperative-programming).
 @backus1978liberated criticized that style.
 

@@ -1,7 +1,7 @@
 ::: {#sol-twice}
 
 As @def-racket-define says,
-replacing `f` and `x` in the body `(f (f x))`
+replacing `f` and `x` in the [body](#def-function-body) `(f (f x))`
 turns `(twice add-three 10)` into `(add-three (add-three 10))`,
 which is `(add-three 13)`,
 which returns 16.

@@ -1,7 +1,7 @@
 ::: {#sol-sum-list-acc-parsons}
 
 Put the header first, then the test for an empty list,
-then the value `total` for that case, then the recursive call.
+then the value `total` for that case, then the [recursive call](#def-recursive-call).
 Racket then returns 6:
 
 ```{racket}
