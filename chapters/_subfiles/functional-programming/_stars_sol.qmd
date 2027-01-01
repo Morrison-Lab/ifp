@@ -1,6 +1,6 @@
 ::: {#sol-stars}
 
-The two facts in @exr-stars become the two branches of an `if`:
+The two facts in @exr-stars become the two [branches](#def-branch) of an `if`:
 
 ```{racket}
 #| code-fold: show

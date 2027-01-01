@@ -35,7 +35,7 @@ ring_area(3, 1)
 ```
 
 In R, `name <- function(parameters) { body }` defines a function,
-which returns the value of the last [expression](@mcs:def-expression) in its body.
+which returns the value of the last [expression](@mcs:def-expression) in its [body](#def-function-body).
 
 :::::
 

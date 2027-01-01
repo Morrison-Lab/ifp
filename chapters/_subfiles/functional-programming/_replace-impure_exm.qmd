@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares the values of two expressions -->
 
-The Python function `next_id` in @exr-next-id changes a variable,
+The Python function `next_id` in @exr-next-id changes a [variable](#def-variable),
 so it is not [pure](#def-pure-function),
 and `next_id() + next_id()` cannot be simplified to `2 * next_id()`.
 On a fresh start, `next_id() + next_id()` returns 3, from $1 + 2$,

@@ -65,7 +65,7 @@ remembers values between calls, as an object does.
 
 ::: {.videos}
 Gerald Jay Sussman writes `make-counter`,
-a function that returns a function that changes a variable it captured,
+a function that returns a function that changes a [variable](#def-variable) it captured,
 and draws its environments,
 in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s) [@abelson1986sicpvideos].
 :::
@@ -93,7 +93,7 @@ in [Lecture 5A, from 47:43](https://www.youtube.com/watch?v=dO1aqPBJCPg&t=2863s)
 # Calls whose order matters {#sec-calls-whose-order-matters}
 
 A function with a [local state variable](#def-local-state) is not [pure](#def-pure-function),
-because changing the variable is a [side effect](#def-side-effect).
+because changing the [variable](#def-variable) is a [side effect](#def-side-effect).
 
 {{< slidebreak >}}
 

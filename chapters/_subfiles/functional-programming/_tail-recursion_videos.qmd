@@ -3,7 +3,7 @@ Gerald Jay Sussman compares two ways to add numbers,
 one that defers work and one that does not,
 in [Lecture 1B, from 17:22](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=1042s) [@abelson1986sicpvideos].
 
-Graham Hutton rewrites factorial and Fibonacci with an accumulator
+Graham Hutton rewrites factorial and Fibonacci with an [accumulator](#def-accumulator)
 so that they are tail recursive,
 in [Tail Recursion Explained](https://www.youtube.com/watch?v=_JtPhF8MshA) (16 min) [@hutton2020tail].
 :::
