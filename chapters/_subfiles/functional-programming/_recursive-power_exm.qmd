@@ -6,7 +6,7 @@
 For a number $b$ and a [non-negative integer](@mcs:def-nonnegative-integers) $n$,
 the power $b^n$ is 1 when $n = 0$,
 and $b \cdot b^{n-1}$ when $n \ge 1$.
-Each of those two facts becomes one branch of `power`,
+Each of those two facts becomes one [branch](#def-branch) of `power`,
 as in the [recursive factorial](#exm-fact).
 
 ::::: {.panel-tabset group="language"}

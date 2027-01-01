@@ -37,7 +37,7 @@ plot_reduction(
 )
 ```
 
-The steps that evaluate the body of `two-item-total`.
+The steps that evaluate the [body](#def-function-body) of `two-item-total`.
 
 :::
 

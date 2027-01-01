@@ -26,7 +26,7 @@ c(ticket(), ticket(), ticket())
 ::::
 
 The call of `make-counter` is over before the first call of `ticket`.
-Still, `ticket` keeps the variable `count`,
+Still, `ticket` keeps the [variable](#def-variable) `count`,
 as `(adder 3)` in @exm-adder keeps `d`.
 
 :::

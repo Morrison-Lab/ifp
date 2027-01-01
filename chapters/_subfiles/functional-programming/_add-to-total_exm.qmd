@@ -17,7 +17,7 @@ in a [function](#def-program-function), `add!`: <!-- check-forward-crossrefs: al
 total
 ```
 
-Each call changes `total`, a variable outside the function.
+Each call changes `total`, a [variable](#def-variable) outside the function.
 That change is a [side effect](#def-side-effect), <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 and the `!` in the name warns about it.
 

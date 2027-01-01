@@ -1,6 +1,6 @@
 ::: {#sol-state-as-argument}
 
-What `wettest` keeps in a variable, `largest-from` passes to its next call as an argument:
+What `wettest` keeps in a [variable](#def-variable), `largest-from` passes to its next call as an argument:
 
 :::: {.panel-tabset group="language"}
 

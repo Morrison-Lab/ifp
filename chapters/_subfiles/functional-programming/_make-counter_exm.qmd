@@ -4,7 +4,7 @@
 <!-- no-figure: a definition has nothing to plot -->
 
 `make-counter` takes no arguments.
-It names a variable `count`,
+It names a [variable](#def-variable) `count`,
 and it returns a [`lambda`](#def-lambda) that changes `count`:
 
 :::: {.panel-tabset group="language"}

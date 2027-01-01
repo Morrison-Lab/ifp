@@ -5,7 +5,7 @@
 
 The Racket [program](#def-program) in @exm-imperative-total is in the [von Neumann style](#def-von-neumann-style):
 
-- its variable `total` is a place in the memory;
+- its [variable](#def-variable) `total` is a place in the memory;
 - its `set!` line is an [assignment statement](#def-assignment-statement),
   which puts one new number in that place;
 - its `for` is a [control statement](#def-control-statement),

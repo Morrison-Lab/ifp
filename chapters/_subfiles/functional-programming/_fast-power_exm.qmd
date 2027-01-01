@@ -5,7 +5,7 @@
 
 <!-- check-example-placement: allow: the example introduces the method that the section studies -->
 
-Each of the two facts about $b^n$ for $n \ge 1$ in @rem-squaring-powers becomes a branch of `fast-power`.
+Each of the two facts about $b^n$ for $n \ge 1$ in @rem-squaring-powers becomes a [branch](#def-branch) of `fast-power`.
 Racket's `(even? n)` returns true when $n$ is even.
 
 ::::: {.panel-tabset group="language"}

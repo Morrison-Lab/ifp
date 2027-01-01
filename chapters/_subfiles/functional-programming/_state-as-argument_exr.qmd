@@ -1,7 +1,7 @@
 ::: {#exr-state-as-argument}
 #### The largest number without changing a variable
 
-The function `wettest` from @exr-largest-so-far changes a variable at every call.
+The function `wettest` from @exr-largest-so-far changes a [variable](#def-variable) at every call.
 A [pure function](#def-pure-function) can find the last value that `wettest` returns,
 if the [program](#def-program) gives it all the numbers at once as a [list](@mcs:def-list).
 `(first numbers)` returns the first element of a list,

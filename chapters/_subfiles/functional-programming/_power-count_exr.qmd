@@ -2,7 +2,7 @@
 #### Counting multiplications in `power`
 
 @exm-recursive-power defines `power`.
-To see the multiplications that a call does, replace each call of `power` with its body.
+To see the multiplications that a call does, replace each call of `power` with its [body](#def-function-body).
 
 How many multiplications does `(power 2 1000)` do?
 
