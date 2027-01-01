@@ -1,7 +1,9 @@
 ::: {#rem-quoted-argument}
 #### Quoting one argument
 
-In both languages, `list` makes a [list](@mcs:def-list), and it [evaluates](#def-evaluate) each of its [arguments](@mcs:def-argument).
+One quote mark cannot build a [list](@mcs:def-list) whose elements have to be computed,
+but `list` can.
+In both languages, `list` [evaluates](#def-evaluate) each of its [arguments](@mcs:def-argument).
 To keep one argument as data,
 quote that argument:
 
