@@ -96,7 +96,9 @@ $$ {#eq-fast-power-odd-first}
 
 ::: {.proof name="the case where n is odd, from k back to n"}
 
-For an odd [integer](@mcs:def-integers) $n \ge 3$ and $k = (n - 1)/2$, @eq-fast-power-odd-first gives
+Let $n \ge 3$ be an odd [integer](@mcs:def-integers) and $k = (n - 1)/2$.
+When @eq-fast-power-bound holds for every integer $m \in \set{1, \ldots, n - 1}$,
+@eq-fast-power-odd-first gives
 
 $$
 \ba
