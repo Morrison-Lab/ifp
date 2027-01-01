@@ -4,7 +4,8 @@
 <!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
 
 Take the set of the ten even numbers from 2 to 20.
-@fig-search-counts counts the comparisons that two [functions](#def-program-function) make when they search it for each number from 1 to 21:
+@fig-search-counts counts the comparisons that two [functions](#def-program-function) make
+when they search it for each number from 1 to 21:
 `in-set?` from @sol-in-list-set on an unordered [list](@mcs:def-list),
 and `in-increasing?` from @sol-in-increasing-list on the list in increasing order.
 
@@ -77,7 +78,7 @@ ggplot2::ggplot(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The comparisons that each search makes in a set of ten numbers.
+The comparisons of two numbers that each search makes in a set of ten.
 
 ::::
 
