@@ -3,7 +3,7 @@
 
 **Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$,
 a function applied to an [argument](@mcs:def-argument),
-by the body of the function with the argument in place of the [parameter](#def-racket-define)
+by the body of the function with the argument in place of the [parameter](#def-parameter)
 [@church1936unsolvable, section 2; @wiktionary_beta_reduction]:
 
 $$

@@ -3,7 +3,7 @@
 
 <!-- def-prose-ok: the definition is about how a call is written, which an equation does not show -->
 
-A **named parameter** is a [parameter](#def-racket-define) whose argument a call can mark with a name,
+A **named parameter** is a [parameter](#def-parameter) whose argument a call can mark with a name,
 so that the place of the argument in the call does not matter
 [@wikipedia_named_parameter; @wiktionary_named_parameter].
 

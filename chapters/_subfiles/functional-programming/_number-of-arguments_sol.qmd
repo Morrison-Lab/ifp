@@ -2,7 +2,7 @@
 
 `(area 3)` and `(curried-area 3 5)` stop with an error:
 
-- `area` has two [parameters](#def-racket-define),
+- `area` has two [parameters](#def-parameter),
   so it needs both sides at once;
 - `curried-area` has only one parameter, `width`,
   so it cannot take the height in the same call.
