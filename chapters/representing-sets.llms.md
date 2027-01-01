@@ -16,7 +16,7 @@ How the order of the elements changes the work of a search
 
 Published
 
-Last modified: 2027-01-01 08:13:08 (PST)
+Last modified: 2027-01-01 09:22:41 (PST)
 
 > **NOTE:**
 >
@@ -156,7 +156,9 @@ A [program](../chapters/functional-programming.llms.md#def-program) can store a 
 
 > **NOTE:**
 >
-> **Exercise 3 (Different lists for the same set)** [`equal?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29 "equal? in the Racket documentation") in Racket and [`identical()`](https://rdrr.io/r/base/identical.html) in R test whether two lists have the same elements in the same order:
+> **Example 2 (Two lists for one set)**  
+>
+> [`equal?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29 "equal? in the Racket documentation") in Racket and [`identical()`](https://rdrr.io/r/base/identical.html) in R test whether two [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) have the same elements in the same order:
 >
 > ## Racket
 >
@@ -176,7 +178,11 @@ A [program](../chapters/functional-programming.llms.md#def-program) can store a 
 > #> [1] FALSE
 > ```
 >
-> Both lists [represent](#def-set-as-list) the set ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, but the test returns false. [`(sort xs <)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29 "sort in the Racket documentation") in Racket and `sort(xs)` in R return the elements of `xs` in increasing order.
+> Both lists [represent](#def-set-as-list) the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) ${\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}$, but the test returns false.
+
+> **NOTE:**
+>
+> **Exercise 3 (Different lists for the same set)** Two [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) can [represent](#def-set-as-list) the same [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) with their elements in different orders, as in [Example 2](#exm-list-order). [`(sort xs <)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29 "sort in the Racket documentation") in Racket and `sort(xs)` in R return the elements of `xs` in increasing order.
 >
 > Define a function `(same-set? xs ys)` that uses sorting to test whether two lists represent the same set of numbers.
 
@@ -268,15 +274,19 @@ Keeping the elements in increasing order lets a search stop early and an interse
 
 > **NOTE:**
 >
-> **Example 2 (Counting the comparisons in each search)**  
+> **Example 3 (Counting the comparisons in each search)**  
 >
-> Take the set of the ten even numbers from 2 to 20. [Figure 2](#fig-search-counts) counts the comparisons of two numbers that each function makes in a search for each number from 1 to 21: `in-set?` from [Solution 1](#sol-in-list-set) on a list of them in no particular order, and `in-increasing?` from [Solution 4](#sol-in-increasing-list) on the list in increasing order.
+> Take the set of the ten even numbers from 2 to 20. [Figure 2](#fig-search-counts) counts the comparisons that two [functions](../chapters/writing-functions.llms.md#def-program-function) make when they search it for each number from 1 to 21: `in-set?` from [Solution 1](#sol-in-list-set) on an unordered [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list), and `in-increasing?` from [Solution 4](#sol-in-increasing-list) on the list in increasing order.
 >
-> [![Two panels of points, one for each function. Horizontal axis: the number searched for, from 1 to 21. Vertical axis: the comparisons made, from 0 to 11. For in-set?, every odd number, which is not in the set, takes 10, and the even numbers take from 1 to 10 in no order. For in-increasing?, the count climbs in steps from 2 to 11 as the number searched for grows, for odd and even numbers alike, and 21 takes 10.](representing-sets_files/figure-html/search-counts-plot-1.png)](representing-sets_files/figure-html/search-counts-plot-1.png "Figure 2: The comparisons that each search makes in a set of ten numbers.")
+> [![Two panels of points, one for each function. Horizontal axis: the number searched for, from 1 to 21. Vertical axis: the comparisons made, from 0 to 11. For in-set?, every odd number, which is not in the set, takes 10, and the even numbers take from 1 to 10 in no order. For in-increasing?, the count climbs in steps from 2 to 11 as the number searched for grows, for odd and even numbers alike, and 21 takes 10.](representing-sets_files/figure-html/search-counts-plot-1.png)](representing-sets_files/figure-html/search-counts-plot-1.png "Figure 2: The comparisons of two numbers that each search makes in a set of ten.")
 >
-> Figure 2: The comparisons that each search makes in a set of ten numbers.
+> Figure 2: The comparisons of two numbers that each search makes in a set of ten.
+
+> **NOTE:**
 >
-> The average number of comparisons depends on whether the number is in the set:
+> **Example 4 (The average number of comparisons)**  
+>
+> In [Example 3](#exm-search-counts), the average number of comparisons depends on whether the number searched for is in the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set), the even numbers from 2 to 20:
 >
 > | Search           | in the set | not in the set |
 > |:-----------------|-----------:|---------------:|
@@ -285,7 +295,7 @@ Keeping the elements in increasing order lets a search stop early and an interse
 >
 > Table 1: The average number of comparisons in each search.
 >
-> When the number is in the set, `in-increasing?` makes 1 more comparison on average. When it is not, `in-increasing?` makes 3.2 fewer.
+> On average, `in-increasing?` makes 1 more comparison when the number is in the set, and 3.2 fewer when it is not.
 
 > **NOTE:**
 >
@@ -340,15 +350,19 @@ Keeping the elements in increasing order lets a search stop early and an interse
 
 > **NOTE:**
 >
-> **Example 3 (The calls that intersect two lists of four numbers)**  
+> **Example 5 (The calls that intersect two lists of four numbers)**  
 >
 > [Figure 3](#fig-intersect-steps) shows the two lists in each call of `intersect-increasing` from [Solution 5](#sol-intersect-increasing), for the lists [`(list 1 3 4 7)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") and [`(list 3 5 7 8)`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation").
 >
 > [![A table with one row for each call, and columns Call, xs, ys, and First elements. Call 1: 1 3 4 7 and 3 5 7 8, drop 1. Call 2: 3 4 7 and 3 5 7 8, keep 3. Call 3: 4 7 and 5 7 8, drop 4. Call 4: 7 and 5 7 8, drop 5. Call 5: 7 and 7 8, keep 7. Call 6: empty and 8, stop.](representing-sets_files/figure-html/intersect-steps-plot-1.png)](representing-sets_files/figure-html/intersect-steps-plot-1.png "Figure 3: The two lists in each call, and what happens to their first elements.")
 >
 > Figure 3: The two lists in each call, and what happens to their first elements.
+
+> **NOTE:**
 >
-> Every call but the last drops at least one element from one of the lists. Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty, so at most 19 calls compare first elements. Each of them tests [`=`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") first, and tests [`<`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") only when the numbers differ, so it makes at most two comparisons. The total is at most 38 comparisons. `intersect-sets` from [Solution 2](#sol-set-intersection) can make 100 comparisons: one with each of the ten numbers in the second list, for each of the ten in the first.
+> **Example 6 (The comparisons for two lists of ten numbers)**  
+>
+> Every call of `intersect-increasing` from [Solution 5](#sol-intersect-increasing) but the last drops at least one element from one of the [lists](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list). Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty, so at most 19 calls compare first elements. Each of them tests [`=`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29 "= in the Racket documentation") first, and tests [`<`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29 "< in the Racket documentation") only when the numbers differ, so it makes at most two comparisons. The total is at most 38 comparisons. `intersect-sets` from [Solution 2](#sol-set-intersection) can make 100 comparisons: one with each of the ten numbers in the second list, for each of the ten in the first.
 
 # 3 Sets as search trees
 
@@ -365,17 +379,21 @@ A [tree](https://morrison-lab.github.io/dsc/chapters/trees.html#def-tree) can le
 
 > **NOTE:**
 >
-> **Example 4 (Searching a tree of seven numbers)** [Figure 4](#fig-search-tree) draws a [binary search tree](#def-search-tree) for the set ${\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}$. A search for 4 starts at the top. Since 4 is less than 6, it can only be on the left, so the search goes to 3. Since 4 is greater than 3, the search goes right, and finds 4.
+> **Example 7 (Searching a tree of seven numbers)** [Figure 4](#fig-search-tree) draws a [binary search tree](#def-search-tree) for the set ${\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}$. A search for 4 starts at the top. Since 4 is less than 6, it can only be on the left, so the search goes to 3. Since 4 is greater than 3, the search goes right, and finds 4.
 >
 > [![A tree with 6 at the top. Below 6 are 3 on the left and 9 on the right. Below 3 are 1 and 4, and below 9 are 8 and 12. The path from 6 to 3 to 4 is highlighted.](representing-sets_files/figure-html/search-tree-plot-1.png)](representing-sets_files/figure-html/search-tree-plot-1.png "Figure 4: A binary search tree for seven numbers, with the search for 4 in blue.")
 >
 > Figure 4: A [binary search tree](#def-search-tree) for seven numbers, with the search for 4 in blue.
->
-> Each step leaves out one side of what remains. The tree has 3 levels, so no search in it looks at more than 3 numbers, while a search for 12 in the increasing list looks at all 7.
 
 > **NOTE:**
 >
-> *Remark 2* (The shape of the tree matters). The set ${\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}$ of [Example 4](#exm-search-tree) has other [binary search trees](#def-search-tree). One of them has 1 at the top, and each larger number to the right below the one before it. A search for 12 in that tree looks at all 7 numbers, as a search of the increasing list does.
+> **Example 8 (The most numbers that a search looks at)**  
+>
+> In the [binary search tree](#def-search-tree) of [Example 7](#exm-search-tree), each step of a search leaves out one side of what remains. The tree has 3 levels, so no search in it looks at more than 3 numbers, while a search for 12 with the `in-increasing?` of [Solution 4](#sol-in-increasing-list), in the increasing [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of the tree’s 7 numbers, looks at all 7.
+
+> **NOTE:**
+>
+> *Remark 2* (The shape of the tree matters). The set ${\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}$ of [Example 7](#exm-search-tree) has other [binary search trees](#def-search-tree). One of them has 1 at the top, and each larger number to the right below the one before it. A search for 12 in that tree looks at all 7 numbers, as a search of the increasing list does.
 
 # Definitions on this page
 

@@ -341,7 +341,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -381,14 +381,17 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> applies the doubling function to each element, and returns <code>'(2 4 6)</code>.</li>
 <li>In the body of <code>pair-with</code>, <code>y</code> is <code>"a"</code>, so <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> applies the function <span class="math inline">\(x \mapsto (x, \text{"a"})\)</span> to each element, and returns <code>'((1 "a") (2 "a") (3 "a"))</code>.</li>
 </ol>
-<p>Racket returns the same values:</p>
+</div>
+</section><section class="slide level2"><div id="rem-pair-with-values" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The same three values from Racket). </span>Racket returns the values that <a href="#/sol-pair-with" class="quarto-xref">Solution&nbsp;1</a> finds by hand:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> x x<span class="op">))</span> <span class="dv">7</span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> x x<span class="op">))</span> <span class="dv">7</span><span class="op">)</span></span>
 <span id="cb2-2"><a aria-label="2"></a><span class="co">; 49</span></span>
 <span id="cb2-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
 <span id="cb2-4"><a aria-label="4"></a><span class="co">; '(2 4 6)</span></span>
 <span id="cb2-5"><a aria-label="5"></a><span class="op">(</span>pair-with <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="st">"a"</span><span class="op">)</span></span>
 <span id="cb2-6"><a aria-label="6"></a><span class="co">; '((1 "a") (2 "a") (3 "a"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-lambda" class="theorem definition">
@@ -397,10 +400,15 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The Racket expression</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x1 ... xn<span class="op">)</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>is a <strong><a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>. The function has no name. The body may use any name defined where the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression appears, as the body of the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> in the <code>pair-with</code> function of <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> uses <code>y</code>.</p>
-<p>The definition <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x) body)</code></a> is shorthand for <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define f (lambda (x) body))</code></a>: it gives the name <code>f</code> to the function the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression makes.</p>
+<p>is a <strong><a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>. The function has no name.</p>
 </div>
-<div class="videos">
+</section><section class="slide level2"><div id="rem-lambda-body-names" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Names that the body of a <code>lambda</code> can use). </span>The <a href="../chapters/writing-functions.html#def-function-body">body</a> of a <a href="#/def-lambda"><code>lambda</code> expression</a> may use any name defined where the expression appears, as the body of the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> in the <code>pair-with</code> function of <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> uses <code>y</code>, a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of <code>pair-with</code>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-define-lambda" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (<code>define</code> as a shorthand for <code>lambda</code>). </span>The definition <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x) body)</code></a> is shorthand for <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define f (lambda (x) body))</code></a>: it gives the name <code>f</code> to the function the <a href="#/def-lambda"><code>lambda</code> expression</a> makes.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
 <p>Jerry Cain uses <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> with <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> in Scheme, the language Racket grew out of, in <a href="https://www.youtube.com/watch?v=3LeCydausnk">Stanford CS 107 Lecture 22</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 <p>Harold Abelson defines <code>square</code> with <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> and explains that <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (square x) ...)</code></a> is shorthand for it, in <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA&amp;t=2597s">Lecture 1A, from 43:17</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
@@ -418,7 +426,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>
 <span class="math inline">\(M\; N\)</span>, where <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> are lambda terms: the function <span class="math inline">\(M\)</span> applied to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> <span class="math inline">\(N\)</span>.</li>
 </ul>
-<p>Parentheses show how a term is grouped. Without them, <a href="../chapters/writing-functions.html#def-racket-expression">applications</a> group from the left, so <span class="math inline">\(L\; M\; N\)</span> means <span class="math inline">\((L\; M)\; N\)</span>, and the body of a function extends as far to the right as it can.</p>
+</div>
+</section><section class="slide level2"><div id="rem-lambda-term-grouping" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Grouping in a lambda term). </span>Parentheses show how a <a href="#/def-lambda-term">lambda term</a> is grouped. Without them, <a href="../chapters/writing-functions.html#def-racket-expression">applications</a> group from the left, so <span class="math inline">\(L\; M\; N\)</span> means <span class="math inline">\((L\; M)\; N\)</span>, and the <a href="../chapters/writing-functions.html#def-function-body">body</a> of a function extends as far to the right as it can.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lambda-term" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Two groupings of the same symbols)</strong></span> &nbsp;</p>
@@ -430,10 +440,12 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span id="eq-beta-reduction"><span class="math display">\[
 (\lambda x.\, M)\; N \;\to\; M[x := N]
 \tag{1}\]</span></span></p>
-<p>Here <span class="math inline">\(M[x := N]\)</span> is the body <span class="math inline">\(M\)</span> with each <span class="math inline">\(x\)</span> replaced by <span class="math inline">\(N\)</span>. Suppose that a function inside <span class="math inline">\(M\)</span> has a parameter named <span class="math inline">\(x\)</span>, or one with the name of a variable in <span class="math inline">\(N\)</span>. Then first rename that parameter, after its <span class="math inline">\(\lambda\)</span> and in its body, to a name used nowhere else in <span class="math inline">\(M\)</span> or <span class="math inline">\(N\)</span>, so that two different variables never share a name.</p>
+<p>Here <span class="math inline">\(M[x := N]\)</span> is the body <span class="math inline">\(M\)</span> with each <span class="math inline">\(x\)</span> replaced by <span class="math inline">\(N\)</span>. Before that replacement, each parameter inside <span class="math inline">\(M\)</span> that is named <span class="math inline">\(x\)</span>, or has the name of a <a href="../chapters/functional-programming.html#def-variable">variable</a> in <span class="math inline">\(N\)</span>, is renamed, after its <span class="math inline">\(\lambda\)</span> and in its body, to a name used nowhere else in <span class="math inline">\(M\)</span> or <span class="math inline">\(N\)</span>, so that two different variables never share a name.</p>
 </div>
 </section><section class="slide level2"><div id="exm-lambda-calculus" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Two beta reductions)</strong></span> The <a href="#/def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, \lambda y.\, x\)</span> is a function that returns another function. Applying it to <span class="math inline">\(a\)</span>, and then applying the result to <span class="math inline">\(b\)</span>, takes two <a href="#/def-beta-reduction">beta reductions</a>:</p>
+<p><span class="theorem-title"><strong>Example 2 (Two beta reductions)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example draws the same two steps in Racket -->
+<p>The <a href="#/def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, \lambda y.\, x\)</span> is a function that returns another function. Applying it to <span class="math inline">\(a\)</span>, and then applying the result to <span class="math inline">\(b\)</span>, takes two <a href="#/def-beta-reduction">beta reductions</a>:</p>
 <p><span id="eq-lambda-calculus-example"><span class="math display">\[
 \begin{aligned}
 ((\lambda x.\, \lambda y.\, x)\; a)\; b
@@ -442,13 +454,15 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 \end{aligned}
 \tag{2}\]</span></span></p>
 <p>The first step replaces <span class="math inline">\(x\)</span> by <span class="math inline">\(a\)</span>. The second replaces each <span class="math inline">\(y\)</span> in the body <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span>, and there is none, so <span class="math inline">\(b\)</span> disappears.</p>
-<p>In Racket, with the numbers 1 and 2 in place of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the same term returns its first <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>:</p>
+</div>
+</section><section class="slide level2"><div id="exm-lambda-calculus-racket" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The same two beta reductions in Racket)</strong></span> With the numbers 1 and 2 in place of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the <a href="#/def-lambda-term">lambda term</a> of <a href="#/exm-lambda-calculus" class="quarto-xref">Example&nbsp;2</a> returns its first <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>y<span class="op">)</span> x<span class="op">))</span> <span class="dv">1</span><span class="op">)</span> <span class="dv">2</span><span class="op">)</span></span>
 <span id="cb4-2"><a aria-label="2"></a><span class="co">; 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#/fig-lambda-calculus" class="quarto-xref">Figure&nbsp;1</a> shows the two steps.</p>
+<p><a href="#/fig-lambda-calculus" class="quarto-xref">Figure&nbsp;1</a> shows the two <a href="#/def-beta-reduction">beta reductions</a>.</p>
 <div id="fig-lambda-calculus" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lambda-calculus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The two steps, with the replacement each one makes beside its arrow.
@@ -456,7 +470,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The two steps, with the replacement each one makes beside its arrow."><img data-src="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" style="width:65.0%" alt="Three boxes from top to bottom, joined by arrows: (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1. The arrows are labeled &quot;replace x by 1&quot; and &quot;replace y by 2 (the body has no y)&quot;."></a></p>
+<figure><p><a href="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The two steps, with the replacement each one makes beside its arrow."><img data-src="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" style="width:55.0%" alt="Three boxes from top to bottom, joined by arrows: (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1. The arrows are labeled &quot;replace x by 1&quot; and &quot;replace y by 2 (the body has no y)&quot;."></a></p>
 </figure>
 </div>
 </div>
@@ -471,7 +485,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 <p>The <strong>lambda calculus</strong> is a model of computation, a set of rules that says exactly what a computation is <span class="citation" data-cites="wiktionary_lambda_calculus"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. In it, functions, their <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, and their results are all <a href="#/def-lambda-term">lambda terms</a>. A computation starts from a lambda term and repeats one step, <a href="#/def-beta-reduction">beta reduction</a>, on any part of the term that has the form <span class="math inline">\((\lambda x.\, M)\; N\)</span>. It ends when no part has that form <span class="citation" data-cites="church1936unsolvable"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 2]</a></span>, and some computations never end.</p>
 </div>
 </section><section class="slide level2"><div id="exm-endless-reduction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A computation that never ends)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (A computation that never ends)</strong></span> &nbsp;</p>
 <!-- no-figure: every step gives the same line of notation, so a picture would repeat it -->
 <p>The <a href="#/def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, x\; x\)</span> applies its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> to itself. Applying this function to itself gives a computation in the <a href="#/def-lambda-calculus">lambda calculus</a> whose first <a href="#/def-beta-reduction">beta reduction</a> returns the term it started from:</p>
 <p><span id="eq-endless-reduction"><span class="math display">\[
@@ -480,7 +494,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 <p>The next step is the same step again, so the computation never ends.</p>
 </div>
 </section><section class="slide level2"><div id="rem-lambda-calculus" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Where the name comes from). </span></p>
+<p><span class="proof-title"><em>Remark 5</em> (Where the name comes from). </span></p>
 <!-- one-point-remark-ok: the second paragraph is only the media link for the same point -->
 <p>The word <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> comes from the <a href="#/def-lambda-calculus">lambda calculus</a>: Racket spells the function <span class="math inline">\(\lambda x.\, M\)</span> as <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>(lambda (x) M)</code></a>. The lambda calculus has no numbers, strings, or loops <span class="citation" data-cites="crichton2019cs242"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, and Racket adds them. With numbers and multiplication added, the function in <a href="#/exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> that squares its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
 <p><em>Media:</em> Will Crichton’s <a href="https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus">notes on the lambda calculus</a>, from Stanford’s CS 242, <em>Programming Languages</em>, go further.</p>
@@ -489,7 +503,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 <p>Graham Hutton introduces the lambda calculus, from Church’s idea of a function to encoding true and false, in <a href="https://www.youtube.com/watch?v=eis11j_iGMs">Lambda Calculus</a> (13 min) <span class="citation" data-cites="hutton2017lambda"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-racket-beta-reduction" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Racket evaluates the argument first). </span></p>
+<p><span class="proof-title"><em>Remark 6</em> (Racket evaluates the argument first). </span></p>
 <!-- one-point-remark-ok: the code is the example of the one point -->
 <p>When Racket replaces a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> by its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>, it does a <a href="#/def-beta-reduction">beta reduction</a> whose argument it has already <a href="../chapters/writing-functions.html#def-evaluate">evaluated</a>. The <a href="#/def-lambda-calculus">lambda calculus</a> does not require that order <span class="citation" data-cites="barendregt2000introduction"><a href="#/references" role="doc-biblioref" onclick="">[5, Ch. 4]</a></span>. In the next <a href="../chapters/writing-functions.html#def-racket-expression">expression</a>, replacing <code>x</code> at once would give 5, because the body has no <code>x</code>. Racket evaluates <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29" class="racket-doc-link" title="/ in the Racket documentation"><code>(/ 1 0)</code></a> first, and stops with an error:</p>
 <div class="cell">
@@ -499,7 +513,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-lambda-semantics" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Using the lambda calculus to describe meaning). </span></p>
+<p><span class="proof-title"><em>Remark 7</em> (Using the lambda calculus to describe meaning). </span></p>
 <!-- one-point-remark-ok: one use of the calculus, shown in one step -->
 <p>Linguists also use the <a href="#/def-lambda-calculus">lambda calculus</a>, to say what words and phrases mean <span class="citation" data-cites="janssen2025montague"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>. The phrase “is wise” can mean the function <span class="math inline">\(\lambda x.\, W\; x\)</span>, where <span class="math inline">\(W\; x\)</span> says that <span class="math inline">\(x\)</span> is wise. Applying it to Socrates, denoted <span class="math inline">\(s\)</span>, takes one <a href="#/def-beta-reduction">beta reduction</a>, and gives the meaning of the sentence “Socrates is wise”:</p>
 <p><span id="eq-lambda-semantics"><span class="math display">\[
@@ -508,7 +522,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 <p>The step is the same as in <a href="#/rem-racket-beta-reduction">Racket</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-lambda-semantics-differences" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Comparing the linguists’ lambda calculus with Racket). </span>The <a href="#/def-lambda-calculus">lambda calculus</a> of <a href="#/rem-lambda-semantics" class="quarto-xref">Remark&nbsp;3</a> serves a different purpose from a Racket <a href="../chapters/functional-programming.html#def-program">program</a>:</p>
+<p><span class="proof-title"><em>Remark 8</em> (Comparing the linguists’ lambda calculus with Racket). </span>The <a href="#/def-lambda-calculus">lambda calculus</a> of <a href="#/rem-lambda-semantics" class="quarto-xref">Remark&nbsp;7</a> serves a different purpose from a Racket <a href="../chapters/functional-programming.html#def-program">program</a>:</p>
 <ul>
 <li>Racket <a href="../chapters/writing-functions.html#def-evaluate">evaluates</a> an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> to find its value. A linguist’s term says how the meanings of the parts of a sentence combine.</li>
 <li>Linguists usually give each <a href="#/def-lambda-term">lambda term</a> a type, which says what the term can be applied to <span class="citation" data-cites="benzmuller2024church"><a href="#/references" role="doc-biblioref" onclick="">[13, Secs. 1.1, 5.1]</a></span>. Many programming languages use types too, but the terms on this page have no types.</li>

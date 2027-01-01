@@ -208,16 +208,6 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"<":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29","=":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29",">":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3e%29%29","append":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._append%29%29","cond":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29","cons":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","else":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29","empty":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty%29%29","empty?":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29","equal?":"https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29","filter":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29","first":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29","lambda":"https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","or":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29","sort":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-cnj.callout {
   border-left-color: #558B2F;
 }
@@ -228,6 +218,50 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -237,6 +271,50 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-videos.callout {
+  border-left-color: #283593;
+}
+div.callout-videos.callout-style-default .callout-header {
+  background-color: rgba(40, 53, 147, 0.13);
+}
+div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f144' !important;
+  background-image: none;
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -257,84 +335,6 @@ div.callout-exm.callout-style-default .callout-header {
 div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-videos.callout {
-  border-left-color: #283593;
-}
-div.callout-videos.callout-style-default .callout-header {
-  background-color: rgba(40, 53, 147, 0.13);
-}
-div.callout-videos .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-videos.callout-style-default .callout-icon::before, div.callout-videos.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f144' !important;
-  background-image: none;
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1135,7 +1135,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
     </div>
   </div>
   
@@ -1393,14 +1393,16 @@ Figure&nbsp;1: Which lists <a href="#def-set-as-list">represent</a> the set <spa
 </div>
 </div>
 </div>
-<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout callout-style-simple callout-exm no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<div id="exr-same-set" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Different lists for the same set)</strong></span> <a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29" class="racket-doc-link" title="equal? in the Racket documentation"><code>equal?</code></a> in Racket and <code><a href="https://rdrr.io/r/base/identical.html">identical()</a></code> in R test whether two lists have the same elements in the same order:</p>
+<div id="exm-list-order" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Two lists for one set)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one test and its value -->
+<p><a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29" class="racket-doc-link" title="equal? in the Racket documentation"><code>equal?</code></a> in Racket and <code><a href="https://rdrr.io/r/base/identical.html">identical()</a></code> in R test whether two <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a> have the same elements in the same order:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Racket</a></li>
@@ -1423,7 +1425,19 @@ Figure&nbsp;1: Which lists <a href="#def-set-as-list">represent</a> the set <spa
 </div>
 </div>
 </div>
-<p>Both lists <a href="#def-set-as-list">represent</a> the set <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, but the test returns false. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29" class="racket-doc-link" title="sort in the Racket documentation"><code>(sort xs &lt;)</code></a> in Racket and <code>sort(xs)</code> in R return the elements of <code>xs</code> in increasing order.</p>
+<p>Both lists <a href="#def-set-as-list">represent</a> the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, but the test returns false.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exr no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exr-same-set" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Different lists for the same set)</strong></span> Two <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a> can <a href="#def-set-as-list">represent</a> the same <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> with their elements in different orders, as in <a href="#exm-list-order" class="quarto-xref">Example&nbsp;2</a>. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29" class="racket-doc-link" title="sort in the Racket documentation"><code>(sort xs &lt;)</code></a> in Racket and <code>sort(xs)</code> in R return the elements of <code>xs</code> in increasing order.</p>
 <p>Define a function <code>(same-set? xs ys)</code> that uses sorting to test whether two lists represent the same set of numbers.</p>
 </div>
 </div>
@@ -1575,17 +1589,17 @@ Figure&nbsp;1: Which lists <a href="#def-set-as-list">represent</a> the set <spa
 </div>
 <div class="callout-body-container">
 <div id="exm-search-counts" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Counting the comparisons in each search)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (Counting the comparisons in each search)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
-<p>Take the set of the ten even numbers from 2 to 20. <a href="#fig-search-counts" class="quarto-xref">Figure&nbsp;2</a> counts the comparisons of two numbers that each function makes in a search for each number from 1 to 21: <code>in-set?</code> from <a href="#sol-in-list-set" class="quarto-xref">Solution&nbsp;1</a> on a list of them in no particular order, and <code>in-increasing?</code> from <a href="#sol-in-increasing-list" class="quarto-xref">Solution&nbsp;4</a> on the list in increasing order.</p>
+<p>Take the set of the ten even numbers from 2 to 20. <a href="#fig-search-counts" class="quarto-xref">Figure&nbsp;2</a> counts the comparisons that two <a href="../chapters/writing-functions.html#def-program-function">functions</a> make when they search it for each number from 1 to 21: <code>in-set?</code> from <a href="#sol-in-list-set" class="quarto-xref">Solution&nbsp;1</a> on an unordered <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, and <code>in-increasing?</code> from <a href="#sol-in-increasing-list" class="quarto-xref">Solution&nbsp;4</a> on the list in increasing order.</p>
 <div id="fig-search-counts" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-search-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The comparisons that each search makes in a set of ten numbers.
+Figure&nbsp;2: The comparisons of two numbers that each search makes in a set of ten.
 </figcaption><div aria-describedby="fig-search-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="representing-sets_files/figure-html/search-counts-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The comparisons that each search makes in a set of ten numbers."><img src="representing-sets_files/figure-html/search-counts-plot-1.png" class="img-fluid figure-img" alt="Two panels of points, one for each function. Horizontal axis: the number searched for, from 1 to 21. Vertical axis: the comparisons made, from 0 to 11. For in-set?, every odd number, which is not in the set, takes 10, and the even numbers take from 1 to 10 in no order. For in-increasing?, the count climbs in steps from 2 to 11 as the number searched for grows, for odd and even numbers alike, and 21 takes 10." width="672"></a></p>
+<figure class="figure"><p><a href="representing-sets_files/figure-html/search-counts-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The comparisons of two numbers that each search makes in a set of ten."><img src="representing-sets_files/figure-html/search-counts-plot-1.png" class="img-fluid figure-img" style="width:74.0%" alt="Two panels of points, one for each function. Horizontal axis: the number searched for, from 1 to 21. Vertical axis: the comparisons made, from 0 to 11. For in-set?, every odd number, which is not in the set, takes 10, and the even numbers take from 1 to 10 in no order. For in-increasing?, the count climbs in steps from 2 to 11 as the number searched for grows, for odd and even numbers alike, and 21 takes 10."></a></p>
 </figure>
 </div>
 </div>
@@ -1593,7 +1607,21 @@ Figure&nbsp;2: The comparisons that each search makes in a set of ten numbers.
 </div>
 </figure>
 </div>
-<p>The average number of comparisons depends on whether the number is in the set:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-search-averages" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The average number of comparisons)</strong></span> &nbsp;</p>
+<!-- no-figure: the example before it draws the counts that this one averages -->
+<!-- check-example-placement: allow: summarizes the example before it, not a worked question -->
+<p>In <a href="#exm-search-counts" class="quarto-xref">Example&nbsp;3</a>, the average number of comparisons depends on whether the number searched for is in the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>, the even numbers from 2 to 20:</p>
 <div id="tbl-search-counts" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-search-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The average number of comparisons in each search.
@@ -1620,7 +1648,7 @@ Table&nbsp;1: The average number of comparisons in each search.
 </div>
 </figure>
 </div>
-<p>When the number is in the set, <code>in-increasing?</code> makes 1 more comparison on average. When it is not, <code>in-increasing?</code> makes 3.2 fewer.</p>
+<p>On average, <code>in-increasing?</code> makes 1 more comparison when the number is in the set, and 3.2 fewer when it is not.</p>
 </div>
 </div>
 </div>
@@ -1720,7 +1748,7 @@ Table&nbsp;1: The average number of comparisons in each search.
 </div>
 <div class="callout-body-container">
 <div id="exm-intersect-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The calls that intersect two lists of four numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (The calls that intersect two lists of four numbers)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: traces the solution's function, not a worked question -->
 <p><a href="#fig-intersect-steps" class="quarto-xref">Figure&nbsp;3</a> shows the two lists in each call of <code>intersect-increasing</code> from <a href="#sol-intersect-increasing" class="quarto-xref">Solution&nbsp;5</a>, for the lists <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 1 3 4 7)</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 3 5 7 8)</code></a>.</p>
 <div id="fig-intersect-steps" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1738,7 +1766,21 @@ Figure&nbsp;3: The two lists in each call, and what happens to their first eleme
 </div>
 </figure>
 </div>
-<p>Every call but the last drops at least one element from one of the lists. Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty, so at most 19 calls compare first elements. Each of them tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>=</code></a> first, and tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>&lt;</code></a> only when the numbers differ, so it makes at most two comparisons. The total is at most 38 comparisons. <code>intersect-sets</code> from <a href="#sol-set-intersection" class="quarto-xref">Solution&nbsp;2</a> can make 100 comparisons: one with each of the ten numbers in the second list, for each of the ten in the first.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-intersect-comparisons" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The comparisons for two lists of ten numbers)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: counts the work of two solutions, not a worked question -->
+<!-- no-figure: the example is an argument that leads to two numbers, 38 and 100 -->
+<p>Every call of <code>intersect-increasing</code> from <a href="#sol-intersect-increasing" class="quarto-xref">Solution&nbsp;5</a> but the last drops at least one element from one of the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a>. Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty, so at most 19 calls compare first elements. Each of them tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>=</code></a> first, and tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>&lt;</code></a> only when the numbers differ, so it makes at most two comparisons. The total is at most 38 comparisons. <code>intersect-sets</code> from <a href="#sol-set-intersection" class="quarto-xref">Solution&nbsp;2</a> can make 100 comparisons: one with each of the ten numbers in the second list, for each of the ten in the first.</p>
 </div>
 </div>
 </div>
@@ -1771,7 +1813,7 @@ Figure&nbsp;3: The two lists in each call, and what happens to their first eleme
 </div>
 <div class="callout-body-container">
 <div id="exm-search-tree" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Searching a tree of seven numbers)</strong></span> <a href="#fig-search-tree" class="quarto-xref">Figure&nbsp;4</a> draws a <a href="#def-search-tree">binary search tree</a> for the set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span>. A search for 4 starts at the top. Since 4 is less than 6, it can only be on the left, so the search goes to 3. Since 4 is greater than 3, the search goes right, and finds 4.</p>
+<p><span class="theorem-title"><strong>Example 7 (Searching a tree of seven numbers)</strong></span> <a href="#fig-search-tree" class="quarto-xref">Figure&nbsp;4</a> draws a <a href="#def-search-tree">binary search tree</a> for the set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span>. A search for 4 starts at the top. Since 4 is less than 6, it can only be on the left, so the search goes to 3. Since 4 is greater than 3, the search goes right, and finds 4.</p>
 <div id="fig-search-tree" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-search-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: A <a href="#def-search-tree">binary search tree</a> for seven numbers, with the search for 4 in blue.
@@ -1787,7 +1829,20 @@ Figure&nbsp;4: A <a href="#def-search-tree">binary search tree</a> for seven num
 </div>
 </figure>
 </div>
-<p>Each step leaves out one side of what remains. The tree has 3 levels, so no search in it looks at more than 3 numbers, while a search for 12 in the increasing list looks at all 7.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-search-tree-levels" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The most numbers that a search looks at)</strong></span> &nbsp;</p>
+<!-- no-figure: @exm-search-tree draws the tree that this example counts in -->
+<p>In the <a href="#def-search-tree">binary search tree</a> of <a href="#exm-search-tree" class="quarto-xref">Example&nbsp;7</a>, each step of a search leaves out one side of what remains. The tree has 3 levels, so no search in it looks at more than 3 numbers, while a search for 12 with the <code>in-increasing?</code> of <a href="#sol-in-increasing-list" class="quarto-xref">Solution&nbsp;4</a>, in the increasing <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> of the tree’s 7 numbers, looks at all 7.</p>
 </div>
 </div>
 </div>
@@ -1799,7 +1854,7 @@ Figure&nbsp;4: A <a href="#def-search-tree">binary search tree</a> for seven num
 </div>
 <div class="callout-body-container">
 <div id="rem-search-tree-shape" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The shape of the tree matters). </span>The set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span> of <a href="#exm-search-tree" class="quarto-xref">Example&nbsp;4</a> has other <a href="#def-search-tree">binary search trees</a>. One of them has 1 at the top, and each larger number to the right below the one before it. A search for 12 in that tree looks at all 7 numbers, as a search of the increasing list does.</p>
+<p><span class="proof-title"><em>Remark 2</em> (The shape of the tree matters). </span>The set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span> of <a href="#exm-search-tree" class="quarto-xref">Example&nbsp;7</a> has other <a href="#def-search-tree">binary search trees</a>. One of them has 1 at the top, and each larger number to the right below the one before it. A search for 12 in that tree looks at all 7 numbers, as a search of the increasing list does.</p>
 </div>
 </div>
 </div>
@@ -1825,7 +1880,7 @@ Figure&nbsp;4: A <a href="#def-search-tree">binary search tree</a> for seven num
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-search-tree":"chapters/_subfiles/functional-programming/_search-tree_def.qmd","def-set-as-list":"chapters/_subfiles/functional-programming/_set-as-list_def.qmd","exm-intersect-steps":"chapters/_subfiles/functional-programming/_intersect-steps_exm.qmd","exm-search-counts":"chapters/_subfiles/functional-programming/_search-counts_exm.qmd","exm-search-tree":"chapters/_subfiles/functional-programming/_search-tree_exm.qmd","exm-set-as-list":"chapters/_subfiles/functional-programming/_set-as-list_exm.qmd","exr-in-increasing-list":"chapters/_subfiles/functional-programming/_in-increasing-list_exr.qmd","exr-in-list-set":"chapters/_subfiles/functional-programming/_in-list-set_exr.qmd","exr-intersect-increasing":"chapters/_subfiles/functional-programming/_intersect-increasing_exr.qmd","exr-same-set":"chapters/_subfiles/functional-programming/_same-set_exr.qmd","exr-set-intersection":"chapters/_subfiles/functional-programming/_set-intersection_exr.qmd","rem-search-tree-shape":"chapters/_subfiles/functional-programming/_search-tree-shape_rem.qmd","rem-set-union":"chapters/_subfiles/functional-programming/_set-union_rem.qmd","sol-in-increasing-list":"chapters/_subfiles/functional-programming/_in-increasing-list_sol.qmd","sol-in-list-set":"chapters/_subfiles/functional-programming/_in-list-set_sol.qmd","sol-intersect-increasing":"chapters/_subfiles/functional-programming/_intersect-increasing_sol.qmd","sol-same-set":"chapters/_subfiles/functional-programming/_same-set_sol.qmd","sol-set-intersection":"chapters/_subfiles/functional-programming/_set-intersection_sol.qmd"},"page":"chapters/representing-sets.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-search-tree":"chapters/_subfiles/functional-programming/_search-tree_def.qmd","def-set-as-list":"chapters/_subfiles/functional-programming/_set-as-list_def.qmd","exm-intersect-comparisons":"chapters/_subfiles/functional-programming/_intersect-comparisons_exm.qmd","exm-intersect-steps":"chapters/_subfiles/functional-programming/_intersect-steps_exm.qmd","exm-list-order":"chapters/_subfiles/functional-programming/_list-order_exm.qmd","exm-search-averages":"chapters/_subfiles/functional-programming/_search-averages_exm.qmd","exm-search-counts":"chapters/_subfiles/functional-programming/_search-counts_exm.qmd","exm-search-tree":"chapters/_subfiles/functional-programming/_search-tree_exm.qmd","exm-search-tree-levels":"chapters/_subfiles/functional-programming/_search-tree-levels_exm.qmd","exm-set-as-list":"chapters/_subfiles/functional-programming/_set-as-list_exm.qmd","exr-in-increasing-list":"chapters/_subfiles/functional-programming/_in-increasing-list_exr.qmd","exr-in-list-set":"chapters/_subfiles/functional-programming/_in-list-set_exr.qmd","exr-intersect-increasing":"chapters/_subfiles/functional-programming/_intersect-increasing_exr.qmd","exr-same-set":"chapters/_subfiles/functional-programming/_same-set_exr.qmd","exr-set-intersection":"chapters/_subfiles/functional-programming/_set-intersection_exr.qmd","rem-search-tree-shape":"chapters/_subfiles/functional-programming/_search-tree-shape_rem.qmd","rem-set-union":"chapters/_subfiles/functional-programming/_set-union_rem.qmd","sol-in-increasing-list":"chapters/_subfiles/functional-programming/_in-increasing-list_sol.qmd","sol-in-list-set":"chapters/_subfiles/functional-programming/_in-list-set_sol.qmd","sol-intersect-increasing":"chapters/_subfiles/functional-programming/_intersect-increasing_sol.qmd","sol-same-set":"chapters/_subfiles/functional-programming/_same-set_sol.qmd","sol-set-intersection":"chapters/_subfiles/functional-programming/_set-intersection_sol.qmd"},"page":"chapters/representing-sets.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3521,65 +3576,81 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-set_exr.qmd &gt;}}</span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_list-order_exm.qmd &gt;}}</span>
 <span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-set_sol.qmd &gt;}}</span>
+<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-set_exr.qmd &gt;}}</span>
 <span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sets as increasing lists {#sec-increasing-sets}</span></span>
+<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a>Keeping the elements in increasing order lets a search stop early</span>
-<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a>and an intersection compare fewer pairs.</span>
-<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_in-increasing-list_exr.qmd &gt;}}</span>
-<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_same-set_sol.qmd &gt;}}</span>
+<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sets as increasing lists {#sec-increasing-sets}</span></span>
+<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a>Keeping the elements in increasing order lets a search stop early</span>
+<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a>and an intersection compare fewer pairs.</span>
 <span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_in-increasing-list_sol.qmd &gt;}}</span>
+<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_in-increasing-list_exr.qmd &gt;}}</span>
 <span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_in-increasing-list_source.qmd &gt;}}</span>
+<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_in-increasing-list_sol.qmd &gt;}}</span>
 <span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-counts_exm.qmd &gt;}}</span>
+<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_in-increasing-list_source.qmd &gt;}}</span>
 <span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-increasing_exr.qmd &gt;}}</span>
+<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-counts_exm.qmd &gt;}}</span>
 <span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-increasing_sol.qmd &gt;}}</span>
+<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-averages_exm.qmd &gt;}}</span>
 <span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-increasing_source.qmd &gt;}}</span>
+<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-increasing_exr.qmd &gt;}}</span>
 <span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-steps_exm.qmd &gt;}}</span>
+<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-increasing_sol.qmd &gt;}}</span>
 <span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sets as search trees {#sec-search-trees}</span></span>
+<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">tree</span><span class="co">](@dsc:def-tree)</span> can let a search leave out about half of the remaining numbers at each step.</span>
+<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-increasing_source.qmd &gt;}}</span>
 <span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree_def.qmd &gt;}}</span>
+<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-steps_exm.qmd &gt;}}</span>
 <span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree_exm.qmd &gt;}}</span>
+<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_intersect-comparisons_exm.qmd &gt;}}</span>
 <span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree-shape_rem.qmd &gt;}}</span>
+<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sets as search trees {#sec-search-trees}</span></span>
 <span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">tree</span><span class="co">](@dsc:def-tree)</span> can let a search leave out about half of the remaining numbers at each step.</span>
 <span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree_def.qmd &gt;}}</span>
+<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree_exm.qmd &gt;}}</span>
+<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree-levels_exm.qmd &gt;}}</span>
+<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_search-tree-shape_rem.qmd &gt;}}</span>
+<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

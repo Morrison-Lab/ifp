@@ -16,7 +16,7 @@ Code as data that a program can take apart
 
 Published
 
-Last modified: 2027-01-01 08:13:08 (PST)
+Last modified: 2027-01-01 09:22:41 (PST)
 
 > **NOTE:**
 >
@@ -36,7 +36,7 @@ A name in a [program](../chapters/functional-programming.llms.md#def-program) us
 >
 > **Example 1 (A name and its symbol)**  
 >
-> Suppose that the name `price` stands for 5. The [symbol](#def-symbol) `'price` is a different value from 5. [`symbol?`](https://docs.racket-lang.org/reference/symbols.html#%28def._%28%28quote._~23~25kernel%29._symbol~3f%29%29 "symbol? in the Racket documentation") in Racket and `is.symbol` in R return true for a symbol, and false for a number:
+> Suppose that the name `price` stands for 5. The [symbol](#def-symbol) `'price` is a different value from 5:
 >
 > ## Racket
 >
@@ -48,10 +48,6 @@ A name in a [program](../chapters/functional-programming.llms.md#def-program) us
 > ; 5
 > 'price
 > ; 'price
-> (symbol? price)
-> ; #f
-> (symbol? 'price)
-> ; #t
 > ```
 >
 > ## R
@@ -64,13 +60,39 @@ A name in a [program](../chapters/functional-programming.llms.md#def-program) us
 > #> [1] 5
 > quote(price)
 > #> price
+> ```
+
+> **NOTE:**
+>
+> **Example 2 (Testing for a symbol)**  
+>
+> [`symbol?`](https://docs.racket-lang.org/reference/symbols.html#%28def._%28%28quote._~23~25kernel%29._symbol~3f%29%29 "symbol? in the Racket documentation") in Racket and `is.symbol` in R return true for a [symbol](#def-symbol), and false for a number. Here `price` stands for 5, as in [Example 1](#exm-symbol-price):
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (symbol? price)
+> ; #f
+> (symbol? 'price)
+> ; #t
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
 > is.symbol(price)
 > #> [1] FALSE
 > is.symbol(quote(price))
 > #> [1] TRUE
 > ```
+
+> **NOTE:**
 >
-> A symbol needs no definition. `'cost` is a symbol too, although this page never defines `cost`.
+> *Remark 1* (Symbols for names with no definition). A [symbol](#def-symbol) needs no definition. `'cost` is a symbol, although this page never defines `cost`.
 
 # 2 Quoting a list
 
@@ -86,11 +108,15 @@ A quote mark in front of a list keeps everything inside it as data.
 > - if `e` is a name, the value of `'e` is its [symbol](#def-symbol);
 > - if `e` is `(e1 ... en)`, the value of `'e` is the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) of the values of `'e1`, …, `'en`.
 >
-> So the value of `'()` is the empty list. In R, `quote(e)` returns the expression `e` without evaluating it.
+> So the value of `'()` is the empty list.
 
 > **NOTE:**
 >
-> **Example 2 (Two ways to write a list)**  
+> *Remark 2* (Quotation in R). In R, `quote(e)` does the job of the [quotation](#def-quotation) `'e`: it returns the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) `e` without [evaluating](../chapters/writing-functions.llms.md#def-evaluate) it.
+
+> **NOTE:**
+>
+> **Example 3 (Two ways to write a list of constants)**  
 >
 > When every element is a constant, the [quotation](#def-quotation) of a list has the same value that [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") returns. One quote mark covers the lists inside a list as well:
 >
@@ -102,8 +128,12 @@ A quote mark in front of a list keeps everything inside it as data.
 > (equal? '((1 2) (3)) (list (list 1 2) (list 3)))
 > ; #t
 > ```
+
+> **NOTE:**
 >
-> When an element is a name, the two differ, because [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") evaluates the name and the quote mark does not. In R, [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") keeps a name as data in the same way. Here `price` is defined as 5:
+> **Example 4 (Two ways to write a list that holds a name)**  
+>
+> When an element is a name, [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") and the [quotation](#def-quotation) of a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) give different values, because [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") [evaluates](../chapters/writing-functions.llms.md#def-evaluate) the name and the quote mark does not. In R, [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") keeps a name as data in the same way. Here `price` is defined as 5:
 >
 > ## Racket
 >
@@ -152,8 +182,6 @@ A quote mark in front of a list keeps everything inside it as data.
 > ; '(1 (+ 1 1))
 > (length '(1 (+ 1 1)))
 > ; 2
-> (list 1 '(+ 1 1))
-> ; '(1 (+ 1 1))
 > ```
 >
 > ## R
@@ -168,8 +196,32 @@ A quote mark in front of a list keeps everything inside it as data.
 > quoted[[2]]
 > #> 1 + 1
 > ```
+
+> **NOTE:**
 >
-> So one quote mark cannot build a list whose elements have to be computed, but [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") can. In both languages, [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") evaluates each of its arguments. To keep one argument as data, quote that argument, as in [`(list 1 '(+ 1 1))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") and `list(1, quote(1 + 1))`.
+> *Remark 3* (Quoting one argument). One quote mark cannot build a [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) whose elements have to be computed, but [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") can. In both languages, [`list`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29 "list in the Racket documentation") [evaluates](../chapters/writing-functions.llms.md#def-evaluate) each of its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument). To keep one argument as data, quote that argument:
+>
+> ## Racket
+>
+> Show code
+>
+> ``` racket
+> (list 1 '(+ 1 1))
+> ; '(1 (+ 1 1))
+> ```
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> list(1, quote(1 + 1))
+> #> [[1]]
+> #> [1] 1
+> #> 
+> #> [[2]]
+> #> 1 + 1
+> ```
 
 > **NOTE:**
 >
@@ -189,8 +241,10 @@ A quote mark in front of a list keeps everything inside it as data.
 > (length (first '((1 2 5) 3)))
 > ; 3
 > ```
+
+> **NOTE:**
 >
-> In R, [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") inside [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") is kept as data too. Applying the outer [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") returns the call `quote(x)`, which has 2 parts of its own. The first is the symbol [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation"), and the second is the symbol `x`:
+> *Remark 4* (A quotation inside a quotation, in R). In R, as in [Solution 2](#sol-inner-quote), a [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") inside a [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") is kept as data. Applying the outer [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation") returns the call `quote(x)`, which has 2 parts of its own. The first is the [symbol](#def-symbol) [`quote`](https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29 "quote in the Racket documentation"), and the second is the symbol `x`:
 >
 > Show code
 >
@@ -216,7 +270,9 @@ The value of a quoted application is a list, so the functions that work on lists
 
 > **NOTE:**
 >
-> **Example 3 (Taking an expression apart)** The value of the [quotation](#def-quotation) `'(+ 1 (* 2 3))` is a list, so [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") take it apart. [Figure 1](#fig-expression-data) draws it as a tree. In R, `[[ ]]` gives one part of a quoted [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression), and `as.list` gives the list of its parts, with the operation first:
+> **Example 5 (Taking an expression apart)**  
+>
+> The value of the [quotation](#def-quotation) `'(+ 1 (* 2 3))` is a list, so [`first`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29 "first in the Racket documentation") and [`rest`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") take it apart. In R, `[[ ]]` gives one part of a quoted [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression), and `as.list` gives the list of its parts, with the operation first:
 >
 > ## Racket
 >
@@ -250,12 +306,16 @@ The value of a quoted application is a list, so the functions that work on lists
 > #> [[3]]
 > #> 2 * 3
 > ```
+
+> **NOTE:**
+>
+> **Example 6 (A quoted expression as a tree)** [Figure 1](#fig-expression-data) draws the [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) from [Example 5](#exm-expression-data) as a [tree](https://morrison-lab.github.io/dsc/chapters/trees.html#def-tree).
 >
 > [![A tree with a node labeled list at the root. Its children are the symbol +, the number 1, and a second node labeled list, whose children are the symbol \* and the numbers 2 and 3.](quotation_files/figure-html/expression-data-plot-1.png)](quotation_files/figure-html/expression-data-plot-1.png "Figure 1: The list '(+ 1 (* 2 3)), with the elements of each list below it.")
 >
 > Figure 1: The list `'(+ 1 (* 2 3))`, with the elements of each list below it.
 >
-> In the [parse tree](../chapters/writing-functions.llms.md#exm-racket-parse-tree) of the same expression, each operation labels a node. In the list, the operation is the first element.
+> In the [parse tree](../chapters/writing-functions.llms.md#exm-racket-parse-tree) of the same [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression), each operation labels a node. In the list, the operation is the first element.
 
 > **NOTE:**
 >
@@ -303,8 +363,10 @@ The value of a quoted application is a list, so the functions that work on lists
 > operations(quote(1 + 2 * x))
 > #> [1] 2
 > ```
+
+> **NOTE:**
 >
-> In R, `is.call(e)` is true when `e` is an application. R also counts grouping parentheses, as in `(1 + 2) * 3`, and a minus sign, as in `-1`, as applications to one operand. This version reads two operands from every application, so it stops with an error on an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) that has either one.
+> *Remark 5* (Parentheses and minus signs in R). In R, `is.call(e)` is true when `e` is an application. R also counts grouping parentheses, as in `(1 + 2) * 3`, and a minus sign, as in `-1`, as applications to one operand. The R version of `operations` in [Solution 3](#sol-count-operations) reads two operands from every application, so it stops with an error on an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) that has either one.
 
 # Definitions on this page
 

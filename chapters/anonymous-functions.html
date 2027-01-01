@@ -208,6 +208,26 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","/":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","lambda":"https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","map":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-exr.callout {
   border-left-color: #FFA500;
 }
@@ -217,16 +237,6 @@ div.callout-exr.callout-style-default .callout-header {
 div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-cnj.callout {
   border-left-color: #558B2F;
@@ -248,15 +258,35 @@ div.callout-proof .callout-toggle::before {  background-image: url('data:image/s
 div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -268,25 +298,15 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-reading.callout {
   border-left-color: #00695C;
@@ -315,26 +335,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1133,7 +1133,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
     </div>
   </div>
   
@@ -1204,14 +1204,26 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> applies the doubling function to each element, and returns <code>'(2 4 6)</code>.</li>
 <li>In the body of <code>pair-with</code>, <code>y</code> is <code>"a"</code>, so <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> applies the function <span class="math inline">\(x \mapsto (x, \text{"a"})\)</span> to each element, and returns <code>'((1 "a") (2 "a") (3 "a"))</code>.</li>
 </ol>
-<p>Racket returns the same values:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-pair-with-values" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The same three values from Racket). </span>Racket returns the values that <a href="#sol-pair-with" class="quarto-xref">Solution&nbsp;1</a> finds by hand:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> x x<span class="op">))</span> <span class="dv">7</span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> x x<span class="op">))</span> <span class="dv">7</span><span class="op">)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 49</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">map</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">; '(2 4 6)</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">(</span>pair-with <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="st">"a"</span><span class="op">)</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">; '((1 "a") (2 "a") (3 "a"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </div>
 </div>
@@ -1229,8 +1241,31 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p>The Racket expression</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>x1 ... xn<span class="op">)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  body<span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>is a <strong><a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>. The function has no name. The body may use any name defined where the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression appears, as the body of the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> in the <code>pair-with</code> function of <a href="#exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> uses <code>y</code>.</p>
-<p>The definition <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x) body)</code></a> is shorthand for <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define f (lambda (x) body))</code></a>: it gives the name <code>f</code> to the function the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression makes.</p>
+<p>is a <strong><a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> expression</strong>. Its value is the function with parameters <code>x1</code>, …, <code>xn</code> whose value at its arguments is the value of <code>body</code>, found as in <a href="../chapters/writing-functions.html#def-racket-define">Definition: Defining a function in Racket</a>. The function has no name.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-lambda-body-names" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Names that the body of a <code>lambda</code> can use). </span>The <a href="../chapters/writing-functions.html#def-function-body">body</a> of a <a href="#def-lambda"><code>lambda</code> expression</a> may use any name defined where the expression appears, as the body of the <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> in the <code>pair-with</code> function of <a href="#exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> uses <code>y</code>, a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> of <code>pair-with</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-define-lambda" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (<code>define</code> as a shorthand for <code>lambda</code>). </span>The definition <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f x) body)</code></a> is shorthand for <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define f (lambda (x) body))</code></a>: it gives the name <code>f</code> to the function the <a href="#def-lambda"><code>lambda</code> expression</a> makes.</p>
 </div>
 </div>
 </div>
@@ -1273,7 +1308,18 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>
 <span class="math inline">\(M\; N\)</span>, where <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> are lambda terms: the function <span class="math inline">\(M\)</span> applied to the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> <span class="math inline">\(N\)</span>.</li>
 </ul>
-<p>Parentheses show how a term is grouped. Without them, <a href="../chapters/writing-functions.html#def-racket-expression">applications</a> group from the left, so <span class="math inline">\(L\; M\; N\)</span> means <span class="math inline">\((L\; M)\; N\)</span>, and the body of a function extends as far to the right as it can.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-lambda-term-grouping" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Grouping in a lambda term). </span>Parentheses show how a <a href="#def-lambda-term">lambda term</a> is grouped. Without them, <a href="../chapters/writing-functions.html#def-racket-expression">applications</a> group from the left, so <span class="math inline">\(L\; M\; N\)</span> means <span class="math inline">\((L\; M)\; N\)</span>, and the <a href="../chapters/writing-functions.html#def-function-body">body</a> of a function extends as far to the right as it can.</p>
 </div>
 </div>
 </div>
@@ -1303,7 +1349,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <p><span id="eq-beta-reduction"><span class="math display">\[
 (\lambda x.\, M)\; N \;\to\; M[x := N]
 \tag{1}\]</span></span></p>
-<p>Here <span class="math inline">\(M[x := N]\)</span> is the body <span class="math inline">\(M\)</span> with each <span class="math inline">\(x\)</span> replaced by <span class="math inline">\(N\)</span>. Suppose that a function inside <span class="math inline">\(M\)</span> has a parameter named <span class="math inline">\(x\)</span>, or one with the name of a variable in <span class="math inline">\(N\)</span>. Then first rename that parameter, after its <span class="math inline">\(\lambda\)</span> and in its body, to a name used nowhere else in <span class="math inline">\(M\)</span> or <span class="math inline">\(N\)</span>, so that two different variables never share a name.</p>
+<p>Here <span class="math inline">\(M[x := N]\)</span> is the body <span class="math inline">\(M\)</span> with each <span class="math inline">\(x\)</span> replaced by <span class="math inline">\(N\)</span>. Before that replacement, each parameter inside <span class="math inline">\(M\)</span> that is named <span class="math inline">\(x\)</span>, or has the name of a <a href="../chapters/functional-programming.html#def-variable">variable</a> in <span class="math inline">\(N\)</span>, is renamed, after its <span class="math inline">\(\lambda\)</span> and in its body, to a name used nowhere else in <span class="math inline">\(M\)</span> or <span class="math inline">\(N\)</span>, so that two different variables never share a name.</p>
 </div>
 </div>
 </div>
@@ -1315,7 +1361,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="exm-lambda-calculus" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Two beta reductions)</strong></span> The <a href="#def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, \lambda y.\, x\)</span> is a function that returns another function. Applying it to <span class="math inline">\(a\)</span>, and then applying the result to <span class="math inline">\(b\)</span>, takes two <a href="#def-beta-reduction">beta reductions</a>:</p>
+<p><span class="theorem-title"><strong>Example 2 (Two beta reductions)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example draws the same two steps in Racket -->
+<p>The <a href="#def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, \lambda y.\, x\)</span> is a function that returns another function. Applying it to <span class="math inline">\(a\)</span>, and then applying the result to <span class="math inline">\(b\)</span>, takes two <a href="#def-beta-reduction">beta reductions</a>:</p>
 <p><span id="eq-lambda-calculus-example"><span class="math display">\[
 \begin{aligned}
 ((\lambda x.\, \lambda y.\, x)\; a)\; b
@@ -1324,13 +1372,24 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 \end{aligned}
 \tag{2}\]</span></span></p>
 <p>The first step replaces <span class="math inline">\(x\)</span> by <span class="math inline">\(a\)</span>. The second replaces each <span class="math inline">\(y\)</span> in the body <span class="math inline">\(a\)</span> by <span class="math inline">\(b\)</span>, and there is none, so <span class="math inline">\(b\)</span> disappears.</p>
-<p>In Racket, with the numbers 1 and 2 in place of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the same term returns its first <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>:</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-lambda-calculus-racket" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The same two beta reductions in Racket)</strong></span> With the numbers 1 and 2 in place of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the <a href="#def-lambda-term">lambda term</a> of <a href="#exm-lambda-calculus" class="quarto-xref">Example&nbsp;2</a> returns its first <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="op">(((</span><span class="kw">lambda</span> <span class="op">(</span>x<span class="op">)</span> <span class="op">(</span><span class="kw">lambda</span> <span class="op">(</span>y<span class="op">)</span> x<span class="op">))</span> <span class="dv">1</span><span class="op">)</span> <span class="dv">2</span><span class="op">)</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">; 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p><a href="#fig-lambda-calculus" class="quarto-xref">Figure&nbsp;1</a> shows the two steps.</p>
+<p><a href="#fig-lambda-calculus" class="quarto-xref">Figure&nbsp;1</a> shows the two <a href="#def-beta-reduction">beta reductions</a>.</p>
 <div id="fig-lambda-calculus" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lambda-calculus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The two steps, with the replacement each one makes beside its arrow.
@@ -1338,7 +1397,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The two steps, with the replacement each one makes beside its arrow."><img src="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" class="img-fluid figure-img" style="width:65.0%" alt="Three boxes from top to bottom, joined by arrows: (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1. The arrows are labeled &quot;replace x by 1&quot; and &quot;replace y by 2 (the body has no y)&quot;."></a></p>
+<figure class="figure"><p><a href="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The two steps, with the replacement each one makes beside its arrow."><img src="anonymous-functions_files/figure-html/lambda-calculus-plot-1.png" class="img-fluid figure-img" style="width:55.0%" alt="Three boxes from top to bottom, joined by arrows: (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1. The arrows are labeled &quot;replace x by 1&quot; and &quot;replace y by 2 (the body has no y)&quot;."></a></p>
 </figure>
 </div>
 </div>
@@ -1381,7 +1440,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 </div>
 <div class="callout-body-container">
 <div id="exm-endless-reduction" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A computation that never ends)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 4 (A computation that never ends)</strong></span> &nbsp;</p>
 <!-- no-figure: every step gives the same line of notation, so a picture would repeat it -->
 <p>The <a href="#def-lambda-term">lambda term</a> <span class="math inline">\(\lambda x.\, x\; x\)</span> applies its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> to itself. Applying this function to itself gives a computation in the <a href="#def-lambda-calculus">lambda calculus</a> whose first <a href="#def-beta-reduction">beta reduction</a> returns the term it started from:</p>
 <p><span id="eq-endless-reduction"><span class="math display">\[
@@ -1399,7 +1458,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 </div>
 <div class="callout-body-container">
 <div id="rem-lambda-calculus" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Where the name comes from). </span></p>
+<p><span class="proof-title"><em>Remark 5</em> (Where the name comes from). </span></p>
 <!-- one-point-remark-ok: the second paragraph is only the media link for the same point -->
 <p>The word <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a> comes from the <a href="#def-lambda-calculus">lambda calculus</a>: Racket spells the function <span class="math inline">\(\lambda x.\, M\)</span> as <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>(lambda (x) M)</code></a>. The lambda calculus has no numbers, strings, or loops <span class="citation" data-cites="crichton2019cs242"><a href="#ref-crichton2019cs242" role="doc-biblioref">[10]</a></span>, and Racket adds them. With numbers and multiplication added, the function in <a href="#exr-pair-with" class="quarto-xref">Exercise&nbsp;1</a> that squares its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> is <span class="math inline">\(\lambda x.\, x \cdot x\)</span>.</p>
 <p><em>Media:</em> Will Crichton’s <a href="https://stanford-cs242.github.io/f19/lectures/02-1-lambda-calculus">notes on the lambda calculus</a>, from Stanford’s CS 242, <em>Programming Languages</em>, go further.</p>
@@ -1432,7 +1491,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 </div>
 <div class="callout-body-container">
 <div id="rem-racket-beta-reduction" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Racket evaluates the argument first). </span></p>
+<p><span class="proof-title"><em>Remark 6</em> (Racket evaluates the argument first). </span></p>
 <!-- one-point-remark-ok: the code is the example of the one point -->
 <p>When Racket replaces a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> by its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a>, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">Example: Replacing a parameter by its argument</a>, it does a <a href="#def-beta-reduction">beta reduction</a> whose argument it has already <a href="../chapters/writing-functions.html#def-evaluate">evaluated</a>. The <a href="#def-lambda-calculus">lambda calculus</a> does not require that order <span class="citation" data-cites="barendregt2000introduction"><a href="#ref-barendregt2000introduction" role="doc-biblioref">[5, Ch. 4]</a></span>. In the next <a href="../chapters/writing-functions.html#def-racket-expression">expression</a>, replacing <code>x</code> at once would give 5, because the body has no <code>x</code>. Racket evaluates <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29" class="racket-doc-link" title="/ in the Racket documentation"><code>(/ 1 0)</code></a> first, and stops with an error:</p>
 <div class="cell">
@@ -1451,7 +1510,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 </div>
 <div class="callout-body-container">
 <div id="rem-lambda-semantics" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Using the lambda calculus to describe meaning). </span></p>
+<p><span class="proof-title"><em>Remark 7</em> (Using the lambda calculus to describe meaning). </span></p>
 <!-- one-point-remark-ok: one use of the calculus, shown in one step -->
 <p>Linguists also use the <a href="#def-lambda-calculus">lambda calculus</a>, to say what words and phrases mean <span class="citation" data-cites="janssen2025montague"><a href="#ref-janssen2025montague" role="doc-biblioref">[12]</a></span>. The phrase “is wise” can mean the function <span class="math inline">\(\lambda x.\, W\; x\)</span>, where <span class="math inline">\(W\; x\)</span> says that <span class="math inline">\(x\)</span> is wise. Applying it to Socrates, denoted <span class="math inline">\(s\)</span>, takes one <a href="#def-beta-reduction">beta reduction</a>, and gives the meaning of the sentence “Socrates is wise”:</p>
 <p><span id="eq-lambda-semantics"><span class="math display">\[
@@ -1469,7 +1528,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 </div>
 <div class="callout-body-container">
 <div id="rem-lambda-semantics-differences" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Comparing the linguists’ lambda calculus with Racket). </span>The <a href="#def-lambda-calculus">lambda calculus</a> of <a href="#rem-lambda-semantics" class="quarto-xref">Remark&nbsp;3</a> serves a different purpose from a Racket <a href="../chapters/functional-programming.html#def-program">program</a>:</p>
+<p><span class="proof-title"><em>Remark 8</em> (Comparing the linguists’ lambda calculus with Racket). </span>The <a href="#def-lambda-calculus">lambda calculus</a> of <a href="#rem-lambda-semantics" class="quarto-xref">Remark&nbsp;7</a> serves a different purpose from a Racket <a href="../chapters/functional-programming.html#def-program">program</a>:</p>
 <ul>
 <li>Racket <a href="../chapters/writing-functions.html#def-evaluate">evaluates</a> an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> to find its value. A linguist’s term says how the meanings of the parts of a sentence combine.</li>
 <li>Linguists usually give each <a href="#def-lambda-term">lambda term</a> a type, which says what the term can be applied to <span class="citation" data-cites="benzmuller2024church"><a href="#ref-benzmuller2024church" role="doc-biblioref">[13, Secs. 1.1, 5.1]</a></span>. Many programming languages use types too, but the terms on this page have no types.</li>
@@ -1554,7 +1613,7 @@ Figure&nbsp;1: The two steps, with the replacement each one makes beside its arr
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-beta-reduction":"chapters/_subfiles/functional-programming/_beta-reduction_def.qmd","def-lambda":"chapters/_subfiles/functional-programming/_lambda_def.qmd","def-lambda-calculus":"chapters/_subfiles/functional-programming/_lambda-calculus_def.qmd","def-lambda-term":"chapters/_subfiles/functional-programming/_lambda-term_def.qmd","exm-endless-reduction":"chapters/_subfiles/functional-programming/_endless-reduction_exm.qmd","exm-lambda-calculus":"chapters/_subfiles/functional-programming/_lambda-calculus_exm.qmd","exm-lambda-term":"chapters/_subfiles/functional-programming/_lambda-term_exm.qmd","exr-pair-with":"chapters/_subfiles/functional-programming/_pair-with_exr.qmd","rem-lambda-calculus":"chapters/_subfiles/functional-programming/_lambda-calculus_rem.qmd","rem-lambda-semantics":"chapters/_subfiles/functional-programming/_lambda-semantics_rem.qmd","rem-lambda-semantics-differences":"chapters/_subfiles/functional-programming/_lambda-semantics-differences_rem.qmd","rem-racket-beta-reduction":"chapters/_subfiles/functional-programming/_racket-beta-reduction_rem.qmd","sol-pair-with":"chapters/_subfiles/functional-programming/_pair-with_sol.qmd"},"page":"chapters/anonymous-functions.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-beta-reduction":"chapters/_subfiles/functional-programming/_beta-reduction_def.qmd","def-lambda":"chapters/_subfiles/functional-programming/_lambda_def.qmd","def-lambda-calculus":"chapters/_subfiles/functional-programming/_lambda-calculus_def.qmd","def-lambda-term":"chapters/_subfiles/functional-programming/_lambda-term_def.qmd","exm-endless-reduction":"chapters/_subfiles/functional-programming/_endless-reduction_exm.qmd","exm-lambda-calculus":"chapters/_subfiles/functional-programming/_lambda-calculus_exm.qmd","exm-lambda-calculus-racket":"chapters/_subfiles/functional-programming/_lambda-calculus-racket_exm.qmd","exm-lambda-term":"chapters/_subfiles/functional-programming/_lambda-term_exm.qmd","exr-pair-with":"chapters/_subfiles/functional-programming/_pair-with_exr.qmd","rem-define-lambda":"chapters/_subfiles/functional-programming/_define-lambda_rem.qmd","rem-lambda-body-names":"chapters/_subfiles/functional-programming/_lambda-body-names_rem.qmd","rem-lambda-calculus":"chapters/_subfiles/functional-programming/_lambda-calculus_rem.qmd","rem-lambda-semantics":"chapters/_subfiles/functional-programming/_lambda-semantics_rem.qmd","rem-lambda-semantics-differences":"chapters/_subfiles/functional-programming/_lambda-semantics-differences_rem.qmd","rem-lambda-term-grouping":"chapters/_subfiles/functional-programming/_lambda-term-grouping_rem.qmd","rem-pair-with-values":"chapters/_subfiles/functional-programming/_pair-with-values_rem.qmd","rem-racket-beta-reduction":"chapters/_subfiles/functional-programming/_racket-beta-reduction_rem.qmd","sol-pair-with":"chapters/_subfiles/functional-programming/_pair-with_sol.qmd"},"page":"chapters/anonymous-functions.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3219,56 +3278,78 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda_def.qmd &gt;}}</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_pair-with-values_rem.qmd &gt;}}</span>
 <span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda_videos.qmd &gt;}}</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="fu"># The lambda calculus {#sec-lambda-calculus}</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda_def.qmd &gt;}}</span>
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-term_def.qmd &gt;}}</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-body-names_rem.qmd &gt;}}</span>
 <span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-term_exm.qmd &gt;}}</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_define-lambda_rem.qmd &gt;}}</span>
 <span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_beta-reduction_def.qmd &gt;}}</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda_videos.qmd &gt;}}</span>
 <span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_exm.qmd &gt;}}</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a><span class="fu"># The lambda calculus {#sec-lambda-calculus}</span></span>
 <span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-term_def.qmd &gt;}}</span>
 <span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_def.qmd &gt;}}</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-term-grouping_rem.qmd &gt;}}</span>
 <span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_endless-reduction_exm.qmd &gt;}}</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-term_exm.qmd &gt;}}</span>
 <span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_rem.qmd &gt;}}</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_videos.qmd &gt;}}</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_beta-reduction_def.qmd &gt;}}</span>
 <span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-beta-reduction_rem.qmd &gt;}}</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_exm.qmd &gt;}}</span>
 <span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-semantics_rem.qmd &gt;}}</span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus-racket_exm.qmd &gt;}}</span>
 <span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-semantics-differences_rem.qmd &gt;}}</span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_def.qmd &gt;}}</span>
 <span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_endless-reduction_exm.qmd &gt;}}</span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_rem.qmd &gt;}}</span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-calculus_videos.qmd &gt;}}</span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-beta-reduction_rem.qmd &gt;}}</span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-semantics_rem.qmd &gt;}}</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_lambda-semantics-differences_rem.qmd &gt;}}</span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

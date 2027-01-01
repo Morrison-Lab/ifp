@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -512,8 +512,10 @@ Figure&nbsp;1: Which lists <a href="#/def-set-as-list">represent</a> the set <sp
 </div>
 <p>Here 7 and 3 are repeated, so the joined list does not <a href="#/def-set-as-list">represent</a> a set.</p>
 </div>
-</section><section class="slide level2"><div id="exr-same-set" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Different lists for the same set)</strong></span> <a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29" class="racket-doc-link" title="equal? in the Racket documentation"><code>equal?</code></a> in Racket and <code><a href="https://rdrr.io/r/base/identical.html">identical()</a></code> in R test whether two lists have the same elements in the same order:</p>
+</section><section class="slide level2"><div id="exm-list-order" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Two lists for one set)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one test and its value -->
+<p><a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._equal~3f%29%29" class="racket-doc-link" title="equal? in the Racket documentation"><code>equal?</code></a> in Racket and <code><a href="https://rdrr.io/r/base/identical.html">identical()</a></code> in R test whether two <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a> have the same elements in the same order:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-4" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
@@ -536,7 +538,10 @@ Figure&nbsp;1: Which lists <a href="#/def-set-as-list">represent</a> the set <sp
 </div>
 </div>
 </div>
-<p>Both lists <a href="#/def-set-as-list">represent</a> the set <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, but the test returns false. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29" class="racket-doc-link" title="sort in the Racket documentation"><code>(sort xs &lt;)</code></a> in Racket and <code>sort(xs)</code> in R return the elements of <code>xs</code> in increasing order.</p>
+<p>Both lists <a href="#/def-set-as-list">represent</a> the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\({\mathopen{}\left\{1, 2, 3\right\}\mathclose{}}\)</span>, but the test returns false.</p>
+</div>
+</section><section class="slide level2"><div id="exr-same-set" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (Different lists for the same set)</strong></span> Two <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a> can <a href="#/def-set-as-list">represent</a> the same <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> with their elements in different orders, as in <a href="#/exm-list-order" class="quarto-xref">Example&nbsp;2</a>. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._sort%29%29" class="racket-doc-link" title="sort in the Racket documentation"><code>(sort xs &lt;)</code></a> in Racket and <code>sort(xs)</code> in R return the elements of <code>xs</code> in increasing order.</p>
 <p>Define a function <code>(same-set? xs ys)</code> that uses sorting to test whether two lists represent the same set of numbers.</p>
 </div>
 </section><section class="slide level2"><div id="sol-same-set" class="proof solution">
@@ -638,17 +643,17 @@ Figure&nbsp;1: Which lists <a href="#/def-set-as-list">represent</a> the set <sp
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-search-counts" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Counting the comparisons in each search)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (Counting the comparisons in each search)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
-<p>Take the set of the ten even numbers from 2 to 20. <a href="#/fig-search-counts" class="quarto-xref">Figure&nbsp;2</a> counts the comparisons of two numbers that each function makes in a search for each number from 1 to 21: <code>in-set?</code> from <a href="#/sol-in-list-set" class="quarto-xref">Solution&nbsp;1</a> on a list of them in no particular order, and <code>in-increasing?</code> from <a href="#/sol-in-increasing-list" class="quarto-xref">Solution&nbsp;4</a> on the list in increasing order.</p>
+<p>Take the set of the ten even numbers from 2 to 20. <a href="#/fig-search-counts" class="quarto-xref">Figure&nbsp;2</a> counts the comparisons that two <a href="../chapters/writing-functions.html#def-program-function">functions</a> make when they search it for each number from 1 to 21: <code>in-set?</code> from <a href="#/sol-in-list-set" class="quarto-xref">Solution&nbsp;1</a> on an unordered <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, and <code>in-increasing?</code> from <a href="#/sol-in-increasing-list" class="quarto-xref">Solution&nbsp;4</a> on the list in increasing order.</p>
 <div id="fig-search-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-search-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The comparisons that each search makes in a set of ten numbers.
+Figure&nbsp;2: The comparisons of two numbers that each search makes in a set of ten.
 </figcaption><div aria-describedby="fig-search-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="representing-sets_files/figure-html/search-counts-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The comparisons that each search makes in a set of ten numbers."><img data-src="representing-sets_files/figure-html/search-counts-plot-1.png" alt="Two panels of points, one for each function. Horizontal axis: the number searched for, from 1 to 21. Vertical axis: the comparisons made, from 0 to 11. For in-set?, every odd number, which is not in the set, takes 10, and the even numbers take from 1 to 10 in no order. For in-increasing?, the count climbs in steps from 2 to 11 as the number searched for grows, for odd and even numbers alike, and 21 takes 10." width="672"></a></p>
+<figure><p><a href="representing-sets_files/figure-html/search-counts-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The comparisons of two numbers that each search makes in a set of ten."><img data-src="representing-sets_files/figure-html/search-counts-plot-1.png" style="width:74.0%" alt="Two panels of points, one for each function. Horizontal axis: the number searched for, from 1 to 21. Vertical axis: the comparisons made, from 0 to 11. For in-set?, every odd number, which is not in the set, takes 10, and the even numbers take from 1 to 10 in no order. For in-increasing?, the count climbs in steps from 2 to 11 as the number searched for grows, for odd and even numbers alike, and 21 takes 10."></a></p>
 </figure>
 </div>
 </div>
@@ -656,7 +661,12 @@ Figure&nbsp;2: The comparisons that each search makes in a set of ten numbers.
 </div>
 </figure>
 </div>
-<p>The average number of comparisons depends on whether the number is in the set:</p>
+</div>
+</section><section class="slide level2"><div id="exm-search-averages" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The average number of comparisons)</strong></span> &nbsp;</p>
+<!-- no-figure: the example before it draws the counts that this one averages -->
+<!-- check-example-placement: allow: summarizes the example before it, not a worked question -->
+<p>In <a href="#/exm-search-counts" class="quarto-xref">Example&nbsp;3</a>, the average number of comparisons depends on whether the number searched for is in the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a>, the even numbers from 2 to 20:</p>
 <div id="tbl-search-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-search-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The average number of comparisons in each search.
@@ -683,7 +693,7 @@ Table&nbsp;1: The average number of comparisons in each search.
 </div>
 </figure>
 </div>
-<p>When the number is in the set, <code>in-increasing?</code> makes 1 more comparison on average. When it is not, <code>in-increasing?</code> makes 3.2 fewer.</p>
+<p>On average, <code>in-increasing?</code> makes 1 more comparison when the number is in the set, and 3.2 fewer when it is not.</p>
 </div>
 </section><section class="slide level2"><div id="exr-intersect-increasing" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (Intersecting two increasing lists)</strong></span> The lists <code>xs</code> and <code>ys</code> <a href="#/def-set-as-list">represent</a> sets of numbers, and the elements of each are in increasing order. Suppose that the first element of <code>xs</code> is less than the first element of <code>ys</code>. Then it is less than every element of <code>ys</code>, so it is not in the intersection.</p>
@@ -747,7 +757,7 @@ Table&nbsp;1: The average number of comparisons in each search.
 </div>
 </div>
 </section><section class="slide level2"><div id="exm-intersect-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (The calls that intersect two lists of four numbers)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (The calls that intersect two lists of four numbers)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: traces the solution's function, not a worked question -->
 <p><a href="#/fig-intersect-steps" class="quarto-xref">Figure&nbsp;3</a> shows the two lists in each call of <code>intersect-increasing</code> from <a href="#/sol-intersect-increasing" class="quarto-xref">Solution&nbsp;5</a>, for the lists <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 1 3 4 7)</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 3 5 7 8)</code></a>.</p>
 <div id="fig-intersect-steps" class="quarto-float quarto-figure quarto-figure-center">
@@ -765,7 +775,12 @@ Figure&nbsp;3: The two lists in each call, and what happens to their first eleme
 </div>
 </figure>
 </div>
-<p>Every call but the last drops at least one element from one of the lists. Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty, so at most 19 calls compare first elements. Each of them tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>=</code></a> first, and tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>&lt;</code></a> only when the numbers differ, so it makes at most two comparisons. The total is at most 38 comparisons. <code>intersect-sets</code> from <a href="#/sol-set-intersection" class="quarto-xref">Solution&nbsp;2</a> can make 100 comparisons: one with each of the ten numbers in the second list, for each of the ten in the first.</p>
+</div>
+</section><section class="slide level2"><div id="exm-intersect-comparisons" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The comparisons for two lists of ten numbers)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: counts the work of two solutions, not a worked question -->
+<!-- no-figure: the example is an argument that leads to two numbers, 38 and 100 -->
+<p>Every call of <code>intersect-increasing</code> from <a href="#/sol-intersect-increasing" class="quarto-xref">Solution&nbsp;5</a> but the last drops at least one element from one of the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a>. Two lists of ten numbers hold 20 elements, and the calls stop once either list is empty, so at most 19 calls compare first elements. Each of them tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>=</code></a> first, and tests <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3c%29%29" class="racket-doc-link" title="< in the Racket documentation"><code>&lt;</code></a> only when the numbers differ, so it makes at most two comparisons. The total is at most 38 comparisons. <code>intersect-sets</code> from <a href="#/sol-set-intersection" class="quarto-xref">Solution&nbsp;2</a> can make 100 comparisons: one with each of the ten numbers in the second list, for each of the ten in the first.</p>
 </div>
 </section></section><section><section id="sec-search-trees" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Sets as search trees</h1>
@@ -781,7 +796,7 @@ Figure&nbsp;3: The two lists in each call, and what happens to their first eleme
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-search-tree" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Searching a tree of seven numbers)</strong></span> <a href="#/fig-search-tree" class="quarto-xref">Figure&nbsp;4</a> draws a <a href="#/def-search-tree">binary search tree</a> for the set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span>. A search for 4 starts at the top. Since 4 is less than 6, it can only be on the left, so the search goes to 3. Since 4 is greater than 3, the search goes right, and finds 4.</p>
+<p><span class="theorem-title"><strong>Example 7 (Searching a tree of seven numbers)</strong></span> <a href="#/fig-search-tree" class="quarto-xref">Figure&nbsp;4</a> draws a <a href="#/def-search-tree">binary search tree</a> for the set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span>. A search for 4 starts at the top. Since 4 is less than 6, it can only be on the left, so the search goes to 3. Since 4 is greater than 3, the search goes right, and finds 4.</p>
 <div id="fig-search-tree" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-search-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: A <a href="#/def-search-tree">binary search tree</a> for seven numbers, with the search for 4 in blue.
@@ -797,10 +812,14 @@ Figure&nbsp;4: A <a href="#/def-search-tree">binary search tree</a> for seven nu
 </div>
 </figure>
 </div>
-<p>Each step leaves out one side of what remains. The tree has 3 levels, so no search in it looks at more than 3 numbers, while a search for 12 in the increasing list looks at all 7.</p>
+</div>
+</section><section class="slide level2"><div id="exm-search-tree-levels" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The most numbers that a search looks at)</strong></span> &nbsp;</p>
+<!-- no-figure: @exm-search-tree draws the tree that this example counts in -->
+<p>In the <a href="#/def-search-tree">binary search tree</a> of <a href="#/exm-search-tree" class="quarto-xref">Example&nbsp;7</a>, each step of a search leaves out one side of what remains. The tree has 3 levels, so no search in it looks at more than 3 numbers, while a search for 12 with the <code>in-increasing?</code> of <a href="#/sol-in-increasing-list" class="quarto-xref">Solution&nbsp;4</a>, in the increasing <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> of the tree’s 7 numbers, looks at all 7.</p>
 </div>
 </section><section class="slide level2"><div id="rem-search-tree-shape" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The shape of the tree matters). </span>The set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span> of <a href="#/exm-search-tree" class="quarto-xref">Example&nbsp;4</a> has other <a href="#/def-search-tree">binary search trees</a>. One of them has 1 at the top, and each larger number to the right below the one before it. A search for 12 in that tree looks at all 7 numbers, as a search of the increasing list does.</p>
+<p><span class="proof-title"><em>Remark 2</em> (The shape of the tree matters). </span>The set <span class="math inline">\({\mathopen{}\left\{1, 3, 4, 6, 8, 9, 12\right\}\mathclose{}}\)</span> of <a href="#/exm-search-tree" class="quarto-xref">Example&nbsp;7</a> has other <a href="#/def-search-tree">binary search trees</a>. One of them has 1 at the top, and each larger number to the right below the one before it. A search for 12 in that tree looks at all 7 numbers, as a search of the increasing list does.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

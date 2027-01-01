@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 08:13:08 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 09:22:41 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -371,8 +371,8 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </section><section class="slide level2"><div id="exm-symbol-price" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A name and its symbol)</strong></span> &nbsp;</p>
-<!-- no-figure: the example compares three printed values, which leaves nothing to plot -->
-<p>Suppose that the name <code>price</code> stands for 5. The <a href="#/def-symbol">symbol</a> <code>'price</code> is a different value from 5. <a href="https://docs.racket-lang.org/reference/symbols.html#%28def._%28%28quote._~23~25kernel%29._symbol~3f%29%29" class="racket-doc-link" title="symbol? in the Racket documentation"><code>symbol?</code></a> in Racket and <code>is.symbol</code> in R return true for a symbol, and false for a number:</p>
+<!-- no-figure: the example compares two printed values, which leaves nothing to plot -->
+<p>Suppose that the name <code>price</code> stands for 5. The <a href="#/def-symbol">symbol</a> <code>'price</code> is a different value from 5:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -385,11 +385,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-2"><a aria-label="2"></a>price</span>
 <span id="cb1-3"><a aria-label="3"></a><span class="co">; 5</span></span>
 <span id="cb1-4"><a aria-label="4"></a>'price</span>
-<span id="cb1-5"><a aria-label="5"></a><span class="co">; 'price</span></span>
-<span id="cb1-6"><a aria-label="6"></a><span class="op">(</span><span class="kw">symbol?</span> price<span class="op">)</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="co">; #f</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="op">(</span><span class="kw">symbol?</span> 'price<span class="op">)</span></span>
-<span id="cb1-9"><a aria-label="9"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">; 'price</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -399,23 +395,52 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb2-2"><a aria-label="2"></a>price</span>
 <span id="cb2-3"><a aria-label="3"></a><span class="co">#&gt; [1] 5</span></span>
 <span id="cb2-4"><a aria-label="4"></a><span class="fu">quote</span>(price)</span>
-<span id="cb2-5"><a aria-label="5"></a><span class="co">#&gt; price</span></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="fu">is.symbol</span>(price)</span>
-<span id="cb2-7"><a aria-label="7"></a><span class="co">#&gt; [1] FALSE</span></span>
-<span id="cb2-8"><a aria-label="8"></a><span class="fu">is.symbol</span>(<span class="fu">quote</span>(price))</span>
-<span id="cb2-9"><a aria-label="9"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a aria-label="5"></a><span class="co">#&gt; price</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>A symbol needs no definition. <code>'cost</code> is a symbol too, although this page never defines <code>cost</code>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-symbol-test" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Testing for a symbol)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two tests and their values -->
+<p><a href="https://docs.racket-lang.org/reference/symbols.html#%28def._%28%28quote._~23~25kernel%29._symbol~3f%29%29" class="racket-doc-link" title="symbol? in the Racket documentation"><code>symbol?</code></a> in Racket and <code>is.symbol</code> in R return true for a <a href="#/def-symbol">symbol</a>, and false for a number. Here <code>price</code> stands for 5, as in <a href="#/exm-symbol-price" class="quarto-xref">Example&nbsp;1</a>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
+<li><a href="#tabset-2-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">symbol?</span> price<span class="op">)</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">; #f</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">symbol?</span> 'price<span class="op">)</span></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">is.symbol</span>(price)</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">#&gt; [1] FALSE</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">is.symbol</span>(<span class="fu">quote</span>(price))</span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-undefined-symbol" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Symbols for names with no definition). </span>A <a href="#/def-symbol">symbol</a> needs no definition. <code>'cost</code> is a symbol, although this page never defines <code>cost</code>.</p>
 </div>
 </section></section><section><section id="sec-quoting-a-list" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Quoting a list</h1>
 
 </section><section class="slide level2"><p>A quote mark in front of a list keeps everything inside it as data.</p>
-<div id="def-quotation" class="theorem definition">
+</section><section class="slide level2"><div id="def-quotation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Quotation)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the rule is about how code is read, which has no equation -->
 <!-- wiktionary-link: wrong-sense: quotation -->
@@ -426,45 +451,52 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <li>if <code>e</code> is a name, the value of <code>'e</code> is its <a href="#/def-symbol">symbol</a>;</li>
 <li>if <code>e</code> is <code>(e1 ... en)</code>, the value of <code>'e</code> is the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> of the values of <code>'e1</code>, …, <code>'en</code>.</li>
 </ul>
-<p>So the value of <code>'()</code> is the empty list. In R, <code>quote(e)</code> returns the expression <code>e</code> without evaluating it.</p>
+<p>So the value of <code>'()</code> is the empty list.</p>
+</div>
+</section><section class="slide level2"><div id="rem-quotation-r" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Quotation in R). </span>In R, <code>quote(e)</code> does the job of the <a href="#/def-quotation">quotation</a> <code>'e</code>: it returns the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> <code>e</code> without <a href="../chapters/writing-functions.html#def-evaluate">evaluating</a> it.</p>
 </div>
 </section><section class="slide level2"><div id="exm-quoted-list" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Two ways to write a list)</strong></span> &nbsp;</p>
-<!-- no-figure: the example compares ways to write a list, and prints both; there is nothing to plot -->
+<p><span class="theorem-title"><strong>Example 3 (Two ways to write a list of constants)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two comparisons, which both return true -->
 <p>When every element is a constant, the <a href="#/def-quotation">quotation</a> of a list has the same value that <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> returns. One quote mark covers the lists inside a list as well:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">equal?</span> '<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="co">; #t</span></span>
-<span id="cb3-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">equal?</span> '<span class="op">((</span><span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> <span class="op">(</span><span class="dv">3</span><span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span><span class="op">)))</span></span>
-<span id="cb3-4"><a aria-label="4"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">equal?</span> '<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">))</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="co">; #t</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">equal?</span> '<span class="op">((</span><span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> <span class="op">(</span><span class="dv">3</span><span class="op">))</span> <span class="op">(</span><span class="kw">list</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="dv">2</span><span class="op">)</span> <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span><span class="op">)))</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>When an element is a name, the two differ, because <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> evaluates the name and the quote mark does not. In R, <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> keeps a name as data in the same way. Here <code>price</code> is defined as 5:</p>
+</div>
+</section><section class="slide level2"><div id="exm-quoted-name" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Two ways to write a list that holds a name)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two short lists and one comparison -->
+<p>When an element is a name, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> and the <a href="#/def-quotation">quotation</a> of a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> give different values, because <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> <a href="../chapters/writing-functions.html#def-evaluate">evaluates</a> the name and the quote mark does not. In R, <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> keeps a name as data in the same way. Here <code>price</code> is defined as 5:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-2" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
-<li><a href="#tabset-2-2">R</a></li>
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
+<li><a href="#tabset-3-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-2-1">
+<div id="tabset-3-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb4-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> price<span class="op">)</span></span>
-<span id="cb4-2"><a aria-label="2"></a><span class="co">; '(5)</span></span>
-<span id="cb4-3"><a aria-label="3"></a>'<span class="op">(</span>price<span class="op">)</span></span>
-<span id="cb4-4"><a aria-label="4"></a><span class="co">; '(price)</span></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="op">(</span><span class="kw">equal?</span> '<span class="op">(</span>price<span class="op">)</span> <span class="op">(</span><span class="kw">list</span> 'price<span class="op">))</span></span>
-<span id="cb4-6"><a aria-label="6"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> price<span class="op">)</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="co">; '(5)</span></span>
+<span id="cb6-3"><a aria-label="3"></a>'<span class="op">(</span>price<span class="op">)</span></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="co">; '(price)</span></span>
+<span id="cb6-5"><a aria-label="5"></a><span class="op">(</span><span class="kw">equal?</span> '<span class="op">(</span>price<span class="op">)</span> <span class="op">(</span><span class="kw">list</span> 'price<span class="op">))</span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-2-2">
+<div id="tabset-3-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">list</span>(price)</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb5-3"><a aria-label="3"></a><span class="co">#&gt; [1] 5</span></span>
-<span id="cb5-4"><a aria-label="4"></a><span class="fu">list</span>(<span class="fu">quote</span>(price))</span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb5-6"><a aria-label="6"></a><span class="co">#&gt; price</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">list</span>(price)</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co">#&gt; [1] 5</span></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="fu">list</span>(<span class="fu">quote</span>(price))</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt; price</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -478,38 +510,64 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="sol-quoted-sum" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span><code>'(1 (+ 1 1))</code> has a list of two elements as its value: the number 1, and the list of the <a href="#/def-symbol">symbol</a> <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>+</code></a> and two 1s. The <a href="#/def-quotation">quotation</a> does not evaluate the sum:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-3" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
-<li><a href="#tabset-3-2">R</a></li>
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
+<li><a href="#tabset-4-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-3-1">
+<div id="tabset-4-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb6-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">))</span></span>
-<span id="cb6-2"><a aria-label="2"></a><span class="co">; '(1 2)</span></span>
-<span id="cb6-3"><a aria-label="3"></a>'<span class="op">(</span><span class="dv">1</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">))</span></span>
-<span id="cb6-4"><a aria-label="4"></a><span class="co">; '(1 (+ 1 1))</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="op">(</span><span class="kw">length</span> '<span class="op">(</span><span class="dv">1</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">)))</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">; 2</span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> '<span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">))</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="co">; '(1 (+ 1 1))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">))</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co">; '(1 2)</span></span>
+<span id="cb8-3"><a aria-label="3"></a>'<span class="op">(</span><span class="dv">1</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">))</span></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="co">; '(1 (+ 1 1))</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="op">(</span><span class="kw">length</span> '<span class="op">(</span><span class="dv">1</span> <span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">)))</span></span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-3-2">
+<div id="tabset-4-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>computed <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>computed[[<span class="dv">2</span>]]</span>
-<span id="cb7-3"><a aria-label="3"></a><span class="co">#&gt; [1] 2</span></span>
-<span id="cb7-4"><a aria-label="4"></a>quoted <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span>, <span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>))</span>
-<span id="cb7-5"><a aria-label="5"></a>quoted[[<span class="dv">2</span>]]</span>
-<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt; 1 + 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>computed <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span>, <span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>computed[[<span class="dv">2</span>]]</span>
+<span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt; [1] 2</span></span>
+<span id="cb9-4"><a aria-label="4"></a>quoted <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="dv">1</span>, <span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>))</span>
+<span id="cb9-5"><a aria-label="5"></a>quoted[[<span class="dv">2</span>]]</span>
+<span id="cb9-6"><a aria-label="6"></a><span class="co">#&gt; 1 + 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>So one quote mark cannot build a list whose elements have to be computed, but <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> can. In both languages, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> evaluates each of its arguments. To keep one argument as data, quote that argument, as in <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>(list 1 '(+ 1 1))</code></a> and <code>list(1, quote(1 + 1))</code>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-quoted-argument" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Quoting one argument). </span>One quote mark cannot build a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> whose elements have to be computed, but <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> can. In both languages, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> <a href="../chapters/writing-functions.html#def-evaluate">evaluates</a> each of its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>. To keep one argument as data, quote that argument:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
+<li><a href="#tabset-5-2">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">list</span> <span class="dv">1</span> '<span class="op">(+</span> <span class="dv">1</span> <span class="dv">1</span><span class="op">))</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co">; '(1 (+ 1 1))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">list</span>(<span class="dv">1</span>, <span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span>))</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="co">#&gt; [1] 1</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="co">#&gt; </span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb11-6"><a aria-label="6"></a><span class="co">#&gt; 1 + 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
 </div>
 </section><section class="slide level2"><div id="exr-inner-quote" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (A second quote mark inside a quotation)</strong></span> Inside a <a href="#/def-quotation">quotation</a>, a second quote mark is not evaluated either. There, <code>'e</code> is short for the list <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>(quote e)</code></a>, whose first element is the <a href="#/def-symbol">symbol</a> <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a>.</p>
@@ -518,23 +576,25 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="sol-inner-quote" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>(first '('(1 2 5) 3))</code></a> has 2 elements: the <a href="#/def-symbol">symbol</a> <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a>, and the list <code>(1 2 5)</code>. With only the outer quote mark, the first element is the list <code>(1 2 5)</code> itself, which has 3 elements:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">length</span> <span class="op">(</span>first '<span class="op">(</span>'<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">)</span> <span class="dv">3</span><span class="op">)))</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="co">; 2</span></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">length</span> <span class="op">(</span>first '<span class="op">((</span><span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">)</span> <span class="dv">3</span><span class="op">)))</span></span>
-<span id="cb8-4"><a aria-label="4"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">length</span> <span class="op">(</span>first '<span class="op">(</span>'<span class="op">(</span><span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">)</span> <span class="dv">3</span><span class="op">)))</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co">; 2</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="op">(</span><span class="kw">length</span> <span class="op">(</span>first '<span class="op">((</span><span class="dv">1</span> <span class="dv">2</span> <span class="dv">5</span><span class="op">)</span> <span class="dv">3</span><span class="op">)))</span></span>
+<span id="cb12-4"><a aria-label="4"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>In R, <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> inside <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> is kept as data too. Applying the outer <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> returns the call <code>quote(x)</code>, which has 2 parts of its own. The first is the symbol <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a>, and the second is the symbol <code>x</code>:</p>
+</div>
+</section><section class="slide level2"><div id="rem-inner-quote-r" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (A quotation inside a quotation, in R). </span>In R, as in <a href="#/sol-inner-quote" class="quarto-xref">Solution&nbsp;2</a>, a <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> inside a <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> is kept as data. Applying the outer <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a> returns the call <code>quote(x)</code>, which has 2 parts of its own. The first is the <a href="#/def-symbol">symbol</a> <a href="https://docs.racket-lang.org/reference/quote.html#%28form._%28%28quote._~23~25kernel%29._quote%29%29" class="racket-doc-link" title="quote in the Racket documentation"><code>quote</code></a>, and the second is the symbol <code>x</code>:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>inner <span class="ot">&lt;-</span> <span class="fu">quote</span>(<span class="fu">quote</span>(x))</span>
-<span id="cb9-2"><a aria-label="2"></a>inner</span>
-<span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt; quote(x)</span></span>
-<span id="cb9-4"><a aria-label="4"></a><span class="fu">length</span>(inner)</span>
-<span id="cb9-5"><a aria-label="5"></a><span class="co">#&gt; [1] 2</span></span>
-<span id="cb9-6"><a aria-label="6"></a>inner[[<span class="dv">1</span>]]</span>
-<span id="cb9-7"><a aria-label="7"></a><span class="co">#&gt; quote</span></span>
-<span id="cb9-8"><a aria-label="8"></a>inner[[<span class="dv">2</span>]]</span>
-<span id="cb9-9"><a aria-label="9"></a><span class="co">#&gt; x</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>inner <span class="ot">&lt;-</span> <span class="fu">quote</span>(<span class="fu">quote</span>(x))</span>
+<span id="cb13-2"><a aria-label="2"></a>inner</span>
+<span id="cb13-3"><a aria-label="3"></a><span class="co">#&gt; quote(x)</span></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="fu">length</span>(inner)</span>
+<span id="cb13-5"><a aria-label="5"></a><span class="co">#&gt; [1] 2</span></span>
+<span id="cb13-6"><a aria-label="6"></a>inner[[<span class="dv">1</span>]]</span>
+<span id="cb13-7"><a aria-label="7"></a><span class="co">#&gt; quote</span></span>
+<span id="cb13-8"><a aria-label="8"></a>inner[[<span class="dv">2</span>]]</span>
+<span id="cb13-9"><a aria-label="9"></a><span class="co">#&gt; x</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -555,45 +615,50 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">3</span> Expressions as data</h1>
 
 </section><section class="slide level2"><p>The value of a quoted application is a list, so the functions that work on lists work on it too.</p>
-<div id="exm-expression-data" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Taking an expression apart)</strong></span> The value of the <a href="#/def-quotation">quotation</a> <code>'(+ 1 (* 2 3))</code> is a list, so <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a> take it apart. <a href="#/fig-expression-data" class="quarto-xref">Figure&nbsp;1</a> draws it as a tree. In R, <code>[[ ]]</code> gives one part of a quoted <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a>, and <code>as.list</code> gives the list of its parts, with the operation first:</p>
+</section><section class="slide level2"><div id="exm-expression-data" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Taking an expression apart)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is code and the parts that it returns -->
+<p>The value of the <a href="#/def-quotation">quotation</a> <code>'(+ 1 (* 2 3))</code> is a list, so <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a> take it apart. In R, <code>[[ ]]</code> gives one part of a quoted <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a>, and <code>as.list</code> gives the list of its parts, with the operation first:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-4" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
-<li><a href="#tabset-4-2">R</a></li>
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">Racket</a></li>
+<li><a href="#tabset-6-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-4-1">
+<div id="tabset-6-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb10-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> sum </span>'<span class="op">(+</span> <span class="dv">1</span> <span class="op">(*</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)))</span></span>
-<span id="cb10-2"><a aria-label="2"></a><span class="op">(</span><span class="kw">length</span> sum<span class="op">)</span></span>
-<span id="cb10-3"><a aria-label="3"></a><span class="co">; 3</span></span>
-<span id="cb10-4"><a aria-label="4"></a><span class="op">(</span>first sum<span class="op">)</span></span>
-<span id="cb10-5"><a aria-label="5"></a><span class="co">; '+</span></span>
-<span id="cb10-6"><a aria-label="6"></a><span class="op">(</span>rest sum<span class="op">)</span></span>
-<span id="cb10-7"><a aria-label="7"></a><span class="co">; '(1 (* 2 3))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> sum </span>'<span class="op">(+</span> <span class="dv">1</span> <span class="op">(*</span> <span class="dv">2</span> <span class="dv">3</span><span class="op">)))</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="op">(</span><span class="kw">length</span> sum<span class="op">)</span></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="co">; 3</span></span>
+<span id="cb14-4"><a aria-label="4"></a><span class="op">(</span>first sum<span class="op">)</span></span>
+<span id="cb14-5"><a aria-label="5"></a><span class="co">; '+</span></span>
+<span id="cb14-6"><a aria-label="6"></a><span class="op">(</span>rest sum<span class="op">)</span></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="co">; '(1 (* 2 3))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-4-2">
+<div id="tabset-6-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>total <span class="ot">&lt;-</span> <span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">3</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a>total[[<span class="dv">3</span>]]</span>
-<span id="cb11-3"><a aria-label="3"></a><span class="co">#&gt; 2 * 3</span></span>
-<span id="cb11-4"><a aria-label="4"></a><span class="fu">as.list</span>(total)</span>
-<span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt; [[1]]</span></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="co">#&gt; `+`</span></span>
-<span id="cb11-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
-<span id="cb11-8"><a aria-label="8"></a><span class="co">#&gt; [[2]]</span></span>
-<span id="cb11-9"><a aria-label="9"></a><span class="co">#&gt; [1] 1</span></span>
-<span id="cb11-10"><a aria-label="10"></a><span class="co">#&gt; </span></span>
-<span id="cb11-11"><a aria-label="11"></a><span class="co">#&gt; [[3]]</span></span>
-<span id="cb11-12"><a aria-label="12"></a><span class="co">#&gt; 2 * 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>total <span class="ot">&lt;-</span> <span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">3</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a>total[[<span class="dv">3</span>]]</span>
+<span id="cb15-3"><a aria-label="3"></a><span class="co">#&gt; 2 * 3</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="fu">as.list</span>(total)</span>
+<span id="cb15-5"><a aria-label="5"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="co">#&gt; `+`</span></span>
+<span id="cb15-7"><a aria-label="7"></a><span class="co">#&gt; </span></span>
+<span id="cb15-8"><a aria-label="8"></a><span class="co">#&gt; [[2]]</span></span>
+<span id="cb15-9"><a aria-label="9"></a><span class="co">#&gt; [1] 1</span></span>
+<span id="cb15-10"><a aria-label="10"></a><span class="co">#&gt; </span></span>
+<span id="cb15-11"><a aria-label="11"></a><span class="co">#&gt; [[3]]</span></span>
+<span id="cb15-12"><a aria-label="12"></a><span class="co">#&gt; 2 * 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
+</div>
+</section><section class="slide level2"><div id="exm-quoted-expression-tree" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (A quoted expression as a tree)</strong></span> <a href="#/fig-expression-data" class="quarto-xref">Figure&nbsp;1</a> draws the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> from <a href="#/exm-expression-data" class="quarto-xref">Example&nbsp;5</a> as a <a href="https://morrison-lab.github.io/dsc/chapters/trees.html#def-tree" class="cross-site-xref">tree</a>.</p>
 <div id="fig-expression-data" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-expression-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The list <code>'(+ 1 (* 2 3))</code>, with the elements of each list below it.
@@ -609,7 +674,7 @@ Figure&nbsp;1: The list <code>'(+ 1 (* 2 3))</code>, with the elements of each l
 </div>
 </figure>
 </div>
-<p>In the <a href="../chapters/writing-functions.html#exm-racket-parse-tree">parse tree</a> of the same expression, each operation labels a node. In the list, the operation is the first element.</p>
+<p>In the <a href="../chapters/writing-functions.html#exm-racket-parse-tree">parse tree</a> of the same <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a>, each operation labels a node. In the list, the operation is the first element.</p>
 </div>
 </section><section class="slide level2"><div id="exr-count-operations" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (Counting the operations in an expression)</strong></span> Suppose that <code>e</code> is the value of the <a href="#/def-quotation">quotation</a> of a number, of a name, or of an application of an operation to two such <a href="../chapters/writing-functions.html#def-racket-expression">expressions</a>, as in <code>'(+ 1 (* 2 x))</code>. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list~3f%29%29" class="racket-doc-link" title="list? in the Racket documentation"><code>(list? e)</code></a> is true only in the last case. <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._second%29%29" class="racket-doc-link" title="second in the Racket documentation"><code>(second e)</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._third%29%29" class="racket-doc-link" title="third in the Racket documentation"><code>(third e)</code></a> return the second and third elements of a list.</p>
@@ -619,45 +684,47 @@ Figure&nbsp;1: The list <code>'(+ 1 (* 2 3))</code>, with the elements of each l
 </section><section class="slide level2"><div id="sol-count-operations" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>A number or a name has no operations. An application has one, and those of its two operands:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-5" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
-<li><a href="#tabset-5-2">R</a></li>
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">Racket</a></li>
+<li><a href="#tabset-7-2">R</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-5-1">
+<div id="tabset-7-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>operations e<span class="op">)</span></span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span><span class="kw">list?</span> e<span class="op">)</span></span>
-<span id="cb12-3"><a aria-label="3"></a>      <span class="op">(+</span> <span class="dv">1</span></span>
-<span id="cb12-4"><a aria-label="4"></a>         <span class="op">(</span>operations <span class="op">(</span>second e<span class="op">))</span></span>
-<span id="cb12-5"><a aria-label="5"></a>         <span class="op">(</span>operations <span class="op">(</span>third e<span class="op">)))</span></span>
-<span id="cb12-6"><a aria-label="6"></a>      <span class="dv">0</span><span class="op">))</span></span>
-<span id="cb12-7"><a aria-label="7"></a><span class="op">(</span>operations 'x<span class="op">)</span></span>
-<span id="cb12-8"><a aria-label="8"></a><span class="co">; 0</span></span>
-<span id="cb12-9"><a aria-label="9"></a><span class="op">(</span>operations '<span class="op">(+</span> <span class="dv">1</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">)))</span></span>
-<span id="cb12-10"><a aria-label="10"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>operations e<span class="op">)</span></span>
+<span id="cb16-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span><span class="kw">list?</span> e<span class="op">)</span></span>
+<span id="cb16-3"><a aria-label="3"></a>      <span class="op">(+</span> <span class="dv">1</span></span>
+<span id="cb16-4"><a aria-label="4"></a>         <span class="op">(</span>operations <span class="op">(</span>second e<span class="op">))</span></span>
+<span id="cb16-5"><a aria-label="5"></a>         <span class="op">(</span>operations <span class="op">(</span>third e<span class="op">)))</span></span>
+<span id="cb16-6"><a aria-label="6"></a>      <span class="dv">0</span><span class="op">))</span></span>
+<span id="cb16-7"><a aria-label="7"></a><span class="op">(</span>operations 'x<span class="op">)</span></span>
+<span id="cb16-8"><a aria-label="8"></a><span class="co">; 0</span></span>
+<span id="cb16-9"><a aria-label="9"></a><span class="op">(</span>operations '<span class="op">(+</span> <span class="dv">1</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">)))</span></span>
+<span id="cb16-10"><a aria-label="10"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
-<div id="tabset-5-2">
+<div id="tabset-7-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>operations <span class="ot">&lt;-</span> <span class="cf">function</span>(e) {</span>
-<span id="cb13-2"><a aria-label="2"></a>  <span class="cf">if</span> (<span class="fu">is.call</span>(e)) {</span>
-<span id="cb13-3"><a aria-label="3"></a>    <span class="dv">1</span> <span class="sc">+</span> <span class="fu">operations</span>(e[[<span class="dv">2</span>]]) <span class="sc">+</span> <span class="fu">operations</span>(e[[<span class="dv">3</span>]])</span>
-<span id="cb13-4"><a aria-label="4"></a>  } <span class="cf">else</span> {</span>
-<span id="cb13-5"><a aria-label="5"></a>    <span class="dv">0</span></span>
-<span id="cb13-6"><a aria-label="6"></a>  }</span>
-<span id="cb13-7"><a aria-label="7"></a>}</span>
-<span id="cb13-8"><a aria-label="8"></a><span class="fu">operations</span>(<span class="fu">quote</span>(x))</span>
-<span id="cb13-9"><a aria-label="9"></a><span class="co">#&gt; [1] 0</span></span>
-<span id="cb13-10"><a aria-label="10"></a><span class="fu">operations</span>(<span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x))</span>
-<span id="cb13-11"><a aria-label="11"></a><span class="co">#&gt; [1] 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>operations <span class="ot">&lt;-</span> <span class="cf">function</span>(e) {</span>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="cf">if</span> (<span class="fu">is.call</span>(e)) {</span>
+<span id="cb17-3"><a aria-label="3"></a>    <span class="dv">1</span> <span class="sc">+</span> <span class="fu">operations</span>(e[[<span class="dv">2</span>]]) <span class="sc">+</span> <span class="fu">operations</span>(e[[<span class="dv">3</span>]])</span>
+<span id="cb17-4"><a aria-label="4"></a>  } <span class="cf">else</span> {</span>
+<span id="cb17-5"><a aria-label="5"></a>    <span class="dv">0</span></span>
+<span id="cb17-6"><a aria-label="6"></a>  }</span>
+<span id="cb17-7"><a aria-label="7"></a>}</span>
+<span id="cb17-8"><a aria-label="8"></a><span class="fu">operations</span>(<span class="fu">quote</span>(x))</span>
+<span id="cb17-9"><a aria-label="9"></a><span class="co">#&gt; [1] 0</span></span>
+<span id="cb17-10"><a aria-label="10"></a><span class="fu">operations</span>(<span class="fu">quote</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x))</span>
+<span id="cb17-11"><a aria-label="11"></a><span class="co">#&gt; [1] 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p>In R, <code>is.call(e)</code> is true when <code>e</code> is an application. R also counts grouping parentheses, as in <code>(1 + 2) * 3</code>, and a minus sign, as in <code>-1</code>, as applications to one operand. This version reads two operands from every application, so it stops with an error on an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> that has either one.</p>
+</div>
+</section><section class="slide level2"><div id="rem-count-operations-r" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Parentheses and minus signs in R). </span>In R, <code>is.call(e)</code> is true when <code>e</code> is an application. R also counts grouping parentheses, as in <code>(1 + 2) * 3</code>, and a minus sign, as in <code>-1</code>, as applications to one operand. The R version of <code>operations</code> in <a href="#/sol-count-operations" class="quarto-xref">Solution&nbsp;3</a> reads two operands from every application, so it stops with an error on an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> that has either one.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:13:08 (PST)
+Last modified: 2027-01-01 09:22:41 (PST)
 
 > **NOTE:**
 >
@@ -44,8 +44,12 @@ Last modified: 2027-01-01 08:13:08 (PST)
 > 1.  Applying it to 7 returns 49.
 > 2.  [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the doubling function to each element, and returns `'(2 4 6)`.
 > 3.  In the body of `pair-with`, `y` is `"a"`, so [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
+
+> **NOTE:**
 >
-> Racket returns the same values:
+> *Remark 1* (The same three values from Racket). Racket returns the values that [Solution 1](#sol-pair-with) finds by hand:
+>
+> Show code
 >
 > ``` racket
 > ((lambda (x) (* x x)) 7)
@@ -67,9 +71,15 @@ Last modified: 2027-01-01 08:13:08 (PST)
 >   body)
 > ```
 >
-> is a **[`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression**. Its value is the function with parameters `x1`, …, `xn` whose value at its arguments is the value of `body`, found as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define). The function has no name. The body may use any name defined where the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression appears, as the body of the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") in the `pair-with` function of [Exercise 1](#exr-pair-with) uses `y`.
+> is a **[`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression**. Its value is the function with parameters `x1`, …, `xn` whose value at its arguments is the value of `body`, found as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define). The function has no name.
+
+> **NOTE:**
 >
-> The definition [`(define (f x) body)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for [`(define f (lambda (x) body))`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"): it gives the name `f` to the function the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") expression makes.
+> *Remark 2* (Names that the body of a `lambda` can use). The [body](../chapters/writing-functions.llms.md#def-function-body) of a [`lambda` expression](#def-lambda) may use any name defined where the expression appears, as the body of the [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") in the `pair-with` function of [Exercise 1](#exr-pair-with) uses `y`, a [parameter](../chapters/writing-functions.llms.md#def-parameter) of `pair-with`.
+
+> **NOTE:**
+>
+> *Remark 3* (`define` as a shorthand for `lambda`). The definition [`(define (f x) body)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") is shorthand for [`(define f (lambda (x) body))`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"): it gives the name `f` to the function the [`lambda` expression](#def-lambda) makes.
 
 > **NOTE:**
 >
@@ -88,8 +98,10 @@ Last modified: 2027-01-01 08:13:08 (PST)
 > - a variable, such as $x$;
 > - $\lambda x.\, M$, where $x$ is a variable and $M$ is a lambda term: the function with [parameter](../chapters/writing-functions.llms.md#def-parameter) $x$ and body $M$;
 > - $M\; N$, where $M$ and $N$ are lambda terms: the function $M$ applied to the [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) $N$.
+
+> **NOTE:**
 >
-> Parentheses show how a term is grouped. Without them, [applications](../chapters/writing-functions.llms.md#def-racket-expression) group from the left, so $L\; M\; N$ means $(L\; M)\; N$, and the body of a function extends as far to the right as it can.
+> *Remark 4* (Grouping in a lambda term). Parentheses show how a [lambda term](#def-lambda-term) is grouped. Without them, [applications](../chapters/writing-functions.llms.md#def-racket-expression) group from the left, so $L\; M\; N$ means $(L\; M)\; N$, and the [body](../chapters/writing-functions.llms.md#def-function-body) of a function extends as far to the right as it can.
 
 > **NOTE:**
 >
@@ -104,11 +116,13 @@ Last modified: 2027-01-01 08:13:08 (PST)
 > $$(\lambda x.\, M)\; N \;\to\; M[x := N]
 > \tag{1}$$
 >
-> Here $M[x := N]$ is the body $M$ with each $x$ replaced by $N$. Suppose that a function inside $M$ has a parameter named $x$, or one with the name of a variable in $N$. Then first rename that parameter, after its $\lambda$ and in its body, to a name used nowhere else in $M$ or $N$, so that two different variables never share a name.
+> Here $M[x := N]$ is the body $M$ with each $x$ replaced by $N$. Before that replacement, each parameter inside $M$ that is named $x$, or has the name of a [variable](../chapters/functional-programming.llms.md#def-variable) in $N$, is renamed, after its $\lambda$ and in its body, to a name used nowhere else in $M$ or $N$, so that two different variables never share a name.
 
 > **NOTE:**
 >
-> **Example 2 (Two beta reductions)** The [lambda term](#def-lambda-term) $\lambda x.\, \lambda y.\, x$ is a function that returns another function. Applying it to $a$, and then applying the result to $b$, takes two [beta reductions](#def-beta-reduction):
+> **Example 2 (Two beta reductions)**  
+>
+> The [lambda term](#def-lambda-term) $\lambda x.\, \lambda y.\, x$ is a function that returns another function. Applying it to $a$, and then applying the result to $b$, takes two [beta reductions](#def-beta-reduction):
 >
 > $$\begin{aligned}
 > ((\lambda x.\, \lambda y.\, x)\; a)\; b
@@ -118,8 +132,10 @@ Last modified: 2027-01-01 08:13:08 (PST)
 > \tag{2}$$
 >
 > The first step replaces $x$ by $a$. The second replaces each $y$ in the body $a$ by $b$, and there is none, so $b$ disappears.
+
+> **NOTE:**
 >
-> In Racket, with the numbers 1 and 2 in place of $a$ and $b$, the same term returns its first [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument):
+> **Example 3 (The same two beta reductions in Racket)** With the numbers 1 and 2 in place of $a$ and $b$, the [lambda term](#def-lambda-term) of [Example 2](#exm-lambda-calculus) returns its first [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument):
 >
 > Show code
 >
@@ -128,7 +144,7 @@ Last modified: 2027-01-01 08:13:08 (PST)
 > ; 1
 > ```
 >
-> [Figure 1](#fig-lambda-calculus) shows the two steps.
+> [Figure 1](#fig-lambda-calculus) shows the two [beta reductions](#def-beta-reduction).
 >
 > [![Three boxes from top to bottom, joined by arrows: (((lambda (x) (lambda (y) x)) 1) 2), ((lambda (y) 1) 2), and 1. The arrows are labeled "replace x by 1" and "replace y by 2 (the body has no y)".](anonymous-functions_files/figure-html/lambda-calculus-plot-1.png)](anonymous-functions_files/figure-html/lambda-calculus-plot-1.png "Figure 1: The two steps, with the replacement each one makes beside its arrow.")
 >
@@ -154,7 +170,7 @@ Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (A computation that never ends)**  
+> **Example 4 (A computation that never ends)**  
 >
 > The [lambda term](#def-lambda-term) $\lambda x.\, x\; x$ applies its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) to itself. Applying this function to itself gives a computation in the [lambda calculus](#def-lambda-calculus) whose first [beta reduction](#def-beta-reduction) returns the term it started from:
 >
@@ -165,7 +181,7 @@ Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 1* (Where the name comes from).
+> *Remark 5* (Where the name comes from).
 >
 > The word [`lambda`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation") comes from the [lambda calculus](#def-lambda-calculus): Racket spells the function $\lambda x.\, M$ as [`(lambda (x) M)`](https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29 "lambda in the Racket documentation"). The lambda calculus has no numbers, strings, or loops [\[10\]](#ref-crichton2019cs242), and Racket adds them. With numbers and multiplication added, the function in [Exercise 1](#exr-pair-with) that squares its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) is $\lambda x.\, x \cdot x$.
 >
@@ -177,7 +193,7 @@ Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Racket evaluates the argument first).
+> *Remark 6* (Racket evaluates the argument first).
 >
 > When Racket replaces a [parameter](../chapters/writing-functions.llms.md#def-parameter) by its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), as in [Example: Replacing a parameter by its argument](../chapters/writing-functions.llms.md#exm-racket-substitution), it does a [beta reduction](#def-beta-reduction) whose argument it has already [evaluated](../chapters/writing-functions.llms.md#def-evaluate). The [lambda calculus](#def-lambda-calculus) does not require that order [\[5, Ch. 4\]](#ref-barendregt2000introduction). In the next [expression](../chapters/writing-functions.llms.md#def-racket-expression), replacing `x` at once would give 5, because the body has no `x`. Racket evaluates [`(/ 1 0)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29 "/ in the Racket documentation") first, and stops with an error:
 >
@@ -190,7 +206,7 @@ Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Using the lambda calculus to describe meaning).
+> *Remark 7* (Using the lambda calculus to describe meaning).
 >
 > Linguists also use the [lambda calculus](#def-lambda-calculus), to say what words and phrases mean [\[12\]](#ref-janssen2025montague). The phrase “is wise” can mean the function $\lambda x.\, W\; x$, where $W\; x$ says that $x$ is wise. Applying it to Socrates, denoted $s$, takes one [beta reduction](#def-beta-reduction), and gives the meaning of the sentence “Socrates is wise”:
 >
@@ -201,7 +217,7 @@ Last modified: 2027-01-01 08:13:08 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (Comparing the linguists’ lambda calculus with Racket). The [lambda calculus](#def-lambda-calculus) of [Remark 3](#rem-lambda-semantics) serves a different purpose from a Racket [program](../chapters/functional-programming.llms.md#def-program):
+> *Remark 8* (Comparing the linguists’ lambda calculus with Racket). The [lambda calculus](#def-lambda-calculus) of [Remark 7](#rem-lambda-semantics) serves a different purpose from a Racket [program](../chapters/functional-programming.llms.md#def-program):
 >
 > - Racket [evaluates](../chapters/writing-functions.llms.md#def-evaluate) an [expression](../chapters/writing-functions.llms.md#def-racket-expression) to find its value. A linguist’s term says how the meanings of the parts of a sentence combine.
 > - Linguists usually give each [lambda term](#def-lambda-term) a type, which says what the term can be applied to [\[13, Secs. 1.1, 5.1\]](#ref-benzmuller2024church). Many programming languages use types too, but the terms on this page have no types.
