@@ -14,7 +14,6 @@ The [quotation](#def-quotation) does not evaluate the sum:
 (list 1 (+ 1 1))
 '(1 (+ 1 1))
 (length '(1 (+ 1 1)))
-(list 1 '(+ 1 1))
 ```
 
 ## R
@@ -28,12 +27,5 @@ quoted[[2]]
 ```
 
 ::::
-
-So one quote mark cannot build a list whose elements have to be computed,
-but `list` can.
-In both languages, `list` evaluates each of its arguments.
-To keep one argument as data,
-quote that argument,
-as in `(list 1 '(+ 1 1))` and `list(1, quote(1 + 1))`.
 
 :::

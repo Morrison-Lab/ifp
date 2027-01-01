@@ -1,0 +1,35 @@
+::: {#exm-quoted-expression-tree}
+#### A quoted expression as a tree
+
+@fig-expression-data draws the [list](@mcs:def-list) from @exm-expression-data as a [tree](@dsc:def-tree).
+
+:::: {#fig-expression-data}
+
+```{r}
+#| label: expression-data-plot
+#| echo: false
+#| fig-width: 5
+#| fig-height: 2.4
+#| fig-alt: >-
+#|   A tree with a node labeled list at the root.
+#|   Its children are the symbol +, the number 1,
+#|   and a second node labeled list,
+#|   whose children are the symbol * and the numbers 2 and 3.
+source(file.path("..", "R", "layout_parse_tree.R"))
+source(file.path("..", "R", "plot_parse_tree.R"))
+plot_parse_tree(
+  list("list", "+", "1", list("list", "*", "2", "3")),
+  kinds = c("list", "symbol or number")
+) +
+  ggplot2::theme(legend.text = ggplot2::element_text(size = 11))
+```
+
+The list `'(+ 1 (* 2 3))`, with the elements of each list below it.
+
+::::
+
+In the [parse tree](#exm-racket-parse-tree) of the same [expression](@mcs:def-expression),
+each operation labels a node.
+In the list, the operation is the first element.
+
+:::

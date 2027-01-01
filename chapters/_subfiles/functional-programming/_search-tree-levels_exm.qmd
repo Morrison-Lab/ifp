@@ -1,0 +1,11 @@
+::: {#exm-search-tree-levels}
+#### The most numbers that a search looks at
+
+<!-- no-figure: @exm-search-tree draws the tree that this example counts in -->
+
+In the [binary search tree](#def-search-tree) of @exm-search-tree, each step of a search leaves out one side of what remains.
+The tree has 3 levels,
+so no search in it looks at more than 3 numbers,
+while a search for 12 in the increasing [list](@mcs:def-list) looks at all 7.
+
+:::

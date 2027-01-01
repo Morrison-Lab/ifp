@@ -1,0 +1,7 @@
+::: {#rem-define-lambda}
+#### `define` as a shorthand for `lambda`
+
+The definition `(define (f x) body)` is shorthand for `(define f (lambda (x) body))`:
+it gives the name `f` to the function the [`lambda` expression](#def-lambda) makes.
+
+:::

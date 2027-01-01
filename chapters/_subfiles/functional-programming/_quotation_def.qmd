@@ -19,6 +19,5 @@ The value of `'e` is `e` itself, as data
   the value of `'e` is the [list](@mcs:def-list) of the values of `'e1`, ..., `'en`.
 
 So the value of `'()` is the empty list.
-In R, `quote(e)` returns the expression `e` without evaluating it.
 
 :::

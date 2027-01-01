@@ -53,9 +53,4 @@ A [binary search tree](#def-search-tree) for seven numbers, with the search for 
 
 ::::
 
-Each step leaves out one side of what remains.
-The tree has 3 levels,
-so no search in it looks at more than 3 numbers,
-while a search for 12 in the increasing list looks at all 7.
-
 :::

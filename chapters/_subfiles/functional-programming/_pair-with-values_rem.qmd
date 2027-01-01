@@ -1,0 +1,13 @@
+::: {#rem-pair-with-values}
+#### The same three values from Racket
+
+Racket returns the values that @sol-pair-with finds by hand:
+
+```{racket}
+#| code-fold: show
+((lambda (x) (* x x)) 7)
+(map (lambda (x) (* 2 x)) (list 1 2 3))
+(pair-with (list 1 2 3) "a")
+```
+
+:::

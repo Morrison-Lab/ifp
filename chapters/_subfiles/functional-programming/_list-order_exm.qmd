@@ -1,0 +1,28 @@
+::: {#exm-list-order}
+#### Two lists for one set
+
+<!-- no-figure: the example is one test and its value -->
+
+`equal?` in Racket and `identical()` in R test whether two [lists](@mcs:def-list) have the same elements in the same order:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(equal? (list 1 2 3) (list 3 1 2))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+identical(c(1, 2, 3), c(3, 1, 2))
+```
+
+:::
+
+Both lists [represent](#def-set-as-list) the [set](@mcs:def-set) $\set{1, 2, 3}$,
+but the test returns false.
+:::

@@ -1,0 +1,34 @@
+::: {#exm-quoted-name}
+#### Two ways to write a list that holds a name
+
+<!-- no-figure: the example is two short lists and one comparison -->
+
+When an element is a name,
+`list` and the [quotation](#def-quotation) of a [list](@mcs:def-list) give different values,
+because `list` [evaluates](#def-evaluate) the name
+and the quote mark does not.
+In R, `quote` keeps a name as data in the same way.
+Here `price` is defined as 5:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(list price)
+'(price)
+(equal? '(price) (list 'price))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+list(price)
+list(quote(price))
+```
+
+::::
+
+:::

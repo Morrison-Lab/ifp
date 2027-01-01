@@ -1,0 +1,7 @@
+::: {#rem-quotation-r}
+#### Quotation in R
+
+In R, `quote(e)` does the job of the [quotation](#def-quotation) `'e`:
+it returns the [expression](@mcs:def-expression) `e` without [evaluating](#def-evaluate) it.
+
+:::

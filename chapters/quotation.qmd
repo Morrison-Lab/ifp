@@ -36,15 +36,33 @@ A program can also work with the name itself.
 
 {{< include _subfiles/functional-programming/_symbol-price_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_symbol-test_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_undefined-symbol_rem.qmd >}}
+
 # Quoting a list {#sec-quoting-a-list}
 
 A quote mark in front of a list keeps everything inside it as data.
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_quotation_def.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_quotation-r_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_quoted-list_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quoted-name_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -56,11 +74,19 @@ A quote mark in front of a list keeps everything inside it as data.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_quoted-argument_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_inner-quote_exr.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_inner-quote_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_inner-quote-r_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -71,7 +97,13 @@ A quote mark in front of a list keeps everything inside it as data.
 The value of a quoted application is a list,
 so the functions that work on lists work on it too.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_expression-data_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quoted-expression-tree_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -80,6 +112,10 @@ so the functions that work on lists work on it too.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_count-operations_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_count-operations-r_rem.qmd >}}
 
 # References {.unnumbered}
 

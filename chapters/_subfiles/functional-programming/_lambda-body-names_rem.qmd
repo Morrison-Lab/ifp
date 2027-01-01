@@ -1,0 +1,7 @@
+::: {#rem-lambda-body-names}
+#### Names that the body of a `lambda` can use
+
+The [body](#def-function-body) of a [`lambda` expression](#def-lambda) may use any name defined where the expression appears,
+as the body of the `lambda` in the `pair-with` function of @exr-pair-with uses `y`.
+
+:::

@@ -1,0 +1,9 @@
+::: {#rem-lambda-term-grouping}
+#### Grouping in a lambda term
+
+Parentheses show how a [lambda term](#def-lambda-term) is grouped.
+Without them, [applications](#def-racket-expression) group from the left,
+so $L\; M\; N$ means $(L\; M)\; N$,
+and the [body](#def-function-body) of a function extends as far to the right as it can.
+
+:::
