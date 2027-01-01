@@ -5,7 +5,7 @@
 
 In @exm-program-function,
 `greet` has one [parameter](#def-parameter), `name`.
-In the application `(greet "Ada")`, the argument is `"Ada"`,
-and `name` stands for `"Ada"` in the body.
+In the [application](#def-racket-expression) `(greet "Ada")`, the [argument](@mcs:def-argument) is `"Ada"`,
+and `name` stands for `"Ada"` in the [body](#def-function-body).
 
 :::
