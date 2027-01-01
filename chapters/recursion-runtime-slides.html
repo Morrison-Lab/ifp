@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 23:36:45 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 23:49:44 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -459,7 +459,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </section><section class="slide level2"><p>A recursive function also uses memory, for the operations that wait until a call returns.</p>
 <div id="exr-power-iter" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Powers with an accumulator)</strong></span> <code>(power 2 1000)</code> from <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> reaches its base case with 1000 multiplications waiting, since it is a <a href="../chapters/recursive-functions.html#def-linear-recursive-process">linear recursive process</a>.</p>
-<p>Define a function <code>(power-iter b n acc)</code> that returns <span class="math inline">\(b^n\)</span> times <code>acc</code>, and whose recursive call is a <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a>.</p>
+<p>Define a function <code>(power-iter b n acc)</code> that returns <span class="math inline">\(b^n\)</span> times <code>acc</code>, and whose <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a> is a <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-power-iter" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span>Multiply <code>acc</code> by <code>b</code> before the recursive call, so that nothing is left to do after it:</p>
@@ -513,7 +513,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-power-iter-memory" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The same time, less memory). </span><code>power-iter</code> in <a href="#/sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does <span class="math inline">\(n\)</span> multiplications, as <code>power</code> in <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does. It has none waiting at any step, so Racket runs it in the same amount of <a href="https://en.wikipedia.org/wiki/Call_stack">stack</a> memory for every <span class="math inline">\(n\)</span>. A <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a> saves memory here, not multiplications. Doing fewer multiplications takes a different way to find the power.</p>
+<p><span class="proof-title"><em>Remark 1</em> (The same time, less memory). </span><code>power-iter</code> in <a href="#/sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does <span class="math inline">\(n\)</span> multiplications, as <code>power</code> in <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does. It has none waiting at any step, so the <a href="../chapters/tail-recursion.html#def-call-stack">call stack</a> in Racket stays the same size for every <span class="math inline">\(n\)</span>. A <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a> saves memory here, not multiplications. Doing fewer multiplications takes a different way to find the power.</p>
 </div>
 </section><section class="slide level2"><div id="exm-power-r-stack" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (A recursion too deep for R)</strong></span> &nbsp;</p>

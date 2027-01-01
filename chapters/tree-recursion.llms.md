@@ -16,7 +16,7 @@ Functions that call themselves more than once
 
 Published
 
-Last modified: 2026-12-31 23:36:45 (PST)
+Last modified: 2026-12-31 23:49:44 (PST)
 
 > **NOTE:**
 >
@@ -24,7 +24,7 @@ Last modified: 2026-12-31 23:36:45 (PST)
 
 # 1 Calls that branch
 
-A function that calls itself more than once in its recursive case builds a tree of calls rather than a chain.
+A function that calls itself more than once in its [recursive case](../chapters/recursive-functions.llms.md#def-recursive-case) builds a tree of calls rather than a chain.
 
 > **NOTE:**
 >
@@ -93,7 +93,7 @@ A function that calls itself more than once in its recursive case builds a tree 
 
 > **NOTE:**
 >
-> *Remark 1* (Time follows the whole tree, and memory follows one branch). A [tree-recursive process](#def-tree-recursive-process) takes time for every call in its tree. It does not need memory for all of them at once. When a call returns, the computer keeps only its value. So the calls that are open at any moment lie on one branch, from the root down to the call being evaluated [\[1, Sec. 1.2.2\]](#ref-abelson1996structure).
+> *Remark 1* (Memory holds one path of the tree, not all of it). A [tree-recursive process](#def-tree-recursive-process) takes time for every call in its tree. It does not need memory for all of them at once. When a call returns, the computer keeps only its value. So the calls that are open at any moment lie on one [path](https://morrison-lab.github.io/dsc/chapters/walks.html#def-graph-path), from the root down to the call being evaluated [\[1, Sec. 1.2.2\]](#ref-abelson1996structure).
 
 > **NOTE:**
 >
@@ -101,7 +101,7 @@ A function that calls itself more than once in its recursive case builds a tree 
 
 # 2 Repeated calls
 
-The branches of the tree can make the same call many times.
+Different parts of the [tree](https://morrison-lab.github.io/dsc/chapters/trees.html#def-tree) can make the same call many times.
 
 > **NOTE:**
 >

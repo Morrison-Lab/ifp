@@ -208,25 +208,45 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","=":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","empty?":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29","first":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -241,36 +261,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-def.callout {
-  border-left-color: #1B5E20;
-}
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
-}
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-remark.callout {
   border-left-color: #AD1457;
@@ -302,6 +292,36 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-reading.callout {
   border-left-color: #00695C;
 }
@@ -315,26 +335,6 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   font-style: normal;
   content: '\f518' !important;
   background-image: none;
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <link rel="stylesheet" href="../styles.css">
@@ -1109,7 +1109,7 @@ div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.cal
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-31 23:36:45 (PST)</p>
+      <p class="date">Last modified: 2026-12-31 23:49:44 (PST)</p>
     </div>
   </div>
   
@@ -1138,7 +1138,83 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <section id="sec-tail-calls" class="level1" data-number="1"><h1 data-number="1">
 <span class="header-section-number">1</span> Tail calls</h1>
-<p>A call is in tail position when its value is the value of the whole function. Racket runs such calls in constant stack space, and R does so only for a call written with <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code>.</p>
+<p>A <a href="../chapters/functional-programming.html#def-program">program</a> needs memory for each call that is waiting for another one.</p>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-call-stack" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Call stack)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a record that a running program keeps has no mathematical form -->
+<p>The <strong>call stack</strong> of a running <a href="../chapters/functional-programming.html#def-program">program</a> is a <a href="https://morrison-lab.github.io/dsc/chapters/expression-trees.html#def-stack" class="cross-site-xref">stack</a> with one entry for the call that is running and one for each call that the program still has to come back to <span class="citation" data-cites="wiktionary_call_stack wikipedia_call_stack"><a href="#ref-wiktionary_call_stack" role="doc-biblioref">[3]</a>, <a href="#ref-wikipedia_call_stack" role="doc-biblioref">[4]</a></span>. Each entry records what its call still has to do. Returning from a call removes its entry.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-call-stack" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The call stack of <code>(fact 4)</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the entries are listed in their order -->
+<p>While <code>(fact 0)</code> runs in <a href="../chapters/recursive-functions.html#exm-factorial-process">the computation of <code>(fact 4)</code></a>, the <a href="#def-call-stack">call stack</a> has five entries. From top to bottom:</p>
+<ol type="1">
+<li>
+<code>(fact 0)</code>, which is running;</li>
+<li>
+<code>(fact 1)</code>, which waits to multiply by 1;</li>
+<li>
+<code>(fact 2)</code>, which waits to multiply by 2;</li>
+<li>
+<code>(fact 3)</code>, which waits to multiply by 3;</li>
+<li>
+<code>(fact 4)</code>, which waits to multiply by 4.</li>
+</ol>
+<div class="notes">
+<p>Computing <code>(fact 5)</code> puts one more entry on the <a href="#def-call-stack">call stack</a>, so it needs more memory.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>A call that has nothing left to do does not have to wait on the <a href="#def-call-stack">call stack</a>.</p>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-tail-position" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Tail position)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: where an expression sits in a program has no mathematical form -->
+<!-- wiktionary-link: no-entry: tail position -->
+<p>An <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> in the <a href="../chapters/writing-functions.html#def-function-body">body of a function</a> is in <strong>tail position</strong> when the function has nothing left to do after <a href="../chapters/writing-functions.html#def-evaluate">evaluating</a> it but return its value <span class="citation" data-cites="racketreference_tail"><a href="#ref-racketreference_tail" role="doc-biblioref">[5, Sec. 1.1.2]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-tail-position" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Expressions in tail position and elsewhere)</strong></span> &nbsp;</p>
+<!-- no-figure: the example sorts the expressions in two lines of code -->
+<ul>
+<li>In <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f n) (g (h n)))</code></a>, the call of <code>g</code> is in <a href="#def-tail-position">tail position</a>. The call of <code>h</code> is not, since <code>g</code> still has to run on its value.</li>
+<li>In the <a href="../chapters/writing-functions.html#def-function-body">body</a> <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if (= n 0) 1 (* n (fact (- n 1))))</code></a> of <code>fact</code> from <a href="../chapters/recursive-functions.html#exm-fact">Example: A recursive factorial</a>, both <a href="../chapters/writing-functions.html#def-branch">branches</a> are in tail position, since the function returns the value of the branch that runs. The test <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29" class="racket-doc-link" title="= in the Racket documentation"><code>(= n 0)</code></a> is not, since <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> still has to choose a branch after it. The call <code>(fact (- n 1))</code> is not either, since its value still has to be multiplied by <code>n</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="callout callout-style-simple callout-def no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1146,8 +1222,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="def-tail-call" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Tail call)</strong></span> A <strong>tail call</strong> is a call that a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> makes as its last step, so that the value of the call is the value of the whole function <span class="citation" data-cites="abelson1996structure wiktionary_tail_call"><a href="#ref-abelson1996structure" role="doc-biblioref">[1, Sec. 1.2.1]</a>, <a href="#ref-wiktionary_tail_call" role="doc-biblioref">[3]</a></span>. The function has nothing left to do with that value but return it.</p>
-<p>In <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>(define (f n) (g (h n)))</code></a>, the call of <code>g</code> is a tail call, and the call of <code>h</code> is not, since <code>g</code> still has to run on its value.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Tail call)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: where a call sits in a program has no mathematical form -->
+<p>A <strong>tail call</strong> is a function call that is in <a href="#def-tail-position">tail position</a> <span class="citation" data-cites="abelson1996structure wiktionary_tail_call"><a href="#ref-abelson1996structure" role="doc-biblioref">[1, Sec. 1.2.1]</a>, <a href="#ref-wiktionary_tail_call" role="doc-biblioref">[6]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1159,7 +1236,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="exm-fact-iter" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (A factorial that carries its product along)</strong></span> This version of the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> passes the product so far, <code>acc</code>, to each call, so that its recursive call is a <a href="#def-tail-call">tail call</a>. <a href="#fig-fact-iter-acc" class="quarto-xref">Figure&nbsp;1</a> shows <code>acc</code> at each call of <code>(fact-iter 4 1)</code>.</p>
+<p><span class="theorem-title"><strong>Example 3 (A factorial that carries its product along)</strong></span> This version of the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> passes the product so far, <code>acc</code>, to each call, so that its recursive call is a <a href="#def-tail-call">tail call</a>. <a href="#fig-fact-iter-acc" class="quarto-xref">Figure&nbsp;1</a> shows <code>acc</code> at each call of <code>(fact-iter 4 1)</code>.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
@@ -1224,8 +1301,20 @@ Figure&nbsp;1: The value of <code>acc</code> in each call of <code>(fact-iter 4 
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
+<div id="rem-racket-tail-calls" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Tail calls need no more memory in Racket). </span>Racket guarantees that a <a href="#def-tail-call">tail call</a> takes no extra memory <span class="citation" data-cites="racketguide_tail"><a href="#ref-racketguide_tail" role="doc-biblioref">[7, Sec. 2.3.3]</a></span>: the new call replaces the one that made it, so the <a href="#def-call-stack">call stack</a> does not grow.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
 <div id="rem-r-tailcall" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (<code><a href="https://rdrr.io/r/base/force.html">force()</a></code> and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> in R). </span>R evaluates an argument only when the function first uses it, so <code>force(acc)</code> in <a href="#exm-fact-iter" class="quarto-xref">Example&nbsp;1</a> multiplies at each call instead of leaving a chain of products to do at the end. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> is an experimental function added in R 4.4.0. It replaces the current call with the new one instead of adding a call on top of it.</p>
+<p><span class="proof-title"><em>Remark 2</em> (<code><a href="https://rdrr.io/r/base/force.html">force()</a></code> and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> in R). </span>R evaluates an argument only when the function first uses it, so <code>force(acc)</code> in <a href="#exm-fact-iter" class="quarto-xref">Example&nbsp;3</a> multiplies at each call instead of leaving a chain of products to do at the end. <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> is an experimental function added in R 4.4.0. It replaces the current call with the new one instead of adding a call on top of it. An ordinary <a href="#def-tail-call">tail call</a> in R adds an entry to the <a href="#def-call-stack">call stack</a>, as any other call does.</p>
 </div>
 </div>
 </div>
@@ -1237,7 +1326,7 @@ Figure&nbsp;1: The value of <code>acc</code> in each call of <code>(fact-iter 4 
 </div>
 <div class="callout-body-container">
 <div id="exm-fact-iter-process" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The process that <code>fact-iter</code> generates)</strong></span> Replacing each call of <code>fact-iter</code> from <a href="#exm-fact-iter" class="quarto-xref">Example&nbsp;1</a> with its body shows the steps. Each step is one call with two numbers, so the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> stays the same size. <a href="#fig-waiting-compare" class="quarto-xref">Figure&nbsp;2</a> compares them with those of the <a href="../chapters/recursive-functions.html">recursive <code>fact</code></a>.</p>
+<p><span class="theorem-title"><strong>Example 4 (The process that <code>fact-iter</code> generates)</strong></span> Replacing each call of <code>fact-iter</code> from <a href="#exm-fact-iter" class="quarto-xref">Example&nbsp;3</a> with its body shows the steps. Each step is one call with two numbers, so the <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a> stays the same size. <a href="#fig-waiting-compare" class="quarto-xref">Figure&nbsp;2</a> compares them with those of the <a href="../chapters/recursive-functions.html">recursive <code>fact</code></a>.</p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
@@ -1288,7 +1377,34 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </div>
 </section><section id="sec-accumulators" class="level1" data-number="2"><h1 data-number="2">
 <span class="header-section-number">2</span> Accumulators</h1>
-<p>An accumulator is a parameter that carries the answer so far, as <code>acc</code> does in <a href="#exm-fact-iter" class="quarto-xref">Example&nbsp;1</a>.</p>
+<div class="callout callout-style-simple callout-def no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="def-accumulator" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Accumulator)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the role of a parameter in a program has no mathematical form -->
+<p>An <strong>accumulator</strong> of a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursive</a> function is a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that carries the result so far from each call of the function to the next one <span class="citation" data-cites="wiktionary_accumulator"><a href="#ref-wiktionary_accumulator" role="doc-biblioref">[8]</a></span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-accumulator" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (The accumulator of <code>fact-iter</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example says which of two parameters has a certain role -->
+<p>In <a href="#exm-fact-iter" class="quarto-xref">Example&nbsp;3</a>, <code>acc</code> is an <a href="#def-accumulator">accumulator</a>. As <a href="#fig-fact-iter-acc" class="quarto-xref">Figure&nbsp;1</a> shows, it carries the product so far from each call to the next, and the last call returns it. The other <a href="../chapters/writing-functions.html#def-racket-define">parameter</a>, <code>n</code>, is not an accumulator, since it counts the numbers that are left to multiply.</p>
+</div>
+</div>
+</div>
+</div>
 <div class="callout callout-style-simple callout-exr no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1296,7 +1412,7 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </div>
 <div class="callout-body-container">
 <div id="exr-sum-list-acc-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Ordering a sum with an accumulator)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(sum-acc xs total)</code>, a tail-recursive function that returns <code>total</code> plus the sum of the numbers in the list <code>xs</code>:</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Ordering a sum with an accumulator)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(sum-acc xs total)</code>, a function that returns <code>total</code> plus the sum of the numbers in the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> <code>xs</code>. The <a href="#def-accumulator">accumulator</a> is <code>total</code>, and the <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a> is a <a href="#def-tail-call">tail call</a>.</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>      <span class="op">(</span>sum-acc <span class="op">(</span>rest xs<span class="op">)</span> <span class="op">(+</span> total <span class="op">(</span>first xs<span class="op">)))))</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? xs<span class="op">)</span></span>
@@ -1344,7 +1460,7 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </div>
 <div class="callout-body-container">
 <div id="rem-sum-list-acc-parsons-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The order of the lines is unique). </span>In <a href="#sol-sum-list-acc-parsons" class="quarto-xref">Solution&nbsp;1</a>, no other order works. The recursive call has to come last, since its closing parentheses end the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and the definition. The line <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if (empty? xs)</code></a> opens the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>, so it comes before both of its branches. That leaves <code>total</code> between the test and the recursive call, as the branch <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> returns when the list is empty.</p>
+<p><span class="proof-title"><em>Remark 3</em> (The order of the lines is unique). </span>In <a href="#sol-sum-list-acc-parsons" class="quarto-xref">Solution&nbsp;1</a>, no other order works. The recursive call has to come last, since its closing parentheses end the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and the definition. The line <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>(if (empty? xs)</code></a> opens the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a>, so it comes before both of its branches. That leaves <code>total</code> between the test and the recursive call, as the branch <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> returns when the list is empty.</p>
 </div>
 </div>
 </div>
@@ -1362,8 +1478,8 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
-<p>Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=1042s">Lecture 1B, from 17:22</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#ref-abelson1986sicpvideos" role="doc-biblioref">[4]</a></span>.</p>
-<p>Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in <a href="https://www.youtube.com/watch?v=_JtPhF8MshA">Tail Recursion Explained</a> (16 min) <span class="citation" data-cites="hutton2020tail"><a href="#ref-hutton2020tail" role="doc-biblioref">[5]</a></span>.</p>
+<p>Gerald Jay Sussman compares two ways to add numbers, one that defers work and one that does not, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=1042s">Lecture 1B, from 17:22</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#ref-abelson1986sicpvideos" role="doc-biblioref">[9]</a></span>.</p>
+<p>Graham Hutton rewrites factorial and Fibonacci with an accumulator so that they are tail recursive, in <a href="https://www.youtube.com/watch?v=_JtPhF8MshA">Tail Recursion Explained</a> (16 min) <span class="citation" data-cites="hutton2020tail"><a href="#ref-hutton2020tail" role="doc-biblioref">[10]</a></span>.</p>
 </div>
 </div>
 </div>
@@ -1382,7 +1498,7 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 <div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
-<li>The <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/FP4.html">Using Helper Functions with Accumulators</a> page of the free online textbook OpenDSA builds a function that reverses a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> step by step <span class="citation" data-cites="opendsa2026pl"><a href="#ref-opendsa2026pl" role="doc-biblioref">[6]</a></span>. Its last exercise picks a function and a list at random, and asks what the call returns. In some of those functions, work remains after the function calls itself, so that call is not a <a href="#def-tail-call">tail call</a>. The code on that page is in JavaScript, where <code>fp.hd</code>, <code>fp.tl</code>, and <code>fp.isNull</code> do the work of Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29" class="racket-doc-link" title="empty? in the Racket documentation"><code>empty?</code></a>.</li>
+<li>The <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/FP4.html">Using Helper Functions with Accumulators</a> page of the free online textbook OpenDSA builds a function that reverses a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> step by step <span class="citation" data-cites="opendsa2026pl"><a href="#ref-opendsa2026pl" role="doc-biblioref">[11]</a></span>. Its last exercise picks a function and a list at random, and asks what the call returns. In some of those functions, work remains after the function calls itself, so that call is not a <a href="#def-tail-call">tail call</a>. The code on that page is in JavaScript, where <code>fp.hd</code>, <code>fp.tl</code>, and <code>fp.isNull</code> do the work of Racket’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29" class="racket-doc-link" title="empty? in the Racket documentation"><code>empty?</code></a>.</li>
 </ul>
 </div>
 </div>
@@ -1390,7 +1506,10 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </div>
 </section><section id="def-list-section" class="level1 unnumbered"><h1 class="unnumbered">Definitions on this page</h1>
 <ul>
-<li><a href="#def-tail-call"><span class="quarto-xref">Definition&nbsp;1</span> (Tail call)</a></li>
+<li><a href="#def-call-stack"><span class="quarto-xref">Definition&nbsp;1</span> (Call stack)</a></li>
+<li><a href="#def-tail-position"><span class="quarto-xref">Definition&nbsp;2</span> (Tail position)</a></li>
+<li><a href="#def-tail-call"><span class="quarto-xref">Definition&nbsp;3</span> (Tail call)</a></li>
+<li><a href="#def-accumulator"><span class="quarto-xref">Definition&nbsp;4</span> (Accumulator)</a></li>
 </ul></section><section id="references" class="level1 unnumbered"><h1 class="unnumbered">References</h1>
 <div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-abelson1996structure" class="csl-entry" role="listitem">
@@ -1402,23 +1521,48 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
 </div>
-<div id="ref-wiktionary_tail_call" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_call_stack" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Call stack — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/call_stack">https://en.wiktionary.org/wiki/call_stack</a>
+</div>
+</div>
+<div id="ref-wikipedia_call_stack" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Call stack — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Call_stack">https://en.wikipedia.org/wiki/Call_stack</a>
+</div>
+</div>
+<div id="ref-racketreference_tail" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">M. Flatt and PLT, <em>The <span>Racket</span> reference</em>. 2026. Available: <a href="https://docs.racket-lang.org/reference/eval-model.html">https://docs.racket-lang.org/reference/eval-model.html</a>
+</div>
+</div>
+<div id="ref-wiktionary_tail_call" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Tail call — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/tail_call">https://en.wiktionary.org/wiki/tail_call</a>
 </div>
 </div>
+<div id="ref-racketguide_tail" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">M. Flatt, R. B. Findler, and PLT, <em>The <span>Racket</span> guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html">https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html</a>
+</div>
+</div>
+<div id="ref-wiktionary_accumulator" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Accumulator — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/accumulator">https://en.wiktionary.org/wiki/accumulator</a>
+</div>
+</div>
 <div id="ref-abelson1986sicpvideos" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">H. Abelson and G. J. Sussman, <span>“Structure and interpretation of computer programs (<span>MIT</span> 6.001), video lectures.”</span> MIT OpenCourseWare, 1986. Available: <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/">https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/video_galleries/video-lectures/</a>
 </div>
 </div>
 <div id="ref-hutton2020tail" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">G. Hutton, <span>“Tail recursion explained.”</span> Computerphile, YouTube, 2020. Available: <a href="https://www.youtube.com/watch?v=_JtPhF8MshA">https://www.youtube.com/watch?v=_JtPhF8MshA</a>
 </div>
 </div>
 <div id="ref-opendsa2026pl" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">OpenDSA Project Contributors, <span>“Programming languages.”</span> 2026. Available: <a href="https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/">https://opendsa-server.cs.vt.edu/OpenDSA/Books/PL/html/</a>
 </div>
 </div>
@@ -1427,7 +1571,7 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"def-tail-call":"chapters/_subfiles/functional-programming/_tail-call_def.qmd","exm-fact-iter":"chapters/_subfiles/functional-programming/_fact-iter_exm.qmd","exm-fact-iter-process":"chapters/_subfiles/functional-programming/_fact-iter-process_exm.qmd","exr-sum-list-acc-parsons":"chapters/_subfiles/functional-programming/_sum-list-acc-parsons_exr.qmd","read-accumulator-practice":"chapters/_subfiles/functional-programming/_accumulator-practice_reading.qmd","rem-r-tailcall":"chapters/_subfiles/functional-programming/_r-tailcall_rem.qmd","rem-sum-list-acc-parsons-order":"chapters/_subfiles/functional-programming/_sum-list-acc-parsons_rem.qmd","sol-sum-list-acc-parsons":"chapters/_subfiles/functional-programming/_sum-list-acc-parsons_sol.qmd"},"page":"chapters/tail-recursion.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"def-accumulator":"chapters/_subfiles/functional-programming/_accumulator_def.qmd","def-call-stack":"chapters/_subfiles/functional-programming/_call-stack_def.qmd","def-tail-call":"chapters/_subfiles/functional-programming/_tail-call_def.qmd","def-tail-position":"chapters/_subfiles/functional-programming/_tail-position_def.qmd","exm-accumulator":"chapters/_subfiles/functional-programming/_accumulator_exm.qmd","exm-call-stack":"chapters/_subfiles/functional-programming/_call-stack_exm.qmd","exm-fact-iter":"chapters/_subfiles/functional-programming/_fact-iter_exm.qmd","exm-fact-iter-process":"chapters/_subfiles/functional-programming/_fact-iter-process_exm.qmd","exm-tail-position":"chapters/_subfiles/functional-programming/_tail-position_exm.qmd","exr-sum-list-acc-parsons":"chapters/_subfiles/functional-programming/_sum-list-acc-parsons_exr.qmd","read-accumulator-practice":"chapters/_subfiles/functional-programming/_accumulator-practice_reading.qmd","rem-r-tailcall":"chapters/_subfiles/functional-programming/_r-tailcall_rem.qmd","rem-racket-tail-calls":"chapters/_subfiles/functional-programming/_racket-tail-calls_rem.qmd","rem-sum-list-acc-parsons-order":"chapters/_subfiles/functional-programming/_sum-list-acc-parsons_rem.qmd","sol-sum-list-acc-parsons":"chapters/_subfiles/functional-programming/_sum-list-acc-parsons_sol.qmd"},"page":"chapters/tail-recursion.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3084,51 +3228,76 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tail calls {#sec-tail-calls}</span></span>
 <span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>A call is in tail position when its value is the value of the whole function.</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>Racket runs such calls in constant stack space,</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>and R does so only for a call written with <span class="in">`Tailcall()`</span>.</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>A <span class="co">[</span><span class="ot">program</span><span class="co">](#def-program)</span> needs memory for each call that is waiting for another one.</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_call-stack_def.qmd &gt;}}</span>
 <span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_tail-call_def.qmd &gt;}}</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_call-stack_exm.qmd &gt;}}</span>
 <span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fact-iter_exm.qmd &gt;}}</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>A call that has nothing left to do does not have to wait on the <span class="co">[</span><span class="ot">call stack</span><span class="co">](#def-call-stack)</span>.</span>
 <span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_r-tailcall_rem.qmd &gt;}}</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_tail-position_def.qmd &gt;}}</span>
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fact-iter-process_exm.qmd &gt;}}</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_tail-position_exm.qmd &gt;}}</span>
 <span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="fu"># Accumulators {#sec-accumulators}</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>An accumulator is a parameter that carries the answer so far,</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>as <span class="in">`acc`</span> does in @exm-fact-iter.</span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_sum-list-acc-parsons_exr.qmd &gt;}}</span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_sum-list-acc-parsons_sol.qmd &gt;}}</span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_sum-list-acc-parsons_rem.qmd &gt;}}</span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_tail-recursion_videos.qmd &gt;}}</span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_accumulator-practice_reading.qmd &gt;}}</span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_tail-call_def.qmd &gt;}}</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fact-iter_exm.qmd &gt;}}</span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_racket-tail-calls_rem.qmd &gt;}}</span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_r-tailcall_rem.qmd &gt;}}</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fact-iter-process_exm.qmd &gt;}}</span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a><span class="fu"># Accumulators {#sec-accumulators}</span></span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_accumulator_def.qmd &gt;}}</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_accumulator_exm.qmd &gt;}}</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_sum-list-acc-parsons_exr.qmd &gt;}}</span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_sum-list-acc-parsons_sol.qmd &gt;}}</span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_sum-list-acc-parsons_rem.qmd &gt;}}</span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_tail-recursion_videos.qmd &gt;}}</span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_accumulator-practice_reading.qmd &gt;}}</span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

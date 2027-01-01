@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2026-12-31 23:36:45 (PST)
+Last modified: 2026-12-31 23:49:44 (PST)
 
 > **NOTE:**
 >
@@ -109,7 +109,7 @@ A recursive function also uses memory, for the operations that wait until a call
 >
 > **Exercise 2 (Powers with an accumulator)** `(power 2 1000)` from [Example 1](#exm-recursive-power) reaches its base case with 1000 multiplications waiting, since it is a [linear recursive process](../chapters/recursive-functions.llms.md#def-linear-recursive-process).
 >
-> Define a function `(power-iter b n acc)` that returns $b^n$ times `acc`, and whose recursive call is a [tail call](../chapters/tail-recursion.llms.md#def-tail-call).
+> Define a function `(power-iter b n acc)` that returns $b^n$ times `acc`, and whose [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) is a [tail call](../chapters/tail-recursion.llms.md#def-tail-call).
 
 > **NOTE:**
 >
@@ -153,7 +153,7 @@ A recursive function also uses memory, for the operations that wait until a call
 
 > **NOTE:**
 >
-> *Remark 1* (The same time, less memory). `power-iter` in [Solution 2](#sol-power-iter) does $n$ multiplications, as `power` in [Example 1](#exm-recursive-power) does. It has none waiting at any step, so Racket runs it in the same amount of [stack](https://en.wikipedia.org/wiki/Call_stack) memory for every $n$. A [tail call](../chapters/tail-recursion.llms.md#def-tail-call) saves memory here, not multiplications. Doing fewer multiplications takes a different way to find the power.
+> *Remark 1* (The same time, less memory). `power-iter` in [Solution 2](#sol-power-iter) does $n$ multiplications, as `power` in [Example 1](#exm-recursive-power) does. It has none waiting at any step, so the [call stack](../chapters/tail-recursion.llms.md#def-call-stack) in Racket stays the same size for every $n$. A [tail call](../chapters/tail-recursion.llms.md#def-tail-call) saves memory here, not multiplications. Doing fewer multiplications takes a different way to find the power.
 
 > **NOTE:**
 >
