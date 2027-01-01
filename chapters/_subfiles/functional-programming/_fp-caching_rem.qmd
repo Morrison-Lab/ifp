@@ -1,0 +1,11 @@
+::: {#rem-fp-caching}
+#### Storing results for later
+
+A pure function returns the same value whenever it is called with the same arguments,
+so a program can store each result and look it up instead of computing it again.
+This technique is called [memoization](https://en.wikipedia.org/wiki/Memoization);
+the R package [memoise](https://memoise.r-lib.org/) does it for any R function.
+A function with [side effects](#def-side-effect) cannot be cached that way,
+because skipping a call would skip its side effects.
+
+:::

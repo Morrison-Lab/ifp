@@ -1,0 +1,9 @@
+::: {.reading #read-functional-scheme title="Racket and Scheme"}
+- Racket's tutorial [*Quick: An Introduction to Racket with Pictures*](https://docs.racket-lang.org/quick/)
+  is a short first tour of the language, built on drawing pictures.
+- Dorai Sitaram's [*Teach Yourself Scheme in Fixnum Days*](https://ds26gte.github.io/tyscheme/),
+  free online, is a short, practical introduction to [Scheme](https://www.scheme.org/), the language Racket grew from.
+  Its Chapters 2 to 6 cover data types, procedures, conditionals, local [variables](#def-variable) and recursion,
+  including mapping a procedure across a list;
+  its later chapters go on to macros, continuations and other features this course does not use.
+:::

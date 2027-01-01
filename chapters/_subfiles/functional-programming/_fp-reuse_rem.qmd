@@ -1,0 +1,11 @@
+::: {#rem-fp-reuse}
+#### Reusing small functions
+
+Small functions combine into larger ones, by [composition](@mcs:def-composition)
+and by higher-order functions such as [`map`](#exm-map-filter) and [`filter`](#exm-filter).
+@hughes1989why argued that this is the main strength of the style:
+higher-order functions and [lazy evaluation](lazy-evaluation.qmd)
+let a program be split into small, reusable parts,
+and "modularity is the key to successful programming".
+
+:::

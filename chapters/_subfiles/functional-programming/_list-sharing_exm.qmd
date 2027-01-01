@@ -1,0 +1,17 @@
+::: {#exm-list-sharing}
+#### The new list shares the end of the old one
+
+<!-- no-figure: the example is one comparison -->
+
+In @exm-list-update, `list-set` makes new pairs only up to the change.
+The new [list](@mcs:def-list) `ys` shares the part after the change with the old list `xs`.
+[`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29)
+tests whether two values are the same object in memory,
+and `(rest (rest xs))` is the list holding only `9`:
+
+```{racket}
+#| code-fold: false
+(eq? (rest (rest xs)) (rest (rest ys)))
+```
+
+:::

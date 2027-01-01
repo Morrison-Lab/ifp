@@ -1,0 +1,11 @@
+::: {#rem-fp-time-bounds}
+#### The least extra time a pure program needs
+
+@pippenger1997pure proved that some of the extra time that a [program](#def-program) needs when it never changes a value cannot be avoided.
+He gave a task that a Lisp program with changeable pairs does in $n$ steps,
+and showed that a pure Lisp program that evaluates eagerly needs [$\Theta(n \log n)$](@mcs:def-big-theta) steps for it,
+when the program must answer each input before reading the next.
+@bird1997haste then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](lazy-evaluation.qmd),
+and @okasaki1998purely designs pure data structures that come close to their changeable counterparts.
+
+:::

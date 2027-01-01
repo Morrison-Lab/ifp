@@ -1,0 +1,7 @@
+::: {#rem-fp-sequence-of-changes}
+#### Algorithms that are sequences of changes
+
+Some [algorithms](@mcs:def-algorithm) are written most naturally as a sequence of changes,
+such as shuffling an array in place or updating a table of counts.
+
+:::

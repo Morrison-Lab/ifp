@@ -32,7 +32,17 @@ The [Introduction](functional-programming.qmd) page stated [four ideas behind fu
 including that [values do not change](#rem-fp-ideas-values) and that [programs are mathematics](#rem-fp-ideas-mathematics).
 This section compares what the ideas do well with what they do less well.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_list-update_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_list-sharing_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_copy-on-modify_rem.qmd >}}
 
 {{< slidebreak >}}
 
@@ -40,11 +50,89 @@ This section compares what the ideas do well with what they do less well.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_fp-substitution_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-proofs_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-testing_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-reuse_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-parallel_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-caching_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-sharing_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fp-costs_rem.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_fp-time_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-time-bounds_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-memory_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-state_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-tracked-state_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-deep-recursion_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_r-deep-recursion_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-learning_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-sequence-of-changes_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fp-mixed_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fp-borrowed-tools_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_julia-functional_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_r-functional_rem.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_fp-mixed_videos.qmd >}}
 
@@ -83,6 +171,22 @@ This section compares what the ideas do well with what they do less well.
 # Further reading
 
 {{< include _subfiles/functional-programming/_functional_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-scheme_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-design_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-data_reading.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_functional-r_reading.qmd >}}
 
 {{< slidebreak >}}
 

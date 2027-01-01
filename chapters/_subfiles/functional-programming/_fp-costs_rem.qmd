@@ -1,56 +1,12 @@
 ::: {#rem-fp-costs}
-#### What functional programming does less well
+#### The costs of functional programming
 
-- Time.
-  Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array.
-  Without changing values, a program builds a new structure instead,
-  and copies the part before the change, as `list-set` does in @exm-list-update.
-  @pippenger1997pure proved that some of this extra time cannot be avoided.
-  He gave a task that a Lisp program with changeable pairs does in $n$ steps,
-  and showed that a pure Lisp program that evaluates eagerly needs [$\Theta(n \log n)$](@mcs:def-big-theta) steps for it,
-  when the program must answer each input before reading the next.
-  @bird1997haste then solved the same task in $n$ steps with a pure program that uses [lazy evaluation](lazy-evaluation.qmd),
-  and @okasaki1998purely designs pure data structures that come close to their changeable counterparts.
-- Memory.
-  Each new value takes new memory,
-  so a pure program creates more short-lived values than one that changes values in place.
-  A [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) must find and free the old values that nothing uses any more.
-  Garbage collection takes time and can pause a program at moments it does not choose.
-- Input, output and state.
-  A program is useful only if it does at least one of these:
+[Programs](#def-program) that never change a value can have these costs:
 
-  - reads input;
-  - prints;
-  - saves files;
-  - talks to other programs.
-
-  Each of these is a [side effect](#def-side-effect).
-  A program that tracks something that changes,
-  such as a bank balance or the board in a game,
-  must pass the current state into each function and return the new state,
-  which takes more code than changing a [variable](#def-variable).
-  @hudak1989conception lists input, output and state-oriented computation
-  among the open research areas of functional languages.
-- Deep recursion.
-  A loop written as recursion makes one nested call per step.
-  A language that does not reuse memory for [tail calls](tail-recursion.qmd)
-  keeps every step's call open until the steps after it finish,
-  so a long input can use up the memory set aside for the [call stack](#def-call-stack).
-  R is one such language:
-  it stops with an error once evaluation nests deeper than its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html) allows,
-  which is 5000 expressions by default,
-  tail calls included,
-  unless the function uses the experimental [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) of R 4.4 and later.
-  Racket [reuses that memory for tail calls](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29).
-  An error deep in a recursion also prints a long list of nested calls to read.
-- Learning.
-  A programmer used to changing variables in loops can find these unfamiliar at first:
-
-  - recursion;
-  - higher-order functions;
-  - functions as values.
-
-  Some algorithms are also written most naturally as a sequence of changes,
-  such as shuffling an array in place or updating a table of counts.
+- extra time;
+- extra memory;
+- more code for input, output, and state;
+- errors in deep [recursion](@mcs:def-recursive-algorithm);
+- time to learn the style.
 
 :::

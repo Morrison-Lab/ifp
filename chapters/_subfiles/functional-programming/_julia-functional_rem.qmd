@@ -1,0 +1,11 @@
+::: {#rem-julia-functional}
+#### Functional tools in Julia
+
+In [Julia](https://julialang.org/), [functions](#def-program-function) are values too:
+the manual covers [anonymous functions](https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions),
+[composition and piping](https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping) with `∘` and `|>`,
+and [applying a function to each element](https://docs.julialang.org/en/v1/manual/functions/#man-vectorized) with a dot, as in `f.(xs)`.
+Julia also [marks a function that changes its arguments](https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing) with a name ending in `!`, such as `sort!`,
+so a reader can tell at the call which functions are not pure.
+
+:::

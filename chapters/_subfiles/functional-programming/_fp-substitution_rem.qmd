@@ -1,0 +1,9 @@
+::: {#rem-fp-substitution}
+#### Reasoning about one piece at a time
+
+An expression built from pure functions [can be replaced by its value anywhere](#rem-replace-by-value),
+a property called [referential transparency](https://en.wikipedia.org/wiki/Referential_transparency).
+So a reader can work out what code does one piece at a time,
+as in [evaluation by substitution](#exm-racket-substitution).
+
+:::

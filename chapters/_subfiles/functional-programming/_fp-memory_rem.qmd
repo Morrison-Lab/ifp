@@ -1,0 +1,9 @@
+::: {#rem-fp-memory}
+#### The memory for new values
+
+Each new value takes new memory,
+so a pure program creates more short-lived values than one that changes values in place.
+A [garbage collector](https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)) must find and free the old values that nothing uses any more.
+Garbage collection takes time and can pause a program at moments it does not choose.
+
+:::

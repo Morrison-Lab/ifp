@@ -19,17 +19,6 @@ xs
 ys
 ```
 
-`list-set` makes new pairs only up to the change.
-The new list shares the part after the change with the old one.
-[`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29)
-tests whether two values are the same object in memory,
-and `(rest (rest xs))` is the list holding only `9`:
-
-```{racket}
-#| code-fold: false
-(eq? (rest (rest xs)) (rest (rest ys)))
-```
-
 ## R
 
 R's [`replace()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/replace.html)
@@ -42,12 +31,6 @@ ys <- replace(xs, 2, 70)
 xs
 ys
 ```
-
-An R vector is one block of memory, so R copies all of `xs` to make `ys`,
-and the two share nothing.
-Even the assignment `ys[2] <- 70` leaves any other name for the old vector unchanged,
-because R copies a vector before it changes one that is shared,
-a rule @wickham2019advanced calls [copy-on-modify](https://adv-r.hadley.nz/names-values.html#copy-on-modify).
 
 :::
 
