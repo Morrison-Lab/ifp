@@ -3,7 +3,8 @@
 
 <!-- one-point-remark-ok: the last paragraph explains the R code above it -->
 
-The `curry-two` of @sol-curry-two also works on `+`, which is a [function](@mcs:def-function) of two numbers here:
+The `curry-two` of @sol-curry-two also works on `+`,
+which is a [function](@mcs:def-function) of two numbers here:
 
 :::: {.panel-tabset group="language"}
 
