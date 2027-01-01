@@ -15,7 +15,7 @@ This call of the `speed` in @exm-speed leaves out the names:
 (speed 10 2)
 ```
 
-Each [parameter](#def-racket-define) has a keyword and no default value,
+Neither keyword [parameter](#def-racket-define) has a default,
 so a call must write both keywords.
 
 ## R
