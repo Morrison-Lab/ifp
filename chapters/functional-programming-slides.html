@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 18:57:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 19:08:50 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><!-- Runs each `python` chunk as a program of its own, with the system's python3.
@@ -410,7 +410,7 @@ Include this file once, near the top of a chapter, before its first python chunk
 </section><section class="slide level2"><div class="videos">
 <p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
-</section><section class="slide level2"></section></section><section><section id="sec-paradigms" class="title-slide slide level1 center" data-number="2"><h1>
+</section></section><section><section id="sec-paradigms" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Comparing functional programming with other paradigms</h1>
 
 </section><section class="slide level2"><p>This section compares four <a href="#/def-programming-paradigm">paradigms</a>, with one main <a href="#/def-program">program</a> for each. Each main program adds the numbers 3, 1, and 4. Compare what the programs are made of. The numbered notes under each one say what its code does, and later pages teach the Racket in the first one. Three of the programs also have a Python version and an R version, for readers who know those languages. Comments in Python and R start with <code>#</code>, and comments in Racket start with <code>;</code>.</p>
@@ -1058,7 +1058,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <p><span class="proof-title"><em>Remark 12</em> (Teaching languages by paradigm). </span><span class="citation" data-cites="krishnamurthi2008teaching">Krishnamurthi <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span> argues that courses should stop teaching languages by <a href="#/def-programming-paradigm">paradigm</a>, because the designers of modern languages do not respect the categories. The comparison in <a href="#/tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> is of four small <a href="#/def-program">programs</a>, each written to show one style. It does not sort languages.</p>
 </div>
 <p>What <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> does well and what it does less well are compared in the section <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> once the notes have taught the ideas that the comparison uses.</p>
-</section><section class="slide level2"></section></section><section><section id="sec-von-neumann-style" class="title-slide slide level1 center" data-number="3"><h1>
+</section></section><section><section id="sec-von-neumann-style" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Criticizing the von Neumann style</h1>
 
 </section><section class="slide level2"><p>The <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> changes a variable once for each number. Such changes are typical of one style of <a href="#/def-imperative-programming">imperative programming</a>. <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> criticized that style.</p>
@@ -1127,7 +1127,7 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 </section><section class="slide level2"><div id="rem-backus-alternative" class="proof remark">
 <p><span class="proof-title"><em>Remark 15</em> (Backus’s combining forms). </span>Backus’s alternative to the <a href="#/def-von-neumann-style">von Neumann style</a> was a style built on what he called <a href="#/def-combining-form">combining forms</a>. Most of the combining forms that he chose build a <a href="../chapters/writing-functions.html#def-program-function">function</a> from other ones, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> so they are <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order functions</a>, which a later page defines. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> The style has an algebra for transforming <a href="#/def-program">programs</a> “in much the same way one transforms equations in high school algebra” <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
-</section><section class="slide level2"></section></section><section><section id="how-these-notes-are-organized" class="title-slide slide level1 center" data-number="4"><h1>
+</section></section><section><section id="how-these-notes-are-organized" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Navigating the chapters</h1>
 
 </section><section class="slide level2"><p>Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in R, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
