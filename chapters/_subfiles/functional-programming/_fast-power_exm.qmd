@@ -41,7 +41,8 @@ fast_power(2, 10)
 ```
 
 In R, `n %% 2` is the remainder of `n` divided by 2,
-which is 0 when `n` is even.
+which is 0
+when `n` is even.
 
 :::::
 

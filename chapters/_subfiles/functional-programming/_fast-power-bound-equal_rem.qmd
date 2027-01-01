@@ -1,9 +1,9 @@
 ::: {#rem-fast-power-bound-equal}
 #### The exponents where the count equals the bound
 
-In @fig-fast-power-bound, the count equals the bound at $n$ equal to `r knitr::combine_words(exponents[counts == bound])`.
+In @fig-fast-power-bound, the multiplication count of `fast-power` equals the bound at $n$ equal to `r knitr::combine_words(exponents[counts == bound])`.
 Halving any of these [integers](@mcs:def-integers) and rounding down gives an odd number
 until it reaches 1,
-so `fast-power` multiplies by $b$ before every squaring.
+so `fast-power` multiplies by the base $b$ before every squaring.
 
 :::

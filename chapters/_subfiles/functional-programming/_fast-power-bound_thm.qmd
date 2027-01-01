@@ -17,7 +17,7 @@ $$ {#eq-fast-power-bound}
 ::: proof
 #### The recurrence relation
 
-@exm-fast-power gives an initial value and a [recurrence relation](@mcs:def-recurrence-relation) for $M$:
+@exm-fast-power gives an initial value and a [recurrence relation](@mcs:def-recurrence-relation) for the multiplication count $M$:
 
 - $M(0) = 0$;
 - $M(n) = M(n/2) + 1$ when $n \ge 2$ is even;
@@ -31,16 +31,19 @@ when it holds for every integer $m \in \set{1, \ldots, n - 1}$.
 
 {{< slidebreak >}}
 
-::: {.proof name="the case where n is 1"}
+::: proof
+#### The case where $n$ is 1
 
-The two sides of @eq-fast-power-bound are equal when $n = 1$:
+The two sides of @eq-fast-power-bound are equal
+when $n = 1$:
 $M(1) = M(0) + 1 = 1$, and $2 \floor{\log_2 1} + 1 = 2 \cdot 0 + 1 = 1$.
 
 :::
 
 {{< slidebreak >}}
 
-::: {.proof name="the case where n is even"}
+::: proof
+#### The case where $n$ is even
 
 Let $n \ge 2$ be even,
 and suppose @eq-fast-power-bound holds for every [integer](@mcs:def-integers) $m \in \set{1, \ldots, n - 1}$.
@@ -67,7 +70,8 @@ $$ {#eq-fast-power-even}
 
 {{< slidebreak >}}
 
-::: {.proof name="the case where n is odd and at least 3"}
+::: proof
+#### The case where $n$ is odd and at least 3
 
 Let $n \ge 3$ be odd,
 and suppose @eq-fast-power-bound holds for every [integer](@mcs:def-integers) $m \in \set{1, \ldots, n - 1}$.
@@ -94,7 +98,8 @@ $$ {#eq-fast-power-odd-first}
 
 {{< slidebreak >}}
 
-::: {.proof name="the case where n is odd, from k back to n"}
+::: proof
+#### The case where $n$ is odd, from $k$ back to $n$
 
 Let $n \ge 3$ be an odd [integer](@mcs:def-integers) and $k = (n - 1)/2$.
 When @eq-fast-power-bound holds for every integer $m \in \set{1, \ldots, n - 1}$,
@@ -120,7 +125,8 @@ $$ {#eq-fast-power-odd}
 
 {{< slidebreak >}}
 
-::: {.proof name="conclusion"}
+::: proof
+#### Conclusion
 
 The three cases, $n = 1$, $n$ even, and $n$ odd with $n \ge 3$, cover every [integer](@mcs:def-integers) $n \ge 1$.
 In each case @eq-fast-power-bound holds for $n$,
