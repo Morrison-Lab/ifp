@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2027-01-01 10:20:49 (PST)
+Last modified: 2027-01-01 11:58:13 (PST)
 
 > **NOTE:**
 >
@@ -335,6 +335,40 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
+> **Exercise 4 (A call inside a call)**  
+>
+> A [program](../chapters/functional-programming.llms.md#def-program) defines this [function](#def-program-function):
+>
+> Show code
+>
+> ``` racket
+> (define (double x) (* 2 x))
+> ```
+>
+> What is the value of `(double (+ 1 (double 3)))`?
+>
+> 1.  $14$
+> 2.  $13$
+> 3.  $8$
+> 4.  $7$
+
+> **NOTE:**
+>
+> *Solution 4*. (a). Work from the inside out: `(double 3)` is 6, then [`(+ 1 6)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation") is 7, and then `(double 7)` is 14.
+>
+> Show code
+>
+> ``` racket
+> (double (+ 1 (double 3)))
+> ; 14
+> ```
+>
+> - Choice (b) doubles 3 twice and then adds 1.
+> - Choice (c) skips the inner call, and finds `(double (+ 1 3))`.
+> - Choice (d) stops before the outer call.
+
+> **NOTE:**
+>
 > *Remark 8* (Methods). In [object-oriented programming](../chapters/functional-programming.llms.md#def-object-oriented-programming), a **method** [\[13\]](#ref-wikipedia_method_programming) is a [program function](#def-program-function) that belongs to a class of objects. In R, calling a generic function such as [`print`](https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29 "print in the Racket documentation") or `summary` on an object runs the method for that object’s class: `summary` of a numeric vector reports its quartiles and mean, while `summary` of a factor counts the elements at each level:
 >
 > ``` downlit
@@ -356,7 +390,7 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
+> **Exercise 5 (Choosing a case)** A museum sets its ticket price, in dollars, by age:
 >
 > ``` racket
 > (define (ticket-price age)
@@ -369,7 +403,7 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
-> *Solution 4*. Racket returns the value beside the first true test:
+> *Solution 5*. Racket returns the value beside the first true test:
 >
 > - `(ticket-price 4)` returns 0, since $4 < 5$.
 > - `(ticket-price 5)` returns 8: $5 < 5$ is false, but $5 < 18$ is true.
@@ -380,7 +414,7 @@ Last modified: 2027-01-01 10:20:49 (PST)
 >
 > **Example 9 (Running the four calls)**  
 >
-> Racket returns the values that [Solution 4](#sol-ticket-price) finds by hand:
+> Racket returns the values that [Solution 5](#sol-ticket-price) finds by hand:
 >
 > ``` racket
 > (ticket-price 4)
@@ -395,11 +429,11 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 5 (The ticket price by cases)** Continuing from [Exercise 4](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
+> **Exercise 6 (The ticket price by cases)** Continuing from [Exercise 5](#exr-ticket-price), write `ticket-price` as a mathematical [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $p$ defined by cases, for a whole number of years $a \ge 0$.
 
 > **NOTE:**
 >
-> *Solution 5*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
+> *Solution 6*. In `ticket-price`, Racket reaches the second test only when the first test is false, so the condition for the second case is $5 \le a < 18$ rather than $a < 18$:
 >
 > $$p(a) =
 > \begin{cases}
@@ -498,7 +532,7 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
-> **Exercise 6 (Ordering the cases of a `cond`)** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
+> **Exercise 7 (Ordering the cases of a `cond`)** Here, in shuffled order, are the lines of a definition of `(letter-grade score)`, a function that returns `"A"` for a score of at least 90, `"B"` for at least 80, `"C"` for at least 70, and `"F"` otherwise:
 >
 > Show code
 >
@@ -514,7 +548,7 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. In a correct order, the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") line comes first, and the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line comes last, since it closes the [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") and the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). The three tests go from the highest bound down:
+> *Solution 7*. In a correct order, the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") line comes first, and the [`else`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29 "else in the Racket documentation") line comes last, since it closes the [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation") and the [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). The three tests go from the highest bound down:
 >
 > Show code
 >
@@ -537,7 +571,7 @@ Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
-> *Remark 10* (The order of the tests matters). In `letter-grade` from [Exercise 6](#exr-letter-grade-parsons), the test for the highest bound has to come first, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
+> *Remark 10* (The order of the tests matters). In `letter-grade` from [Exercise 7](#exr-letter-grade-parsons), the test for the highest bound has to come first, because [`cond` returns the value beside the first true test](#def-cond). With `[(>= score 70) "C"]` first, a score of 95 would pass that test and get `"C"`.
 
 # Definitions on this page
 

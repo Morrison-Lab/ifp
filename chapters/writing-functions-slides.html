@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 10:20:49 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:58:13 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -630,15 +630,44 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 </section><section class="slide level2"><div class="videos">
 <p>Gerald Jay Sussman evaluates applications step by step with the substitution model in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=151s">Lecture 1B, from 2:31</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
+</section><section class="slide level2 scrollable"><div id="exr-call-inside-call" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (A call inside a call)</strong></span> &nbsp;</p>
+<!-- multipart-ok: the lettered lines are the options of one single-choice question -->
+<p>A <a href="../chapters/functional-programming.html#def-program">program</a> defines this <a href="#/def-program-function">function</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>double x<span class="op">)</span> <span class="op">(*</span> <span class="dv">2</span> x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>What is the value of <code>(double (+ 1 (double 3)))</code>?</p>
+<ol type="a">
+<li><span class="math inline">\(14\)</span></li>
+<li><span class="math inline">\(13\)</span></li>
+<li><span class="math inline">\(8\)</span></li>
+<li><span class="math inline">\(7\)</span></li>
+</ol>
+</div>
+</section><section class="slide level2"><div id="sol-call-inside-call" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>(a). Work from the inside out: <code>(double 3)</code> is 6, then <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29" class="racket-doc-link" title="+ in the Racket documentation"><code>(+ 1 6)</code></a> is 7, and then <code>(double 7)</code> is 14.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span>double <span class="op">(+</span> <span class="dv">1</span> <span class="op">(</span>double <span class="dv">3</span><span class="op">)))</span></span>
+<span id="cb12-2"><a aria-label="2"></a><span class="co">; 14</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<ul>
+<li>Choice (b) doubles 3 twice and then adds 1.</li>
+<li>Choice (c) skips the inner call, and finds <code>(double (+ 1 3))</code>.</li>
+<li>Choice (d) stops before the outer call.</li>
+</ul>
+</div>
 </section><section class="slide level2"><div id="rem-method" class="proof remark">
 <p><span class="proof-title"><em>Remark 8</em> (Methods). </span>In <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, a <strong>method</strong> <span class="citation" data-cites="wikipedia_method_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span> is a <a href="#/def-program-function">program function</a> that belongs to a class of objects. In R, calling a generic function such as <a href="https://docs.racket-lang.org/reference/Writing.html#%28def._%28%28quote._~23~25kernel%29._print%29%29" class="racket-doc-link" title="print in the Racket documentation"><code>print</code></a> or <code>summary</code> on an object runs the method for that object’s class: <code>summary</code> of a numeric vector reports its quartiles and mean, while <code>summary</code> of a factor counts the elements at each level:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span>
-<span id="cb11-2"><a aria-label="2"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="co">#&gt;       2       4       4       5       5      10</span></span>
-<span id="cb11-4"><a aria-label="4"></a><span class="fu">summary</span>(<span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"cat"</span>)))</span>
-<span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt; cat dog </span></span>
-<span id="cb11-6"><a aria-label="6"></a><span class="co">#&gt;   2   1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">summary</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">10</span>))</span>
+<span id="cb13-2"><a aria-label="2"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb13-3"><a aria-label="3"></a><span class="co">#&gt;       2       4       4       5       5      10</span></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="fu">summary</span>(<span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"cat"</span>)))</span>
+<span id="cb13-5"><a aria-label="5"></a><span class="co">#&gt; cat dog </span></span>
+<span id="cb13-6"><a aria-label="6"></a><span class="co">#&gt;   2   1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>So which code runs depends on the class of the argument, not only on the function’s name.</p>
 <!-- one-point-remark-ok: the second part shows what the definition of a method implies for which code runs -->
@@ -660,17 +689,17 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 <span class="header-section-number">3</span> Cases</h1>
 
 </section><section class="slide level2"><div id="exr-ticket-price" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Choosing a case)</strong></span> A museum sets its ticket price, in dollars, by age:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
-<span id="cb12-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
-<span id="cb12-3"><a aria-label="3"></a>        <span class="op">[(&lt;</span> age <span class="dv">18</span><span class="op">)</span> <span class="dv">8</span><span class="op">]</span></span>
-<span id="cb12-4"><a aria-label="4"></a>        <span class="op">[</span><span class="kw">else</span> <span class="dv">12</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>ticket-price age<span class="op">)</span></span>
+<span id="cb14-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&lt;</span> age <span class="dv">5</span><span class="op">)</span> <span class="dv">0</span><span class="op">]</span></span>
+<span id="cb14-3"><a aria-label="3"></a>        <span class="op">[(&lt;</span> age <span class="dv">18</span><span class="op">)</span> <span class="dv">8</span><span class="op">]</span></span>
+<span id="cb14-4"><a aria-label="4"></a>        <span class="op">[</span><span class="kw">else</span> <span class="dv">12</span><span class="op">]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Each line in square brackets pairs a test with a value. Evaluate <code>(ticket-price 4)</code>, <code>(ticket-price 5)</code>, <code>(ticket-price 17)</code>, and <code>(ticket-price 70)</code> by hand.</p>
 </div>
 </section><section class="slide level2"><div id="sol-ticket-price" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>Racket returns the value beside the first true test:</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span>Racket returns the value beside the first true test:</p>
 <ul>
 <li>
 <code>(ticket-price 4)</code> returns 0, since <span class="math inline">\(4 &lt; 5\)</span>.</li>
@@ -686,23 +715,23 @@ Figure&nbsp;2: The steps that evaluate <code>(h 5)</code>, each labeled by its r
 <p><span class="theorem-title"><strong>Example 9 (Running the four calls)</strong></span> &nbsp;</p>
 <!-- no-figure: the example is the output of four calls -->
 <!-- check-example-placement: allow: the calls check the solution just before, which is too long for one slide with them -->
-<p>Racket returns the values that <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;4</a> finds by hand:</p>
+<p>Racket returns the values that <a href="#/sol-ticket-price" class="quarto-xref">Solution&nbsp;5</a> finds by hand:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span>ticket-price <span class="dv">4</span><span class="op">)</span></span>
-<span id="cb13-2"><a aria-label="2"></a><span class="co">; 0</span></span>
-<span id="cb13-3"><a aria-label="3"></a><span class="op">(</span>ticket-price <span class="dv">5</span><span class="op">)</span></span>
-<span id="cb13-4"><a aria-label="4"></a><span class="co">; 8</span></span>
-<span id="cb13-5"><a aria-label="5"></a><span class="op">(</span>ticket-price <span class="dv">17</span><span class="op">)</span></span>
-<span id="cb13-6"><a aria-label="6"></a><span class="co">; 8</span></span>
-<span id="cb13-7"><a aria-label="7"></a><span class="op">(</span>ticket-price <span class="dv">70</span><span class="op">)</span></span>
-<span id="cb13-8"><a aria-label="8"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(</span>ticket-price <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb15-2"><a aria-label="2"></a><span class="co">; 0</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="op">(</span>ticket-price <span class="dv">5</span><span class="op">)</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="co">; 8</span></span>
+<span id="cb15-5"><a aria-label="5"></a><span class="op">(</span>ticket-price <span class="dv">17</span><span class="op">)</span></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="co">; 8</span></span>
+<span id="cb15-7"><a aria-label="7"></a><span class="op">(</span>ticket-price <span class="dv">70</span><span class="op">)</span></span>
+<span id="cb15-8"><a aria-label="8"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="exr-ticket-price-cases" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;4</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (The ticket price by cases)</strong></span> Continuing from <a href="#/exr-ticket-price" class="quarto-xref">Exercise&nbsp;5</a>, write <code>ticket-price</code> as a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(p\)</span> defined by cases, for a whole number of years <span class="math inline">\(a \ge 0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-ticket-price-cases" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>In <code>ticket-price</code>, Racket reaches the second test only when the first test is false, so the condition for the second case is <span class="math inline">\(5 \le a &lt; 18\)</span> rather than <span class="math inline">\(a &lt; 18\)</span>:</p>
 <p><span id="eqn-ddeadbd0" class="equation-anchor-auto"><span class="math display">\[
 p(a) =
 \begin{cases}
@@ -732,10 +761,10 @@ x &amp; \text{otherwise}
 \end{cases}
 \]</span></span> has two cases, so <a href="#/def-if-cond">one <code>if</code></a> is enough:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb14-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
-<span id="cb14-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb14-3"><a aria-label="3"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
-<span id="cb14-4"><a aria-label="4"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>absolute x<span class="op">)</span></span>
+<span id="cb16-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(&lt;</span> x <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb16-3"><a aria-label="3"></a>      <span class="op">(-</span> x<span class="op">)</span></span>
+<span id="cb16-4"><a aria-label="4"></a>      x<span class="op">))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Racket already has this function, under the name <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._abs%29%29" class="racket-doc-link" title="abs in the Racket documentation"><code>abs</code></a>.</p>
 <!-- local-definition-ok: this example computes the absolute value in Racket with `if`; the mds example works values out by hand -->
@@ -743,10 +772,10 @@ x &amp; \text{otherwise}
 </section><section class="slide level2"><div id="exm-absolute-value-call" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Calling <code>absolute</code>)</strong></span> Applied to <span class="math inline">\(-7\)</span> and to <span class="math inline">\(2\)</span>, the function of <a href="#/exm-absolute-value" class="quarto-xref">Example&nbsp;10</a> returns their absolute values:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb15-1"><a aria-label="1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
-<span id="cb15-2"><a aria-label="2"></a><span class="co">; 7</span></span>
-<span id="cb15-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
-<span id="cb15-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a><span class="op">(</span>absolute -<span class="dv">7</span><span class="op">)</span></span>
+<span id="cb17-2"><a aria-label="2"></a><span class="co">; 7</span></span>
+<span id="cb17-3"><a aria-label="3"></a><span class="op">(</span>absolute <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb17-4"><a aria-label="4"></a><span class="co">; 2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-branch" class="theorem definition">
@@ -776,49 +805,49 @@ Figure&nbsp;3: The two <a href="#/def-branch">branches</a> of <a href="https://d
 <p><span class="theorem-title"><strong>Definition 11 (<code>cond</code>)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a special form of Racket, defined by how it evaluates, with no mathematical form -->
 <p>The <a href="#/def-racket-expression">expression</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
-<span id="cb16-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
-<span id="cb16-3"><a aria-label="3"></a>      ...</span>
-<span id="cb16-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">cond</span> <span class="op">[</span>test1 a1<span class="op">]</span></span>
+<span id="cb18-2"><a aria-label="2"></a>      <span class="op">[</span>test2 a2<span class="op">]</span></span>
+<span id="cb18-3"><a aria-label="3"></a>      ...</span>
+<span id="cb18-4"><a aria-label="4"></a>      <span class="op">[</span><span class="kw">else</span> an<span class="op">])</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>evaluates the tests in order and returns the value of the expression beside the first true one, or the value of <code>an</code> if none is true. Like a function defined by cases in mathematics, each case of a <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> applies only when every case before it fails.</p>
 </div>
 </section><section class="slide level2"><div id="rem-if-cond-special" class="proof remark">
 <p><span class="proof-title"><em>Remark 9</em> (<code>if</code> and <code>cond</code> are not applications). </span><a href="#/def-if-cond"><code>if</code></a> and <a href="#/def-cond"><code>cond</code></a> look like <a href="#/def-racket-expression">applications</a>, but they are not: an application <a href="#/rem-evaluation">evaluates all of its operands</a>, while <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> and <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> evaluate only the tests they need and the one <a href="#/def-branch">branch</a> they return. <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._and%29%29" class="racket-doc-link" title="and in the Racket documentation"><code>and</code></a>, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> and <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> are not applications either.</p>
 </div>
 </section><section class="slide level2"><div id="exr-letter-grade-parsons" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Ordering the cases of a <code>cond</code>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Ordering the cases of a <code>cond</code>)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(letter-grade score)</code>, a function that returns <code>"A"</code> for a score of at least 90, <code>"B"</code> for at least 80, <code>"C"</code> for at least 70, and <code>"F"</code> otherwise:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
-<span id="cb17-2"><a aria-label="2"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
-<span id="cb17-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
-<span id="cb17-4"><a aria-label="4"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
-<span id="cb17-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb19-1"><a aria-label="1"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
+<span id="cb19-2"><a aria-label="2"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
+<span id="cb19-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
+<span id="cb19-4"><a aria-label="4"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
+<span id="cb19-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Give the order of these lines that makes <code>letter-grade</code> return those grades.</p>
 </div>
 </section><section class="slide level2"><div id="sol-letter-grade-parsons" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span>In a correct order, the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> line comes first, and the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line comes last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a>. The three tests go from the highest bound down:</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>In a correct order, the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> line comes first, and the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29" class="racket-doc-link" title="else in the Racket documentation"><code>else</code></a> line comes last, since it closes the <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29" class="racket-doc-link" title="cond in the Racket documentation"><code>cond</code></a> and the <a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a>. The three tests go from the highest bound down:</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
-<span id="cb18-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span>
-<span id="cb18-3"><a aria-label="3"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
-<span id="cb18-4"><a aria-label="4"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
-<span id="cb18-5"><a aria-label="5"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
-<span id="cb18-6"><a aria-label="6"></a></span>
-<span id="cb18-7"><a aria-label="7"></a><span class="op">(</span>letter-grade <span class="dv">95</span><span class="op">)</span></span>
-<span id="cb18-8"><a aria-label="8"></a><span class="co">; "A"</span></span>
-<span id="cb18-9"><a aria-label="9"></a><span class="op">(</span>letter-grade <span class="dv">85</span><span class="op">)</span></span>
-<span id="cb18-10"><a aria-label="10"></a><span class="co">; "B"</span></span>
-<span id="cb18-11"><a aria-label="11"></a><span class="op">(</span>letter-grade <span class="dv">70</span><span class="op">)</span></span>
-<span id="cb18-12"><a aria-label="12"></a><span class="co">; "C"</span></span>
-<span id="cb18-13"><a aria-label="13"></a><span class="op">(</span>letter-grade <span class="dv">42</span><span class="op">)</span></span>
-<span id="cb18-14"><a aria-label="14"></a><span class="co">; "F"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb20-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>letter-grade score<span class="op">)</span></span>
+<span id="cb20-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">cond</span> <span class="op">[(&gt;=</span> score <span class="dv">90</span><span class="op">)</span> <span class="st">"A"</span><span class="op">]</span></span>
+<span id="cb20-3"><a aria-label="3"></a>        <span class="op">[(&gt;=</span> score <span class="dv">80</span><span class="op">)</span> <span class="st">"B"</span><span class="op">]</span></span>
+<span id="cb20-4"><a aria-label="4"></a>        <span class="op">[(&gt;=</span> score <span class="dv">70</span><span class="op">)</span> <span class="st">"C"</span><span class="op">]</span></span>
+<span id="cb20-5"><a aria-label="5"></a>        <span class="op">[</span><span class="kw">else</span> <span class="st">"F"</span><span class="op">]))</span></span>
+<span id="cb20-6"><a aria-label="6"></a></span>
+<span id="cb20-7"><a aria-label="7"></a><span class="op">(</span>letter-grade <span class="dv">95</span><span class="op">)</span></span>
+<span id="cb20-8"><a aria-label="8"></a><span class="co">; "A"</span></span>
+<span id="cb20-9"><a aria-label="9"></a><span class="op">(</span>letter-grade <span class="dv">85</span><span class="op">)</span></span>
+<span id="cb20-10"><a aria-label="10"></a><span class="co">; "B"</span></span>
+<span id="cb20-11"><a aria-label="11"></a><span class="op">(</span>letter-grade <span class="dv">70</span><span class="op">)</span></span>
+<span id="cb20-12"><a aria-label="12"></a><span class="co">; "C"</span></span>
+<span id="cb20-13"><a aria-label="13"></a><span class="op">(</span>letter-grade <span class="dv">42</span><span class="op">)</span></span>
+<span id="cb20-14"><a aria-label="14"></a><span class="co">; "F"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-letter-grade-order" class="proof remark">
-<p><span class="proof-title"><em>Remark 10</em> (The order of the tests matters). </span>In <code>letter-grade</code> from <a href="#/exr-letter-grade-parsons" class="quarto-xref">Exercise&nbsp;6</a>, the test for the highest bound has to come first, because <a href="#/def-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
+<p><span class="proof-title"><em>Remark 10</em> (The order of the tests matters). </span>In <code>letter-grade</code> from <a href="#/exr-letter-grade-parsons" class="quarto-xref">Exercise&nbsp;7</a>, the test for the highest bound has to come first, because <a href="#/def-cond"><code>cond</code> returns the value beside the first true test</a>. With <code>[(&gt;= score 70) "C"]</code> first, a score of 95 would pass that test and get <code>"C"</code>.</p>
 </div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
