@@ -16,7 +16,7 @@ Functions defined inside other functions
 
 Published
 
-Last modified: 2027-01-01 00:10:07 (PST)
+Last modified: 2027-01-01 00:47:12 (PST)
 
 > **NOTE:**
 >
@@ -119,14 +119,14 @@ A [nested function](#def-nested-function) can use the names of the function arou
 >
 > The **scope** of a name is the part of a [program](../chapters/functional-programming.llms.md#def-program) where the name stands for what one definition gave it [\[1, Sec. 1.1.8\]](#ref-abelson1996structure), [\[4\]](#ref-wikipedia_scope), [\[5\]](#ref-wiktionary_scope).
 >
-> - The scope of a function’s [parameter](../chapters/writing-functions.llms.md#def-racket-define) is the body of that function.
+> - The scope of a function’s [parameter](../chapters/writing-functions.llms.md#def-parameter) is the body of that function.
 > - In Racket, the scope of a [nested function](#def-nested-function)’s name is the body of the function around it. In R, it is the part of that body after the line that defines the nested function.
 >
 > The body of a function includes every function nested in it, so a nested function can use the parameters of the function around it. There is one exception: when the nested function has a parameter with the same name, the name stands for that parameter inside the nested function.
 
 > **NOTE:**
 >
-> **Example 2 (A nested function that uses an outer parameter)** `two-item-total` adds a sales tax to the prices of two items, and returns their total. Its [nested function](#def-nested-function) `with-tax` has only the [parameter](../chapters/writing-functions.llms.md#def-racket-define) `price`. It also uses `tax-rate`, a parameter of `two-item-total`, whose [scope](#def-scope) includes the body of `with-tax`, as [Figure 2](#fig-scope-boxes) shows.
+> **Example 2 (A nested function that uses an outer parameter)** `two-item-total` adds a sales tax to the prices of two items, and returns their total. Its [nested function](#def-nested-function) `with-tax` has only the [parameter](../chapters/writing-functions.llms.md#def-parameter) `price`. It also uses `tax-rate`, a parameter of `two-item-total`, whose [scope](#def-scope) includes the body of `with-tax`, as [Figure 2](#fig-scope-boxes) shows.
 >
 > ## Racket
 >
@@ -164,7 +164,7 @@ A [nested function](#def-nested-function) can use the names of the function arou
 
 > **NOTE:**
 >
-> **Example 3 (Replacing the outer parameters first)** Evaluating `(two-item-total 10 20 1/10)` from [Example 2](#exm-two-item-total) starts as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define): each [parameter](../chapters/writing-functions.llms.md#def-racket-define) in the body is replaced by its argument, everywhere in the parameter’s [scope](#def-scope). The scope of `tax-rate` includes the definition of `with-tax`, where `tax-rate` becomes `1/10`:
+> **Example 3 (Replacing the outer parameters first)** Evaluating `(two-item-total 10 20 1/10)` from [Example 2](#exm-two-item-total) starts as in [Definition: Defining a function in Racket](../chapters/writing-functions.llms.md#def-racket-define): each [parameter](../chapters/writing-functions.llms.md#def-parameter) in the body is replaced by its argument, everywhere in the parameter’s [scope](#def-scope). The scope of `tax-rate` includes the definition of `with-tax`, where `tax-rate` becomes `1/10`:
 >
 > ``` racket
 > (define (with-tax price)
@@ -214,11 +214,11 @@ A [nested function](#def-nested-function) can use the names of the function arou
 > #> [1] 48
 > ```
 >
-> Rewrite `scaled-volume` so that the helper is a [nested function](#def-nested-function) with only one [parameter](../chapters/writing-functions.llms.md#def-racket-define).
+> Rewrite `scaled-volume` so that the helper is a [nested function](#def-nested-function) with only one [parameter](../chapters/writing-functions.llms.md#def-parameter).
 
 > **NOTE:**
 >
-> *Solution 1*. Define the helper inside `scaled-volume`. The nested helper does not need its own [parameter](../chapters/writing-functions.llms.md#def-racket-define) for the factor, because its body is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`:
+> *Solution 1*. Define the helper inside `scaled-volume`. The nested helper does not need its own [parameter](../chapters/writing-functions.llms.md#def-parameter) for the factor, because its body is in the [scope](#def-scope) of the parameter `factor` of `scaled-volume`:
 >
 > ## Racket
 >
@@ -256,7 +256,7 @@ A [nested function](#def-nested-function) can reuse a name that the function aro
 
 > **NOTE:**
 >
-> **Exercise 2 (Two parameters with the same name)** In this code, the outer function and the [nested function](#def-nested-function) each have a [parameter](../chapters/writing-functions.llms.md#def-racket-define) named `x`:
+> **Exercise 2 (Two parameters with the same name)** In this code, the outer function and the [nested function](#def-nested-function) each have a [parameter](../chapters/writing-functions.llms.md#def-parameter) named `x`:
 >
 > ## Racket
 >
@@ -306,17 +306,17 @@ A [nested function](#def-nested-function) can reuse a name that the function aro
 > #> [1] 21
 > ```
 >
-> Inside `g`, the name `x` stands for the [parameter](../chapters/writing-functions.llms.md#def-racket-define) of `g`, so `(g 2)` is [`(* 10 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation"), which is 20. In the last line of `f`, outside `g`, the name `x` stands for the parameter of `f`, which is 1. So replacing the parameter of `f` by 1 changes only that last line, and the sum is [`(+ 1 20)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation").
+> Inside `g`, the name `x` stands for the [parameter](../chapters/writing-functions.llms.md#def-parameter) of `g`, so `(g 2)` is [`(* 10 2)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation"), which is 20. In the last line of `f`, outside `g`, the name `x` stands for the parameter of `f`, which is 1. So replacing the parameter of `f` by 1 changes only that last line, and the sum is [`(+ 1 20)`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29 "+ in the Racket documentation").
 
 > **NOTE:**
 >
 > **Definition 3 (Shadowing)**  
 >
-> **Shadowing** is defining a name again inside the [scope](#def-scope) of an earlier definition of it [\[6\]](#ref-wikipedia_shadowing), [\[7\]](#ref-wiktionary_shadow). Listing a [parameter](../chapters/writing-functions.llms.md#def-racket-define) counts as defining its name. In the scope of the inner definition, the name stands for what that definition gave it, and the inner definition is said to shadow the outer one. So the scope of the outer definition leaves out the scope of the inner one.
+> **Shadowing** is defining a name again inside the [scope](#def-scope) of an earlier definition of it [\[6\]](#ref-wikipedia_shadowing), [\[7\]](#ref-wiktionary_shadow). Listing a [parameter](../chapters/writing-functions.llms.md#def-parameter) counts as defining its name. In the scope of the inner definition, the name stands for what that definition gave it, and the inner definition is said to shadow the outer one. So the scope of the outer definition leaves out the scope of the inner one.
 
 > **NOTE:**
 >
-> **Example 4 (The parameter `x` of `g`)** In [Exercise 2](#exr-same-name), the [parameter](../chapters/writing-functions.llms.md#def-racket-define) `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`. [Figure 4](#fig-shadowing) shows which parameter `x` stands for in each part of `f`.
+> **Example 4 (The parameter `x` of `g`)** In [Exercise 2](#exr-same-name), the [parameter](../chapters/writing-functions.llms.md#def-parameter) `x` of `g` [shadows](#def-shadowing) the parameter `x` of `f`. [Figure 4](#fig-shadowing) shows which parameter `x` stands for in each part of `f`.
 >
 > [![Two boxes, one inside the other. The outer box is the body of f, where x is the parameter of f. It holds the line (+ x (g 2)). The inner box is the body of g, where x is the parameter of g. It holds the line (\* 10 x).](nested-functions_files/figure-html/shadowing-plot-1.png)](nested-functions_files/figure-html/shadowing-plot-1.png "Figure 4: What x stands for in each part of f.")
 >

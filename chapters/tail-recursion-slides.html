@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:10:07 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:47:12 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -530,12 +530,12 @@ Figure&nbsp;2: Multiplications waiting at each Racket step.
 </section><section class="slide level2"><div id="def-accumulator" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Accumulator)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the role of a parameter in a program has no mathematical form -->
-<p>An <strong>accumulator</strong> of a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursive</a> function is a <a href="../chapters/writing-functions.html#def-racket-define">parameter</a> that carries the result so far from each call of the function to the next one <span class="citation" data-cites="wiktionary_accumulator"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>An <strong>accumulator</strong> of a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursive</a> function is a <a href="../chapters/writing-functions.html#def-parameter">parameter</a> that carries the result so far from each call of the function to the next one <span class="citation" data-cites="wiktionary_accumulator"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-accumulator" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The accumulator of <code>fact-iter</code>)</strong></span> &nbsp;</p>
 <!-- no-figure: the example says which of two parameters has a certain role -->
-<p>In <a href="#/exm-fact-iter" class="quarto-xref">Example&nbsp;3</a>, <code>acc</code> is an <a href="#/def-accumulator">accumulator</a>. As <a href="#/fig-fact-iter-acc" class="quarto-xref">Figure&nbsp;1</a> shows, it carries the product so far from each call to the next, and the last call returns it. The other <a href="../chapters/writing-functions.html#def-racket-define">parameter</a>, <code>n</code>, is not an accumulator, since it counts the numbers that are left to multiply.</p>
+<p>In <a href="#/exm-fact-iter" class="quarto-xref">Example&nbsp;3</a>, <code>acc</code> is an <a href="#/def-accumulator">accumulator</a>. As <a href="#/fig-fact-iter-acc" class="quarto-xref">Figure&nbsp;1</a> shows, it carries the product so far from each call to the next, and the last call returns it. The other <a href="../chapters/writing-functions.html#def-parameter">parameter</a>, <code>n</code>, is not an accumulator, since it counts the numbers that are left to multiply.</p>
 </div>
 </section><section class="slide level2"><div id="exr-sum-list-acc-parsons" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Ordering a sum with an accumulator)</strong></span> Here, in shuffled order, are the lines of a definition of <code>(sum-acc xs total)</code>, a function that returns <code>total</code> plus the sum of the numbers in the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> <code>xs</code>. The <a href="#/def-accumulator">accumulator</a> is <code>total</code>, and the <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a> is a <a href="#/def-tail-call">tail call</a>.</p>

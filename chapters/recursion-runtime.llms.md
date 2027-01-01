@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2027-01-01 00:10:07 (PST)
+Last modified: 2027-01-01 00:47:12 (PST)
 
 > **NOTE:**
 >
@@ -326,7 +326,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Exercise 5 (Bounding the multiplications of `fast-power`)** In [Example 3](#exm-fast-power), a call with an odd $n$ multiplies by $b$ and passes on an even number. A call with an even $n \ge 2$ squares and passes on half of $n$. Halving an integer $n \ge 1$ again and again, and rounding down each time, reaches 1 after $\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}$ steps, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2.
+> **Exercise 5 (Bounding the multiplications of `fast-power`)** In [Example 3](#exm-fast-power), a call with an odd $n$ multiplies by $b$ and passes on an even number. A call with an even $n \ge 2$ squares and passes on half of $n$. Halving an integer $n \ge 1$ again and again, and rounding down each time, reaches 1 after $\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}$ steps, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2.
 >
 > For $n \ge 1$, what is the largest number of multiplications that `(fast-power b n)` can do, in terms of $\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}$?
 
@@ -340,7 +340,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Theorem 1 (`fast-power` does at most** $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications) Let $M(n)$ be the number of multiplications that `(fast-power b n)` of [Example 3](#exm-fast-power) does. For every integer $n \ge 1$, `fast-power` does at most $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2:
+> **Theorem 1 (`fast-power` does at most** $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications) Let $M(n)$ be the number of multiplications that `(fast-power b n)` of [Example 3](#exm-fast-power) does. For every integer $n \ge 1$, `fast-power` does at most $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2:
 >
 > $$M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 > \tag{2}$$

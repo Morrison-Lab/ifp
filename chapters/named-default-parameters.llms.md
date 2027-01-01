@@ -16,7 +16,7 @@ Calls that leave arguments out, or say which is which
 
 Published
 
-Last modified: 2027-01-01 00:10:07 (PST)
+Last modified: 2027-01-01 00:47:12 (PST)
 
 > **NOTE:**
 >
@@ -32,7 +32,7 @@ Many calls of a function use the same value for one of its arguments.
 >
 > **Definition 1 (Default argument)**  
 >
-> A **default argument** is a value that a [parameter](../chapters/writing-functions.llms.md#def-racket-define) of a function takes when a call leaves out the argument for it [\[2\]](#ref-wikipedia_default_argument).
+> A **default argument** is a value that a [parameter](../chapters/writing-functions.llms.md#def-parameter) of a function takes when a call leaves out the argument for it [\[2\]](#ref-wikipedia_default_argument).
 >
 > - In Racket, [`(define (f x [y e]) body)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation") gives `y` the value of `e` as its default argument.
 > - In R, `f <- function(x, y = e) body` gives `y` a default argument too.
@@ -80,7 +80,7 @@ Many calls of a function use the same value for one of its arguments.
 
 > **NOTE:**
 >
-> **Exercise 1 (A default that depends on another argument)** A [default argument](#def-default-argument) can use the [parameters](../chapters/writing-functions.llms.md#def-racket-define) written before it. For a rectangle of width 3 and height 5, `(box-area 3 5)` is to return the area, 15. For a square, the width is enough, so `(box-area 3)` is to return 9.
+> **Exercise 1 (A default that depends on another argument)** A [default argument](#def-default-argument) can use the [parameters](../chapters/writing-functions.llms.md#def-parameter) written before it. For a rectangle of width 3 and height 5, `(box-area 3 5)` is to return the area, 15. For a square, the width is enough, so `(box-area 3)` is to return 9.
 >
 > Define `box-area` in Racket with one [`define`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"), and without [`if`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29 "if in the Racket documentation") or [`cond`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29 "cond in the Racket documentation").
 
@@ -123,13 +123,13 @@ When a function has several arguments, names make a call easier to read.
 >
 > **Definition 2 (Named parameter)**  
 >
-> A **named parameter** is a [parameter](../chapters/writing-functions.llms.md#def-racket-define) whose argument a call can mark with a name, so that the place of the argument in the call does not matter [\[3\]](#ref-wikipedia_named_parameter), [\[4\]](#ref-wiktionary_named_parameter).
+> A **named parameter** is a [parameter](../chapters/writing-functions.llms.md#def-parameter) whose argument a call can mark with a name, so that the place of the argument in the call does not matter [\[3\]](#ref-wikipedia_named_parameter), [\[4\]](#ref-wiktionary_named_parameter).
 
 > **NOTE:**
 >
 > *Remark 1* (Named parameters in Racket and in R). The two languages mark a [named parameter](#def-named-parameter) differently:
 >
-> - In Racket, the name is a keyword, which starts with `#:`. The keyword goes before the [parameter](../chapters/writing-functions.llms.md#def-racket-define) in the definition, and before its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) in a call.
+> - In Racket, the name is a keyword, which starts with `#:`. The keyword goes before the [parameter](../chapters/writing-functions.llms.md#def-parameter) in the definition, and before its [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) in a call.
 > - In R, the name is the parameter’s own name. A call of a function like the ones on this page can name any of its parameters: `y = 5` gives the argument 5 to the parameter `y`.
 
 > **NOTE:**
@@ -167,7 +167,7 @@ When a function has several arguments, names make a call easier to read.
 
 > **NOTE:**
 >
-> *Remark 2* (A keyword and its parameter). In the Racket definition of `speed` in [Example 3](#exm-speed), `#:time time` holds two names. The keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-racket-define) that the body uses.
+> *Remark 2* (A keyword and its parameter). In the Racket definition of `speed` in [Example 3](#exm-speed), `#:time time` holds two names. The keyword `#:time` is what a call writes, and `time` is the [parameter](../chapters/writing-functions.llms.md#def-parameter) that the body uses.
 
 > **NOTE:**
 >
@@ -190,7 +190,7 @@ When a function has several arguments, names make a call easier to read.
 > ;    2
 > ```
 >
-> Neither keyword [parameter](../chapters/writing-functions.llms.md#def-racket-define) has a default, so a call must write both keywords.
+> Neither keyword [parameter](../chapters/writing-functions.llms.md#def-parameter) has a default, so a call must write both keywords.
 >
 > ## R
 >
@@ -201,11 +201,11 @@ When a function has several arguments, names make a call easier to read.
 > #> [1] 5
 > ```
 >
-> R matches the two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) to the [parameters](../chapters/writing-functions.llms.md#def-racket-define) by their order.
+> R matches the two [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) to the [parameters](../chapters/writing-functions.llms.md#def-parameter) by their order.
 
 > **NOTE:**
 >
-> **Exercise 2 (One argument with a name and one without)** An R call can name some arguments and not others. For a function like the one below, R first gives each named argument to its [parameter](../chapters/writing-functions.llms.md#def-racket-define). Then it gives the other arguments, in order, to the parameters that are left. This function has two parameters:
+> **Exercise 2 (One argument with a name and one without)** An R call can name some arguments and not others. For a function like the one below, R first gives each named argument to its [parameter](../chapters/writing-functions.llms.md#def-parameter). Then it gives the other arguments, in order, to the parameters that are left. This function has two parameters:
 >
 > Show code
 >
@@ -219,7 +219,7 @@ When a function has several arguments, names make a call easier to read.
 
 > **NOTE:**
 >
-> *Solution 2*. The call in [Exercise 2](#exr-named-calls) names one argument, which makes `amount` 10. The 3 goes to the [parameter](../chapters/writing-functions.llms.md#def-racket-define) that is left, `start`, although it is second in the call. So the call returns $3 - 10 = -7$:
+> *Solution 2*. The call in [Exercise 2](#exr-named-calls) names one argument, which makes `amount` 10. The 3 goes to the [parameter](../chapters/writing-functions.llms.md#def-parameter) that is left, `start`, although it is second in the call. So the call returns $3 - 10 = -7$:
 >
 > Show code
 >
@@ -237,7 +237,7 @@ When a function has several arguments, names make a call easier to read.
 
 > **NOTE:**
 >
-> **Exercise 3 (Named parameters with defaults)** A keyword can also come before a [parameter](../chapters/writing-functions.llms.md#def-racket-define) that has a [default argument](#def-default-argument), as in [`(define (f x #:name [y e]) body)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). A shop sells most items one at a time, and with no discount. For three items at 8 dollars each and 4 dollars off the total, `(total 8 #:count 3 #:discount 4)` is to return 20. The call `(total 8)` is to return 8, and `(total 8 #:discount 1)` is to return 7.
+> **Exercise 3 (Named parameters with defaults)** A keyword can also come before a [parameter](../chapters/writing-functions.llms.md#def-parameter) that has a [default argument](#def-default-argument), as in [`(define (f x #:name [y e]) body)`](https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29 "define in the Racket documentation"). A shop sells most items one at a time, and with no discount. For three items at 8 dollars each and 4 dollars off the total, `(total 8 #:count 3 #:discount 4)` is to return 20. The call `(total 8)` is to return 8, and `(total 8 #:discount 1)` is to return 7.
 >
 > Define `total` in Racket so that all three calls return these values.
 

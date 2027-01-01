@@ -16,7 +16,7 @@ Taking arguments one at a time
 
 Published
 
-Last modified: 2027-01-01 00:10:07 (PST)
+Last modified: 2027-01-01 00:47:12 (PST)
 
 > **NOTE:**
 >
@@ -82,7 +82,7 @@ Some functions take one argument, and return a function that takes the next one.
 
 > **NOTE:**
 >
-> **Exercise 1 (Calls with the wrong number of arguments)** [Example 1](#exm-curried-area) defines `area` and its [curried](#def-currying) form `curried-area`. In Racket, each of these functions stops with an error when it gets more or fewer arguments than it has [parameters](../chapters/writing-functions.llms.md#def-racket-define).
+> **Exercise 1 (Calls with the wrong number of arguments)** [Example 1](#exm-curried-area) defines `area` and its [curried](#def-currying) form `curried-area`. In Racket, each of these functions stops with an error when it gets more or fewer arguments than it has [parameters](../chapters/writing-functions.llms.md#def-parameter).
 >
 > Which of `(area 3)`, `(curried-area 3)`, and `(curried-area 3 5)` stop with an error?
 
@@ -90,7 +90,7 @@ Some functions take one argument, and return a function that takes the next one.
 >
 > *Solution 1*. `(area 3)` and `(curried-area 3 5)` stop with an error:
 >
-> - `area` has two [parameters](../chapters/writing-functions.llms.md#def-racket-define), so it needs both sides at once;
+> - `area` has two [parameters](../chapters/writing-functions.llms.md#def-parameter), so it needs both sides at once;
 > - `curried-area` has only one parameter, `width`, so it cannot take the height in the same call.
 >
 > `(curried-area 3)` returns a function. Racket and R report these two errors:
@@ -313,7 +313,7 @@ A [curried](#def-currying) function helps when another function needs a function
 > #> [1] 9 8 7
 > ```
 >
-> The function `(curried-minus 10)` subtracts its argument from 10, not 10 from its argument. A [curried](#def-currying) function fixes its first argument first, so a function that subtracts 10 needs the two [parameters](../chapters/writing-functions.llms.md#def-racket-define) in the other order:
+> The function `(curried-minus 10)` subtracts its argument from 10, not 10 from its argument. A [curried](#def-currying) function fixes its first argument first, so a function that subtracts 10 needs the two [parameters](../chapters/writing-functions.llms.md#def-parameter) in the other order:
 >
 > ## Racket
 >

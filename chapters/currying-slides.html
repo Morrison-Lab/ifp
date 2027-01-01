@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:10:07 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 00:47:12 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -426,14 +426,14 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 <p>Graham Hutton explains curried functions, which take their arguments one at a time, in <a href="https://www.youtube.com/watch?v=psmu_VAuiag">Curried Functions</a> (10 min) <span class="citation" data-cites="hutton2020curried"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-number-of-arguments" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Calls with the wrong number of arguments)</strong></span> <a href="#/exm-curried-area" class="quarto-xref">Example&nbsp;1</a> defines <code>area</code> and its <a href="#/def-currying">curried</a> form <code>curried-area</code>. In Racket, each of these functions stops with an error when it gets more or fewer arguments than it has <a href="../chapters/writing-functions.html#def-racket-define">parameters</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Calls with the wrong number of arguments)</strong></span> <a href="#/exm-curried-area" class="quarto-xref">Example&nbsp;1</a> defines <code>area</code> and its <a href="#/def-currying">curried</a> form <code>curried-area</code>. In Racket, each of these functions stops with an error when it gets more or fewer arguments than it has <a href="../chapters/writing-functions.html#def-parameter">parameters</a>.</p>
 <p>Which of <code>(area 3)</code>, <code>(curried-area 3)</code>, and <code>(curried-area 3 5)</code> stop with an error?</p>
 </div>
 </section><section class="slide level2"><div id="sol-number-of-arguments" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span><code>(area 3)</code> and <code>(curried-area 3 5)</code> stop with an error:</p>
 <ul>
 <li>
-<code>area</code> has two <a href="../chapters/writing-functions.html#def-racket-define">parameters</a>, so it needs both sides at once;</li>
+<code>area</code> has two <a href="../chapters/writing-functions.html#def-parameter">parameters</a>, so it needs both sides at once;</li>
 <li>
 <code>curried-area</code> has only one parameter, <code>width</code>, so it cannot take the height in the same call.</li>
 </ul>
@@ -662,7 +662,7 @@ Figure&nbsp;1: Two ways to find the area of a rectangle of width 3 and height 5.
 </div>
 </div>
 </div>
-<p>The function <code>(curried-minus 10)</code> subtracts its argument from 10, not 10 from its argument. A <a href="#/def-currying">curried</a> function fixes its first argument first, so a function that subtracts 10 needs the two <a href="../chapters/writing-functions.html#def-racket-define">parameters</a> in the other order:</p>
+<p>The function <code>(curried-minus 10)</code> subtracts its argument from 10, not 10 from its argument. A <a href="#/def-currying">curried</a> function fixes its first argument first, so a function that subtracts 10 needs the two <a href="../chapters/writing-functions.html#def-parameter">parameters</a> in the other order:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-8" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-8-1">Racket</a></li>
