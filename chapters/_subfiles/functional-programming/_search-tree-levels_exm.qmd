@@ -7,6 +7,6 @@ In the [binary search tree](#def-search-tree) of @exm-search-tree, each step of 
 The tree has 3 levels,
 so no search in it looks at more than 3 numbers,
 while a search for 12 with the `in-increasing?` of @sol-in-increasing-list,
-in the increasing [list](@mcs:def-list) of the same 7 numbers, looks at all 7.
+in the increasing [list](@mcs:def-list) of the tree's 7 numbers, looks at all 7.
 
 :::
