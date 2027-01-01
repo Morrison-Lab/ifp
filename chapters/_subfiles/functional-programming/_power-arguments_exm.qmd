@@ -3,7 +3,8 @@
 
 <!-- check-example-placement: allow: it illustrates the method of the example before it -->
 
-@fig-power-arguments shows that the `fast-power` of @exm-fast-power reaches the base case in fewer calls than the `power` of @exm-recursive-power.
+@fig-power-arguments shows that the `fast-power` of @exm-fast-power reaches the [base case](@mcs:def-recursive-algorithm)
+in fewer calls than the `power` of @exm-recursive-power.
 
 ::::: {#fig-power-arguments}
 
