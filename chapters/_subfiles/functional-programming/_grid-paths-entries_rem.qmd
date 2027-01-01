@@ -1,7 +1,8 @@
 ::: {#rem-grid-paths-entries}
 #### Each entry is the sum of two others
 
-In @tbl-grid-paths, the first row and the first column are the base cases of [`paths`](#exm-grid-paths).
+Each entry of @tbl-grid-paths is the value of `(paths right down)` for the `right` of its column and the `down` of its row.
+The first row and the first column are the base cases of [`paths`](#exm-grid-paths).
 Each other entry is the sum of the entry above it and the entry to its left.
 The entry above is the answer to `(paths right (- down 1))`,
 and the entry to the left is the answer to `(paths (- right 1) down)`.
