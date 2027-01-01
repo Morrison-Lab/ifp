@@ -5,8 +5,8 @@
 
 The [body](#def-function-body) of `stars` in @sol-stars holds the call `(stars (- n 1))`.
 This call is [recursive](#def-recursive-call),
-since `stars` makes it to itself.
+since `stars` calls itself there.
 A call `(stars 4)` typed at the prompt is not recursive,
-since `stars` does not make it.
+since the call does not come from `stars`.
 
 :::
