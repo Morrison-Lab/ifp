@@ -5,6 +5,6 @@
 since it is a [linear recursive process](#def-linear-recursive-process).
 
 Define a function `(power-iter b n acc)` that returns $b^n$ times `acc`,
-and whose recursive call is a [tail call](#def-tail-call).
+and whose [recursive call](#def-recursive-call) is a [tail call](#def-tail-call).
 
 :::

@@ -1,0 +1,15 @@
+::: {#exm-recursive-case}
+#### The two cases of `stars`
+
+<!-- no-figure: the example sorts two branches of one function -->
+
+In @sol-stars, `stars` has two cases:
+
+- When `n` is 0,
+  `stars` returns `""` and makes no [recursive call](#def-recursive-call),
+  so this case is a [base case](@mcs:def-recursive-algorithm).
+- When `n` is positive,
+  `stars` calls itself on `n - 1`,
+  so this case is a [recursive case](#def-recursive-case).
+
+:::

@@ -1,0 +1,13 @@
+::: {#def-call-stack}
+#### Call stack
+
+<!-- def-prose-ok: a record that a running program keeps has no mathematical form -->
+
+The **call stack** of a running [program](#def-program) is a [stack](@dsc:def-stack)
+with one entry for the call that is running
+and one for each call that the program still has to come back to
+[@wiktionary_call_stack; @wikipedia_call_stack].
+Each entry records what its call still has to do.
+Returning from a call removes its entry.
+
+:::

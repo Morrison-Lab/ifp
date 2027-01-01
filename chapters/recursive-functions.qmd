@@ -26,7 +26,8 @@ The [recursion chapter](https://morrison-lab.github.io/mcs/chapters/recursion.ht
 
 # Base cases and recursive calls {#sec-base-cases-recursive-calls}
 
-A recursive function has base cases, which it answers directly, and recursive cases, which it answers from the answers to smaller cases.
+A [recursive](@mcs:def-recursive-algorithm) function answers some inputs directly,
+and answers the others from its own answers to smaller inputs.
 
 {{< slidebreak >}}
 
@@ -35,6 +36,22 @@ A recursive function has base cases, which it answers directly, and recursive ca
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_stars_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_recursive-call_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_recursive-call_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_recursive-case_def.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_recursive-case_exm.qmd >}}
 
 {{< slidebreak >}}
 

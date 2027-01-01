@@ -1,0 +1,13 @@
+::: {#exm-accumulator}
+#### The accumulator of `fact-iter`
+
+<!-- no-figure: the example says which of two parameters has a certain role -->
+
+In @exm-fact-iter, `acc` is an [accumulator](#def-accumulator).
+As @fig-fact-iter-acc shows,
+it carries the product so far from each call to the next,
+and the last call returns it.
+The other [parameter](#def-racket-define), `n`, is not an accumulator,
+since it counts the numbers that are left to multiply.
+
+:::

@@ -1,0 +1,9 @@
+::: {#rem-racket-tail-calls}
+#### Tail calls need no more memory in Racket
+
+Racket guarantees that a [tail call](#def-tail-call) takes no extra memory
+[@racketguide_tail, section 2.3.3]:
+the new call replaces the one that made it,
+so the [call stack](#def-call-stack) does not grow.
+
+:::
