@@ -1,7 +1,7 @@
 ::: {#exm-factorial-process}
 #### The process that computes $\factorial{4}$
 
-Replacing each call of `fact` from @exm-fact with its body shows the steps,
+Replacing each call of `fact` from @exm-fact with its [body](#def-function-body) shows the steps,
 and @fig-fact-waiting counts the multiplications waiting at each one.
 
 :::: {.columns}

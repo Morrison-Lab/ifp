@@ -2,7 +2,7 @@
 #### A pure `check-out`
 
 Describe a pure function that does the work of `check-out` from @exr-check-out-pure
-without changing any variable.
+without changing any [variable](#def-variable).
 What does it take, and what does it return?
 
 :::

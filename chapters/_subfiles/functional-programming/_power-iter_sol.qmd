@@ -1,6 +1,6 @@
 ::: {#sol-power-iter}
 
-Multiply `acc` by `b` before the recursive call,
+Multiply `acc` by `b` before the [recursive call](#def-recursive-call),
 so that nothing is left to do after it:
 
 :::: {.panel-tabset group="language"}

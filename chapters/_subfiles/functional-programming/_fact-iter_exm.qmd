@@ -2,7 +2,7 @@
 #### A factorial that carries its product along
 
 This version of the [factorial](@mcs:def-factorial) passes the product so far, `acc`, to each call,
-so that its recursive call is a [tail call](#def-tail-call).
+so that its [recursive call](#def-recursive-call) is a [tail call](#def-tail-call).
 @fig-fact-iter-acc shows `acc` at each call of `(fact-iter 4 1)`.
 
 :::: {.columns}

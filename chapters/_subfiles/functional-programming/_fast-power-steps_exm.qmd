@@ -1,7 +1,7 @@
 ::: {#exm-fast-power-steps}
 #### The steps of `(fast-power 2 10)`
 
-Replacing each call of `fast-power` from @exm-fast-power with its body gives these steps.
+Replacing each call of `fast-power` from @exm-fast-power with its [body](#def-function-body) gives these steps.
 @fig-fast-power-waiting counts the multiplications waiting at each one.
 
 :::: {.columns}
