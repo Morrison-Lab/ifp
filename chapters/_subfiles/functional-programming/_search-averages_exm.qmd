@@ -1,0 +1,22 @@
+::: {#exm-search-averages}
+#### The average number of comparisons
+
+<!-- no-figure: the example before it draws the counts that this one averages -->
+<!-- check-example-placement: allow: summarizes the example before it, not a worked question -->
+
+In @exm-search-counts, the average number of comparisons
+depends on whether the number searched for is in the [set](@mcs:def-set), the even numbers from 2 to 20:
+
+| Search | in the set | not in the set |
+|:--|--:|--:|
+| `in-set?` | `r mean_looks("in-set?", "in the set")` | `r mean_looks("in-set?", "not in the set")` |
+| `in-increasing?` | `r mean_looks("in-increasing?", "in the set")` | `r mean_looks("in-increasing?", "not in the set")` |
+
+: The average number of comparisons in each search. {#tbl-search-counts}
+
+On average, `in-increasing?` makes `r round(mean_looks("in-increasing?", "in the set") - mean_looks("in-set?", "in the set"), 1)` more comparison
+when the number is in the set,
+and `r round(mean_looks("in-set?", "not in the set") - mean_looks("in-increasing?", "not in the set"), 1)` fewer
+when it is not.
+
+:::

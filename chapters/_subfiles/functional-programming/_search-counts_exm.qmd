@@ -4,8 +4,9 @@
 <!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
 
 Take the set of the ten even numbers from 2 to 20.
-@fig-search-counts counts the comparisons of two numbers that each function makes in a search for each number from 1 to 21:
-`in-set?` from @sol-in-list-set on a list of them in no particular order,
+@fig-search-counts counts the comparisons that two [functions](#def-program-function) make
+when they search it for each number from 1 to 21:
+`in-set?` from @sol-in-list-set on an unordered [list](@mcs:def-list),
 and `in-increasing?` from @sol-in-increasing-list on the list in increasing order.
 
 :::: {#fig-search-counts}
@@ -14,7 +15,8 @@ and `in-increasing?` from @sol-in-increasing-list on the list in increasing orde
 #| label: search-counts-plot
 #| echo: false
 #| fig-width: 7
-#| fig-height: 3
+#| fig-height: 2.2
+#| out-width: 74%
 #| fig-alt: >-
 #|   Two panels of points, one for each function.
 #|   Horizontal axis: the number searched for, from 1 to 21.
@@ -76,22 +78,8 @@ ggplot2::ggplot(
   ggplot2::theme(legend.position = "bottom")
 ```
 
-The comparisons that each search makes in a set of ten numbers.
+The comparisons of two numbers that each search makes in a set of ten.
 
 ::::
-
-The average number of comparisons depends on whether the number is in the set:
-
-| Search | in the set | not in the set |
-|:--|--:|--:|
-| `in-set?` | `r mean_looks("in-set?", "in the set")` | `r mean_looks("in-set?", "not in the set")` |
-| `in-increasing?` | `r mean_looks("in-increasing?", "in the set")` | `r mean_looks("in-increasing?", "not in the set")` |
-
-: The average number of comparisons in each search. {#tbl-search-counts}
-
-When the number is in the set,
-`in-increasing?` makes `r round(mean_looks("in-increasing?", "in the set") - mean_looks("in-set?", "in the set"), 1)` more comparison on average.
-When it is not,
-`in-increasing?` makes `r round(mean_looks("in-set?", "not in the set") - mean_looks("in-increasing?", "not in the set"), 1)` fewer.
 
 :::

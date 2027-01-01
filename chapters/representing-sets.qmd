@@ -64,6 +64,10 @@ A [program](#def-program) can store a [set](@mcs:def-set) of numbers as a [list]
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_list-order_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_same-set_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -91,6 +95,10 @@ and an intersection compare fewer pairs.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_search-averages_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_intersect-increasing_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -105,6 +113,10 @@ and an intersection compare fewer pairs.
 
 {{< include _subfiles/functional-programming/_intersect-steps_exm.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_intersect-comparisons_exm.qmd >}}
+
 # Sets as search trees {#sec-search-trees}
 
 A [tree](@dsc:def-tree) can let a search leave out about half of the remaining numbers at each step.
@@ -114,6 +126,10 @@ A [tree](@dsc:def-tree) can let a search leave out about half of the remaining n
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_search-tree_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_search-tree-levels_exm.qmd >}}
 
 {{< slidebreak >}}
 

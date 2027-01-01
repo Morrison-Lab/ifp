@@ -1,0 +1,28 @@
+::: {#rem-quoted-argument}
+#### Quoting one argument
+
+One quote mark cannot build a [list](@mcs:def-list) whose elements have to be computed,
+but `list` can.
+In both languages, `list` [evaluates](#def-evaluate) each of its [arguments](@mcs:def-argument).
+To keep one argument as data,
+quote that argument:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(list 1 '(+ 1 1))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+list(1, quote(1 + 1))
+```
+
+::::
+
+:::

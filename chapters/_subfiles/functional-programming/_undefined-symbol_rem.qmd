@@ -1,0 +1,8 @@
+::: {#rem-undefined-symbol}
+#### Symbols for names with no definition
+
+A [symbol](#def-symbol) needs no definition.
+`'cost` is a symbol,
+although this page never defines `cost`.
+
+:::

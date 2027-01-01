@@ -1,0 +1,30 @@
+::: {#exm-symbol-test}
+#### Testing for a symbol
+
+<!-- no-figure: the example is two tests and their values -->
+
+`symbol?` in Racket and `is.symbol` in R return true for a [symbol](#def-symbol),
+and false for a number.
+Here `price` stands for 5, as in @exm-symbol-price:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(symbol? price)
+(symbol? 'price)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+is.symbol(price)
+is.symbol(quote(price))
+```
+
+::::
+
+:::

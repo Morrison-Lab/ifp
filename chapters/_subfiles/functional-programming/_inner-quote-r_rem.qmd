@@ -1,0 +1,19 @@
+::: {#rem-inner-quote-r}
+#### A quotation inside a quotation, in R
+
+In R, as in @sol-inner-quote, a `quote` inside a `quote` is kept as data.
+Applying the outer `quote` returns the call `quote(x)`,
+which has 2 parts of its own.
+The first is the [symbol](#def-symbol) `quote`,
+and the second is the symbol `x`:
+
+```{r}
+#| code-fold: show
+inner <- quote(quote(x))
+inner
+length(inner)
+inner[[1]]
+inner[[2]]
+```
+
+:::
