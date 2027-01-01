@@ -29,6 +29,8 @@ and the examples, the exercises, and the figure were written for this course.
 Some functions take one argument,
 and return a function that takes the next one.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_currying_def.qmd >}}
 
 {{< slidebreak >}}

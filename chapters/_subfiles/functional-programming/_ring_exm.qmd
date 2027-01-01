@@ -12,7 +12,7 @@ $9 \pi - \pi = 8 \pi \approx 25.13$.
 #| echo: false
 #| fig-width: 3
 #| fig-height: 3
-#| out-width: 36%
+#| out-width: 31%
 #| fig-alt: >-
 #|   A shaded ring between an outer circle of radius 3
 #|   and an inner circle of radius 1 with the same center.

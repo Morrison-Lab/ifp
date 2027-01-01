@@ -3,9 +3,9 @@
 
 <!-- no-figure: the box is one definition and one number -->
 
-`ring-area` finds the area of a ring such as the one in @exm-ring, from the radii of its two circles.
+`ring-area` finds the area of a ring (@exm-ring) from its two radii.
 The [nested function](#def-nested-function) `circle-area` finds the area of a circle from its radius `r`.
-Racket and R both name the number $\pi$ `pi`.
+Racket and R both name $\pi$ `pi`.
 
 ::::: {.panel-tabset group="language"}
 

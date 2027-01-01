@@ -82,6 +82,8 @@ A [nested function](#def-nested-function) can use the names of the function arou
 
 A [nested function](#def-nested-function) can reuse a name that the function around it already uses.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_same-name_exr.qmd >}}
 
 {{< slidebreak >}}
