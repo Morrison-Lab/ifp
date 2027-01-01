@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/quarto-contrib/qwx-a11y-0.19.3/a11y.js"></script>
+<link href="../site_libs/quarto-contrib/qwx-a11y-0.19.3/a11y.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/qwx-slide-room-0.19.3/slide-room.js"></script>
+<link href="../site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.js"></script>
+<link href="../site_libs/quarto-contrib/rainbow-parens-0.2.0/rainbow-parens.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/racket-doc-links-0.2.5/racket-doc-links.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Introduction to Functional Programming – Introduction</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
+<script type="application/json" id="racket-doc-links-map">{"python":{"print":"https://docs.python.org/3.14/builtins/functions.html#print"},"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","+":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2B%29%29","add1":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29","class":"https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._class%29%29","compose":"https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._compose%29%29","cons":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","define/public":"https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._define%2Fpublic%29%29","empty?":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29","first":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29","for":"https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","new":"https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._new%29%29","object%":"https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29","require":"https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29","send":"https://docs.racket-lang.org/reference/ivaraccess.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._send%29%29","set!":"https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29","sqrt":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._sqrt%29%29","super-new":"https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._super-new%29%29"}}</script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Introduction</h1>
+  <p class="subtitle">Functional programming in Racket and R</p>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2026-12-31 17:25:59 (PST)</p>
+</section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
+Include it once, near the top of a chapter, before its first racket chunk.
+The paths are relative to chapters/, where knitr runs a chapter's chunks. --><!-- Runs each `python` chunk as a program of its own, with the system's python3.
+A chunk shows only what it prints.
+Include this file once, near the top of a chapter, before its first python chunk. --><div class="callout callout-note callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Source</strong></p>
+</div>
+<div class="callout-content">
+<p>Kameron Decker Harris’s Fall 2026 syllabus opens the course with an introduction to <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>. These notes, their examples, and their exercises are new. Chapters 2 to 8 of these notes follow sections of the book chapters 1 to 3 of <span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, which teaches functional programming in Scheme, the language Racket grew from. Chapter 9 of these notes follows the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches functional programming in R, that have no counterpart in <span class="citation" data-cites="abelson1996structure">Abelson et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>. The notes teach each idea in Racket first, and add R beside it. The history in “Where the ideas came from” draws on <span class="citation" data-cites="church1936unsolvable">Church <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> and <span class="citation" data-cites="mccarthy1960recursive">McCarthy <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. The section <a href="#/sec-von-neumann-style">Criticizing the von Neumann style</a> draws on <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+</div>
+</div>
+</div>
+</section><section><section id="what-functional-programming-is" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Previewing functional programming</h1>
+
+</section><section class="slide level2"><div id="def-program" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Program)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a program is a text, not a mathematical object with a formula -->
+<p>A <strong>program</strong> is a text, written in a <a href="https://en.wikipedia.org/wiki/Programming_language">programming language</a>, that a computer can run <span class="citation" data-cites="wiktionary_program"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-program" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A program and a recipe)</strong></span> &nbsp;</p>
+<!-- no-figure: a short program has no data or structure to draw -->
+<p>This <a href="#/def-program">program</a>, written in Racket, prints the product of 3 and 4. Its first line, <code>#lang racket</code>, tells Racket which language the file is written in.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb1-1"><a aria-label="1"></a><span class="co">#lang racket</span></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="op">(*</span> <span class="dv">3</span> <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co">; 12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A bread recipe in English lists instructions too, but no computer can run it, so it is not a program.</p>
+</div>
+</section><section class="slide level2"><div id="rem-program-syntax" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Reading a line of Racket). </span></p>
+<!-- one-point-remark-ok: how to read the code on this page -->
+<p>Racket puts an operation before its inputs, inside parentheses, so <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>(* 3 4)</code></a> in <a href="#/exm-program" class="quarto-xref">Example&nbsp;1</a> means 3 times 4. Racket ignores the rest of a line after a <code>;</code>, and these notes use that in two ways:</p>
+<ul>
+<li>a line that starts with <code>;</code> shows what Racket printed;</li>
+<li>a number after code, such as <code>; (1)</code>, points to the note with that number under the code<span>(on a slide, in the speaker notes)</span>.</li>
+</ul>
+<p>The later <a href="#/def-program">programs</a> leave out the line <code>#lang racket</code>. Add it as the first line when you put one of them in a file.</p>
+</div>
+</section><section class="slide level2"><p><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> is a <a href="#/def-programming-paradigm">programming paradigm</a>, <!-- check-forward-crossrefs: allow: a preview; the full definition needs pure functions, which a later page defines --> one of several styles in which to write a <a href="#/def-program">program</a>.</p>
+</section><section class="slide level2"><div id="rem-fp-ideas" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (The ideas behind functional programming). </span><a href="../chapters/pure-functions.html#def-functional-programming">Functional programming</a> rests on four ideas. The first two are about <a href="#/def-program">programs</a> and functions:</p>
+<ul>
+<li>A <a href="#/def-program">program</a> is an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> to evaluate. <!-- check-forward-crossrefs: allow: a preview; the Writing functions page defines expressions --> Running a program computes the value of an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a>, the way a calculation computes the value of a formula, rather than carrying out a list of commands one after another.</li>
+<li>Functions are values. A function can be passed to another function, returned from one, or stored in a list, like a number can; a function that takes or returns a function is <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order</a>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-fp-ideas-values" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (The third idea: values do not change). </span>The third idea behind <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> is that values do not change. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> A program makes new values instead of changing old ones, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29" class="racket-doc-link" title="map in the Racket documentation"><code>map</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._filter%29%29" class="racket-doc-link" title="filter in the Racket documentation"><code>filter</code></a> in <a href="../chapters/mapping.html#exm-map-filter">Example: <code>map</code></a> and <a href="../chapters/mapping.html#exm-filter">Example: <code>filter</code></a> return new <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">lists</a> and leave their input alone. <!-- check-forward-crossrefs: allow: this overview points ahead to the examples on the Mapping page --> A function that also does no input or output returns the same value for the same arguments and has no side effects, so it is <a href="../chapters/pure-functions.html#def-pure-function">pure</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-ideas-mathematics" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (The fourth idea: programs are mathematics). </span>The fourth idea behind <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> is that <a href="#/def-program">programs</a> are mathematics. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">mathematical function</a> of its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines a pure function --> so <a href="../chapters/pure-functions.html#rem-replace-by-value">the reasoning of algebra and proof applies to programs</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-origins" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Where the ideas came from). </span>The ideas of <a href="#/rem-fp-ideas" class="quarto-xref">Remark&nbsp;2</a>, <a href="#/rem-fp-ideas-values" class="quarto-xref">Remark&nbsp;3</a>, and <a href="#/rem-fp-ideas-mathematics" class="quarto-xref">Remark&nbsp;4</a> are older than electronic computers. <a href="https://en.wikipedia.org/wiki/Alonzo_Church">Alonzo Church</a>’s <a href="../chapters/anonymous-functions.html#def-lambda-calculus">lambda calculus</a> (defined on a later page) <!-- check-forward-crossrefs: allow: history of the ideas; the sentence says the definition is on a later page --> is a model of computation built from functions alone. In 1936 he proposed that a function can be calculated exactly when the lambda calculus can define it, <!-- check-forward-crossrefs: allow: linked and flagged as later two lines above --> a claim now called the <a href="https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis">Church-Turing thesis</a>, and used it to show that some problems cannot be solved by calculation <span class="citation" data-cites="church1936unsolvable"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <a href="https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)">John McCarthy</a>’s language <a href="https://en.wikipedia.org/wiki/Lisp_(programming_language)">Lisp</a> <span class="citation" data-cites="mccarthy1960recursive"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, the ancestor of <a href="#/rem-scheme-racket">Scheme and Racket</a>, defined programs as recursive functions of symbolic expressions, the nested lists in which Racket code is still written.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
+<p>The Functional Craft of Programming defines functional programming and contrasts it with step-by-step, machine-inspired programming, with examples in Racket, in <a href="https://www.youtube.com/watch?v=D1MiMtoC7y0&amp;t=49s">Functional Programming: Essentials, from 0:49</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+</div>
+</section><section class="slide level2"></section></section><section><section id="sec-paradigms" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Comparing functional programming with other paradigms</h1>
+
+</section><section class="slide level2"><p>This section compares four <a href="#/def-programming-paradigm">paradigms</a>, with one main <a href="#/def-program">program</a> for each. Each main program adds the numbers 3, 1, and 4. Compare what the programs are made of. The numbered notes under each one say what its code does, and later pages teach the Racket in the first one. Three of the programs also have a Python version and an R version, for readers who know those languages. Comments in Python and R start with <code>#</code>, and comments in Racket start with <code>;</code>.</p>
+<div id="def-programming-paradigm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Programming paradigm)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p>A <strong>programming paradigm</strong> is a style of writing <a href="#/def-program">programs</a>, described by what its programs are built from and what running one of them does <span class="citation" data-cites="wikipedia_programming_paradigm"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="exm-functional-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Adding a list by evaluating an expression)</strong></span> In this <a href="../chapters/pure-functions.html#def-functional-programming">functional</a> <a href="#/def-program">program</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> the function <code>add-all</code> adds the first number of a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> to the total of the rest. No <a href="#/def-variable">variable</a> changes. <!-- check-forward-crossrefs: allow: a preview; the page defines the word further down --> The call works out the sum <span class="math inline">\(3 + (1 + (4 + 0))\)</span>.</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+<li><a href="#tabset-1-3">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-all numbers<span class="op">)</span> <span class="co">; (1)</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  <span class="op">(</span><span class="kw">if</span> <span class="op">(</span>empty? numbers<span class="op">)</span> <span class="co">; (2)</span></span>
+<span id="cb2-3"><a aria-label="3"></a>      <span class="dv">0</span> <span class="co">; (3)</span></span>
+<span id="cb2-4"><a aria-label="4"></a>      <span class="op">(+</span> <span class="op">(</span>first numbers<span class="op">)</span> <span class="co">; (4)</span></span>
+<span id="cb2-5"><a aria-label="5"></a>         <span class="op">(</span>add-all <span class="op">(</span>rest numbers<span class="op">)))))</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="op">(</span>add-all <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">))</span> <span class="co">; (5)</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>This line starts the <a href="../chapters/writing-functions.html#def-racket-define">definition of a function</a> named <code>add-all</code>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> with one input, <code>numbers</code>.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._empty~3f%29%29" class="racket-doc-link" title="empty? in the Racket documentation"><code>empty?</code></a> tests whether the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> has no items. The <code>?</code> marks a name that answers true or false <span class="citation" data-cites="racketstyle"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 6.6]</a></span>.</li>
+<li>If the test is true, <a href="../chapters/writing-functions.html#def-if-cond"><code>if</code></a> returns 0. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
+<li>If the test is false, <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29" class="racket-doc-link" title="if in the Racket documentation"><code>if</code></a> returns this sum: the first item, plus the total of the list of the others.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29" class="racket-doc-link" title="list in the Racket documentation"><code>list</code></a> makes the list, and this line calls <code>add-all</code> on it.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="kw">def</span> add_all(numbers):  <span class="co"># (1)</span></span>
+<span id="cb3-2"><a aria-label="2"></a>    <span class="cf">if</span> numbers <span class="op">==</span> []:  <span class="co"># (2)</span></span>
+<span id="cb3-3"><a aria-label="3"></a>        <span class="cf">return</span> <span class="dv">0</span>  <span class="co"># (3)</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="cf">return</span> numbers[<span class="dv">0</span>] <span class="op">+</span> add_all(numbers[<span class="dv">1</span>:])  <span class="co"># (4)</span></span>
+<span id="cb3-5"><a aria-label="5"></a></span>
+<span id="cb3-6"><a aria-label="6"></a><span class="bu">print</span>(add_all([<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>]))  <span class="co"># (5)</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="co">#&gt; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<code>def</code> starts the code of a function named <code>add_all</code>, with one input, <code>numbers</code>.</li>
+<li>
+<code>[]</code> is the empty <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, and <code>==</code> tests whether two values are equal.</li>
+<li>If the test is true, the function returns 0.</li>
+<li>If the test is false, the function returns this sum. <code>numbers[0]</code> is the first item, and <code>numbers[1:]</code> is the list of the others.</li>
+<li>
+<code>[3, 1, 4]</code> is the list, and <a href="https://docs.python.org/3.14/builtins/functions.html#print" class="racket-doc-link python-doc-link" title="print in the Python documentation"><code>print()</code></a> shows the total.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+<div id="tabset-1-3">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>add_all <span class="ot">&lt;-</span> <span class="cf">function</span>(numbers) { <span class="co"># (1)</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="cf">if</span> (<span class="fu">length</span>(numbers) <span class="sc">==</span> <span class="dv">0</span>) { <span class="co"># (2)</span></span>
+<span id="cb4-3"><a aria-label="3"></a>    <span class="dv">0</span> <span class="co"># (3)</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  } <span class="cf">else</span> {</span>
+<span id="cb4-5"><a aria-label="5"></a>    numbers[<span class="dv">1</span>] <span class="sc">+</span> <span class="fu">add_all</span>(numbers[<span class="sc">-</span><span class="dv">1</span>]) <span class="co"># (4)</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  }</span>
+<span id="cb4-7"><a aria-label="7"></a>}</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="fu">add_all</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>)) <span class="co"># (5)</span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="co">#&gt; [1] 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<code>function</code> makes a function with one input, <code>numbers</code>, and <code>&lt;-</code> names it <code>add_all</code>.</li>
+<li>R keeps the numbers in a <em>vector</em>. A vector is R’s basic kind of sequence. This line tests whether the vector is empty.</li>
+<li>If the test is true, the function returns 0.</li>
+<li>If the test is false, the function returns this sum. <code>numbers[1]</code> is the first number, and <code>numbers[-1]</code> is the vector of the others.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/c.html">c()</a></code> makes the vector, and this line calls <code>add_all</code> on it.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><p>The program for the next paradigm is made of commands, which are called <a href="#/def-program-statement">statements</a>.</p>
+<div id="def-program-statement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Statement)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a kind of command has no mathematical form -->
+<!-- local-definition-ok: a statement of a program is a command, not the true-or-false sentence of @mcs:def-proposition -->
+<p>A <strong>statement</strong> of a <a href="#/def-program">program</a> is a command that is carried out for what it does, not for a value that it returns <span class="citation" data-cites="wiktionary_statement"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-program-statement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (A statement and an expression)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two lines of code, sorted in words -->
+<p>In the language Python, the line <code>import math</code> is a <a href="#/def-program-statement">statement</a>: it is carried out to load Python’s <a href="https://docs.python.org/3.14/library/math.html#module-math" class="racket-doc-link python-doc-link" title="math in the Python documentation"><code>math</code></a> library. The code <code>2 + 3</code> is an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a>: it is there for its value, 5.</p>
+</div>
+</section><section class="slide level2"><div id="rem-program-statement" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Two meanings of “statement”). </span>In mathematics, a <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-proposition" class="cross-site-xref">statement</a> is a sentence that is true or false. A <a href="#/def-program-statement">statement of a program</a> is a command, which is neither.</p>
+</div>
+</section><section class="slide level2"><div id="def-variable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Variable)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a name in a program is not a mathematical object with a formula -->
+<!-- local-definition-ok: a variable of a program is a name in code, not a symbol in a formula -->
+<p>A <strong>variable</strong> of a <a href="#/def-program">program</a> is a name for a value, or for a place whose value the program can replace <span class="citation" data-cites="abelson1996structure wiktionary_variable"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 3.1.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-variable" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (A variable whose value changes)</strong></span> &nbsp;</p>
+<!-- no-figure: the only data is a price that goes from 5 to 6 -->
+<p>This <a href="#/def-program">program</a> defines one <a href="#/def-variable">variable</a>, <code>price</code>, which stands first for 5 and then for 6:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">Racket</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+<li><a href="#tabset-2-3">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb5-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> price </span><span class="dv">5</span><span class="op">)</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="op">(+</span> price <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="co">; 7</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="op">(</span><span class="kw">set!</span> price <span class="dv">6</span><span class="op">)</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="op">(+</span> price <span class="dv">2</span><span class="op">)</span></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>price <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="bu">print</span>(price <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>price <span class="op">=</span> <span class="dv">6</span></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="bu">print</span>(price <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; 7</span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="co">#&gt; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+<div id="tabset-2-3">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>price <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb7-2"><a aria-label="2"></a>price <span class="sc">+</span> <span class="dv">2</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co">#&gt; [1] 7</span></span>
+<span id="cb7-4"><a aria-label="4"></a>price <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb7-5"><a aria-label="5"></a>price <span class="sc">+</span> <span class="dv">2</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt; [1] 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>The code that adds 2 to <code>price</code> appears twice, and its value is different the second time.</p>
+</div>
+</section><section class="slide level2"><div id="def-assignment-statement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Assignment statement)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a kind of command has no mathematical form -->
+<p>An <strong>assignment statement</strong> is a <a href="#/def-program-statement">statement</a> that gives a <a href="#/def-variable">variable</a> a value, in place of any value the variable had <span class="citation" data-cites="wikipedia_assignment_computer_science"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-assignment-statement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (An expression inside a statement)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one line of code, taken apart in words -->
+<p>In the language Python, the line <code>total = total + 3</code> is an <a href="#/def-assignment-statement">assignment statement</a>. Its right side, <code>total + 3</code>, is an <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expression</a>: it stands for a value, and changes nothing. The whole line is a <a href="#/def-program-statement">statement</a>: it changes <code>total</code> to that value. The <code class="sourceCode python"><span class="op">=</span></code> does not claim that its two sides are equal. If <code>total</code> is 5, the line changes it to 8.</p>
+</div>
+</section><section class="slide level2"><div id="def-imperative-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Imperative programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Imperative programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a sequence of <a href="#/def-program-statement">statements</a> <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. Running the program carries out the statements in order, and each statement can change the values of variables.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="exm-imperative-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Adding a list by changing a variable)</strong></span> This <a href="#/def-imperative-programming">imperative</a> <a href="#/def-program">program</a> adds the numbers in a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>. It starts <code>total</code> at 0, and changes <code>total</code> once for each number. <a href="#/fig-imperative-total" class="quarto-xref">Figure&nbsp;1</a> shows the values that <code>total</code> takes.</p>
+<div class="columns">
+<div class="column" style="width:70%;">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+<li><a href="#tabset-3-3">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb8-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span> <span class="co">; (1)</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span> <span class="co">; (2)</span></span>
+<span id="cb8-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span> <span class="co">; (3)</span></span>
+<span id="cb8-4"><a aria-label="4"></a>total <span class="co">; (4)</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<a href="https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29" class="racket-doc-link" title="define in the Racket documentation"><code>define</code></a> makes a new <a href="#/def-variable">variable</a>, <code>total</code>, whose value is 0.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> runs the rest of its code once for each item of the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, and calls the item <code>number</code>.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> replaces the value of <code>total</code> with the sum of <code>total</code> and <code>number</code>. The <code>!</code> marks a name that changes something <span class="citation" data-cites="racketstyle"><a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 6.6]</a></span>.</li>
+<li>This line shows the value of <code>total</code>.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a>total <span class="op">=</span> <span class="dv">0</span>  <span class="co"># (1)</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="cf">for</span> number <span class="kw">in</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>]:  <span class="co"># (2)</span></span>
+<span id="cb9-3"><a aria-label="3"></a>    total <span class="op">=</span> total <span class="op">+</span> number  <span class="co"># (3)</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="bu">print</span>(total)  <span class="co"># (4)</span></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="co">#&gt; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<code class="sourceCode python"><span class="op">=</span></code> makes a new <a href="#/def-variable">variable</a>, <code>total</code>, whose value is 0.</li>
+<li>
+<code>for</code> runs the indented line once for each item of the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, and calls the item <code>number</code>.</li>
+<li>This line replaces the value of <code>total</code> with the sum of <code>total</code> and <code>number</code>.</li>
+<li>This line shows the value of <code>total</code>.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+<div id="tabset-3-3">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>total <span class="ot">&lt;-</span> <span class="dv">0</span> <span class="co"># (1)</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="cf">for</span> (number <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>)) { <span class="co"># (2)</span></span>
+<span id="cb10-3"><a aria-label="3"></a>  total <span class="ot">&lt;-</span> total <span class="sc">+</span> number <span class="co"># (3)</span></span>
+<span id="cb10-4"><a aria-label="4"></a>}</span>
+<span id="cb10-5"><a aria-label="5"></a>total <span class="co"># (4)</span></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="co">#&gt; [1] 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<code class="sourceCode r"><span class="ot">&lt;-</span></code> makes a new <a href="#/def-variable">variable</a>, <code>total</code>, whose value is 0.</li>
+<li>
+<code><a href="https://rdrr.io/r/base/c.html">c()</a></code> puts the numbers in a <em>vector</em>. A vector is R’s basic kind of sequence. <code>for</code> runs the code in braces once for each number, and calls it <code>number</code>.</li>
+<li>This line replaces the value of <code>total</code> with the sum of <code>total</code> and <code>number</code>.</li>
+<li>This line shows the value of <code>total</code>.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:30%;">
+<div id="fig-imperative-total" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-imperative-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The value of <code>total</code> at the start and after each number is added.
+</figcaption><div aria-describedby="fig-imperative-total-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="functional-programming_files/figure-html/imperative-total-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The value of total at the start and after each number is added."><img data-src="functional-programming_files/figure-html/imperative-total-plot-1.png" alt="Bar chart of total after each step of the imperative program: total is 0 at the start, 3 after adding 3, 4 after adding 1, and 8 after adding 4." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div></div>
+</div>
+</section><section class="slide level2"><div id="rem-racket-statements" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (A Racket statement is also an expression). </span>Racket’s guide calls a line such as <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>(set! total 3)</code></a> an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> one whose result holds no information <span class="citation" data-cites="racketguide_assignment"><a href="#/references" role="doc-biblioref" onclick="">[14, Sec. 4.9]</a></span>. These notes also call it a <a href="#/def-program-statement">statement</a>, because a <a href="#/def-program">program</a> runs it for what it does.</p>
+</div>
+</section><section class="slide level2"><div id="rem-imperative-functions" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Imperative programs have functions too). </span>Many <a href="#/def-imperative-programming">imperative</a> <a href="#/def-program">programs</a> are split into <a href="../chapters/writing-functions.html#def-program-function">functions</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> whose code is made of <a href="#/def-program-statement">statements</a> <span class="citation" data-cites="wikipedia_procedural_programming"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>. Having functions does not make a program <a href="../chapters/pure-functions.html#def-functional-programming">functional</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> What matters is how the functions work: in a functional program they find values without <a href="#/def-assignment-statement">assignment</a>, while an imperative program uses assignment often <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 3.1.3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-add-to-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (A function that changes a variable outside it)</strong></span> &nbsp;</p>
+<!-- no-figure: the point is that the code changes a variable outside the function, which no plot of values shows -->
+<p>This <a href="#/def-imperative-programming">imperative</a> <a href="#/def-program">program</a> puts its <a href="#/def-assignment-statement">assignment statement</a> in a <a href="../chapters/writing-functions.html#def-program-function">function</a>, <code>add!</code>: <!-- check-forward-crossrefs: allow: a preview; a later page defines it --></p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb11-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add! number<span class="op">)</span></span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="op">(</span>add! <span class="dv">3</span><span class="op">)</span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="op">(</span>add! <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb11-6"><a aria-label="6"></a><span class="op">(</span>add! <span class="dv">4</span><span class="op">)</span></span>
+<span id="cb11-7"><a aria-label="7"></a>total</span>
+<span id="cb11-8"><a aria-label="8"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Each call changes <code>total</code>, a variable outside the function. That change is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and the <code>!</code> in the name warns about it.</p>
+</div>
+</section><section class="slide level2"><div id="exm-imperative-add-all" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (Changing a variable inside a function)</strong></span> &nbsp;</p>
+<!-- no-figure: the point is where the code makes its variable, which no plot of values shows -->
+<p>This <code>add-all</code> has the same name and call as the Racket <a href="../chapters/writing-functions.html#def-program-function">function</a> in <a href="#/exm-functional-total" class="quarto-xref">Example&nbsp;2</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> but its code is <a href="#/def-imperative-programming">imperative</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb12-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>add-all numbers<span class="op">)</span></span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="op">(</span>for <span class="op">([</span>number numbers<span class="op">])</span></span>
+<span id="cb12-4"><a aria-label="4"></a>    <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb12-5"><a aria-label="5"></a>  total<span class="op">)</span></span>
+<span id="cb12-6"><a aria-label="6"></a><span class="op">(</span>add-all <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">))</span></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Here <code>total</code> exists only inside the function, so the call has no <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> The two versions of <code>add-all</code> in Racket return the same value for the same <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>, and both are <a href="../chapters/pure-functions.html#def-pure-function">pure</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --></p>
+</div>
+</section><section class="slide level2"><div id="def-object-oriented-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Object-oriented programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Object-oriented programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is built from objects <span class="citation" data-cites="wiktionary_object_oriented_programming"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>. Each object holds some data and has methods, which are functions that use the data <span class="citation" data-cites="wikipedia_object_oriented_programming"><a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>. Running the program creates objects and calls their methods.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="exm-object-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Adding a list with an object)</strong></span> &nbsp;</p>
+<!-- no-figure: the example shows how code is grouped into an object, which is not data to plot -->
+<p>In this <a href="#/def-object-oriented-programming">object-oriented</a> <a href="#/def-program">program</a>, <code>tally</code> is an object.</p>
+<aside class="notes"><p>One method of <code>tally</code> changes the total that it holds, and the other returns that total.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside><div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+<li><a href="#tabset-4-3">R</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb13-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> tally% </span><span class="co">; (1)</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="op">(</span>class object% <span class="co">; (2)</span></span>
+<span id="cb13-3"><a aria-label="3"></a>    <span class="op">(</span>super-new<span class="op">)</span> <span class="co">; (3)</span></span>
+<span id="cb13-4"><a aria-label="4"></a>    <span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span> <span class="co">; (4)</span></span>
+<span id="cb13-5"><a aria-label="5"></a>    <span class="op">(</span>define/public <span class="op">(</span>add number<span class="op">)</span> <span class="co">; (5)</span></span>
+<span id="cb13-6"><a aria-label="6"></a>      <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total number<span class="op">)))</span></span>
+<span id="cb13-7"><a aria-label="7"></a>    <span class="op">(</span>define/public <span class="op">(</span>get-total<span class="op">)</span> total<span class="op">)))</span> <span class="co">; (5)</span></span>
+<span id="cb13-8"><a aria-label="8"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> tally </span><span class="op">(</span>new tally%<span class="op">))</span> <span class="co">; (6)</span></span>
+<span id="cb13-9"><a aria-label="9"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span></span>
+<span id="cb13-10"><a aria-label="10"></a>  <span class="op">(</span>send tally add number<span class="op">))</span> <span class="co">; (7)</span></span>
+<span id="cb13-11"><a aria-label="11"></a><span class="op">(</span>send tally get-total<span class="op">)</span> <span class="co">; (7)</span></span>
+<span id="cb13-12"><a aria-label="12"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>A <code>%</code> at the end of a name marks a class, which describes the data and methods that its objects have <span class="citation" data-cites="racketguide_classes"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._class%29%29" class="racket-doc-link" title="class in the Racket documentation"><code>class</code></a> makes a class that starts from <a href="https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29" class="racket-doc-link" title="object% in the Racket documentation"><code>object%</code></a>, the class that every other one builds on.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._super-new%29%29" class="racket-doc-link" title="super-new in the Racket documentation"><code>super-new</code></a> sets up the part of each object that comes from <a href="https://docs.racket-lang.org/reference/createclass.html#%28def._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._object~25%29%29" class="racket-doc-link" title="object% in the Racket documentation"><code>object%</code></a>.</li>
+<li>Each object gets its own <code>total</code>.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/createclass.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._define%2Fpublic%29%29" class="racket-doc-link" title="define/public in the Racket documentation"><code>define/public</code></a> defines a method.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/objcreation.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._new%29%29" class="racket-doc-link" title="new in the Racket documentation"><code>new</code></a> makes an object of the class.</li>
+<li>
+<a href="https://docs.racket-lang.org/reference/ivaraccess.html#%28form._%28%28lib._racket%2Fprivate%2Fclass-internal..rkt%29._send%29%29" class="racket-doc-link" title="send in the Racket documentation"><code>send</code></a> calls a method of an object: here, <code>add</code> with the input <code>number</code>, and <code>get-total</code> with none.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="kw">class</span> Tally:  <span class="co"># (1)</span></span>
+<span id="cb14-2"><a aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>):  <span class="co"># (2)</span></span>
+<span id="cb14-3"><a aria-label="3"></a>        <span class="va">self</span>.total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb14-4"><a aria-label="4"></a></span>
+<span id="cb14-5"><a aria-label="5"></a>    <span class="kw">def</span> add(<span class="va">self</span>, number):  <span class="co"># (3)</span></span>
+<span id="cb14-6"><a aria-label="6"></a>        <span class="va">self</span>.total <span class="op">=</span> <span class="va">self</span>.total <span class="op">+</span> number</span>
+<span id="cb14-7"><a aria-label="7"></a></span>
+<span id="cb14-8"><a aria-label="8"></a>    <span class="kw">def</span> get_total(<span class="va">self</span>):  <span class="co"># (3)</span></span>
+<span id="cb14-9"><a aria-label="9"></a>        <span class="cf">return</span> <span class="va">self</span>.total</span>
+<span id="cb14-10"><a aria-label="10"></a></span>
+<span id="cb14-11"><a aria-label="11"></a>tally <span class="op">=</span> Tally()  <span class="co"># (4)</span></span>
+<span id="cb14-12"><a aria-label="12"></a><span class="cf">for</span> number <span class="kw">in</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>]:</span>
+<span id="cb14-13"><a aria-label="13"></a>    tally.add(number)  <span class="co"># (5)</span></span>
+<span id="cb14-14"><a aria-label="14"></a><span class="bu">print</span>(tally.get_total())  <span class="co"># (5)</span></span>
+<span id="cb14-15"><a aria-label="15"></a><span class="co">#&gt; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<code>class</code> makes a class, which describes the data and methods that its objects have.</li>
+<li>Python runs <code>__init__</code> on each new object. Inside it, <code>self</code> is that object, which gets its own <code>total</code>.</li>
+<li>A <code>def</code> inside a class defines a method. Its first input, <code>self</code>, is the object that the method is called on. Python fills it in, so a call of <code>add</code> gives only <code>number</code>.</li>
+<li>Calling the class makes an object.</li>
+<li>The dot calls a method of an object: here, <code>add</code> with the input <code>number</code>, and <code>get_total</code> with none.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+<div id="tabset-4-3">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>tally_class <span class="ot">&lt;-</span> <span class="fu">setRefClass</span>( <span class="co"># (1)</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  <span class="st">"Tally"</span>,</span>
+<span id="cb15-3"><a aria-label="3"></a>  <span class="at">fields =</span> <span class="fu">list</span>(<span class="at">total =</span> <span class="st">"numeric"</span>), <span class="co"># (2)</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  <span class="at">methods =</span> <span class="fu">list</span>( <span class="co"># (3)</span></span>
+<span id="cb15-5"><a aria-label="5"></a>    <span class="at">add =</span> <span class="cf">function</span>(number) {</span>
+<span id="cb15-6"><a aria-label="6"></a>      total <span class="ot">&lt;&lt;-</span> total <span class="sc">+</span> number <span class="co"># (4)</span></span>
+<span id="cb15-7"><a aria-label="7"></a>    },</span>
+<span id="cb15-8"><a aria-label="8"></a>    <span class="at">get_total =</span> <span class="cf">function</span>() {</span>
+<span id="cb15-9"><a aria-label="9"></a>      total</span>
+<span id="cb15-10"><a aria-label="10"></a>    }</span>
+<span id="cb15-11"><a aria-label="11"></a>  )</span>
+<span id="cb15-12"><a aria-label="12"></a>)</span>
+<span id="cb15-13"><a aria-label="13"></a>tally <span class="ot">&lt;-</span> tally_class<span class="sc">$</span><span class="fu">new</span>(<span class="at">total =</span> <span class="dv">0</span>) <span class="co"># (5)</span></span>
+<span id="cb15-14"><a aria-label="14"></a><span class="cf">for</span> (number <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">4</span>)) {</span>
+<span id="cb15-15"><a aria-label="15"></a>  tally<span class="sc">$</span><span class="fu">add</span>(number) <span class="co"># (6)</span></span>
+<span id="cb15-16"><a aria-label="16"></a>}</span>
+<span id="cb15-17"><a aria-label="17"></a>tally<span class="sc">$</span><span class="fu">get_total</span>() <span class="co"># (6)</span></span>
+<span id="cb15-18"><a aria-label="18"></a><span class="co">#&gt; [1] 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<aside class="notes"><ol type="1">
+<li>
+<code>setRefClass()</code> makes a class, which describes the data and methods that its objects have.</li>
+<li>Each object gets its own <code>total</code>, which is a number.</li>
+<li>
+<code>methods</code> holds the methods, each written as a <a href="../chapters/writing-functions.html#def-program-function">function</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</li>
+<li>
+<code>&lt;&lt;-</code> changes the <code>total</code> of the object. A <code>&lt;-</code> here would make a new <a href="#/def-variable">variable</a> inside the method instead.</li>
+<li>
+<code>new</code> makes an object of the class, whose <code>total</code> starts at 0.</li>
+<li>
+<code>$</code> calls a method of an object: here, <code>add</code> with the input <code>number</code>, and <code>get_total</code> with none.</li>
+</ol><style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-paradigm-overlap" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Paradigms can overlap). </span>The Racket <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;9</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the variable <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the Racket program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> can change its <code>total</code>.</p>
+</div>
+</section><section class="slide level2"><div id="def-logic-programming" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Logic programming)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<p><strong>Logic programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a set of facts and rules, written as sentences of logic <span class="citation" data-cites="wiktionary_logic_programming"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>. Running the program answers a question by deducing the answer from the facts and rules <span class="citation" data-cites="wikipedia_logic_programming"><a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
+</div>
+</section><section class="slide level2 scrollable"><div id="exm-logic-total" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Adding a list by asking a question)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is two logical statements and a question, with nothing to plot -->
+<div class="columns">
+<div class="column" style="width:45%;">
+<p>This <a href="#/def-logic-programming">logic</a> <a href="#/def-program">program</a> uses Racket’s library <a href="https://docs.racket-lang.org/racklog/">Racklog</a> to state a fact and a rule:</p>
+<ul>
+<li>The total of the empty list is 0.</li>
+<li>If the total of the list <code>xs</code> is <code>r</code>, then the total of <code>x</code> followed by <code>xs</code> is <code>x + r</code>.</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb16-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">require</span> racklog<span class="op">)</span> <span class="co">; (1)</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> %total </span><span class="co">; (2)</span></span>
+<span id="cb16-3"><a aria-label="3"></a>  <span class="op">(</span>%rel <span class="op">(</span>x xs r t<span class="op">)</span> <span class="co">; (3)</span></span>
+<span id="cb16-4"><a aria-label="4"></a>    <span class="op">[((</span><span class="kw">list</span><span class="op">)</span> <span class="dv">0</span><span class="op">)]</span> <span class="co">; (4)</span></span>
+<span id="cb16-5"><a aria-label="5"></a>    <span class="op">[((</span><span class="kw">cons</span> x xs<span class="op">)</span> t<span class="op">)</span> <span class="co">; (5)</span></span>
+<span id="cb16-6"><a aria-label="6"></a>     <span class="op">(</span>%total xs r<span class="op">)</span> <span class="co">; (6)</span></span>
+<span id="cb16-7"><a aria-label="7"></a>     <span class="op">(</span>%is t <span class="op">(+</span> x r<span class="op">))]))</span> <span class="co">; (6)</span></span>
+<span id="cb16-8"><a aria-label="8"></a><span class="op">(</span>%which <span class="op">(</span>t<span class="op">)</span> <span class="co">; (7)</span></span>
+<span id="cb16-9"><a aria-label="9"></a>  <span class="op">(</span>%total <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)</span> t<span class="op">))</span> <span class="co">; (7)</span></span>
+<span id="cb16-10"><a aria-label="10"></a><span class="co">; '((t . 8))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div></div>
+<aside class="notes"><ol type="1">
+<li>
+<a href="https://docs.racket-lang.org/reference/require.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._require%29%29" class="racket-doc-link" title="require in the Racket documentation"><code>require</code></a> loads the library, which supplies <code>%rel</code>, <code>%is</code>, and <code>%which</code> <span class="citation" data-cites="racklog"><a href="#/references" role="doc-biblioref" onclick="">[21, Secs. 2, 12]</a></span>.</li>
+<li>A <code>%</code> at the start marks a name from Racklog, and this <a href="#/def-program">program</a> follows that habit for <code>%total</code>.</li>
+<li>
+<code>%rel</code> holds the fact and the rule, each in its own square brackets. The names <code>x</code>, <code>xs</code>, <code>r</code>, and <code>t</code> stand for values that are not known yet.</li>
+<li>The fact: the total of the empty <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> is 0. Each pair of square brackets starts with a list and its total, inside parentheses.</li>
+<li>The rule: the total of <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cons%29%29" class="racket-doc-link" title="cons in the Racket documentation"><code>(cons x xs)</code></a>, which is <code>x</code> followed by <code>xs</code>, is <code>t</code> if the next two lines are true.</li>
+<li>The total of <code>xs</code> is <code>r</code>, and <code>t</code> is <code>x + r</code>.</li>
+<li>The question: which <code>t</code> is the total of the numbers 3, 1, and 4?</li>
+</ol>
+<p>The answer pairs the name <code>t</code> with its value, 8. The mark <code>'</code> is a <a href="../chapters/quotation.html#def-quotation">quotation</a>: what follows is data, not code to run. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> If no value worked, the answer would be <code>#f</code>, Racket’s “false”.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section><section class="slide level2"><div id="tbl-paradigms" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: How four paradigms add the numbers in a list.
+</figcaption><div aria-describedby="tbl-paradigms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;"><a href="#/def-programming-paradigm">Paradigm</a></th>
+<th style="text-align: left;">A <a href="#/def-program">program</a> consists of</th>
+<th style="text-align: left;">To find the total, the program</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="../chapters/pure-functions.html#def-functional-programming">Functional</a> <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</td>
+<td style="text-align: left;">functions, and an <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+</td>
+<td style="text-align: left;">evaluates the expression</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-imperative-programming">Imperative</a></td>
+<td style="text-align: left;"><a href="#/def-program-statement">statements</a></td>
+<td style="text-align: left;">changes a variable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/def-object-oriented-programming">Object-oriented</a></td>
+<td style="text-align: left;">classes, and <a href="#/def-program-statement">statements</a>
+</td>
+<td style="text-align: left;">changes an object’s data</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-logic-programming">Logic</a></td>
+<td style="text-align: left;">facts, rules, and a question</td>
+<td style="text-align: left;">deduces the answer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><div id="rem-paradigm-languages" class="proof remark">
+<p><span class="proof-title"><em>Remark 10</em> (A language is not a paradigm). </span>Most programming languages support more than one <a href="#/def-programming-paradigm">paradigm</a> <span class="citation" data-cites="wikipedia_programming_paradigm"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. The four <a href="#/def-program">programs</a> that <a href="#/tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> describes are all written in Racket, and three of them have versions in Python and in R. The fourth has only a Racket version, because neither Python nor R has <a href="#/def-logic-programming">logic programming</a> built in.</p>
+</div>
+</section><section class="slide level2"><div id="exm-r-paradigms" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Three paradigms in R)</strong></span> &nbsp;</p>
+<!-- no-figure: the example sorts pieces of R code by style, so it has no data, model, or shape to draw -->
+<p>R supports several <a href="#/def-programming-paradigm">paradigms</a>:</p>
+<ul>
+<li>
+<code>add_all</code> in the R version of <a href="#/exm-functional-total" class="quarto-xref">Example&nbsp;2</a> is <a href="../chapters/pure-functions.html#def-functional-programming">functional</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and so is <code>lapply(list(4, 9), sqrt)</code>, which passes the function <code class="sourceCode r">sqrt</code> to another function;</li>
+<li>the loop in the R version of <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> is <a href="#/def-imperative-programming">imperative</a>;</li>
+<li>the class in the R version of <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;9</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and so is the call of <code>summary</code> in <a href="../chapters/writing-functions.html#rem-method">Remark: Methods</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> which runs a method that depends on the class of its input.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-program-mixes" class="proof remark">
+<p><span class="proof-title"><em>Remark 11</em> (One program can mix paradigms). </span>Each of the four main <a href="#/def-program">programs</a> in this section was written to show one <a href="#/def-programming-paradigm">paradigm</a>. A program can also use several at once, as <a href="#/rem-paradigm-overlap" class="quarto-xref">Remark&nbsp;9</a> says of the <a href="#/def-object-oriented-programming">object-oriented</a> one. The remark <a href="../chapters/conclusions.html#rem-fp-mixed">Most programs mix the two styles</a> describes a common way to mix them. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --></p>
+</div>
+</section><section class="slide level2"><div id="exm-program-mixes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A program in two styles)</strong></span> &nbsp;</p>
+<!-- no-figure: the point is which style each part of the code is in, which no plot of values shows -->
+<p>This <a href="#/def-program">program</a> adds the squares of 3, 1, and 4:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb17-1"><a aria-label="1"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> </span><span class="op">(</span>square x<span class="op">)</span></span>
+<span id="cb17-2"><a aria-label="2"></a>  <span class="op">(*</span> x x<span class="op">))</span></span>
+<span id="cb17-3"><a aria-label="3"></a><span class="op">(</span><span class="ex">define</span><span class="fu"> total </span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb17-4"><a aria-label="4"></a><span class="op">(</span>for <span class="op">([</span>number <span class="op">(</span><span class="kw">list</span> <span class="dv">3</span> <span class="dv">1</span> <span class="dv">4</span><span class="op">)])</span></span>
+<span id="cb17-5"><a aria-label="5"></a>  <span class="op">(</span><span class="kw">set!</span> total <span class="op">(+</span> total <span class="op">(</span>square number<span class="op">))))</span></span>
+<span id="cb17-6"><a aria-label="6"></a>total</span>
+<span id="cb17-7"><a aria-label="7"></a><span class="co">; 26</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p><code>square</code> is in the <a href="../chapters/pure-functions.html#def-functional-programming">functional</a> style: <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> it is a <a href="../chapters/pure-functions.html#def-pure-function">pure function</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and its code is one <a href="../chapters/writing-functions.html#def-racket-expression">expression</a> that changes no <a href="#/def-variable">variable</a>. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> The rest is <a href="#/def-imperative-programming">imperative</a>: its loop changes <code>total</code>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-paradigm-critique" class="proof remark">
+<p><span class="proof-title"><em>Remark 12</em> (Teaching languages by paradigm). </span><span class="citation" data-cites="krishnamurthi2008teaching">Krishnamurthi <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span> argues that courses should stop teaching languages by <a href="#/def-programming-paradigm">paradigm</a>, because the designers of modern languages do not respect the categories. The comparison in <a href="#/tbl-paradigms" class="quarto-xref">Table&nbsp;1</a> is of four small <a href="#/def-program">programs</a>, each written to show one style. It does not sort languages.</p>
+</div>
+<p>What <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> does well and what it does less well are compared in the section <a href="../chapters/conclusions.html#sec-why-functional-programming">Why functional programming?</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> once the notes have taught the ideas that the comparison uses.</p>
+</section><section class="slide level2"></section></section><section><section id="sec-von-neumann-style" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Criticizing the von Neumann style</h1>
+
+</section><section class="slide level2"><p>The <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> changes a variable once for each number. Such changes are typical of one style of <a href="#/def-imperative-programming">imperative programming</a>. <span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> criticized that style.</p>
+<div id="def-control-statement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Control statement)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a kind of command has no mathematical form -->
+<p>A <strong>control statement</strong> is a <a href="#/def-program-statement">statement</a> that decides which statement runs next <span class="citation" data-cites="wikipedia_control_flow"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-control-statement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 13 (One command that repeats another)</strong></span> &nbsp;</p>
+<!-- no-figure: the example names one part of a program shown in another example -->
+<p>The <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> in the Racket <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> is a <a href="#/def-control-statement">control statement</a>. It decides that the <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line runs next as long as a number is left, and that the last line runs after the last number.</p>
+</div>
+</section><section class="slide level2"><p>The style is named after the design of most computers. The processor of such a computer reaches the memory through a connection that carries one small piece of data, of a fixed size, at a time <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 3]</a></span>. Such a piece is called a <em>word</em>.</p>
+<div id="def-von-neumann-style" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Von Neumann style)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: a style of programming has no mathematical form -->
+<!-- wiktionary-link: allow: Wiktionary has no entry, and Wikipedia's article rests on the paper cited here -->
+<p>The <strong>von Neumann style</strong> is the kind of <a href="#/def-imperative-programming">imperative programming</a> that follows the design of the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann computer</a>. In this style <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5, Secs. 3, 4]</a></span>:</p>
+<ul>
+<li>a variable stands for a place in the memory;</li>
+<li>an <a href="#/def-assignment-statement">assignment statement</a> replaces what is in that place;</li>
+<li>
+<a href="#/def-control-statement">control statements</a> decide what runs next.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="exm-von-neumann-style" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Two ways to add a list)</strong></span> &nbsp;</p>
+<!-- no-figure: the example sorts two programs by style, so it has no data, model, or shape to draw -->
+<p>The Racket <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> is in the <a href="#/def-von-neumann-style">von Neumann style</a>:</p>
+<ul>
+<li>its variable <code>total</code> is a place in the memory;</li>
+<li>its <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line is an <a href="#/def-assignment-statement">assignment statement</a>, which puts one new number in that place;</li>
+<li>its <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> is a <a href="#/def-control-statement">control statement</a>, which repeats the <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> line for each number.</li>
+</ul>
+<p>The program in <a href="#/exm-functional-total" class="quarto-xref">Example&nbsp;2</a> is not in that style, since it never replaces the value of a name.</p>
+</div>
+</section><section class="slide level2"><div id="rem-backus-critique" class="proof remark">
+<p><span class="proof-title"><em>Remark 13</em> (Backus’s case against the von Neumann style). </span><a href="https://en.wikipedia.org/wiki/John_Backus">John Backus</a>, who led the team that designed <a href="https://en.wikipedia.org/wiki/Fortran">Fortran</a>, argued for <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in his 1977 <a href="https://en.wikipedia.org/wiki/Turing_Award">Turing Award</a> lecture, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> whose title asks whether programming can be liberated from the <a href="#/def-von-neumann-style">von Neumann style</a> <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-backus-two-worlds" class="proof remark">
+<p><span class="proof-title"><em>Remark 14</em> (Expressions and statements, in Backus’s criticism). </span>John Backus said that most programming languages follow the design of the computer they run on <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, the <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture">von Neumann architecture</a>. A <a href="#/def-program">program</a> in such a language changes the memory one word at a time, and splits into a world of <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression" class="cross-site-xref">expressions</a> and a world of <a href="#/def-program-statement">statements</a>. The <a href="#/def-assignment-statement">assignment statement</a> makes that split: its right side is in the world of expressions, and the whole line is in the world of statements, as in <a href="#/exm-assignment-statement" class="quarto-xref">Example&nbsp;5</a>. That design, he argued, makes programs hard to combine and gives them few mathematical properties to reason with.</p>
+</div>
+</section><section class="slide level2"><p><span class="citation" data-cites="backus1978liberated">Backus <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 7]</a></span> judged a language partly by its ways to build large <a href="#/def-program">programs</a> from small ones.</p>
+<div id="def-combining-form" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Combining form)</strong></span> &nbsp;</p>
+<!-- def-prose-ok: the definition covers every way to build programs, and no one formula shows them all -->
+<!-- wiktionary-link: allow: Wiktionary's entry is about word parts and typography, not programs -->
+<p>A <strong>combining form</strong> is an operation that builds a new <a href="#/def-program">program</a>, or a new part of a program, from existing ones <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 7]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-combining-form-statement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (Combining statements)</strong></span> &nbsp;</p>
+<!-- no-figure: the example names one part of a program shown in another example -->
+<p>The <a href="https://docs.racket-lang.org/reference/for.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._for%29%29" class="racket-doc-link" title="for in the Racket documentation"><code>for</code></a> in the Racket <a href="#/def-program">program</a> in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> is a <a href="#/def-combining-form">combining form</a>. It builds a command that adds all of the numbers from a command that adds one number. Backus names <code class="text">for</code>, <code class="text">while</code>, and <code class="text">if</code> as combining forms for <a href="#/def-program-statement">statements</a> in languages of the <a href="#/def-von-neumann-style">von Neumann style</a> <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 7]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-combining-form" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Composing two functions)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one line of code and its value -->
+<p><a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">Composition</a> is a <a href="#/def-combining-form">combining form</a> too: it builds a new function from two others. Racket’s <a href="https://docs.racket-lang.org/reference/procedures.html#%28def._%28%28lib._racket%2Fprivate%2Flist..rkt%29._compose%29%29" class="racket-doc-link" title="compose in the Racket documentation"><code>compose</code></a> builds the function that applies its second function and then its first. Here it combines <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._sqrt%29%29" class="racket-doc-link" title="sqrt in the Racket documentation"><code>sqrt</code></a>, the square root, with <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._add1%29%29" class="racket-doc-link" title="add1 in the Racket documentation"><code>add1</code></a>, which adds 1, and applies the new function to 8:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb18-1"><a aria-label="1"></a><span class="op">((</span>compose <span class="kw">sqrt</span> add1<span class="op">)</span> <span class="dv">8</span><span class="op">)</span></span>
+<span id="cb18-2"><a aria-label="2"></a><span class="co">; 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-backus-alternative" class="proof remark">
+<p><span class="proof-title"><em>Remark 15</em> (Backus’s combining forms). </span>Backus’s alternative to the <a href="#/def-von-neumann-style">von Neumann style</a> was a style built on what he called <a href="#/def-combining-form">combining forms</a>. Most of the combining forms that he chose build a <a href="../chapters/writing-functions.html#def-program-function">function</a> from other ones, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> so they are <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order functions</a>, which a later page defines. <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> The style has an algebra for transforming <a href="#/def-program">programs</a> “in much the same way one transforms equations in high school algebra” <span class="citation" data-cites="backus1978liberated"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+</div>
+</section><section class="slide level2"></section></section><section><section id="how-these-notes-are-organized" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Navigating the chapters</h1>
+
+</section><section class="slide level2"><p>Chapters 2 to 8 of these notes follow, in order, sections of the book chapters 1 to 3 of <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, free online. Each chapter of these notes is one or two sections of that book, and each page is one of its subsections or part of one. A page’s <strong>Source</strong> note names the subsection. The <a href="https://morrison-lab.github.io/csci201/chapters/labs.html">Racket labs</a> take these ideas in a similar order: expressions, functions and recursion on numbers first, then lists, sets and trees. Chapter 9 of these notes holds the sections of <span class="citation" data-cites="mailund2023functional">Mailund <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, which teaches <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a> in R, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> that have no counterpart in the Scheme book. A page marked “Planned page” has no notes yet.</p>
+</section><section class="slide level2 scrollable"><ol type="1">
+<li>Introduction (this page)</li>
+<li>The elements of programming (section 1.1): <a href="../chapters/writing-functions.html">writing functions</a>, <a href="../chapters/pure-functions.html">writing pure functions</a>, <a href="../chapters/nested-functions.html">nested functions</a>
+</li>
+<li>Procedures and the processes they generate (section 1.2): <a href="../chapters/recursive-functions.html">the structure of a recursive function</a>, <a href="../chapters/tail-recursion.html">tail recursion</a>, <a href="../chapters/tree-recursion.html">tree recursion</a>, <a href="../chapters/recursion-runtime.html">runtime of recursion</a>
+</li>
+<li>Higher-order functions (section 1.3): <a href="../chapters/higher-order-functions.html">functions as values</a>, <a href="../chapters/anonymous-functions.html">functions without names</a>, <a href="../chapters/environments.html">environments and functions</a>, <a href="../chapters/closures.html">closures</a>, <a href="../chapters/currying.html">currying</a>, <a href="../chapters/parameter-binding.html">binding parameters</a>, <a href="../chapters/function-composition.html">function composition</a>
+</li>
+</ol></section><section class="slide level2 scrollable"><ol start="5" type="1">
+<li>Lists and sequences (section 2.2): <a href="../chapters/lists.html">lists</a>, <a href="../chapters/mapping.html">mapping</a>, <a href="../chapters/hierarchical-data.html">lists of lists</a>, <a href="../chapters/filtering.html">filtering</a>, <a href="../chapters/reducing.html">reducing</a>, <a href="../chapters/filter-map-reduce.html">all three together</a>
+</li>
+<li>Symbolic data (section 2.3): <a href="../chapters/quotation.html">quotation and symbols</a>, <a href="../chapters/representing-sets.html">sets as lists and trees</a>
+</li>
+<li>Local state and the environment model (sections 3.1 and 3.2): <a href="../chapters/local-state.html">local state</a>, <a href="../chapters/environment-chains.html">environment chains</a>, <a href="../chapters/lexical-dynamic-scope.html">lexical and dynamic scope</a>
+</li>
+<li>Streams and delayed evaluation (section 3.5): <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, <a href="../chapters/thunks-trampolines.html">thunks and trampolines</a>
+</li>
+</ol></section><section class="slide level2 scrollable"><ol start="9" type="1">
+<li>More from functional programming in R: <a href="../chapters/named-default-parameters.html">named and default parameters</a>, <a href="../chapters/rest-parameters.html">any number of arguments</a>, <a href="../chapters/vectorized-functions.html">vectorized functions</a>, <a href="../chapters/infix-operators.html">infix operators</a>, <a href="../chapters/replacement-functions.html">replacement functions</a>, <a href="../chapters/recursion-as-loops.html">recursion as loops</a>, <a href="../chapters/scope-lazy-defaults.html">scope, lazy evaluation and defaults</a>, <a href="../chapters/outer-scope.html">reaching outside the innermost scope</a>, <a href="../chapters/continuation-passing-style.html">continuation-passing style</a>, <a href="../chapters/apply-family.html">the apply family</a>, <a href="../chapters/purrr.html">purrr</a>, <a href="../chapters/pipelines.html">pipelines</a>
+</li>
+<li><a href="../chapters/conclusions.html">Conclusions</a></li>
+</ol></section></section><section><section id="racket-4" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Racket</h1>
+
+</section><section class="slide level2"><div id="rem-running-racket" class="proof remark">
+<p><span class="proof-title"><em>Remark 16</em> (Running Racket). </span>This course writes its programs in <a href="https://racket-lang.org/">Racket</a>, a programming language that grew out of Scheme, a dialect of Lisp. Racket comes with DrRacket, the program you use to write and run Racket code, and Lab 1 walks through using it. Each Racket file in this course starts with the line <code>#lang racket</code>. The <a href="https://docs.racket-lang.org/guide/">Racket Guide</a> is the reference for anything these notes do not cover.</p>
+</div>
+<div class="videos">
+<p>Matthew Flatt introduces Racket’s notation and DrRacket in <a href="https://www.youtube.com/watch?v=nDnmfUr4vNQ">Racket notation and DrRacket</a> (8 min) <span class="citation" data-cites="flatt2014htdplight"><a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>.</p>
+</div>
+</section></section><section><section id="sec-scheme-racket" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Scheme and Racket</h1>
+
+</section><section class="slide level2"><div id="rem-scheme-racket" class="proof remark">
+<p><span class="proof-title"><em>Remark 17</em> (Scheme and Racket). </span>Racket grew out of Scheme. Stanford’s <a href="https://see.stanford.edu/Course/CS107">CS 107, <em>Programming Paradigms</em></a> taught Scheme in its Spring 2008 offering <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>, and most of the Scheme code in its lectures runs in Racket with few changes:</p>
+<ul>
+<li>Scheme’s <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._car%29%29" class="racket-doc-link" title="car in the Racket documentation"><code>car</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._cdr%29%29" class="racket-doc-link" title="cdr in the Racket documentation"><code>cdr</code></a> return the first element of a list and the list of the other elements. Racket accepts them too, but this course uses their clearer names <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._first%29%29" class="racket-doc-link" title="first in the Racket documentation"><code>first</code></a> and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>rest</code></a>.</li>
+<li>A Scheme file needs no first line. A Racket file starts with <code>#lang racket</code>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-scheme-racket-tools" class="proof remark">
+<p><span class="proof-title"><em>Remark 18</em> (Scheme brackets and tools). </span>Besides the differences in the <a href="#/rem-scheme-racket">Scheme and Racket</a> remark, these matter when following the CS 107 lectures in Racket:</p>
+<ul>
+<li>Racket writes the cases of a <a href="../chapters/writing-functions.html#def-cond"><code>cond</code></a> in square brackets, <code>[test a]</code>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> where Scheme uses parentheses. Racket accepts both.</li>
+<li>CS 107 typed its code into an interpreter called Kawa. This course uses DrRacket.</li>
+</ul>
+</div>
+<div class="videos">
+<p>Stanford’s <a href="https://see.stanford.edu/Course/CS107">CS 107 lectures</a> from Spring 2008 are free to watch. Jerry Cain introduces Scheme, its lists and its first recursive functions in <a href="https://www.youtube.com/watch?v=_cV8NWQCxnE">CS 107 Lecture 19</a> <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>.</p>
+</div>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-abelson1996structure" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">H. Abelson, G. J. Sussman, and J. Sussman, <em>Structure and interpretation of computer programs</em>, 2nd ed. Cambridge, MA: MIT Press, 1996. Available: <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html">https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html</a>
+</div>
+</div>
+<div id="ref-mailund2023functional" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">T. Mailund, <em>Functional programming in <span>R</span> 4: Advanced statistical programming for data science, analysis, and finance</em>, 2nd ed. Berkeley, CA: Apress, 2023. doi: <a href="https://doi.org/10.1007/978-1-4842-9487-1">10.1007/978-1-4842-9487-1</a>.</div>
+</div>
+<div id="ref-church1936unsolvable" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">A. Church, <span>“An unsolvable problem of elementary number theory,”</span> <em>American Journal of Mathematics</em>, vol. 58, no. 2, pp. 345–363, 1936, doi: <a href="https://doi.org/10.2307/2371045">10.2307/2371045</a>.</div>
+</div>
+<div id="ref-mccarthy1960recursive" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">J. McCarthy, <span>“Recursive functions of symbolic expressions and their computation by machine, part <span>I</span>,”</span> <em>Communications of the <span>ACM</span></em>, vol. 3, no. 4, pp. 184–195, 1960, doi: <a href="https://doi.org/10.1145/367177.367199">10.1145/367177.367199</a>.</div>
+</div>
+<div id="ref-backus1978liberated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">J. Backus, <span>“Can programming be liberated from the von <span>Neumann</span> style? <span>A</span> functional style and its algebra of programs,”</span> <em>Communications of the <span>ACM</span></em>, vol. 21, no. 8, pp. 613–641, 1978, doi: <a href="https://doi.org/10.1145/359576.359579">10.1145/359576.359579</a>.</div>
+</div>
+<div id="ref-wiktionary_program" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Program — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/program">https://en.wiktionary.org/wiki/program</a>
+</div>
+</div>
+<div id="ref-functionalcraft2025racket" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">The Functional Craft of Programming, <span>“Racket and functional programming videos.”</span> YouTube, 2025. Available: <a href="https://www.youtube.com/@stumblingtosomething">https://www.youtube.com/@stumblingtosomething</a>
+</div>
+</div>
+<div id="ref-wikipedia_programming_paradigm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Programming paradigm — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Programming_paradigm">https://en.wikipedia.org/wiki/Programming_paradigm</a>
+</div>
+</div>
+<div id="ref-racketstyle" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">M. Felleisen, M. Flatt, R. Findler, and J. McCarthy, <em>How to program <span>Racket</span>: A style guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/style/Textual_Matters.html">https://docs.racket-lang.org/style/Textual_Matters.html</a>
+</div>
+</div>
+<div id="ref-wiktionary_statement" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Statement — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/statement">https://en.wiktionary.org/wiki/statement</a>
+</div>
+</div>
+<div id="ref-wiktionary_variable" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Variable — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/variable">https://en.wiktionary.org/wiki/variable</a>
+</div>
+</div>
+<div id="ref-wikipedia_assignment_computer_science" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Assignment (computer science) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Assignment_(computer_science)">https://en.wikipedia.org/wiki/Assignment_(computer_science)</a>
+</div>
+</div>
+<div id="ref-wiktionary_imperative_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Imperative programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/imperative_programming">https://en.wiktionary.org/wiki/imperative_programming</a>
+</div>
+</div>
+<div id="ref-racketguide_assignment" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div>
+<div class="csl-right-inline">M. Flatt, R. B. Findler, and PLT, <em>The <span>Racket</span> guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/guide/set_.html">https://docs.racket-lang.org/guide/set_.html</a>
+</div>
+</div>
+<div id="ref-wikipedia_procedural_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Procedural programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Procedural_programming">https://en.wikipedia.org/wiki/Procedural_programming</a>
+</div>
+</div>
+<div id="ref-wiktionary_object_oriented_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Object-oriented programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/object-oriented_programming">https://en.wiktionary.org/wiki/object-oriented_programming</a>
+</div>
+</div>
+<div id="ref-wikipedia_object_oriented_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Object-oriented programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Object-oriented_programming">https://en.wikipedia.org/wiki/Object-oriented_programming</a>
+</div>
+</div>
+<div id="ref-racketguide_classes" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div>
+<div class="csl-right-inline">M. Flatt, R. B. Findler, and PLT, <em>The <span>Racket</span> guide</em>. 2026. Available: <a href="https://docs.racket-lang.org/guide/classes.html">https://docs.racket-lang.org/guide/classes.html</a>
+</div>
+</div>
+<div id="ref-wiktionary_logic_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Logic programming — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/logic_programming">https://en.wiktionary.org/wiki/logic_programming</a>
+</div>
+</div>
+<div id="ref-wikipedia_logic_programming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Logic programming — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Logic_programming">https://en.wikipedia.org/wiki/Logic_programming</a>
+</div>
+</div>
+<div id="ref-racklog" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div>
+<div class="csl-right-inline">D. Sitaram, <em>Racklog: <span>Prolog</span>-style logic programming</em>. 2026. Available: <a href="https://docs.racket-lang.org/racklog/">https://docs.racket-lang.org/racklog/</a>
+</div>
+</div>
+<div id="ref-krishnamurthi2008teaching" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[22] </div>
+<div class="csl-right-inline">S. Krishnamurthi, <span>“Teaching programming languages in a post-<span>Linnaean</span> age,”</span> <em>ACM SIGPLAN Notices</em>, vol. 43, no. 11, pp. 81–83, 2008, doi: <a href="https://doi.org/10.1145/1480828.1480846">10.1145/1480828.1480846</a>.</div>
+</div>
+<div id="ref-wikipedia_control_flow" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[23] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Control flow — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Control_flow">https://en.wikipedia.org/wiki/Control_flow</a>
+</div>
+</div>
+<div id="ref-flatt2014htdplight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[24] </div>
+<div class="csl-right-inline">M. Flatt, <span>“How to design programs <span>‘light’</span> videos.”</span> University of Utah, 2014. Available: <a href="https://users.cs.utah.edu/~mflatt/htdp-lite/">https://users.cs.utah.edu/~mflatt/htdp-lite/</a>
+</div>
+</div>
+<div id="ref-cain2008cs107videos" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[25] </div>
+<div class="csl-right-inline">J. Cain, <span>“Programming paradigms (<span>Stanford</span> <span>CS107</span>), lectures 19–23.”</span> Stanford Engineering Everywhere, 2008. Available: <a href="https://see.stanford.edu/Course/CS107">https://see.stanford.edu/Course/CS107</a>
+</div>
+</div>
+</div>
+
+
+<script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script></section></section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
+    // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      if (folds.length !== panes.length) {
+        // Quarto hoists the folds in document order and leaves each chunk's output behind in a
+        // code-less `div.cell`. A chunk with several outputs gives several folds with one summary,
+        // so group consecutive folds by language and summary: the i-th group is the i-th chunk.
+        var summary = function (fold) {
+          var s = fold.querySelector("summary");
+          return s ? s.textContent.trim() : "";
+        };
+        var groups = [];
+        folds.forEach(function (fold) {
+          var last = groups[groups.length - 1];
+          var key = language(fold) + "\n" + summary(fold);
+          if (last && last.key === key) {
+            last.folds.push(fold);
+          } else {
+            groups.push({ key: key, folds: [fold] });
+          }
+        });
+        var cells = [];
+        panes.forEach(function (pane) {
+          pane.querySelectorAll("div.cell").forEach(function (cell) {
+            if (!cell.querySelector("details.code-fold, .cell-code")) {
+              cells.push(cell);
+            }
+          });
+        });
+        if (cells.length !== groups.length) {
+          return;
+        }
+        groups.forEach(function (group, i) {
+          var cell = cells[i];
+          var outputs = Array.prototype.slice.call(cell.children);
+          if (outputs.length === group.folds.length) {
+            // One fold per output: put each fold back just above the output it made.
+            group.folds.forEach(function (fold, j) {
+              cell.insertBefore(fold, outputs[j]);
+            });
+          } else {
+            // Otherwise stack the chunk's folds, in order, above all of its output.
+            group.folds.slice().reverse().forEach(function (fold) {
+              cell.insertBefore(fold, cell.firstChild);
+            });
+          }
+        });
+        return;
+      }
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+
+    // Fit each plotly figure made in Python to its tab or slide when that opens.
+    // Plotly draws a figure in a hidden tab at 700 pixels, its default width,
+    // and redraws it only on a window resize, so this sends one when the hidden part appears.
+    // The event reaches each figure's own copy of plotly.js,
+    // which `Plotly.Plots.resize()` would not on a page that loads two versions (one from R, one from Python).
+    // R's figures need nothing here: htmlwidgets resizes them already.
+    (function () {
+      var refit = function () {
+        var shown = Array.prototype.some.call(
+          document.querySelectorAll(".plotly-graph-div"),
+          function (figure) {
+            return figure.offsetWidth > 0;
+          }
+        );
+        if (shown) {
+          window.dispatchEvent(new Event("resize"));
+        }
+      };
+      // Bootstrap sends "shown.bs.tab" on the website; Quarto sends "slideenter" for a slide or a slide's tab.
+      document.addEventListener("shown.bs.tab", refit);
+      document.addEventListener("slideenter", refit);
+    })();
+    </script><script>
+    // Shrink a displayed formula that is wider than its slide.
+    // A slide cuts off whatever runs past its right edge.
+    // MathJax typesets every slide at the start, while all but one of them are hidden and have no width,
+    // so its own setting for wide formulas (displayOverflow) has no effect here.
+    // This waits until a slide is shown, and then measures its formulas.
+    (function () {
+      function edges(elements) {
+        const boxes = elements.map((element) => element.getBoundingClientRect());
+        return {
+          left: Math.min(...boxes.map((box) => box.left)),
+          right: Math.max(...boxes.map((box) => box.right)),
+        };
+      }
+
+      // The width of the symbols alone: a formula's own box can be as wide as its list.
+      function symbolWidth(formula) {
+        const { left, right } = edges([...formula.querySelectorAll('mjx-c')]);
+        return right - left;
+      }
+
+      function fitFormula(formula, slideRight) {
+        const { left } = formula.getBoundingClientRect();
+        const room = slideRight - left;
+        const needed = edges([formula, ...formula.querySelectorAll('*')]).right - left;
+        if (room <= 0 || needed <= room) return;
+        const size = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = `${Math.floor((size * room) / needed)}px`;
+      }
+
+      function fitSlide(slide) {
+        if (!slide) return;
+        const slideRight = slide.getBoundingClientRect().right;
+        // Widest first: until it shrinks, it stretches its list and the other formulas in it.
+        [...slide.querySelectorAll('mjx-container[display="true"]')]
+          .sort((a, b) => symbolWidth(b) - symbolWidth(a))
+          .forEach((formula) => fitFormula(formula, slideRight));
+      }
+
+      window.addEventListener('load', function () {
+        if (!window.Reveal) return;
+        Reveal.on('slidechanged', (event) => fitSlide(event.currentSlide));
+        window.MathJax?.startup?.promise?.then(() => fitSlide(Reveal.getCurrentSlide()));
+      });
+    })();
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/ifp\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.5/racket-doc-links-racket.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.5/racket-doc-links-python.js"></script>
+<script src="../site_libs/quarto-contrib/racket-doc-links-0.2.5/racket-doc-links.js"></script>
+</body></html>
