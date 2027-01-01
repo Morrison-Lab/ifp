@@ -102,7 +102,7 @@ $$
 \ba
 M(n)
 &\le 2 \paren{\floor{\log_2 k} + 1} + 1
-&& \text{(as just shown)}
+&& \text{(the first part of this case)}
 \\&= 2 \floor{\log_2 k + 1} + 1
 && \text{(adding 1 raises the floor by 1)}
 \\&= 2 \floor{\log_2 (2k)} + 1
