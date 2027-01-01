@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -43,7 +43,7 @@ Last modified: 2027-01-01 09:48:43 (PST)
 >
 > 1.  Applying it to 7 returns 49.
 > 2.  [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the doubling function to each element, and returns `'(2 4 6)`.
-> 3.  In the body of `pair-with`, `y` is `"a"`, so [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
+> 3.  In the [body](../chapters/writing-functions.llms.md#def-function-body) of `pair-with`, `y` is `"a"`, so [`map`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Fprivate%2Fmap..rkt%29._map%29%29 "map in the Racket documentation") applies the function $x \mapsto (x, \text{"a"})$ to each element, and returns `'((1 "a") (2 "a") (3 "a"))`.
 
 > **NOTE:**
 >
@@ -111,7 +111,7 @@ Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Beta reduction)** **Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$, a function applied to an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), by the body of the function with the argument in place of the [parameter](../chapters/writing-functions.llms.md#def-parameter) [\[7, Sec. 2\]](#ref-church1936unsolvable), [\[8\]](#ref-wiktionary_beta_reduction):
+> **Definition 3 (Beta reduction)** **Beta reduction** is the step that replaces a [lambda term](#def-lambda-term) of the form $(\lambda x.\, M)\; N$, a function applied to an [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), by the [body](../chapters/writing-functions.llms.md#def-function-body) of the function with the argument in place of the [parameter](../chapters/writing-functions.llms.md#def-parameter) [\[7, Sec. 2\]](#ref-church1936unsolvable), [\[8\]](#ref-wiktionary_beta_reduction):
 >
 > $$(\lambda x.\, M)\; N \;\to\; M[x := N]
 > \tag{1}$$

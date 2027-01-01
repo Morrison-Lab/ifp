@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -69,7 +69,7 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 
 > **NOTE:**
 >
-> **Example 3 (A factorial that carries its product along)** This version of the [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) passes the product so far, `acc`, to each call, so that its recursive call is a [tail call](#def-tail-call). [Figure 1](#fig-fact-iter-acc) shows `acc` at each call of `(fact-iter 4 1)`.
+> **Example 3 (A factorial that carries its product along)** This version of the [factorial](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial) passes the product so far, `acc`, to each call, so that its [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call) is a [tail call](#def-tail-call). [Figure 1](#fig-fact-iter-acc) shows `acc` at each call of `(fact-iter 4 1)`.
 >
 > ## Racket
 >
@@ -115,7 +115,7 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 
 > **NOTE:**
 >
-> **Example 4 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 3](#exm-fact-iter) with its body shows the steps. Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. [Figure 2](#fig-waiting-compare) compares them with those of the [recursive `fact`](../chapters/recursive-functions.llms.md).
+> **Example 4 (The process that `fact-iter` generates)** Replacing each call of `fact-iter` from [Example 3](#exm-fact-iter) with its [body](../chapters/writing-functions.llms.md#def-function-body) shows the steps. Each step is one call with two numbers, so the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) stays the same size. [Figure 2](#fig-waiting-compare) compares them with those of the [recursive `fact`](../chapters/recursive-functions.llms.md).
 >
 > ## Racket
 >

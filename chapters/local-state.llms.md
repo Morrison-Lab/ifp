@@ -16,7 +16,7 @@ Functions that remember earlier calls
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -34,7 +34,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > **Example 1 (A function that makes counters)**  
 >
-> `make-counter` takes no arguments. It names a variable `count`, and it returns a [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that changes `count`:
+> `make-counter` takes no arguments. It names a [variable](../chapters/functional-programming.llms.md#def-variable) `count`, and it returns a [`lambda`](../chapters/anonymous-functions.llms.md#def-lambda) that changes `count`:
 >
 > ## Racket
 >
@@ -102,7 +102,7 @@ The function that `(adder 3)` returns in [Example: A function that returns a fun
 >
 > **Definition 1 (Local state variable)**  
 >
-> A **local state variable** of a [program function](../chapters/writing-functions.llms.md#def-program-function) is a variable that
+> A **local state variable** of a [program function](../chapters/writing-functions.llms.md#def-program-function) is a [variable](../chapters/functional-programming.llms.md#def-variable) that
 >
 > - the function changes when it is applied,
 > - keeps its value from one call to the next, and

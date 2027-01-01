@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:20:49 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><!-- Runs each `python` chunk as a program of its own, with the system's python3.
@@ -610,7 +610,7 @@ Include this file once, near the top of a chapter, before its first python chunk
 </section><section class="slide level2"><div id="def-imperative-programming" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Imperative programming)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: a style of programming has no mathematical form -->
-<p><strong>Imperative programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a sequence of <a href="#/def-program-statement">statements</a> <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. Running the program carries out the statements in order, and each statement can change the values of variables.</p>
+<p><strong>Imperative programming</strong> is a <a href="#/def-programming-paradigm">programming paradigm</a> in which a <a href="#/def-program">program</a> is a sequence of <a href="#/def-program-statement">statements</a> <span class="citation" data-cites="wiktionary_imperative_programming"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>. Running the program carries out the statements in order, and each statement can change the values of <a href="#/def-variable">variables</a>.</p>
 </div>
 </section><section class="slide level2 scrollable"><div id="exm-imperative-total" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Adding a list by changing a variable)</strong></span> This <a href="#/def-imperative-programming">imperative</a> <a href="#/def-program">program</a> adds the numbers in a <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a>. It starts <code>total</code> at 0, and changes <code>total</code> once for each number. <a href="#/fig-imperative-total" class="quarto-xref">Figure&nbsp;1</a> shows the values that <code>total</code> takes.</p>
@@ -750,7 +750,7 @@ Figure&nbsp;1: The value of <code>total</code> at the start and after each numbe
 <span id="cb11-8"><a aria-label="8"></a><span class="co">; 8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Each call changes <code>total</code>, a variable outside the function. That change is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and the <code>!</code> in the name warns about it.</p>
+<p>Each call changes <code>total</code>, a <a href="#/def-variable">variable</a> outside the function. That change is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>, <!-- check-forward-crossrefs: allow: a preview; a later page defines it --> and the <code>!</code> in the name warns about it.</p>
 </div>
 </section><section class="slide level2"><div id="exm-imperative-add-all" class="theorem example">
 <p><span class="theorem-title"><strong>Example 8 (Changing a variable inside a function)</strong></span> &nbsp;</p>
@@ -925,7 +925,7 @@ Figure&nbsp;1: The value of <code>total</code> at the start and after each numbe
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-paradigm-overlap" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (Paradigms can overlap). </span>The Racket <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;9</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the variable <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the Racket program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> can change its <code>total</code>.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Paradigms can overlap). </span>The Racket <a href="#/def-program">program</a> in <a href="#/exm-object-total" class="quarto-xref">Example&nbsp;9</a> is <a href="#/def-object-oriented-programming">object-oriented</a>, and also <a href="#/def-imperative-programming">imperative</a>, because <a href="https://docs.racket-lang.org/reference/set_.html#%28form._%28%28quote._~23~25kernel%29._set%21%29%29" class="racket-doc-link" title="set! in the Racket documentation"><code>set!</code></a> changes the <a href="#/def-variable">variable</a> <code>total</code>. Only the methods of <code>tally</code> can reach that variable, while any later line of the Racket program in <a href="#/exm-imperative-total" class="quarto-xref">Example&nbsp;6</a> can change its <code>total</code>.</p>
 </div>
 </section><section class="slide level2"><div id="def-logic-programming" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Logic programming)</strong></span> &nbsp;</p>
@@ -1003,7 +1003,8 @@ Table&nbsp;1: How four paradigms add the numbers in a list.
 <tr class="even">
 <td style="text-align: left;"><a href="#/def-imperative-programming">Imperative</a></td>
 <td style="text-align: left;"><a href="#/def-program-statement">statements</a></td>
-<td style="text-align: left;">changes a variable</td>
+<td style="text-align: left;">changes a <a href="#/def-variable">variable</a>
+</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="#/def-object-oriented-programming">Object-oriented</a></td>

@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:20:49 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -418,7 +418,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div></div>
 </div>
 </section><section class="slide level2"><div id="exr-power-count" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Counting multiplications in <code>power</code>)</strong></span> <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> defines <code>power</code>. To see the multiplications that a call does, replace each call of <code>power</code> with its body.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Counting multiplications in <code>power</code>)</strong></span> <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> defines <code>power</code>. To see the multiplications that a call does, replace each call of <code>power</code> with its <a href="../chapters/writing-functions.html#def-function-body">body</a>.</p>
 <p>How many multiplications does <code>(power 2 1000)</code> do?</p>
 </div>
 </section><section class="slide level2"><div id="sol-power-count" class="proof solution">
@@ -462,7 +462,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <p>Define a function <code>(power-iter b n acc)</code> that returns <span class="math inline">\(b^n\)</span> times <code>acc</code>, and whose <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a> is a <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-power-iter" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>Multiply <code>acc</code> by <code>b</code> before the recursive call, so that nothing is left to do after it:</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>Multiply <code>acc</code> by <code>b</code> before the <a href="../chapters/recursive-functions.html#def-recursive-call">recursive call</a>, so that nothing is left to do after it:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-3" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-3-1">Racket</a></li>
@@ -545,7 +545,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </section><section class="slide level2"><div id="exm-fast-power" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Powers by squaring)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example introduces the method that the section studies -->
-<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#/rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a branch of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even. In R, <code>n %% 2</code> is the remainder of <code>n</code> divided by 2, which is 0 when <code>n</code> is even.</p>
+<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#/rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even. In R, <code>n %% 2</code> is the remainder of <code>n</code> divided by 2, which is 0 when <code>n</code> is even.</p>
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="panel-tabset" data-group="language">
@@ -606,7 +606,7 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 <p><a href="#/fig-power-arguments" class="quarto-xref">Figure&nbsp;2</a> shows that <code>fast-power</code> reaches the base case in fewer calls than <code>power</code>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fast-power-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The steps of <code>(fast-power 2 10)</code>)</strong></span> Replacing each call of <code>fast-power</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a> with its body gives these steps. <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> counts the multiplications waiting at each one.</p>
+<p><span class="theorem-title"><strong>Example 4 (The steps of <code>(fast-power 2 10)</code>)</strong></span> Replacing each call of <code>fast-power</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> gives these steps. <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> counts the multiplications waiting at each one.</p>
 <div class="columns">
 <div class="column" style="width:60%;">
 <div class="panel-tabset" data-group="language">

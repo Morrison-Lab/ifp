@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -47,7 +47,7 @@ Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 1](#sol-next-id). What it returns depends on the variable `count`, which is not an argument and which each call changes.
+> *Solution 2*. No. A function with no arguments has exactly one value, but `next_id()` returned 1 and then 2 in [Solution 1](#sol-next-id). What it returns depends on the [variable](../chapters/functional-programming.llms.md#def-variable) `count`, which is not an argument and which each call changes.
 
 > **NOTE:**
 >
@@ -96,7 +96,7 @@ Last modified: 2027-01-01 09:48:43 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change variables [\[5\]](#ref-wiktionary_functional_programming), [\[6\]](#ref-wikipedia_functional_programming).
+> **Definition 3 (Functional programming)** **Functional programming** is a [style of programming](../chapters/functional-programming.llms.md#def-programming-paradigm) in which a [program](../chapters/functional-programming.llms.md#def-program) is built by defining and applying [pure functions](#def-pure-function), rather than by running statements that change [variables](../chapters/functional-programming.llms.md#def-variable) [\[5\]](#ref-wiktionary_functional_programming), [\[6\]](#ref-wikipedia_functional_programming).
 
 > **NOTE:**
 >

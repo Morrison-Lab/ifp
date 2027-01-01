@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -65,7 +65,7 @@ Two functions can return the same value and take very different amounts of time.
 
 > **NOTE:**
 >
-> **Exercise 1 (Counting multiplications in `power`)** [Example 1](#exm-recursive-power) defines `power`. To see the multiplications that a call does, replace each call of `power` with its body.
+> **Exercise 1 (Counting multiplications in `power`)** [Example 1](#exm-recursive-power) defines `power`. To see the multiplications that a call does, replace each call of `power` with its [body](../chapters/writing-functions.llms.md#def-function-body).
 >
 > How many multiplications does `(power 2 1000)` do?
 
@@ -113,7 +113,7 @@ A recursive function also uses memory, for the operations that wait until a call
 
 > **NOTE:**
 >
-> *Solution 2*. Multiply `acc` by `b` before the recursive call, so that nothing is left to do after it:
+> *Solution 2*. Multiply `acc` by `b` before the [recursive call](../chapters/recursive-functions.llms.md#def-recursive-call), so that nothing is left to do after it:
 >
 > ## Racket
 >
@@ -191,7 +191,7 @@ A function that halves its input reaches the base case in far fewer steps than o
 >
 > **Example 3 (Powers by squaring)**  
 >
-> Each of the two facts about $b^n$ for $n \ge 1$ in [Remark 2](#rem-squaring-powers) becomes a branch of `fast-power`. Racket’s [`(even? n)`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation") returns true when $n$ is even. In R, `n %% 2` is the remainder of `n` divided by 2, which is 0 when `n` is even.
+> Each of the two facts about $b^n$ for $n \ge 1$ in [Remark 2](#rem-squaring-powers) becomes a [branch](../chapters/writing-functions.llms.md#def-branch) of `fast-power`. Racket’s [`(even? n)`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation") returns true when $n$ is even. In R, `n %% 2` is the remainder of `n` divided by 2, which is 0 when `n` is even.
 >
 > ## Racket
 >
@@ -235,7 +235,7 @@ A function that halves its input reaches the base case in far fewer steps than o
 
 > **NOTE:**
 >
-> **Example 4 (The steps of `(fast-power 2 10)`)** Replacing each call of `fast-power` from [Example 3](#exm-fast-power) with its body gives these steps. [Figure 3](#fig-fast-power-waiting) counts the multiplications waiting at each one.
+> **Example 4 (The steps of `(fast-power 2 10)`)** Replacing each call of `fast-power` from [Example 3](#exm-fast-power) with its [body](../chapters/writing-functions.llms.md#def-function-body) gives these steps. [Figure 3](#fig-fast-power-waiting) counts the multiplications waiting at each one.
 >
 > ## Racket
 >

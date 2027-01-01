@@ -16,7 +16,7 @@ Functions defined inside other functions
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -30,7 +30,7 @@ A function can need a helper that no other function uses.
 >
 > **Definition 1 (Nested function)**  
 >
-> A **nested function** is a [function](../chapters/writing-functions.llms.md#def-program-function) defined inside the body of another function [\[3\]](#ref-wikipedia_nested_function). In Racket, its definition comes before the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) that gives the value of the outer function:
+> A **nested function** is a [function](../chapters/writing-functions.llms.md#def-program-function) defined inside the [body](../chapters/writing-functions.llms.md#def-function-body) of another function [\[3\]](#ref-wikipedia_nested_function). In Racket, its definition comes before the [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) that gives the value of the outer function:
 >
 > ``` racket
 > (define (outer x1 ... xn)

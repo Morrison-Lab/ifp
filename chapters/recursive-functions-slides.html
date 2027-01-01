@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:20:49 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -420,7 +420,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-fact" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (A recursive factorial)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one branch of a recursive function, and <a href="#/fig-fact-values" class="quarto-xref">Figure&nbsp;1</a> shows how fast the values grow.</p>
+<p><span class="theorem-title"><strong>Example 3 (A recursive factorial)</strong></span> The <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-factorial" class="cross-site-xref">factorial</a> of 0 is 1, and the factorial of each positive integer is that integer times the factorial of the integer before it. For example, <span class="math inline">\({{4}!} = 4 \cdot {{3}!}\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of a recursive function, and <a href="#/fig-fact-values" class="quarto-xref">Figure&nbsp;1</a> shows how fast the values grow.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">
@@ -475,7 +475,7 @@ Figure&nbsp;1: The values of <code>fact</code> from 0 to 5, computed by the R ve
 </div></div>
 </div>
 </section><section class="slide level2"><div id="exm-factorial-process" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> Replacing each call of <code>fact</code> from <a href="#/exm-fact" class="quarto-xref">Example&nbsp;3</a> with its body shows the steps, and <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> counts the multiplications waiting at each one.</p>
+<p><span class="theorem-title"><strong>Example 4 (The process that computes <span class="math inline">\({{4}!}\)</span>)</strong></span> Replacing each call of <code>fact</code> from <a href="#/exm-fact" class="quarto-xref">Example&nbsp;3</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> shows the steps, and <a href="#/fig-fact-waiting" class="quarto-xref">Figure&nbsp;2</a> counts the multiplications waiting at each one.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="panel-tabset" data-group="language">

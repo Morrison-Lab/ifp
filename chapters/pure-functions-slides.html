@@ -339,7 +339,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:48:43 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:20:49 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -373,7 +373,7 @@
 <p><span class="theorem-title"><strong>Exercise 2 (Is the ID counter a function?)</strong></span> Continuing from <a href="#/exr-next-id" class="quarto-xref">Exercise&nbsp;1</a>, is there a mathematical <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(f\)</span> with no arguments whose value is what <code>next_id()</code> returns every time it is called?</p>
 </div>
 </section><section class="slide level2"><div id="sol-next-id-function" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the variable <code>count</code>, which is not an argument and which each call changes.</p>
+<p><span class="proof-title"><em>Solution 2</em>. </span>No. A function with no arguments has exactly one value, but <code>next_id()</code> returned 1 and then 2 in <a href="#/sol-next-id" class="quarto-xref">Solution&nbsp;1</a>. What it returns depends on the <a href="../chapters/functional-programming.html#def-variable">variable</a> <code>count</code>, which is not an argument and which each call changes.</p>
 </div>
 </section><section class="slide level2"><div id="def-side-effect" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Side effect)</strong></span> &nbsp;</p>
@@ -426,7 +426,7 @@ Figure&nbsp;1: Solid arrows carry <a href="https://morrison-lab.github.io/mcs/ch
 <span class="header-section-number">2</span> Programming with pure functions</h1>
 
 </section><section class="slide level2"><div id="def-functional-programming" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change variables <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 3 (Functional programming)</strong></span> <strong>Functional programming</strong> is a <a href="../chapters/functional-programming.html#def-programming-paradigm">style of programming</a> in which a <a href="../chapters/functional-programming.html#def-program">program</a> is built by defining and applying <a href="#/def-pure-function">pure functions</a>, rather than by running statements that change <a href="../chapters/functional-programming.html#def-variable">variables</a> <span class="citation" data-cites="wiktionary_functional_programming wikipedia_functional_programming"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 <!-- def-prose-ok: a style of programming has no equation -->
 </div>
 <div class="videos">

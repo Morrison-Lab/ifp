@@ -16,7 +16,7 @@ Expressions, definitions and cases in Racket
 
 Published
 
-Last modified: 2027-01-01 09:48:43 (PST)
+Last modified: 2027-01-01 10:20:49 (PST)
 
 > **NOTE:**
 >
@@ -243,7 +243,7 @@ Last modified: 2027-01-01 09:48:43 (PST)
 >
 > **Example 5 (Two values at the same argument)**  
 >
-> The [program function](#def-program-function) `next-ticket` changes the variable `count` outside it:
+> The [program function](#def-program-function) `next-ticket` changes the [variable](../chapters/functional-programming.llms.md#def-variable) `count` outside it:
 >
 > ``` racket
 > (define count 0)
