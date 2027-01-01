@@ -3,6 +3,6 @@
 
 The fourth idea behind [functional programming](#def-functional-programming) is that [programs](#def-program) are mathematics. <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
 A [pure function](#def-pure-function) that returns a value for every [argument](@mcs:def-argument) computes a [mathematical function](@mcs:def-function), <!-- check-forward-crossrefs: allow: a preview; a later page defines a pure function -->
-so [the reasoning of algebra and proof applies to programs](#rem-replace-by-value) built from such functions.
+so [the reasoning of algebra and proof applies to programs](#rem-replace-by-value) built from them. <!-- check-forward-crossrefs: allow: a preview; a later page shows the reasoning -->
 
 :::
