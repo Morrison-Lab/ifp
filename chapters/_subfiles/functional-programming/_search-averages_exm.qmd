@@ -4,7 +4,7 @@
 <!-- no-figure: the example before it draws the counts that this one averages -->
 <!-- check-example-placement: allow: summarizes the example before it, not a worked question -->
 
-For the searches in @exm-search-counts, the average number of comparisons depends on whether the number searched for is in the [set](@mcs:def-set) of the ten even numbers from 2 to 20:
+In @exm-search-counts, the average number of comparisons depends on whether the number searched for is in the [set](@mcs:def-set), the even numbers from 2 to 20:
 
 | Search | in the set | not in the set |
 |:--|--:|--:|
