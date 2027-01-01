@@ -4,8 +4,8 @@
 <!-- check-example-placement: allow: compares the functions of two solutions, not a worked question -->
 
 Take the set of the ten even numbers from 2 to 20.
-@fig-search-counts counts the comparisons of two numbers that each function makes in a search for each number from 1 to 21:
-`in-set?` from @sol-in-list-set on a list of them in no particular order,
+@fig-search-counts counts the comparisons that two [functions](#def-program-function) make when they search it for each number from 1 to 21:
+`in-set?` from @sol-in-list-set on an unordered [list](@mcs:def-list),
 and `in-increasing?` from @sol-in-increasing-list on the list in increasing order.
 
 :::: {#fig-search-counts}
@@ -14,8 +14,8 @@ and `in-increasing?` from @sol-in-increasing-list on the list in increasing orde
 #| label: search-counts-plot
 #| echo: false
 #| fig-width: 7
-#| fig-height: 2.4
-#| out-width: 92%
+#| fig-height: 2.2
+#| out-width: 74%
 #| fig-alt: >-
 #|   Two panels of points, one for each function.
 #|   Horizontal axis: the number searched for, from 1 to 21.

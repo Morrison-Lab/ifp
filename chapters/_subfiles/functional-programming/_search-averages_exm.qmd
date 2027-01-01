@@ -1,5 +1,5 @@
 ::: {#exm-search-averages}
-#### The average number of comparisons in each search
+#### The average number of comparisons
 
 <!-- no-figure: the example before it draws the counts that this one averages -->
 <!-- check-example-placement: allow: summarizes the example before it, not a worked question -->
