@@ -1,18 +1,8 @@
 ::: {#exr-spread}
-#### Applying a function to a list
+#### The spread of a list
 
-`(apply f L)` applies the function `f` to the elements of the list `L` as its arguments,
-so `(apply + (list 2 7 6))` is the same as `(+ 2 7 6)`:
+`(spread L)` is to return the largest element of a nonempty [list](@mcs:def-list) `L` of numbers minus its smallest element.
 
-```{racket}
-#| code-fold: false
-(apply + (list 2 7 6))
-(+ 2 7 6)
-```
-
-1. Evaluate `(apply max (list 3 9 2))` by hand.
-2. Use `apply`, `max` and `min` to define `(spread L)`,
-   which returns the largest element of a nonempty list of numbers minus its smallest element.
-3. Evaluate `(spread (list 4 -1 7 2))` by hand.
+Define `spread` in Racket, using `apply` from @exm-apply-list, `max`, and `min`.
 
 :::

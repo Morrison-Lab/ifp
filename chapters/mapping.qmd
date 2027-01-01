@@ -22,6 +22,8 @@ and section "Mapping over Sequences" of chapter 6, "Filter, Map, and Reduce", of
 Its examples and exercises were written for this course, not taken from either book.
 :::
 
+<!-- check-page-figures: allow: each example is a short list and the list that one call returns -->
+
 <!-- The racket engine replays only this page's earlier chunks,
 so this hidden chunk repeats the definitions that the examples below
 take from earlier pages. -->
@@ -36,11 +38,17 @@ take from earlier pages. -->
   (+ x 3))
 ```
 
+{{< include _subfiles/functional-programming/_racket-list_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_map-filter_exm.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_filter_exm.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_map-filter_videos.qmd >}}
 
@@ -51,6 +59,10 @@ take from earlier pages. -->
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_squares-of-evens-parsons_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_squares-of-evens-order_rem.qmd >}}
 
 
 # References {.unnumbered}

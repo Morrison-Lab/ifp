@@ -1,0 +1,12 @@
+::: {#sol-spread-by-hand}
+
+In `(list 4 -1 7 2)`, the largest element is 7 and the smallest is $-1$.
+So `(spread (list 4 -1 7 2))` returns $7 - (-1) = 8$.
+Racket returns the same [value](@mcs:def-value):
+
+```{racket}
+#| code-fold: show
+(spread (list 4 -1 7 2))
+```
+
+:::

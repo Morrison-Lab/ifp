@@ -1,0 +1,6 @@
+::: {#exr-apply-max}
+#### Applying `max` to a list
+
+[Evaluate](#def-evaluate) `(apply max (list 3 9 2))` by hand, as in @exm-apply-list.
+
+:::

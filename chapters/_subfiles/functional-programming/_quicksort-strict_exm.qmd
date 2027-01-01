@@ -1,0 +1,47 @@
+::: {#exm-quicksort-strict}
+#### Quicksort with two strict tests
+
+<!-- no-figure: a definition has nothing to plot -->
+<!-- check-example-placement: allow: this code is the changed quicksort that the exercise just answered asks about -->
+
+`quicksort-strict` is the `quicksort` of @sol-quicksort with `>` in place of `>=`:
+
+::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+(define (quicksort-strict L)
+  (if (<= (length L) 1)
+      L
+      (let ([p (first L)]
+            [others (rest L)])
+        (append (quicksort-strict
+                 (filter (lambda (x) (< x p)) others))
+                (list p)
+                (quicksort-strict
+                 (filter (lambda (x) (> x p)) others))))))
+```
+
+## R
+
+```{r}
+#| code-fold: show
+quicksort_strict <- function(x) {
+  if (length(x) <= 1) {
+    return(x)
+  }
+  p <- x[1]
+  others <- x[-1]
+  c(
+    quicksort_strict(Filter(function(y) y < p, others)),
+    p,
+    quicksort_strict(Filter(function(y) y > p, others))
+  )
+}
+```
+
+:::
+
+:::

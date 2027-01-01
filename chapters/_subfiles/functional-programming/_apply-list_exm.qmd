@@ -1,0 +1,15 @@
+::: {#exm-apply-list}
+#### Applying a function to a list
+
+<!-- no-figure: the example is two calls with the same value -->
+
+`(apply f L)` applies the function `f` to the elements of the [list](@mcs:def-list) `L` as its [arguments](@mcs:def-argument),
+so `(apply + (list 2 7 6))` is the same as `(+ 2 7 6)`:
+
+```{racket}
+#| code-fold: false
+(apply + (list 2 7 6))
+(+ 2 7 6)
+```
+
+:::

@@ -47,6 +47,10 @@ and keep the ones that pass.
 
 {{< include _subfiles/functional-programming/_divisors_sol.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_divisors-twelve_exm.qmd >}}
+
 
 # Sorting with two filters {#sec-quicksort}
 
@@ -75,6 +79,8 @@ the ones that go before that one in sorted order, and the ones that go after it.
 
 {{< slidebreak >}}
 
+Neither list in @sol-pivot-split is sorted yet,
+because `filter` keeps the elements in the order it finds them.
 Splitting each of the two lists again, in the same way, sorts the whole list.
 
 {{< slidebreak >}}
@@ -112,6 +118,14 @@ Splitting each of the two lists again, in the same way, sorts the whole list.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_quicksort-repeats_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quicksort-strict_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_quicksort-strict-call_exm.qmd >}}
 
 
 # References {.unnumbered}

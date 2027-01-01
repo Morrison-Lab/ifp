@@ -1,0 +1,10 @@
+::: {#rem-label-price-keywords}
+#### Keywords in the definition of `total`
+
+The [named parameters](#def-named-parameter) of `total` in @sol-label-price let a call give the discount and leave out the count.
+If the Racket definition had no keywords,
+as in `(define (total price [count 1] [discount 0]) ...)`,
+then a call that gives the discount would have to give the count too,
+as in `(total 8 1 1)`.
+
+:::

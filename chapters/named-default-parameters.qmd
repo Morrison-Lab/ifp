@@ -40,6 +40,10 @@ Many calls of a function use the same value for one of its arguments.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_tip-lines_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_box-area_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -55,7 +59,19 @@ names make a call easier to read.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_named-parameter-languages_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_speed_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_speed-keywords_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_speed-no-names_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -72,6 +88,10 @@ names make a call easier to read.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_label-price_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_label-price-keywords_rem.qmd >}}
 
 # References {.unnumbered}
 
