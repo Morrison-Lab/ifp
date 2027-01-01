@@ -25,4 +25,5 @@ identical(c(1, 2, 3), c(3, 1, 2))
 
 Both lists [represent](#def-set-as-list) the [set](@mcs:def-set) $\set{1, 2, 3}$,
 but the test returns false.
+
 :::

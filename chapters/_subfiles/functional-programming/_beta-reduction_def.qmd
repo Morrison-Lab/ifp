@@ -12,7 +12,7 @@ $$ {#eq-beta-reduction}
 
 Here $M[x := N]$ is the body $M$ with each $x$ replaced by $N$.
 First, each parameter inside $M$ that is named $x$, or has the name of a [variable](#def-variable) in $N$,
-is renamed to a name used nowhere else in $M$ or $N$,
+is renamed, after its $\lambda$ and in its body, to a name used nowhere else in $M$ or $N$,
 so that two different variables never share a name.
 
 :::
