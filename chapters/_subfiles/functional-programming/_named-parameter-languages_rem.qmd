@@ -4,7 +4,7 @@
 The two languages mark a [named parameter](#def-named-parameter) differently:
 
 - In Racket, the name is a keyword, which starts with `#:`.
-  The keyword goes before the [parameter](#def-racket-define) in the definition,
+  The keyword goes before the [parameter](#def-parameter) in the definition,
   and before its [argument](@mcs:def-argument) in a call.
 - In R, the name is the parameter's own name.
   A call of a function like the ones on this page can name any of its parameters:

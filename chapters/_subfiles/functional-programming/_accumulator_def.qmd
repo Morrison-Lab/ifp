@@ -3,7 +3,7 @@
 
 <!-- def-prose-ok: the role of a parameter in a program has no mathematical form -->
 
-An **accumulator** of a [recursive](@mcs:def-recursive-algorithm) function is a [parameter](#def-racket-define) that carries the result so far
+An **accumulator** of a [recursive](@mcs:def-recursive-algorithm) function is a [parameter](#def-parameter) that carries the result so far
 from each call of the function to the next one [@wiktionary_accumulator].
 
 :::

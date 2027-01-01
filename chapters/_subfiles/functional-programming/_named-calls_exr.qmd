@@ -2,7 +2,7 @@
 #### One argument with a name and one without
 
 An R call can name some arguments and not others.
-For a function like the one below, R first gives each named argument to its [parameter](#def-racket-define).
+For a function like the one below, R first gives each named argument to its [parameter](#def-parameter).
 Then it gives the other arguments, in order, to the parameters that are left.
 This function has two parameters:
 

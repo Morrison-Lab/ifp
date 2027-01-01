@@ -10,8 +10,7 @@ The Racket definition
   body)
 ```
 
-defines a function named `f` with **parameters** `x1`, ..., `xn`:
-names that stand for its [arguments](@mcs:def-argument).
+defines a function named `f` with [parameters](#def-parameter) `x1`, ..., `xn`.
 To evaluate an application `(f a1 ... an)`,
 Racket evaluates the arguments `a1`, ..., `an`,
 replaces each parameter in the [body](#def-function-body) by the value of its argument,
