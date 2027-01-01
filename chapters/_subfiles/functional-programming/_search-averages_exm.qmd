@@ -14,7 +14,9 @@ depends on whether the number searched for is in the [set](@mcs:def-set), the ev
 
 : The average number of comparisons in each search. {#tbl-search-counts}
 
-On average, `in-increasing?` makes `r round(mean_looks("in-increasing?", "in the set") - mean_looks("in-set?", "in the set"), 1)` more comparison when the number is in the set,
-and `r round(mean_looks("in-set?", "not in the set") - mean_looks("in-increasing?", "not in the set"), 1)` fewer when it is not.
+On average, `in-increasing?` makes `r round(mean_looks("in-increasing?", "in the set") - mean_looks("in-set?", "in the set"), 1)` more comparison
+when the number is in the set,
+and `r round(mean_looks("in-set?", "not in the set") - mean_looks("in-increasing?", "not in the set"), 1)` fewer
+when it is not.
 
 :::
