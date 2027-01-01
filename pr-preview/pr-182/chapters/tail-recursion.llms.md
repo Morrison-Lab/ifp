@@ -16,7 +16,7 @@ Recursive calls with nothing left to do after them
 
 Published
 
-Last modified: 2026-12-31 16:25:43 (PST)
+Last modified: 2026-12-31 16:39:32 (PST)
 
 > **NOTE:**
 >
@@ -155,7 +155,7 @@ A call that has nothing left to do does not have to wait on the [call stack](#de
 >
 > **Example 5 (The accumulator of `fact-iter`)**  
 >
-> In [Example 3](#exm-fact-iter), `acc` is an [accumulator](#def-accumulator). It carries the product so far: 1 in the first call, then 4, 12, and 24, and 24 again in the last call. The other [parameter](../chapters/writing-functions.llms.md#def-racket-define), `n`, is not an accumulator, since it counts the numbers that are left to multiply.
+> In [Example 3](#exm-fact-iter), `acc` is an [accumulator](#def-accumulator). As [Figure 1](#fig-fact-iter-acc) shows, it carries the product so far from each call to the next, and the last call returns it. The other [parameter](../chapters/writing-functions.llms.md#def-racket-define), `n`, is not an accumulator, since it counts the numbers that are left to multiply.
 
 > **NOTE:**
 >
