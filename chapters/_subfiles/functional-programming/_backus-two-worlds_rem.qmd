@@ -1,0 +1,15 @@
+::: {#rem-backus-two-worlds}
+#### Expressions and statements, in Backus's criticism
+
+John Backus said that most programming languages follow the design of the computer they run on [@backus1978liberated],
+the [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture).
+A [program](#def-program) in such a language changes the memory one word at a time,
+and splits into a world of [expressions](@mcs:def-expression) and a world of [statements](#def-program-statement).
+The [assignment statement](#def-assignment-statement) makes that split:
+its right side is in the world of expressions,
+and the whole line is in the world of statements,
+as in @exm-assignment-statement.
+That design, he argued, makes programs hard to combine
+and gives them few mathematical properties to reason with.
+
+:::

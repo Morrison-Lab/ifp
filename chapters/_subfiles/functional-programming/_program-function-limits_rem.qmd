@@ -1,0 +1,10 @@
+::: {#rem-program-function-limits}
+#### Program functions and mathematical functions
+
+A [program function](#def-program-function) is not always a [function](@mcs:def-function) in the mathematical sense:
+
+- it can have [side effects](#def-side-effect) (defined on a later page), such as printing or changing a variable outside it; <!-- check-forward-crossrefs: allow: a preview; a later page defines it -->
+- its value can depend on more than its arguments, such as the time of day or a variable outside it;
+- it can run forever, or stop with an error, and return no value.
+
+:::
