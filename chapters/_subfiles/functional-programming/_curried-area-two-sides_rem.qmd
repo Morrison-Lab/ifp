@@ -1,0 +1,26 @@
+::: {#rem-curried-area-two-sides}
+#### The error from `curried-area` with two sides
+
+In @sol-number-of-arguments, `curried-area` has one [argument](@mcs:def-argument) too many:
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+#| error: true
+(curried-area 3 5)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+#| error: true
+curried_area(3, 5)
+```
+
+::::
+
+:::

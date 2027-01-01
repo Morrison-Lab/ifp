@@ -1,0 +1,8 @@
+::: {#rem-state-order-swap}
+#### The order of two calls
+
+In @exm-state-order, the first call of `clicker` returns 1 and the second returns 2.
+If the second call came first in the subtraction, the difference would be $2 - 1 = 1$ and not $1 - 2 = -1$.
+So the difference depends on the order of the calls.
+
+:::

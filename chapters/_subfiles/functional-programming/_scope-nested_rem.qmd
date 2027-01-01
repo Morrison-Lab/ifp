@@ -1,0 +1,10 @@
+::: {#rem-scope-nested}
+#### Parameters that a nested function can use
+
+The body of a function includes every function nested in it,
+so a [nested function](#def-nested-function) can use the [parameters](#def-racket-define) of the function around it.
+There is one exception.
+When the nested function has a parameter with the same name,
+the name stands for that parameter inside the nested function.
+
+:::

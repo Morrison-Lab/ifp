@@ -1,0 +1,26 @@
+::: {#rem-area-one-side}
+#### The error from `area` with one side
+
+In @sol-number-of-arguments, `area` has only its first [argument](@mcs:def-argument):
+
+:::: {.panel-tabset group="language"}
+
+## Racket
+
+```{racket}
+#| code-fold: show
+#| error: true
+(area 3)
+```
+
+## R
+
+```{r}
+#| code-fold: show
+#| error: true
+area(3)
+```
+
+::::
+
+:::

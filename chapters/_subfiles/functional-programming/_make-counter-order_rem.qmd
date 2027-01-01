@@ -1,0 +1,8 @@
+::: {#rem-make-counter-order}
+#### Two expressions in one body
+
+In `make-counter` from @exm-make-counter, the [body](#def-function-body) of the inner [function](#def-program-function) holds two [expressions](#def-racket-expression).
+They are evaluated in order,
+and the function returns the value of the last one.
+
+:::

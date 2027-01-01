@@ -1,0 +1,44 @@
+::: {#exm-with-tax-steps}
+#### Evaluating the body of `two-item-total`
+
+@fig-two-item-total-steps shows the steps that follow the replacement in @exm-two-item-total-steps.
+
+::: {#fig-two-item-total-steps}
+
+```{r}
+#| label: two-item-total-steps-plot
+#| echo: false
+#| fig-width: 6
+#| fig-height: 3.4
+#| out-width: 68%
+#| fig-alt: >-
+#|   Five boxes from top to bottom, joined by arrows:
+#|   (+ (with-tax 10) (with-tax 20)),
+#|   (+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10))),
+#|   (+ (* 10 11/10) (* 20 11/10)), (+ 11 22), and 33.
+#|   The arrows are labeled "replace price by 10 and by 20",
+#|   "(+ 1 1/10) is 11/10", "multiply in each part", and "(+ 11 22) is 33".
+
+source(file.path("..", "R", "plot_reduction.R"))
+plot_reduction(
+  steps = c(
+    "(+ (with-tax 10) (with-tax 20))",
+    "(+ (* 10 (+ 1 1/10)) (* 20 (+ 1 1/10)))",
+    "(+ (* 10 11/10) (* 20 11/10))",
+    "(+ 11 22)",
+    "33"
+  ),
+  rules = c(
+    "replace price by 10 and by 20",
+    "(+ 1 1/10) is 11/10",
+    "multiply in each part",
+    "(+ 11 22) is 33"
+  )
+)
+```
+
+The steps that evaluate the body of `two-item-total`.
+
+:::
+
+:::

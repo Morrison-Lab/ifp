@@ -1,6 +1,8 @@
 ::: {#exm-quicksort-strict}
 #### Quicksort with two strict tests
 
+<!-- check-example-placement: allow: it defines the function that the exercise above it asks about -->
+
 <!-- no-figure: a definition has nothing to plot -->
 <!-- check-example-placement: allow: this code is the changed quicksort that the exercise just answered asks about -->
 
