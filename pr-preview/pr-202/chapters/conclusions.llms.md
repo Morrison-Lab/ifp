@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 22:36:47 (PST)
+Last modified: 2027-01-01 22:47:49 (PST)
 
 > **NOTE:**
 >
@@ -52,7 +52,7 @@ The [Introduction](../chapters/functional-programming.llms.md) page stated [four
 >
 > **Example 2 (The new list shares the end of the old one)**  
 >
-> In [Example 1](#exm-list-update), [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") makes new pairs only up to the change. The new [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) `ys` shares the part after the change with the old list `xs`. [`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29) tests whether two values are the same object in memory, and [`(rest (rest xs))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is the list holding only `9`:
+> In [Example 1](#exm-list-update), [`list-set`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29 "list-set in the Racket documentation") makes the new [list](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list) `ys` from the old list `xs`. It makes new pairs only up to the change, and `ys` shares the part after the change with `xs`. [`eq?`](https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29) tests whether two values are the same object in memory, and [`(rest (rest xs))`](https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29 "rest in the Racket documentation") is the list holding only `9`:
 >
 > ``` racket
 > (eq? (rest (rest xs)) (rest (rest ys)))
@@ -85,7 +85,7 @@ The [Introduction](../chapters/functional-programming.llms.md) page stated [four
 
 > **NOTE:**
 >
-> *Remark 5* (Testing a function with one call). A pure function’s result depends only on its arguments, so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. `next_id` in [Exercise: Same call, different answer](../chapters/pure-functions.llms.md#exr-next-id), which is not pure, returns a different answer on each call.
+> *Remark 5* (Testing a function with one call). A [pure function](../chapters/pure-functions.llms.md#def-pure-function)’s result depends only on its [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. `next_id` in [Exercise: Same call, different answer](../chapters/pure-functions.llms.md#exr-next-id) is not [pure](../chapters/pure-functions.llms.md#def-pure-function), so it returns a different answer on each call.
 
 > **NOTE:**
 >
@@ -97,7 +97,7 @@ The [Introduction](../chapters/functional-programming.llms.md) page stated [four
 
 > **NOTE:**
 >
-> *Remark 8* (Storing results for later). A pure function returns the same value whenever it is called with the same arguments, so a program can store each result and look it up instead of computing it again. This technique is called [memoization](https://en.wikipedia.org/wiki/Memoization); the R package [memoise](https://memoise.r-lib.org/) does it for any R function. A function with [side effects](../chapters/pure-functions.llms.md#def-side-effect) cannot be cached that way, because skipping a call would skip its side effects.
+> *Remark 8* (Storing results for later). A [pure function](../chapters/pure-functions.llms.md#def-pure-function) returns the same value whenever it is called with the same [arguments](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument), so a [program](../chapters/functional-programming.llms.md#def-program) can store each result and look it up instead of computing it again. This technique is called [memoization](https://en.wikipedia.org/wiki/Memoization). The R package [memoise](https://memoise.r-lib.org/) does it for any R function. A function with [side effects](../chapters/pure-functions.llms.md#def-side-effect) cannot be cached that way, because skipping a call would skip its side effects.
 
 > **NOTE:**
 >
