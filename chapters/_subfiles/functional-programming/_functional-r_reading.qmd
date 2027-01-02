@@ -1,0 +1,10 @@
+::: {.reading #read-functional-r title="Functional programming in R"}
+- Charles Geyer's [notes on functional programming in R](https://www.stat.umn.edu/geyer/8054/notes/functional.html#:~:text=A%20blog%20post,4.3.3%20Argument%20evaluation),
+  for a statistics course at the University of Minnesota,
+  cover functions as objects and argument evaluation.
+- The R Core Team's manual *R Language Definition* describes
+  [argument evaluation](https://rstudio.github.io/r-manuals/r-lang/Functions.html),
+  the lazy evaluation of the arguments of an R function, in its section on functions.
+- Thomas Mailund's [*Functional Programming in R 4*](https://link.springer.com/book/10.1007/978-1-4842-9487-1) (Apress)
+  applies functional programming to statistical programming in R.
+:::

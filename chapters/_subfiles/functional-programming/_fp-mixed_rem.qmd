@@ -7,25 +7,8 @@ Few languages force one style.
 Racket allows changing a [variable](#def-variable) with [`set!`](https://docs.racket-lang.org/reference/set_.html),
 as in [imperative programming](#def-imperative-programming)
 and [impure functions](#exm-program-function).
-Most mainstream languages, in turn, have borrowed the main tools of functional programming:
-
-- Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html),
-  and its standard library has a chapter of [functional programming modules](https://docs.python.org/3/library/functional.html):
-  `itertools`, `functools` and `operator`.
-- In [Julia](https://julialang.org/), functions are values too:
-  the manual covers [anonymous functions](https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions),
-  [composition and piping](https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping) with `∘` and `|>`,
-  and [applying a function to each element](https://docs.julialang.org/en/v1/manual/functions/#man-vectorized) with a dot, as in `f.(xs)`.
-  Julia also [marks a function that changes its arguments](https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing) with a name ending in `!`, such as `sort!`,
-  so a reader can tell at the call which functions are not pure.
-- JavaScript arrays have [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map),
-  `filter()` and `reduce()`.
-- Java added [lambda expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html) in Java 8.
-- In R, functions are values.
-  Base R has [`Map()`, `Filter()` and `Reduce()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html) and `lapply()`,
-  and the package [purrr](https://purrr.tidyverse.org/) provides `map()` and its relatives.
-
-At the other end, [Haskell](https://www.haskell.org/) keeps every function pure,
+[Haskell](https://www.haskell.org/) does force one style:
+it keeps every [function pure](#def-pure-function),
 and marks in each function's type whether it does input or output.
 
 A common way to mix the styles is to write the logic of a program as pure functions,

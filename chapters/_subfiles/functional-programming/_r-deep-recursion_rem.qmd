@@ -1,0 +1,13 @@
+::: {#rem-r-deep-recursion}
+#### Deep recursion in R and in Racket
+
+R does not reuse the memory of a [tail call](tail-recursion.qmd).
+It stops with an error
+once evaluation nests deeper than its [`expressions` option](https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html) allows,
+which is 5000 expressions by default,
+tail calls included,
+unless the function uses the experimental [`Tailcall()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html) of R 4.4 and later.
+After such an error, R's [`traceback()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html) shows the many nested calls that were open.
+Racket [reuses that memory for tail calls](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29).
+
+:::

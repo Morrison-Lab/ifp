@@ -1,0 +1,11 @@
+::: {#rem-fp-proofs}
+#### Proving that a program is correct
+
+A recursive function on lists follows the recursive definition of a list,
+so a proof by [structural induction](@mcs:def-structural-induction) can show that it is correct,
+and the proof follows the code case by case.
+A loop that changes [variables](#def-variable) needs a [loop invariant](@mcs:def-loop-invariant),
+a statement about the loop's variables that must be found first
+and then proved by induction on the number of passes.
+
+:::

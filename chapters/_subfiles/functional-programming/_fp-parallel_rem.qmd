@@ -1,0 +1,14 @@
+::: {#rem-fp-parallel}
+#### Running calls at the same time
+
+Calls to pure functions do not change any shared value,
+so they can run at the same time,
+on different [cores](https://en.wikipedia.org/wiki/Multi-core_processor) of a processor,
+and give the same answer in any order.
+R's [`parallel::parLapply()`](https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/clusterApply.html),
+for example, is a version of `lapply()` that splits its calls across cores.
+Two [threads](https://en.wikipedia.org/wiki/Thread_(computing)) that change the same variable can interfere,
+so that the answer depends on which thread runs first,
+a bug called a [race condition](https://en.wikipedia.org/wiki/Race_condition).
+
+:::

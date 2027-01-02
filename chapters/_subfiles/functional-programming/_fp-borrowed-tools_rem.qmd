@@ -1,0 +1,13 @@
+::: {#rem-fp-borrowed-tools}
+#### Functional tools in other languages
+
+Most mainstream languages have borrowed the main tools of [functional programming](#def-functional-programming):
+
+- Python has [`lambda`, `map()`, `filter()` and `functools.reduce()`](https://docs.python.org/3/howto/functional.html),
+  and its standard library has a chapter of [functional programming modules](https://docs.python.org/3/library/functional.html):
+  `itertools`, `functools` and `operator`.
+- JavaScript arrays have [`map()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map),
+  `filter()` and `reduce()`.
+- Java added [lambda expressions](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html) in Java 8.
+
+:::

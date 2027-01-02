@@ -1,0 +1,15 @@
+::: {#rem-fp-state}
+#### Input and output are side effects
+
+<!-- one-point-remark-ok: the list and the sentence after it make one point, that input and output are side effects -->
+
+A program is useful only if it does at least one of these:
+
+- reads input;
+- prints;
+- saves files;
+- talks to other programs.
+
+Each of these is a [side effect](#def-side-effect).
+
+:::

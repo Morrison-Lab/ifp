@@ -1,0 +1,9 @@
+::: {#rem-fp-sharing}
+#### Sharing parts of data safely
+
+When a [program](#def-program) never changes a value,
+two data structures can share their common parts safely.
+In @exm-list-sharing, the new [list](@mcs:def-list) shares its last pair, the one holding 9, with the old list.
+@okasaki1998purely designs efficient data structures on this idea.
+
+:::

@@ -1,0 +1,11 @@
+::: {.reading #read-functional-data title="Functional programming with tables of data"}
+- [*A Data-Centric Introduction to Computing*](https://dcic-world.org/),
+  by Fisler, Krishnamurthi, Lerner and Politz,
+  applies recursion and higher-order functions to tables of data,
+  first in the language Pyret and then in Python.
+- [Bootstrap](https://bootstrapworld.org/curricula/), a free curriculum for grades 4 to 12 whose team includes the four authors of DCIC,
+  teaches functions with contracts, examples and the design recipe of *How to Design Programs*.
+  Its data science lessons, such as
+  [defining functions on table rows](https://bootstrapworld.org/materials/fall2026/en-us/lessons/table-functions-dr/index.shtml?pathway=data-science),
+  are a gentle warm-up in Pyret.
+:::

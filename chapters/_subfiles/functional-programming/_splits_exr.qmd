@@ -9,6 +9,9 @@ with no parts.
 There is no way to split a negative number,
 or to split a positive number when `largest` is 0.
 
+For example, `(splits 5 3)` is 5,
+as @exm-splits-of-five shows.
+
 Define `splits` as a function that calls itself twice:
 once for the ways that have no part equal to `largest`,
 and once for the ways that have at least one.

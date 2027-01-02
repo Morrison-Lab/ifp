@@ -1,0 +1,5 @@
+::: {.reading #read-functional-design title="Books that use Racket"}
+- The textbook [*How to Design Programs*](https://htdp.org/) teaches a step-by-step method for writing functional programs.
+- The Racket website's [list of books](https://racket-lang.org/books.html) names textbooks that teach Racket,
+  among them *How to Design Programs* and *Programming Languages: Application and Interpretation*.
+:::

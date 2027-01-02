@@ -1,5 +1,5 @@
 ::: {#rem-grid-paths-entries}
-#### Each entry is the sum of two others
+#### Each entry outside the first row and column is the sum of two others
 
 Each entry of @tbl-grid-paths is the value of `(paths right down)` for the `right` of its column and the `down` of its row.
 The first row and the first column are the [base cases](@mcs:def-recursive-algorithm) of [`paths`](#exm-grid-paths).

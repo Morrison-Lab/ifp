@@ -1,0 +1,8 @@
+::: {#rem-r-functional}
+#### Functional tools in R
+
+In R, [functions](#def-program-function) are values.
+Base R has [`Map()`, `Filter()` and `Reduce()`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html) and `lapply()`,
+and the package [purrr](https://purrr.tidyverse.org/) provides `map()` and its relatives.
+
+:::
