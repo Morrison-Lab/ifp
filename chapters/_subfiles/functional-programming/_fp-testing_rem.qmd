@@ -6,7 +6,7 @@ so a test calls it and checks the result,
 with no setup to build first
 and no state to reset after.
 A test that passes once passes every time.
-`next_id` in @exr-next-id is not pure,
+`next_id` in @exr-next-id is not [pure](#def-pure-function),
 so it returns a different answer on each call.
 
 :::
