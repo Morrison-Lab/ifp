@@ -57,9 +57,9 @@
     {
       "path": "tabset-code-in-tabs.html",
       "source_path": "tabset-code-in-tabs.html",
-      "commit": "784824fe983841d93a02745e8c6252d594790f00",
-      "sha256": "705c8786e7022cc9a771a36066448a1edb45a08c3af0167ad5a13150081e2d6a",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/784824fe983841d93a02745e8c6252d594790f00/tabset-code-in-tabs.html",
+      "commit": "efd45c88483c14ffa2889bc65a2e36ea3654d3ad",
+      "sha256": "0c27c0b31ee0fea4a8d5efd0b15f2ca8a612b3790b55a2b5399c160b6f58a272",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/efd45c88483c14ffa2889bc65a2e36ea3654d3ad/tabset-code-in-tabs.html",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
