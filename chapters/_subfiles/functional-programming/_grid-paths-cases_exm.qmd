@@ -1,0 +1,20 @@
+::: {#exm-grid-paths-cases}
+#### Counting the paths by their first step
+
+<!-- check-example-placement: allow: the example comes first, so that the definition of a tree-recursive process can point to a function the reader knows -->
+<!-- no-figure: the example works out a formula from cases -->
+
+The number of [paths across a grid](https://en.wikipedia.org/wiki/Lattice_path) `right` wide and `down` high, `(paths right down)`, follows from two cases:
+
+- When `right` or `down` is 0,
+  there is one path:
+  a straight line, or no steps
+  when both are 0.
+- Otherwise, the first step goes right or down.
+  After a step right, `(paths (- right 1) down)` ways to finish are left,
+  and a step down leaves `(paths right (- down 1))`.
+
+No path starts both ways,
+so the answer is the sum of the two numbers.
+
+:::

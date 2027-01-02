@@ -28,6 +28,20 @@ The other exercise, the examples, and the figures were written for this course.
 
 A function that calls itself more than once in its [recursive case](#def-recursive-case) builds a tree of calls rather than a chain.
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_two-by-two-paths_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-count_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-cases_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_grid-paths_exm.qmd >}}
 
 {{< slidebreak >}}
@@ -53,6 +67,8 @@ in [Lecture 1B, from 37:32](https://www.youtube.com/watch?v=V_7mmwpgJHU&t=2252s)
 
 Different parts of the [tree](@dsc:def-tree) can make the same call many times.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_grid-paths-repeats_exr.qmd >}}
 
 {{< slidebreak >}}
@@ -65,18 +81,40 @@ Different parts of the [tree](@dsc:def-tree) can make the same call many times.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_grid-paths-repeats_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_grid-paths-table_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-entries_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_grid-paths-additions_rem.qmd >}}
 
 # Counting by cases {#sec-counting-by-cases}
 
 Tree recursion fits a count that splits into cases,
 where each case is a smaller count of the same kind.
 
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_splits-of-five_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_splits_exr.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_splits_sol.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_splits-stops_rem.qmd >}}
 
 {{< slidebreak >}}
 
