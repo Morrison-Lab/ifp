@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 21:53:50 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 22:32:05 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -362,16 +362,49 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> Calls that branch</h1>
 
 </section><section class="slide level2"><p>A function that calls itself more than once in its <a href="../chapters/recursive-functions.html#def-recursive-case">recursive case</a> builds a tree of calls rather than a chain.</p>
-<div id="exm-grid-paths" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Counting the paths across a grid)</strong></span> &nbsp;</p>
-<!-- check-example-placement: allow: the example comes first, so that the definition after it can point to a function the reader knows -->
+</section><section class="slide level2"><div id="exm-two-by-two-paths" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The paths across a small grid)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example comes first, so that the definition of a tree-recursive process can point to a function the reader knows -->
 <p>A path starts at the top left corner of a grid of squares and ends at the bottom right corner. Each of its steps goes one square to the right or one square down. <a href="#/fig-grid-paths" class="quarto-xref">Figure&nbsp;1</a> shows every path across a grid that is two squares wide and two squares high.</p>
-<p>Let <code>(paths right down)</code> be the number of paths across a grid that is <code>right</code> squares wide and <code>down</code> squares high, where both are whole numbers that are at least 0.</p>
+<div id="fig-grid-paths" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-grid-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The six paths across a grid that is two squares wide and two squares high.
+</figcaption><div aria-describedby="fig-grid-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="tree-recursion_files/figure-html/grid-paths-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The six paths across a grid that is two squares wide and two squares high."><img data-src="tree-recursion_files/figure-html/grid-paths-plot-1.png" alt="Six copies of a grid that is two squares wide and two squares high. Each has one path from the top left corner to the bottom right corner: right right down down, right down right down, right down down right, down right right down, down right down right, and down down right right." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-grid-paths-count" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The number of paths across a grid)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example comes first, so that the definition of a tree-recursive process can point to a function the reader knows -->
+<!-- no-figure: the example names a count -->
+<p>A <a href="https://en.wikipedia.org/wiki/Lattice_path">path across a grid</a> goes from the top left corner to the bottom right corner. Each step goes one square right or one square down. Let <code>(paths right down)</code> be the number of paths across a grid that is <code>right</code> squares wide and <code>down</code> squares high, where both are whole numbers that are at least 0.</p>
+<p><a href="#/fig-grid-paths" class="quarto-xref">Figure&nbsp;1</a> shows 6 paths across a grid that is two squares wide and two squares high, so <code>(paths 2 2)</code> is 6.</p>
+</div>
+</section><section class="slide level2"><div id="exm-grid-paths-cases" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Counting the paths by their first step)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example comes first, so that the definition of a tree-recursive process can point to a function the reader knows -->
+<!-- no-figure: the example works out a formula from cases -->
+<p>The number of <a href="https://en.wikipedia.org/wiki/Lattice_path">paths across a grid</a> <code>right</code> wide and <code>down</code> high, <code>(paths right down)</code>, follows from two cases:</p>
 <ul>
-<li>When <code>right</code> is 0 or <code>down</code> is 0, there is one path: a straight line, or no steps at all when both are 0.</li>
-<li>Otherwise, the first step goes right or down. A step right leaves <code>(paths (- right 1) down)</code> ways to finish, and a step down leaves <code>(paths right (- down 1))</code>.</li>
+<li>When <code>right</code> or <code>down</code> is 0, there is one path: a straight line, or no steps when both are 0.</li>
+<li>Otherwise, the first step goes right or down. After a step right, <code>(paths (- right 1) down)</code> ways to finish are left, and a step down leaves <code>(paths right (- down 1))</code>.</li>
 </ul>
-<p>No path starts both ways, so the answer is the sum of the two numbers. In R, <code>||</code> means “or”, as <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> does in Racket:</p>
+<p>No path starts both ways, so the answer is the sum of the two numbers.</p>
+</div>
+</section><section class="slide level2"><div id="exm-grid-paths" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (A function that counts the paths across a grid)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example comes first, so that the definition after it can point to a function the reader knows -->
+<!-- no-figure: the value of the function is one number -->
+<p>The function <code>paths</code> follows the two cases of <a href="#/exm-grid-paths-cases" class="quarto-xref">Example&nbsp;3</a>: it gives 1 when <code>right</code> or <code>down</code> is 0, and otherwise it adds the two smaller counts. In R, <code>||</code> means “or”, as <a href="https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29" class="racket-doc-link" title="or in the Racket documentation"><code>or</code></a> does in Racket:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -406,21 +439,6 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-<div id="fig-grid-paths" class="quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-grid-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: The six paths across a grid that is two squares wide and two squares high.
-</figcaption><div aria-describedby="fig-grid-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure><p><a href="tree-recursion_files/figure-html/grid-paths-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The six paths across a grid that is two squares wide and two squares high."><img data-src="tree-recursion_files/figure-html/grid-paths-plot-1.png" alt="Six copies of a grid that is two squares wide and two squares high. Each has one path from the top left corner to the bottom right corner: right right down down, right down right down, right down down right, down right right down, down right down right, and down down right right." width="672"></a></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</figure>
-</div>
 </div>
 </section><section class="slide level2"><div id="def-tree-recursive-process" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Tree-recursive process)</strong></span> &nbsp;</p>
@@ -431,7 +449,7 @@ Figure&nbsp;1: The six paths across a grid that is two squares wide and two squa
 <p>In a <a href="../chapters/recursive-functions.html#def-linear-recursive-process">linear recursive process</a>, each call makes at most one further call, so the calls form a chain.</p>
 </div>
 </section><section class="slide level2"><div id="exm-grid-paths-tree" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The tree of calls for a small grid)</strong></span> Evaluating <code>(paths 2 2)</code> from <a href="#/exm-grid-paths" class="quarto-xref">Example&nbsp;1</a> is a <a href="#/def-tree-recursive-process">tree-recursive process</a>. <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a> draws its calls. Each call that is not a base case makes two more. The call <code>(paths 1 1)</code> appears twice, and each time its answer is worked out from the beginning.</p>
+<p><span class="theorem-title"><strong>Example 5 (The tree of calls for a small grid)</strong></span> Evaluating <code>(paths 2 2)</code> from <a href="#/exm-grid-paths" class="quarto-xref">Example&nbsp;4</a> is a <a href="#/def-tree-recursive-process">tree-recursive process</a>. <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a> draws its calls. Each call that is not a base case makes two more. The call <code>(paths 1 1)</code> appears twice, and each time its answer is worked out from the beginning.</p>
 <div id="fig-grid-paths-tree" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-grid-paths-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The calls that evaluate <code>(paths 2 2)</code>, with the repeated call outlined.
@@ -458,7 +476,7 @@ Figure&nbsp;2: The calls that evaluate <code>(paths 2 2)</code>, with the repeat
 <span class="header-section-number">2</span> Repeated calls</h1>
 
 </section><section class="slide level2"><p>Different parts of the <a href="https://morrison-lab.github.io/dsc/chapters/trees.html#def-tree" class="cross-site-xref">tree</a> can make the same call many times.</p>
-<div id="exr-grid-paths-repeats" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-grid-paths-repeats" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Counting a repeated call)</strong></span> In <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a>, <code>(paths 2 2)</code> leads to <code>(paths 1 1)</code> twice. A larger grid repeats more calls.</p>
 <p>How many times does evaluating <code>(paths 3 3)</code> call <code>(paths 1 1)</code>?</p>
 </div>
@@ -467,7 +485,7 @@ Figure&nbsp;2: The calls that evaluate <code>(paths 2 2)</code>, with the repeat
 <p>Each step down the tree of calls lowers <code>right</code> by 1 or lowers <code>down</code> by 1. Going from <code>(paths 3 3)</code> to <code>(paths 1 1)</code> takes two steps of each kind, in any order. No base case stops the calls on the way, because both numbers stay at least 1. So there is one such call for each order of the four steps. Those orders are the paths across a grid that is two squares wide and two squares high, and <a href="#/fig-grid-paths" class="quarto-xref">Figure&nbsp;1</a> shows all 6 of them.</p>
 </div>
 </section><section class="slide level2"><div id="exm-grid-paths-growth" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Calls and different calls)</strong></span> <a href="#/fig-grid-paths-growth" class="quarto-xref">Figure&nbsp;3</a> counts the calls that evaluate <code>(paths n n)</code> from <a href="#/exm-grid-paths" class="quarto-xref">Example&nbsp;1</a>, counting <code>(paths n n)</code> itself, and how many of those calls are different from each other. The vertical axis is logarithmic, so that both the small and the large counts can be read.</p>
+<p><span class="theorem-title"><strong>Example 6 (Calls and different calls)</strong></span> <a href="#/fig-grid-paths-growth" class="quarto-xref">Figure&nbsp;3</a> counts the calls that evaluate <code>(paths n n)</code> from <a href="#/exm-grid-paths" class="quarto-xref">Example&nbsp;4</a>, counting <code>(paths n n)</code> itself, and how many of those calls are different from each other. The vertical axis is logarithmic, so that both the small and the large counts can be read.</p>
 <div id="fig-grid-paths-growth" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-grid-paths-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The calls that evaluate <code>(paths n n)</code>, and how many are different.
@@ -483,12 +501,14 @@ Figure&nbsp;3: The calls that evaluate <code>(paths n n)</code>, and how many ar
 </div>
 </figure>
 </div>
-<p>For <code>n</code> equal to 8, <code>paths</code> makes only 80 different calls, but it repeats them until there are 25,739 calls in all.</p>
+</div>
+</section><section class="slide level2"><div id="rem-grid-paths-repeats" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Most calls repeat an earlier one). </span>To <a href="../chapters/writing-functions.html#def-evaluate">evaluate</a> <code>(paths 8 8)</code>, <a href="#/exm-grid-paths"><code>paths</code></a> makes only 80 different calls, but it repeats them until there are 25,739 calls in all.</p>
 </div>
 </section><section class="slide level2"><div id="exm-grid-paths-table" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Working out each answer once)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 7 (Working out each answer once)</strong></span> &nbsp;</p>
 <!-- no-figure: the point is how each number comes from two others, which a table shows and a plot would hide -->
-<p><a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> holds <code>(paths right down)</code> from <a href="#/exm-grid-paths" class="quarto-xref">Example&nbsp;1</a> for each <code>right</code> and <code>down</code> from 0 to 3. The first row and the first column are the base cases. Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to <code>(paths right (- down 1))</code>, and the entry to the left is the answer to <code>(paths (- right 1) down)</code>.</p>
+<p><a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> holds <code>(paths right down)</code> from <a href="#/exm-grid-paths" class="quarto-xref">Example&nbsp;4</a> for each <code>right</code> and <code>down</code> from 0 to 3. <a href="#/rem-grid-paths-entries" class="quarto-xref">Remark&nbsp;3</a> explains the entries. <!-- check-forward-crossrefs: allow: the explanation is on the next slide, since the table fills this one --></p>
 <div class="cell">
 <div id="tbl-grid-paths" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grid-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -539,14 +559,22 @@ Table&nbsp;1: The number of paths across each grid, by its width <code>right</co
 </figure>
 </div>
 </div>
-<p>Filling in the table takes 9 additions, one for each entry that is not a base case. No entry is worked out twice, unlike the calls in <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a>. Its last entry says that <code>(paths 3 3)</code> is 20.</p>
+</div>
+</section><section class="slide level2"><div id="rem-grid-paths-entries" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Each entry is the sum of two others). </span>Each entry of <a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> is the value of <code>(paths right down)</code> for the <code>right</code> of its column and the <code>down</code> of its row. The first row and the first column are the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">base cases</a> of <a href="#/exm-grid-paths"><code>paths</code></a>. Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to <code>(paths right (- down 1))</code>, and the entry to the left is the answer to <code>(paths (- right 1) down)</code>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-grid-paths-additions" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Nine additions fill the table). </span>Filling in <a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> takes 9 additions, one for each entry that is not a base case. No entry is worked out twice, unlike the calls in <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a>. The last entry of the table says that <code>(paths 3 3)</code> is 20.</p>
 </div>
 </section></section><section><section id="sec-counting-by-cases" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Counting by cases</h1>
 
 </section><section class="slide level2"><p>Tree recursion fits a count that splits into cases, where each case is a smaller count of the same kind.</p>
-<div id="exr-splits" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Splitting a number into parts)</strong></span> There are 5 ways to split 5 into parts that are at most 3, when the order of the parts does not matter:</p>
+</section><section class="slide level2"><div id="exm-splits-of-five" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The ways to split 5 into parts)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example shows what the exercise after it asks to count -->
+<!-- no-figure: the example is a list of sums -->
+<p>There are 5 ways to split 5 into parts that are at most 3, when the order of the parts does not matter:</p>
 <ul>
 <li>3 + 2</li>
 <li>3 + 1 + 1</li>
@@ -554,7 +582,9 @@ Table&nbsp;1: The number of paths across each grid, by its width <code>right</co
 <li>2 + 1 + 1 + 1</li>
 <li>1 + 1 + 1 + 1 + 1</li>
 </ul>
-<p>Let <code>(splits n largest)</code> be the number of ways to split <code>n</code> into positive whole parts that are at most <code>largest</code>, for a whole number <code>n</code> and a whole number <code>largest</code> that is at least 0. There is one way to split 0, with no parts. There is no way to split a negative number, or to split a positive number when <code>largest</code> is 0.</p>
+</div>
+</section><section class="slide level2"><div id="exr-splits" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Splitting a number into parts)</strong></span> Let <code>(splits n largest)</code> be the number of ways to split <code>n</code> into positive whole parts that are at most <code>largest</code>, ignoring their order, for a whole number <code>n</code> and a whole number <code>largest</code> that is at least 0. There is one way to split 0, with no parts. There is no way to split a negative number, or to split a positive number when <code>largest</code> is 0.</p>
 <p>Define <code>splits</code> as a function that calls itself twice: once for the ways that have no part equal to <code>largest</code>, and once for the ways that have at least one.</p>
 </div>
 </section><section class="slide level2"><div id="sol-splits" class="proof solution">
@@ -595,7 +625,9 @@ Table&nbsp;1: The number of paths across each grid, by its width <code>right</co
 </div>
 </div>
 </div>
-<p>Each call lowers <code>largest</code> or <code>n</code> by at least 1. So after finitely many calls, <code>largest</code> is 0 or <code>n</code> is at most 0, and a base case gives the answer.</p>
+</div>
+</section><section class="slide level2"><div id="rem-splits-stops" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (The function <code>splits</code> always stops). </span>Each call that the <code>splits</code> of <a href="#/sol-splits" class="quarto-xref">Solution&nbsp;2</a> makes lowers <code>largest</code> or <code>n</code> by at least 1. So after finitely many calls, <code>largest</code> is 0 or <code>n</code> is at most 0, and a base case gives the answer.</p>
 </div>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">

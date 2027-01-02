@@ -16,7 +16,7 @@ Functions that call themselves more than once
 
 Published
 
-Last modified: 2027-01-01 21:53:50 (PST)
+Last modified: 2027-01-01 22:32:05 (PST)
 
 > **NOTE:**
 >
@@ -28,16 +28,38 @@ A function that calls itself more than once in its [recursive case](../chapters/
 
 > **NOTE:**
 >
-> **Example 1 (Counting the paths across a grid)**  
+> **Example 1 (The paths across a small grid)**  
 >
 > A path starts at the top left corner of a grid of squares and ends at the bottom right corner. Each of its steps goes one square to the right or one square down. [Figure 1](#fig-grid-paths) shows every path across a grid that is two squares wide and two squares high.
 >
-> Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high, where both are whole numbers that are at least 0.
+> [![Six copies of a grid that is two squares wide and two squares high. Each has one path from the top left corner to the bottom right corner: right right down down, right down right down, right down down right, down right right down, down right down right, and down down right right.](tree-recursion_files/figure-html/grid-paths-plot-1.png)](tree-recursion_files/figure-html/grid-paths-plot-1.png "Figure 1: The six paths across a grid that is two squares wide and two squares high.")
 >
-> - When `right` is 0 or `down` is 0, there is one path: a straight line, or no steps at all when both are 0.
-> - Otherwise, the first step goes right or down. A step right leaves `(paths (- right 1) down)` ways to finish, and a step down leaves `(paths right (- down 1))`.
+> Figure 1: The six paths across a grid that is two squares wide and two squares high.
+
+> **NOTE:**
 >
-> No path starts both ways, so the answer is the sum of the two numbers. In R, `||` means “or”, as [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") does in Racket:
+> **Example 2 (The number of paths across a grid)**  
+>
+> A [path across a grid](https://en.wikipedia.org/wiki/Lattice_path) goes from the top left corner to the bottom right corner. Each step goes one square right or one square down. Let `(paths right down)` be the number of paths across a grid that is `right` squares wide and `down` squares high, where both are whole numbers that are at least 0.
+>
+> [Figure 1](#fig-grid-paths) shows 6 paths across a grid that is two squares wide and two squares high, so `(paths 2 2)` is 6.
+
+> **NOTE:**
+>
+> **Example 3 (Counting the paths by their first step)**  
+>
+> The number of [paths across a grid](https://en.wikipedia.org/wiki/Lattice_path) `right` wide and `down` high, `(paths right down)`, follows from two cases:
+>
+> - When `right` or `down` is 0, there is one path: a straight line, or no steps when both are 0.
+> - Otherwise, the first step goes right or down. After a step right, `(paths (- right 1) down)` ways to finish are left, and a step down leaves `(paths right (- down 1))`.
+>
+> No path starts both ways, so the answer is the sum of the two numbers.
+
+> **NOTE:**
+>
+> **Example 4 (A function that counts the paths across a grid)**  
+>
+> The function `paths` follows the two cases of [Example 3](#exm-grid-paths-cases): it gives 1 when `right` or `down` is 0, and otherwise it adds the two smaller counts. In R, `||` means “or”, as [`or`](https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._or%29%29 "or in the Racket documentation") does in Racket:
 >
 > ## Racket
 >
@@ -68,10 +90,6 @@ A function that calls itself more than once in its [recursive case](../chapters/
 > paths(2, 2)
 > #> [1] 6
 > ```
->
-> [![Six copies of a grid that is two squares wide and two squares high. Each has one path from the top left corner to the bottom right corner: right right down down, right down right down, right down down right, down right right down, down right down right, and down down right right.](tree-recursion_files/figure-html/grid-paths-plot-1.png)](tree-recursion_files/figure-html/grid-paths-plot-1.png "Figure 1: The six paths across a grid that is two squares wide and two squares high.")
->
-> Figure 1: The six paths across a grid that is two squares wide and two squares high.
 
 > **NOTE:**
 >
@@ -85,7 +103,7 @@ A function that calls itself more than once in its [recursive case](../chapters/
 
 > **NOTE:**
 >
-> **Example 2 (The tree of calls for a small grid)** Evaluating `(paths 2 2)` from [Example 1](#exm-grid-paths) is a [tree-recursive process](#def-tree-recursive-process). [Figure 2](#fig-grid-paths-tree) draws its calls. Each call that is not a base case makes two more. The call `(paths 1 1)` appears twice, and each time its answer is worked out from the beginning.
+> **Example 5 (The tree of calls for a small grid)** Evaluating `(paths 2 2)` from [Example 4](#exm-grid-paths) is a [tree-recursive process](#def-tree-recursive-process). [Figure 2](#fig-grid-paths-tree) draws its calls. Each call that is not a base case makes two more. The call `(paths 1 1)` appears twice, and each time its answer is worked out from the beginning.
 >
 > [![A tree of calls whose root is paths 2 2. Its children are paths 1 2 and paths 2 1. The children of paths 1 2 are paths 0 2 and paths 1 1, and the children of paths 2 1 are paths 1 1 and paths 2 0. The children of each paths 1 1 are paths 0 1 and paths 1 0. A thick orange outline marks the two calls paths 1 1.](tree-recursion_files/figure-html/grid-paths-tree-plot-1.png)](tree-recursion_files/figure-html/grid-paths-tree-plot-1.png "Figure 2: The calls that evaluate (paths 2 2), with the repeated call outlined.")
 >
@@ -117,19 +135,21 @@ Different parts of the [tree](https://morrison-lab.github.io/dsc/chapters/trees.
 
 > **NOTE:**
 >
-> **Example 3 (Calls and different calls)** [Figure 3](#fig-grid-paths-growth) counts the calls that evaluate `(paths n n)` from [Example 1](#exm-grid-paths), counting `(paths n n)` itself, and how many of those calls are different from each other. The vertical axis is logarithmic, so that both the small and the large counts can be read.
+> **Example 6 (Calls and different calls)** [Figure 3](#fig-grid-paths-growth) counts the calls that evaluate `(paths n n)` from [Example 4](#exm-grid-paths), counting `(paths n n)` itself, and how many of those calls are different from each other. The vertical axis is logarithmic, so that both the small and the large counts can be read.
 >
 > [![Two curves against n, from 1 to 8, on a logarithmic vertical axis. The number of calls rises along a nearly straight line, from 3 to more than 20000. The number of different calls rises much more slowly, from 3 to 80.](tree-recursion_files/figure-html/grid-paths-growth-plot-1.png)](tree-recursion_files/figure-html/grid-paths-growth-plot-1.png "Figure 3: The calls that evaluate (paths n n), and how many are different.")
 >
 > Figure 3: The calls that evaluate `(paths n n)`, and how many are different.
->
-> For `n` equal to 8, `paths` makes only 80 different calls, but it repeats them until there are 25,739 calls in all.
 
 > **NOTE:**
 >
-> **Example 4 (Working out each answer once)**  
+> *Remark 2* (Most calls repeat an earlier one). To [evaluate](../chapters/writing-functions.llms.md#def-evaluate) `(paths 8 8)`, [`paths`](#exm-grid-paths) makes only 80 different calls, but it repeats them until there are 25,739 calls in all.
+
+> **NOTE:**
 >
-> [Table 1](#tbl-grid-paths) holds `(paths right down)` from [Example 1](#exm-grid-paths) for each `right` and `down` from 0 to 3. The first row and the first column are the base cases. Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to `(paths right (- down 1))`, and the entry to the left is the answer to `(paths (- right 1) down)`.
+> **Example 7 (Working out each answer once)**  
+>
+> [Table 1](#tbl-grid-paths) holds `(paths right down)` from [Example 4](#exm-grid-paths) for each `right` and `down` from 0 to 3. [Remark 3](#rem-grid-paths-entries) explains the entries.
 >
 > |        | right 0 | right 1 | right 2 | right 3 |
 > |:-------|--------:|--------:|--------:|--------:|
@@ -139,8 +159,14 @@ Different parts of the [tree](https://morrison-lab.github.io/dsc/chapters/trees.
 > | down 3 |       1 |       4 |      10 |      20 |
 >
 > Table 1: The number of paths across each grid, by its width `right` and its height `down`.
+
+> **NOTE:**
 >
-> Filling in the table takes 9 additions, one for each entry that is not a base case. No entry is worked out twice, unlike the calls in [Figure 2](#fig-grid-paths-tree). Its last entry says that `(paths 3 3)` is 20.
+> *Remark 3* (Each entry is the sum of two others). Each entry of [Table 1](#tbl-grid-paths) is the value of `(paths right down)` for the `right` of its column and the `down` of its row. The first row and the first column are the [base cases](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) of [`paths`](#exm-grid-paths). Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to `(paths right (- down 1))`, and the entry to the left is the answer to `(paths (- right 1) down)`.
+
+> **NOTE:**
+>
+> *Remark 4* (Nine additions fill the table). Filling in [Table 1](#tbl-grid-paths) takes 9 additions, one for each entry that is not a base case. No entry is worked out twice, unlike the calls in [Figure 2](#fig-grid-paths-tree). The last entry of the table says that `(paths 3 3)` is 20.
 
 # 3 Counting by cases
 
@@ -148,15 +174,19 @@ Tree recursion fits a count that splits into cases, where each case is a smaller
 
 > **NOTE:**
 >
-> **Exercise 2 (Splitting a number into parts)** There are 5 ways to split 5 into parts that are at most 3, when the order of the parts does not matter:
+> **Example 8 (The ways to split 5 into parts)**  
+>
+> There are 5 ways to split 5 into parts that are at most 3, when the order of the parts does not matter:
 >
 > - 3 + 2
 > - 3 + 1 + 1
 > - 2 + 2 + 1
 > - 2 + 1 + 1 + 1
 > - 1 + 1 + 1 + 1 + 1
+
+> **NOTE:**
 >
-> Let `(splits n largest)` be the number of ways to split `n` into positive whole parts that are at most `largest`, for a whole number `n` and a whole number `largest` that is at least 0. There is one way to split 0, with no parts. There is no way to split a negative number, or to split a positive number when `largest` is 0.
+> **Exercise 2 (Splitting a number into parts)** Let `(splits n largest)` be the number of ways to split `n` into positive whole parts that are at most `largest`, ignoring their order, for a whole number `n` and a whole number `largest` that is at least 0. There is one way to split 0, with no parts. There is no way to split a negative number, or to split a positive number when `largest` is 0.
 >
 > Define `splits` as a function that calls itself twice: once for the ways that have no part equal to `largest`, and once for the ways that have at least one.
 
@@ -195,8 +225,10 @@ Tree recursion fits a count that splits into cases, where each case is a smaller
 > splits(5, 3)
 > #> [1] 5
 > ```
+
+> **NOTE:**
 >
-> Each call lowers `largest` or `n` by at least 1. So after finitely many calls, `largest` is 0 or `n` is at most 0, and a base case gives the answer.
+> *Remark 5* (The function `splits` always stops). Each call that the `splits` of [Solution 2](#sol-splits) makes lowers `largest` or `n` by at least 1. So after finitely many calls, `largest` is 0 or `n` is at most 0, and a base case gives the answer.
 
 > **NOTE:**
 >
