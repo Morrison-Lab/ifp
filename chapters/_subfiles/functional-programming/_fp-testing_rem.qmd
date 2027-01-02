@@ -1,9 +1,12 @@
 ::: {#rem-fp-testing}
 #### Testing a function with one call
 
-A pure function's result depends only on its arguments,
-so a test calls it and checks the result, with no setup to build first and no state to reset after.
+A [pure function](#def-pure-function)'s result depends only on its [arguments](@mcs:def-argument),
+so a test calls it and checks the result,
+with no setup to build first
+and no state to reset after.
 A test that passes once passes every time.
-`next_id` in @exr-next-id, which is not pure, returns a different answer on each call.
+`next_id` in @exr-next-id is not pure,
+so it returns a different answer on each call.
 
 :::

@@ -1,7 +1,8 @@
 ::: {#rem-fp-time}
 #### The time to change one element
 
-Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps, however long the array.
+Changing one element of an [array](https://en.wikipedia.org/wiki/Array_(data_structure)) in memory takes a fixed number of steps,
+however long the array.
 Without changing values, a program builds a new structure instead,
 and copies the part before the change,
 as `list-set` does in @exm-list-update.
