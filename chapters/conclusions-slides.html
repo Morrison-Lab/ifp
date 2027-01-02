@@ -338,7 +338,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 22:32:05 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 00:33:52 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -366,7 +366,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> Why functional programming?</h1>
 
 </section><section class="slide level2"><p>The <a href="../chapters/functional-programming.html">Introduction</a> page stated <a href="../chapters/functional-programming.html#rem-fp-ideas">four ideas behind functional programming</a>, including that <a href="../chapters/functional-programming.html#rem-fp-ideas-values">values do not change</a> and that <a href="../chapters/functional-programming.html#rem-fp-ideas-mathematics">programs are mathematics</a>. This section compares what the ideas do well with what they do less well.</p>
-<div id="exm-list-update" class="theorem example">
+</section><section class="slide level2"><div id="exm-list-update" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Changing one element makes a new list)</strong></span> To change the second element of a list, a functional program makes a new list and leaves the old one as it was.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
@@ -384,81 +384,139 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-5"><a aria-label="5"></a>ys</span>
 <span id="cb1-6"><a aria-label="6"></a><span class="co">; '(5 70 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> makes new pairs only up to the change. The new list shares the part after the change with the old one. <a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29"><code>eq?</code></a> tests whether two values are the same object in memory, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest (rest xs))</code></a> is the list holding only <code>9</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">eq?</span> <span class="op">(</span>rest <span class="op">(</span>rest xs<span class="op">))</span> <span class="op">(</span>rest <span class="op">(</span>rest ys<span class="op">)))</span></span>
-<span id="cb2-2"><a aria-label="2"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </div>
 <div id="tabset-1-2">
 <p>R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/replace.html"><code>replace()</code></a> returns a new vector with the elements at the given positions replaced:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>xs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span>
-<span id="cb3-2"><a aria-label="2"></a>ys <span class="ot">&lt;-</span> <span class="fu">replace</span>(xs, <span class="dv">2</span>, <span class="dv">70</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>xs</span>
-<span id="cb3-4"><a aria-label="4"></a><span class="co">#&gt; [1] 5 7 9</span></span>
-<span id="cb3-5"><a aria-label="5"></a>ys</span>
-<span id="cb3-6"><a aria-label="6"></a><span class="co">#&gt; [1]  5 70  9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>An R vector is one block of memory, so R copies all of <code>xs</code> to make <code>ys</code>, and the two share nothing. Even the assignment <code>ys[2] &lt;- 70</code> leaves any other name for the old vector unchanged, because R copies a vector before it changes one that is shared, a rule <span class="citation" data-cites="wickham2019advanced">Wickham <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> calls <a href="https://adv-r.hadley.nz/names-values.html#copy-on-modify">copy-on-modify</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>xs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>ys <span class="ot">&lt;-</span> <span class="fu">replace</span>(xs, <span class="dv">2</span>, <span class="dv">70</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>xs</span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">#&gt; [1] 5 7 9</span></span>
+<span id="cb2-5"><a aria-label="5"></a>ys</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">#&gt; [1]  5 70  9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exm-list-sharing" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The new list shares the end of the old one)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one comparison -->
+<p>In <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> makes the new <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> <code>ys</code> from the old list <code>xs</code>. It makes new pairs only up to the change, and <code>ys</code> shares the part after the change with <code>xs</code>. <a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29"><code>eq?</code></a> tests whether two values are the same object in memory, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest (rest xs))</code></a> is the list holding only <code>9</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource racket number-lines code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a aria-label="1"></a><span class="op">(</span><span class="kw">eq?</span> <span class="op">(</span>rest <span class="op">(</span>rest xs<span class="op">))</span> <span class="op">(</span>rest <span class="op">(</span>rest ys<span class="op">)))</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-copy-on-modify" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (R copies the whole vector). </span>An R vector is one block of memory, so in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a> R copies all of <code>xs</code> to make <code>ys</code>, and the two share nothing. Even the assignment <code>ys[2] &lt;- 70</code> leaves any other name for the old vector unchanged, because R copies a vector before it changes one that is shared, a rule <span class="citation" data-cites="wickham2019advanced">Wickham <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span> calls <a href="https://adv-r.hadley.nz/names-values.html#copy-on-modify">copy-on-modify</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-fp-strengths" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (What functional programming does well). </span></p>
+<p><span class="proof-title"><em>Remark 2</em> (The strengths of functional programming). </span><a href="../chapters/functional-programming.html#def-program">Programs</a> built from <a href="../chapters/pure-functions.html#def-pure-function">pure functions</a> make these tasks simpler:</p>
 <ul>
-<li>Reasoning by substitution. An expression built from pure functions <a href="../chapters/pure-functions.html#rem-replace-by-value">can be replaced by its value anywhere</a>, a property called <a href="https://en.wikipedia.org/wiki/Referential_transparency">referential transparency</a>. So a reader can work out what code does one piece at a time, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a>.</li>
-<li>Proofs about programs. A recursive function on lists follows the recursive definition of a list, so a proof by <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-structural-induction" class="cross-site-xref">structural induction</a> can show that it is correct, and the proof follows the code case by case. A loop that changes <a href="../chapters/functional-programming.html#def-variable">variables</a> needs a <a href="https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-loop-invariant" class="cross-site-xref">loop invariant</a>, a statement about the loop’s variables that must be found first and then proved by induction on the number of passes.</li>
-<li>Testing. A pure function’s result depends only on its arguments, so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. <code>next_id</code> in <a href="../chapters/pure-functions.html#exr-next-id">Exercise: Same call, different answer</a>, which is not pure, returns a different answer on each call.</li>
-<li>Reuse by composition. Small functions combine into larger ones, by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a> and by higher-order functions such as <a href="../chapters/mapping.html#exm-map-filter"><code>map</code></a> and <a href="../chapters/mapping.html#exm-filter"><code>filter</code></a>. <span class="citation" data-cites="hughes1989why">Hughes <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> argued that this is the main strength of the style: higher-order functions and <a href="../chapters/lazy-evaluation.html">lazy evaluation</a> let a program be split into small, reusable parts, and “modularity is the key to successful programming”.</li>
-<li>Safe parallel work. Calls to pure functions do not change any shared value, so they can run at the same time, on different <a href="https://en.wikipedia.org/wiki/Multi-core_processor">cores</a> of a processor, and give the same answer in any order. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/clusterApply.html"><code>parallel::parLapply()</code></a>, for example, is a version of <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> that splits its calls across cores. Two <a href="https://en.wikipedia.org/wiki/Thread_(computing)">threads</a> that change the same variable can interfere, so that the answer depends on which thread runs first, a bug called a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>.</li>
-<li>Caching. A pure function returns the same value whenever it is called with the same arguments, so a program can store each result and look it up instead of computing it again. This technique is called <a href="https://en.wikipedia.org/wiki/Memoization">memoization</a>; the R package <a href="https://memoise.r-lib.org/">memoise</a> does it for any R function. A function with <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> cannot be cached that way, because skipping a call would skip its side effects.</li>
-<li>Sharing data. Since a value never changes, two data structures can share their common parts safely. In <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>, the new list shares its last pair, the one holding 9, with the old list. <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> designs efficient data structures on this idea.</li>
+<li>reasoning by substitution;</li>
+<li>proofs about programs;</li>
+<li>testing;</li>
+<li>reuse by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a>;</li>
+<li>safe parallel work;</li>
+<li>caching;</li>
+<li>sharing data.</li>
 </ul>
 </div>
+</section><section class="slide level2"><div id="rem-fp-substitution" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Reasoning about one piece at a time). </span>An expression built from pure functions <a href="../chapters/pure-functions.html#rem-replace-by-value">can be replaced by its value anywhere</a>, a property called <a href="https://en.wikipedia.org/wiki/Referential_transparency">referential transparency</a>. So a reader can work out what code does one piece at a time, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-proofs" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Proving that a program is correct). </span>A recursive function on lists follows the recursive definition of a list, so a proof by <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-structural-induction" class="cross-site-xref">structural induction</a> can show that it is correct, and the proof follows the code case by case. A loop that changes <a href="../chapters/functional-programming.html#def-variable">variables</a> needs a <a href="https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-loop-invariant" class="cross-site-xref">loop invariant</a>, a statement about the loop’s variables that must be found first and then proved by induction on the number of passes.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-testing" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Testing a function with one call). </span>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a>’s result depends only on its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. <code>next_id</code> in <a href="../chapters/pure-functions.html#exr-next-id">Exercise: Same call, different answer</a> is not <a href="../chapters/pure-functions.html#def-pure-function">pure</a>, so it returns a different answer on each call.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-reuse" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Reusing small functions). </span>Small functions combine into larger ones, by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a> and by higher-order functions such as <a href="../chapters/mapping.html#exm-map-filter"><code>map</code></a> and <a href="../chapters/mapping.html#exm-filter"><code>filter</code></a>. <span class="citation" data-cites="hughes1989why">Hughes <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> argued that this kind of reuse is the main strength of <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>: higher-order functions and <a href="../chapters/lazy-evaluation.html">lazy evaluation</a> let a program be split into small, reusable parts, and “modularity is the key to successful programming”.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-parallel" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (Running calls at the same time). </span>Calls to pure functions do not change any shared value, so they can run at the same time, on different <a href="https://en.wikipedia.org/wiki/Multi-core_processor">cores</a> of a processor, and give the same answer in any order. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/clusterApply.html"><code>parallel::parLapply()</code></a>, for example, is a version of <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> that splits its calls across cores. Two <a href="https://en.wikipedia.org/wiki/Thread_(computing)">threads</a> that change the same variable can interfere, so that the answer depends on which thread runs first, a bug called a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-caching" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Storing results for later). </span>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> returns the same value whenever it is called with the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, so a <a href="../chapters/functional-programming.html#def-program">program</a> can store each result and look it up instead of computing it again. This technique is called <a href="https://en.wikipedia.org/wiki/Memoization">memoization</a>. The R package <a href="https://memoise.r-lib.org/">memoise</a> does it for any R function. A function with <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> cannot be cached that way, because skipping a call would skip its side effects.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-sharing" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Sharing parts of data safely). </span>When a <a href="../chapters/functional-programming.html#def-program">program</a> never changes a value, two data structures can share their common parts safely. In <a href="#/exm-list-sharing" class="quarto-xref">Example&nbsp;2</a>, the new <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> shares its last pair, the one holding 9, with the old list. <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> designs efficient data structures on this idea.</p>
+</div>
 </section><section class="slide level2"><div id="rem-fp-costs" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (What functional programming does less well). </span></p>
+<p><span class="proof-title"><em>Remark 10</em> (The costs of functional programming). </span><a href="../chapters/functional-programming.html#def-program">Programs</a> that never change a value can have these costs:</p>
 <ul>
-<li><p>Time. Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> does in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>. <span class="citation" data-cites="pippenger1997pure">Pippenger <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and showed that a pure Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> designs pure data structures that come close to their changeable counterparts.</p></li>
-<li><p>Memory. Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector</a> must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.</p></li>
-<li>
-<p>Input, output and state. A program is useful only if it does at least one of these:</p>
+<li>extra time;</li>
+<li>extra memory;</li>
+<li>more code to track state that changes;</li>
+<li>errors in deep <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursion</a>;</li>
+<li>time to learn the style;</li>
+<li>awkward code for <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithms</a> that are sequences of changes.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-fp-time" class="proof remark">
+<p><span class="proof-title"><em>Remark 11</em> (The time to change one element). </span>Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> does in <a href="#/exm-list-update" class="quarto-xref">Example&nbsp;1</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-time-bounds" class="proof remark">
+<p><span class="proof-title"><em>Remark 12</em> (The least extra time a pure program needs). </span><span class="citation" data-cites="pippenger1997pure">Pippenger <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> proved that a <a href="../chapters/functional-programming.html#def-program">program</a> that <a href="../chapters/writing-functions.html#def-evaluate">evaluates</a> eagerly and never changes a value cannot always avoid extra time. The proof gives a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and shows that a <a href="../chapters/pure-functions.html#def-pure-function">pure</a> Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> designs pure data structures that come close to their changeable counterparts.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-memory" class="proof remark">
+<p><span class="proof-title"><em>Remark 13</em> (The memory for new values). </span>Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector</a> must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-state" class="proof remark">
+<p><span class="proof-title"><em>Remark 14</em> (Input and output are side effects). </span></p>
+<!-- one-point-remark-ok: the list and the sentence after it make one point, that input and output are side effects -->
+<p>A program is useful only if it does at least one of these:</p>
 <ul>
 <li>reads input;</li>
 <li>prints;</li>
 <li>saves files;</li>
 <li>talks to other programs.</li>
 </ul>
-<p>Each of these is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>. A program that tracks something that changes, such as a bank balance or the board in a game, must pass the current state into each function and return the new state, which takes more code than changing a <a href="../chapters/functional-programming.html#def-variable">variable</a>. <span class="citation" data-cites="hudak1989conception">Hudak <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> lists input, output and state-oriented computation among the open research areas of functional languages.</p>
-</li>
-<li><p>Deep recursion. A loop written as recursion makes one nested call per step. A language that does not reuse memory for <a href="../chapters/tail-recursion.html">tail calls</a> keeps every step’s call open until the steps after it finish, so a long input can use up the memory set aside for the <a href="../chapters/tail-recursion.html#def-call-stack">call stack</a>. R is one such language: it stops with an error once evaluation nests deeper than its <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html"><code>expressions</code> option</a> allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> of R 4.4 and later. Racket <a href="https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29">reuses that memory for tail calls</a>. An error deep in a recursion also prints a long list of nested calls to read.</p></li>
-<li>
-<p>Learning. A programmer used to changing variables in loops can find these unfamiliar at first:</p>
+<p>Each of these is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-tracked-state" class="proof remark">
+<p><span class="proof-title"><em>Remark 15</em> (State that changes). </span>A <a href="../chapters/functional-programming.html#def-program">program</a> that never changes a value can still track something that changes, such as a bank balance or the board in a game. It must pass the current state into each function and return the new state, which takes more code than changing a <a href="../chapters/functional-programming.html#def-variable">variable</a>. <span class="citation" data-cites="hudak1989conception">Hudak <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> names input, output, and state-oriented computation among the open research areas of functional languages.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-deep-recursion" class="proof remark">
+<p><span class="proof-title"><em>Remark 16</em> (Deep recursion). </span>A loop written as recursion makes one nested call per step. A language that does not reuse memory for <a href="../chapters/tail-recursion.html">tail calls</a> keeps every step’s call open until the steps after it finish, so a long input can use up the memory set aside for the <a href="../chapters/tail-recursion.html#def-call-stack">call stack</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-r-deep-recursion" class="proof remark">
+<p><span class="proof-title"><em>Remark 17</em> (Deep recursion in R and in Racket). </span>R does not reuse the memory of a <a href="../chapters/tail-recursion.html">tail call</a>. It stops with an error once evaluation nests deeper than its <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html"><code>expressions</code> option</a> allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> of R 4.4 and later. After such an error, R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html"><code>traceback()</code></a> shows the many nested calls that were open. Racket <a href="https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29">reuses that memory for tail calls</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-learning" class="proof remark">
+<p><span class="proof-title"><em>Remark 18</em> (Learning a new style). </span>A programmer used to changing variables in loops can find these unfamiliar at first:</p>
 <ul>
 <li>recursion;</li>
 <li>higher-order functions;</li>
 <li>functions as values.</li>
 </ul>
-<p>Some algorithms are also written most naturally as a sequence of changes, such as shuffling an array in place or updating a table of counts.</p>
-</li>
-</ul>
+</div>
+</section><section class="slide level2"><div id="rem-fp-sequence-of-changes" class="proof remark">
+<p><span class="proof-title"><em>Remark 19</em> (Algorithms that are sequences of changes). </span>Some <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithms</a> are written most naturally as a sequence of changes, such as shuffling an array in place or updating a table of counts.</p>
 </div>
 </section><section class="slide level2"><div id="rem-fp-mixed" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Most programs mix the two styles). </span></p>
+<p><span class="proof-title"><em>Remark 20</em> (Most programs mix the two styles). </span></p>
 <!-- one-point-remark-ok: every paragraph is about mixing functional and imperative code -->
-<p>Few languages force one style. Racket allows changing a <a href="../chapters/functional-programming.html#def-variable">variable</a> with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, as in <a href="../chapters/functional-programming.html#def-imperative-programming">imperative programming</a> and <a href="../chapters/writing-functions.html#exm-program-function">impure functions</a>. Most mainstream languages, in turn, have borrowed the main tools of functional programming:</p>
+<p>Few languages force one style. Racket allows changing a <a href="../chapters/functional-programming.html#def-variable">variable</a> with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, as in <a href="../chapters/functional-programming.html#def-imperative-programming">imperative programming</a> and <a href="../chapters/writing-functions.html#exm-program-function">impure functions</a>. <a href="https://www.haskell.org/">Haskell</a> does force one style: it keeps every <a href="../chapters/pure-functions.html#def-pure-function">function pure</a>, and marks in each function’s type whether it does input or output.</p>
+<p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#/rem-fp-strengths" class="quarto-xref">Remark&nbsp;2</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fp-borrowed-tools" class="proof remark">
+<p><span class="proof-title"><em>Remark 21</em> (Functional tools in other languages). </span>Most mainstream languages have borrowed the main tools of <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>:</p>
 <ul>
 <li>Python has <a href="https://docs.python.org/3/howto/functional.html"><code>lambda</code>, <code>map()</code>, <code>filter()</code> and <code>functools.reduce()</code></a>, and its standard library has a chapter of <a href="https://docs.python.org/3/library/functional.html">functional programming modules</a>: <code>itertools</code>, <code>functools</code> and <code>operator</code>.</li>
-<li>In <a href="https://julialang.org/">Julia</a>, functions are values too: the manual covers <a href="https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions">anonymous functions</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping">composition and piping</a> with <code>∘</code> and <code>|&gt;</code>, and <a href="https://docs.julialang.org/en/v1/manual/functions/#man-vectorized">applying a function to each element</a> with a dot, as in <code>f.(xs)</code>. Julia also <a href="https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing">marks a function that changes its arguments</a> with a name ending in <code>!</code>, such as <code>sort!</code>, so a reader can tell at the call which functions are not pure.</li>
 <li>JavaScript arrays have <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"><code>map()</code></a>, <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code> and <code>reduce()</code>.</li>
 <li>Java added <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html">lambda expressions</a> in Java 8.</li>
-<li>In R, functions are values. Base R has <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html"><code>Map()</code>, <code>Filter()</code> and <code>Reduce()</code></a> and <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>, and the package <a href="https://purrr.tidyverse.org/">purrr</a> provides <code>map()</code> and its relatives.</li>
 </ul>
-<p>At the other end, <a href="https://www.haskell.org/">Haskell</a> keeps every function pure, and marks in each function’s type whether it does input or output.</p>
-<p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#/rem-fp-strengths" class="quarto-xref">Remark&nbsp;1</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
 </div>
-<div class="videos">
+</section><section class="slide level2"><div id="rem-julia-functional" class="proof remark">
+<p><span class="proof-title"><em>Remark 22</em> (Functional tools in Julia). </span>In <a href="https://julialang.org/">Julia</a>, <a href="../chapters/writing-functions.html#def-program-function">functions</a> are values: the manual covers <a href="https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions">anonymous functions</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping">composition and piping</a> with <code>∘</code> and <code>|&gt;</code>, and <a href="https://docs.julialang.org/en/v1/manual/functions/#man-vectorized">applying a function to each element</a> with a dot, as in <code>f.(xs)</code>. Julia also <a href="https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing">marks a function that changes its arguments</a> with a name ending in <code>!</code>, such as <code>sort!</code>, so a reader can tell at the call which functions are not pure.</p>
+</div>
+</section><section class="slide level2"><div id="rem-r-functional" class="proof remark">
+<p><span class="proof-title"><em>Remark 23</em> (Functional tools in R). </span>In R, <a href="../chapters/writing-functions.html#def-program-function">functions</a> are values. Base R has <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html"><code>Map()</code>, <code>Filter()</code> and <code>Reduce()</code></a> and <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>, and the package <a href="https://purrr.tidyverse.org/">purrr</a> provides <code>map()</code> and its relatives.</p>
+</div>
+</section><section class="slide level2"><div class="videos">
 <p>The Functional Craft of Programming discusses languages that mix functional and <a href="../chapters/functional-programming.html#def-object-oriented-programming">object-oriented programming</a>, such as TypeScript, in <a href="https://www.youtube.com/watch?v=k8X2nGGiut4&amp;t=640s">More on Functional Programming, from 10:40</a> <span class="citation" data-cites="functionalcraft2025racket"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-overdue-pure" class="theorem exercise">
@@ -493,15 +551,31 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </section><section class="slide level2"><div id="read-functional" class="reading" title="Another take">
 <ul>
 <li>Jerry Cain’s CS 107 handouts on Scheme, on the <a href="https://see.stanford.edu/Course/CS107">course page</a>, work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 <span class="citation" data-cites="cain2008cs107videos"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> cover the same ground.</li>
-<li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
-<li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
 <li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, free online, teaches recursion, <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order</a> <a href="../chapters/writing-functions.html#def-program-function">procedures</a>, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, and lists in Scheme, in its first two chapters. The chapters of these notes follow its chapters 1 to 3.</li>
-<li>The Racket website’s <a href="https://racket-lang.org/books.html">list of books</a> names textbooks that teach Racket, among them <em>How to Design Programs</em> and <em>Programming Languages: Application and Interpretation</em>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-functional-scheme" class="reading" title="Racket and Scheme">
+<ul>
+<li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
 <li>Dorai Sitaram’s <a href="https://ds26gte.github.io/tyscheme/"><em>Teach Yourself Scheme in Fixnum Days</em></a>, free online, is a short, practical introduction to <a href="https://www.scheme.org/">Scheme</a>, the language Racket grew from. Its Chapters 2 to 6 cover data types, procedures, conditionals, local <a href="../chapters/functional-programming.html#def-variable">variables</a> and recursion, including mapping a procedure across a list; its later chapters go on to macros, continuations and other features this course does not use.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-functional-design" class="reading" title="Books that use Racket">
+<ul>
+<li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
+<li>The Racket website’s <a href="https://racket-lang.org/books.html">list of books</a> names textbooks that teach Racket, among them <em>How to Design Programs</em> and <em>Programming Languages: Application and Interpretation</em>.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-functional-data" class="reading" title="Functional programming with tables of data">
+<ul>
 <li>
 <a href="https://dcic-world.org/"><em>A Data-Centric Introduction to Computing</em></a>, by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.</li>
 <li>
 <a href="https://bootstrapworld.org/curricula/">Bootstrap</a>, a free curriculum for grades 4 to 12 whose team includes the four authors of DCIC, teaches functions with contracts, examples and the design recipe of <em>How to Design Programs</em>. Its data science lessons, such as <a href="https://bootstrapworld.org/materials/fall2026/en-us/lessons/table-functions-dr/index.shtml?pathway=data-science">defining functions on table rows</a>, are a gentle warm-up in Pyret.</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="read-functional-r" class="reading" title="Functional programming in R">
+<ul>
 <li>Charles Geyer’s <a href="https://www.stat.umn.edu/geyer/8054/notes/functional.html#:~:text=A%20blog%20post,4.3.3%20Argument%20evaluation">notes on functional programming in R</a>, for a statistics course at the University of Minnesota, cover functions as objects and argument evaluation.</li>
 <li>The R Core Team’s manual <em>R Language Definition</em> describes <a href="https://rstudio.github.io/r-manuals/r-lang/Functions.html">argument evaluation</a>, the lazy evaluation of the arguments of an R function, in its section on functions.</li>
 <li>Thomas Mailund’s <a href="https://link.springer.com/book/10.1007/978-1-4842-9487-1"><em>Functional Programming in R 4</em></a> (Apress) applies functional programming to statistical programming in R.</li>

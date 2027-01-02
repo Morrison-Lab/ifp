@@ -16,7 +16,7 @@ Functions that call themselves more than once
 
 Published
 
-Last modified: 2027-01-01 22:32:05 (PST)
+Last modified: 2027-01-02 00:33:52 (PST)
 
 > **NOTE:**
 >
@@ -162,7 +162,7 @@ Different parts of the [tree](https://morrison-lab.github.io/dsc/chapters/trees.
 
 > **NOTE:**
 >
-> *Remark 3* (Each entry is the sum of two others). Each entry of [Table 1](#tbl-grid-paths) is the value of `(paths right down)` for the `right` of its column and the `down` of its row. The first row and the first column are the [base cases](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) of [`paths`](#exm-grid-paths). Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to `(paths right (- down 1))`, and the entry to the left is the answer to `(paths (- right 1) down)`.
+> *Remark 3* (Each entry outside the first row and column is the sum of two others). Each entry of [Table 1](#tbl-grid-paths) is the value of `(paths right down)` for the `right` of its column and the `down` of its row. The first row and the first column are the [base cases](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) of [`paths`](#exm-grid-paths). Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to `(paths right (- down 1))`, and the entry to the left is the answer to `(paths (- right 1) down)`.
 
 > **NOTE:**
 >
@@ -187,6 +187,8 @@ Tree recursion fits a count that splits into cases, where each case is a smaller
 > **NOTE:**
 >
 > **Exercise 2 (Splitting a number into parts)** Let `(splits n largest)` be the number of ways to split `n` into positive whole parts that are at most `largest`, ignoring their order, for a whole number `n` and a whole number `largest` that is at least 0. There is one way to split 0, with no parts. There is no way to split a negative number, or to split a positive number when `largest` is 0.
+>
+> For example, `(splits 5 3)` is 5, as [Example 8](#exm-splits-of-five) shows.
 >
 > Define `splits` as a function that calls itself twice: once for the ways that have no part equal to `largest`, and once for the ways that have at least one.
 

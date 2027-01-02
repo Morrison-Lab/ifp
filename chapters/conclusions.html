@@ -204,70 +204,6 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","eq?":"https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29","list":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28quote._~23~25kernel%29._list%29%29","list-set":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29","rest":"https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
 div.callout-solution.callout {
   border-left-color: #4E342E;
 }
@@ -288,6 +224,60 @@ div.callout-remark .callout-toggle::before {  background-image: url('data:image/
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-def.callout {
+  border-left-color: #1B5E20;
+}
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
+}
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-videos.callout {
   border-left-color: #283593;
 }
@@ -302,15 +292,15 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-lem.callout {
   border-left-color: #1565C0;
@@ -322,15 +312,25 @@ div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-exr.callout {
+  border-left-color: #FFA500;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1128,7 +1128,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 22:32:05 (PST)</p>
+      <p class="date">Last modified: 2027-01-02 00:33:52 (PST)</p>
     </div>
   </div>
   
@@ -1190,26 +1190,50 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ys</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">; '(5 70 9)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> makes new pairs only up to the change. The new list shares the part after the change with the old one. <a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29"><code>eq?</code></a> tests whether two values are the same object in memory, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest (rest xs))</code></a> is the list holding only <code>9</code>:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">eq?</span> <span class="op">(</span>rest <span class="op">(</span>rest xs<span class="op">))</span> <span class="op">(</span>rest <span class="op">(</span>rest ys<span class="op">)))</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/replace.html"><code>replace()</code></a> returns a new vector with the elements at the given positions replaced:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">xs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">9</span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">xs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">9</span><span class="op">)</span></span>
 <span><span class="va">ys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/replace.html">replace</a></span><span class="op">(</span><span class="va">xs</span>, <span class="fl">2</span>, <span class="fl">70</span><span class="op">)</span></span>
 <span><span class="va">xs</span></span>
 <span><span class="co">#&gt; [1] 5 7 9</span></span>
 <span><span class="va">ys</span></span>
 <span><span class="co">#&gt; [1]  5 70  9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>An R vector is one block of memory, so R copies all of <code>xs</code> to make <code>ys</code>, and the two share nothing. Even the assignment <code>ys[2] &lt;- 70</code> leaves any other name for the old vector unchanged, because R copies a vector before it changes one that is shared, a rule <span class="citation" data-cites="wickham2019advanced">Wickham <a href="#ref-wickham2019advanced" role="doc-biblioref">[6]</a></span> calls <a href="https://adv-r.hadley.nz/names-values.html#copy-on-modify">copy-on-modify</a>.</p>
 </div>
 </div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-list-sharing" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (The new list shares the end of the old one)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is one comparison -->
+<p>In <a href="#exm-list-update" class="quarto-xref">Example&nbsp;1</a>, <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> makes the new <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> <code>ys</code> from the old list <code>xs</code>. It makes new pairs only up to the change, and <code>ys</code> shares the part after the change with <code>xs</code>. <a href="https://docs.racket-lang.org/reference/Equality.html#%28def._%28%28quote._~23~25kernel%29._eq~3f%29%29"><code>eq?</code></a> tests whether two values are the same object in memory, and <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._rest%29%29" class="racket-doc-link" title="rest in the Racket documentation"><code>(rest (rest xs))</code></a> is the list holding only <code>9</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode racket code-with-copy"><code class="sourceCode racket"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="kw">eq?</span> <span class="op">(</span>rest <span class="op">(</span>rest xs<span class="op">))</span> <span class="op">(</span>rest <span class="op">(</span>rest ys<span class="op">)))</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">; #t</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-copy-on-modify" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (R copies the whole vector). </span>An R vector is one block of memory, so in <a href="#exm-list-update" class="quarto-xref">Example&nbsp;1</a> R copies all of <code>xs</code> to make <code>ys</code>, and the two share nothing. Even the assignment <code>ys[2] &lt;- 70</code> leaves any other name for the old vector unchanged, because R copies a vector before it changes one that is shared, a rule <span class="citation" data-cites="wickham2019advanced">Wickham <a href="#ref-wickham2019advanced" role="doc-biblioref">[6]</a></span> calls <a href="https://adv-r.hadley.nz/names-values.html#copy-on-modify">copy-on-modify</a>.</p>
 </div>
 </div>
 </div>
@@ -1221,16 +1245,100 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="rem-fp-strengths" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (What functional programming does well). </span></p>
+<p><span class="proof-title"><em>Remark 2</em> (The strengths of functional programming). </span><a href="../chapters/functional-programming.html#def-program">Programs</a> built from <a href="../chapters/pure-functions.html#def-pure-function">pure functions</a> make these tasks simpler:</p>
 <ul>
-<li>Reasoning by substitution. An expression built from pure functions <a href="../chapters/pure-functions.html#rem-replace-by-value">can be replaced by its value anywhere</a>, a property called <a href="https://en.wikipedia.org/wiki/Referential_transparency">referential transparency</a>. So a reader can work out what code does one piece at a time, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a>.</li>
-<li>Proofs about programs. A recursive function on lists follows the recursive definition of a list, so a proof by <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-structural-induction" class="cross-site-xref">structural induction</a> can show that it is correct, and the proof follows the code case by case. A loop that changes <a href="../chapters/functional-programming.html#def-variable">variables</a> needs a <a href="https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-loop-invariant" class="cross-site-xref">loop invariant</a>, a statement about the loop’s variables that must be found first and then proved by induction on the number of passes.</li>
-<li>Testing. A pure function’s result depends only on its arguments, so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. <code>next_id</code> in <a href="../chapters/pure-functions.html#exr-next-id">Exercise: Same call, different answer</a>, which is not pure, returns a different answer on each call.</li>
-<li>Reuse by composition. Small functions combine into larger ones, by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a> and by higher-order functions such as <a href="../chapters/mapping.html#exm-map-filter"><code>map</code></a> and <a href="../chapters/mapping.html#exm-filter"><code>filter</code></a>. <span class="citation" data-cites="hughes1989why">Hughes <a href="#ref-hughes1989why" role="doc-biblioref">[2]</a></span> argued that this is the main strength of the style: higher-order functions and <a href="../chapters/lazy-evaluation.html">lazy evaluation</a> let a program be split into small, reusable parts, and “modularity is the key to successful programming”.</li>
-<li>Safe parallel work. Calls to pure functions do not change any shared value, so they can run at the same time, on different <a href="https://en.wikipedia.org/wiki/Multi-core_processor">cores</a> of a processor, and give the same answer in any order. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/clusterApply.html"><code>parallel::parLapply()</code></a>, for example, is a version of <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> that splits its calls across cores. Two <a href="https://en.wikipedia.org/wiki/Thread_(computing)">threads</a> that change the same variable can interfere, so that the answer depends on which thread runs first, a bug called a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>.</li>
-<li>Caching. A pure function returns the same value whenever it is called with the same arguments, so a program can store each result and look it up instead of computing it again. This technique is called <a href="https://en.wikipedia.org/wiki/Memoization">memoization</a>; the R package <a href="https://memoise.r-lib.org/">memoise</a> does it for any R function. A function with <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> cannot be cached that way, because skipping a call would skip its side effects.</li>
-<li>Sharing data. Since a value never changes, two data structures can share their common parts safely. In <a href="#exm-list-update" class="quarto-xref">Example&nbsp;1</a>, the new list shares its last pair, the one holding 9, with the old list. <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#ref-okasaki1998purely" role="doc-biblioref">[7]</a></span> designs efficient data structures on this idea.</li>
+<li>reasoning by substitution;</li>
+<li>proofs about programs;</li>
+<li>testing;</li>
+<li>reuse by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a>;</li>
+<li>safe parallel work;</li>
+<li>caching;</li>
+<li>sharing data.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-substitution" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Reasoning about one piece at a time). </span>An expression built from pure functions <a href="../chapters/pure-functions.html#rem-replace-by-value">can be replaced by its value anywhere</a>, a property called <a href="https://en.wikipedia.org/wiki/Referential_transparency">referential transparency</a>. So a reader can work out what code does one piece at a time, as in <a href="../chapters/writing-functions.html#exm-racket-substitution">evaluation by substitution</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-proofs" class="proof remark">
+<p><span class="proof-title"><em>Remark 4</em> (Proving that a program is correct). </span>A recursive function on lists follows the recursive definition of a list, so a proof by <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-structural-induction" class="cross-site-xref">structural induction</a> can show that it is correct, and the proof follows the code case by case. A loop that changes <a href="../chapters/functional-programming.html#def-variable">variables</a> needs a <a href="https://morrison-lab.github.io/mcs/chapters/loop-invariants.html#def-loop-invariant" class="cross-site-xref">loop invariant</a>, a statement about the loop’s variables that must be found first and then proved by induction on the number of passes.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-testing" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (Testing a function with one call). </span>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a>’s result depends only on its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, so a test calls it and checks the result, with no setup to build first and no state to reset after. A test that passes once passes every time. <code>next_id</code> in <a href="../chapters/pure-functions.html#exr-next-id">Exercise: Same call, different answer</a> is not <a href="../chapters/pure-functions.html#def-pure-function">pure</a>, so it returns a different answer on each call.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-reuse" class="proof remark">
+<p><span class="proof-title"><em>Remark 6</em> (Reusing small functions). </span>Small functions combine into larger ones, by <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition" class="cross-site-xref">composition</a> and by higher-order functions such as <a href="../chapters/mapping.html#exm-map-filter"><code>map</code></a> and <a href="../chapters/mapping.html#exm-filter"><code>filter</code></a>. <span class="citation" data-cites="hughes1989why">Hughes <a href="#ref-hughes1989why" role="doc-biblioref">[2]</a></span> argued that this kind of reuse is the main strength of <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>: higher-order functions and <a href="../chapters/lazy-evaluation.html">lazy evaluation</a> let a program be split into small, reusable parts, and “modularity is the key to successful programming”.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-parallel" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (Running calls at the same time). </span>Calls to pure functions do not change any shared value, so they can run at the same time, on different <a href="https://en.wikipedia.org/wiki/Multi-core_processor">cores</a> of a processor, and give the same answer in any order. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/parallel/html/clusterApply.html"><code>parallel::parLapply()</code></a>, for example, is a version of <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code> that splits its calls across cores. Two <a href="https://en.wikipedia.org/wiki/Thread_(computing)">threads</a> that change the same variable can interfere, so that the answer depends on which thread runs first, a bug called a <a href="https://en.wikipedia.org/wiki/Race_condition">race condition</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-caching" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Storing results for later). </span>A <a href="../chapters/pure-functions.html#def-pure-function">pure function</a> returns the same value whenever it is called with the same <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">arguments</a>, so a <a href="../chapters/functional-programming.html#def-program">program</a> can store each result and look it up instead of computing it again. This technique is called <a href="https://en.wikipedia.org/wiki/Memoization">memoization</a>. The R package <a href="https://memoise.r-lib.org/">memoise</a> does it for any R function. A function with <a href="../chapters/pure-functions.html#def-side-effect">side effects</a> cannot be cached that way, because skipping a call would skip its side effects.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-sharing" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Sharing parts of data safely). </span>When a <a href="../chapters/functional-programming.html#def-program">program</a> never changes a value, two data structures can share their common parts safely. In <a href="#exm-list-sharing" class="quarto-xref">Example&nbsp;2</a>, the new <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-list" class="cross-site-xref">list</a> shares its last pair, the one holding 9, with the old list. <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#ref-okasaki1998purely" role="doc-biblioref">[7]</a></span> designs efficient data structures on this idea.</p>
 </div>
 </div>
 </div>
@@ -1242,30 +1350,14 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="rem-fp-costs" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (What functional programming does less well). </span></p>
+<p><span class="proof-title"><em>Remark 10</em> (The costs of functional programming). </span><a href="../chapters/functional-programming.html#def-program">Programs</a> that never change a value can have these costs:</p>
 <ul>
-<li><p>Time. Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> does in <a href="#exm-list-update" class="quarto-xref">Example&nbsp;1</a>. <span class="citation" data-cites="pippenger1997pure">Pippenger <a href="#ref-pippenger1997pure" role="doc-biblioref">[4]</a></span> proved that some of this extra time cannot be avoided. He gave a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and showed that a pure Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. <a href="#ref-bird1997haste" role="doc-biblioref">[5]</a></span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#ref-okasaki1998purely" role="doc-biblioref">[7]</a></span> designs pure data structures that come close to their changeable counterparts.</p></li>
-<li><p>Memory. Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector</a> must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.</p></li>
-<li>
-<p>Input, output and state. A program is useful only if it does at least one of these:</p>
-<ul>
-<li>reads input;</li>
-<li>prints;</li>
-<li>saves files;</li>
-<li>talks to other programs.</li>
-</ul>
-<p>Each of these is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>. A program that tracks something that changes, such as a bank balance or the board in a game, must pass the current state into each function and return the new state, which takes more code than changing a <a href="../chapters/functional-programming.html#def-variable">variable</a>. <span class="citation" data-cites="hudak1989conception">Hudak <a href="#ref-hudak1989conception" role="doc-biblioref">[3]</a></span> lists input, output and state-oriented computation among the open research areas of functional languages.</p>
-</li>
-<li><p>Deep recursion. A loop written as recursion makes one nested call per step. A language that does not reuse memory for <a href="../chapters/tail-recursion.html">tail calls</a> keeps every step’s call open until the steps after it finish, so a long input can use up the memory set aside for the <a href="../chapters/tail-recursion.html#def-call-stack">call stack</a>. R is one such language: it stops with an error once evaluation nests deeper than its <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html"><code>expressions</code> option</a> allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> of R 4.4 and later. Racket <a href="https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29">reuses that memory for tail calls</a>. An error deep in a recursion also prints a long list of nested calls to read.</p></li>
-<li>
-<p>Learning. A programmer used to changing variables in loops can find these unfamiliar at first:</p>
-<ul>
-<li>recursion;</li>
-<li>higher-order functions;</li>
-<li>functions as values.</li>
-</ul>
-<p>Some algorithms are also written most naturally as a sequence of changes, such as shuffling an array in place or updating a table of counts.</p>
-</li>
+<li>extra time;</li>
+<li>extra memory;</li>
+<li>more code to track state that changes;</li>
+<li>errors in deep <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">recursion</a>;</li>
+<li>time to learn the style;</li>
+<li>awkward code for <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithms</a> that are sequences of changes.</li>
 </ul>
 </div>
 </div>
@@ -1277,19 +1369,174 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
+<div id="rem-fp-time" class="proof remark">
+<p><span class="proof-title"><em>Remark 11</em> (The time to change one element). </span>Changing one element of an <a href="https://en.wikipedia.org/wiki/Array_(data_structure)">array</a> in memory takes a fixed number of steps, however long the array. Without changing values, a program builds a new structure instead, and copies the part before the change, as <a href="https://docs.racket-lang.org/reference/pairs.html#%28def._%28%28lib._racket%2Flist..rkt%29._list-set%29%29" class="racket-doc-link" title="list-set in the Racket documentation"><code>list-set</code></a> does in <a href="#exm-list-update" class="quarto-xref">Example&nbsp;1</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-time-bounds" class="proof remark">
+<p><span class="proof-title"><em>Remark 12</em> (The least extra time a pure program needs). </span><span class="citation" data-cites="pippenger1997pure">Pippenger <a href="#ref-pippenger1997pure" role="doc-biblioref">[4]</a></span> proved that a <a href="../chapters/functional-programming.html#def-program">program</a> that <a href="../chapters/writing-functions.html#def-evaluate">evaluates</a> eagerly and never changes a value cannot always avoid extra time. The proof gives a task that a Lisp program with changeable pairs does in <span class="math inline">\(n\)</span> steps, and shows that a <a href="../chapters/pure-functions.html#def-pure-function">pure</a> Lisp program that evaluates eagerly needs <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n \log n)\)</span></a> steps for it, when the program must answer each input before reading the next. <span class="citation" data-cites="bird1997haste">Bird et al. <a href="#ref-bird1997haste" role="doc-biblioref">[5]</a></span> then solved the same task in <span class="math inline">\(n\)</span> steps with a pure program that uses <a href="../chapters/lazy-evaluation.html">lazy evaluation</a>, and <span class="citation" data-cites="okasaki1998purely">Okasaki <a href="#ref-okasaki1998purely" role="doc-biblioref">[7]</a></span> designs pure data structures that come close to their changeable counterparts.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-memory" class="proof remark">
+<p><span class="proof-title"><em>Remark 13</em> (The memory for new values). </span>Each new value takes new memory, so a pure program creates more short-lived values than one that changes values in place. A <a href="https://en.wikipedia.org/wiki/Garbage_collection_(computer_science)">garbage collector</a> must find and free the old values that nothing uses any more. Garbage collection takes time and can pause a program at moments it does not choose.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-state" class="proof remark">
+<p><span class="proof-title"><em>Remark 14</em> (Input and output are side effects). </span></p>
+<!-- one-point-remark-ok: the list and the sentence after it make one point, that input and output are side effects -->
+<p>A program is useful only if it does at least one of these:</p>
+<ul>
+<li>reads input;</li>
+<li>prints;</li>
+<li>saves files;</li>
+<li>talks to other programs.</li>
+</ul>
+<p>Each of these is a <a href="../chapters/pure-functions.html#def-side-effect">side effect</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-tracked-state" class="proof remark">
+<p><span class="proof-title"><em>Remark 15</em> (State that changes). </span>A <a href="../chapters/functional-programming.html#def-program">program</a> that never changes a value can still track something that changes, such as a bank balance or the board in a game. It must pass the current state into each function and return the new state, which takes more code than changing a <a href="../chapters/functional-programming.html#def-variable">variable</a>. <span class="citation" data-cites="hudak1989conception">Hudak <a href="#ref-hudak1989conception" role="doc-biblioref">[3]</a></span> names input, output, and state-oriented computation among the open research areas of functional languages.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-deep-recursion" class="proof remark">
+<p><span class="proof-title"><em>Remark 16</em> (Deep recursion). </span>A loop written as recursion makes one nested call per step. A language that does not reuse memory for <a href="../chapters/tail-recursion.html">tail calls</a> keeps every step’s call open until the steps after it finish, so a long input can use up the memory set aside for the <a href="../chapters/tail-recursion.html#def-call-stack">call stack</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-r-deep-recursion" class="proof remark">
+<p><span class="proof-title"><em>Remark 17</em> (Deep recursion in R and in Racket). </span>R does not reuse the memory of a <a href="../chapters/tail-recursion.html">tail call</a>. It stops with an error once evaluation nests deeper than its <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/options.html"><code>expressions</code> option</a> allows, which is 5000 expressions by default, tail calls included, unless the function uses the experimental <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/Tailcall.html"><code>Tailcall()</code></a> of R 4.4 and later. After such an error, R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/traceback.html"><code>traceback()</code></a> shows the many nested calls that were open. Racket <a href="https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html#%28part._tail-recursion%29">reuses that memory for tail calls</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-learning" class="proof remark">
+<p><span class="proof-title"><em>Remark 18</em> (Learning a new style). </span>A programmer used to changing variables in loops can find these unfamiliar at first:</p>
+<ul>
+<li>recursion;</li>
+<li>higher-order functions;</li>
+<li>functions as values.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-sequence-of-changes" class="proof remark">
+<p><span class="proof-title"><em>Remark 19</em> (Algorithms that are sequences of changes). </span>Some <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm" class="cross-site-xref">algorithms</a> are written most naturally as a sequence of changes, such as shuffling an array in place or updating a table of counts.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
 <div id="rem-fp-mixed" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Most programs mix the two styles). </span></p>
+<p><span class="proof-title"><em>Remark 20</em> (Most programs mix the two styles). </span></p>
 <!-- one-point-remark-ok: every paragraph is about mixing functional and imperative code -->
-<p>Few languages force one style. Racket allows changing a <a href="../chapters/functional-programming.html#def-variable">variable</a> with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, as in <a href="../chapters/functional-programming.html#def-imperative-programming">imperative programming</a> and <a href="../chapters/writing-functions.html#exm-program-function">impure functions</a>. Most mainstream languages, in turn, have borrowed the main tools of functional programming:</p>
+<p>Few languages force one style. Racket allows changing a <a href="../chapters/functional-programming.html#def-variable">variable</a> with <a href="https://docs.racket-lang.org/reference/set_.html"><code>set!</code></a>, as in <a href="../chapters/functional-programming.html#def-imperative-programming">imperative programming</a> and <a href="../chapters/writing-functions.html#exm-program-function">impure functions</a>. <a href="https://www.haskell.org/">Haskell</a> does force one style: it keeps every <a href="../chapters/pure-functions.html#def-pure-function">function pure</a>, and marks in each function’s type whether it does input or output.</p>
+<p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#rem-fp-strengths" class="quarto-xref">Remark&nbsp;2</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fp-borrowed-tools" class="proof remark">
+<p><span class="proof-title"><em>Remark 21</em> (Functional tools in other languages). </span>Most mainstream languages have borrowed the main tools of <a href="../chapters/pure-functions.html#def-functional-programming">functional programming</a>:</p>
 <ul>
 <li>Python has <a href="https://docs.python.org/3/howto/functional.html"><code>lambda</code>, <code>map()</code>, <code>filter()</code> and <code>functools.reduce()</code></a>, and its standard library has a chapter of <a href="https://docs.python.org/3/library/functional.html">functional programming modules</a>: <code>itertools</code>, <code>functools</code> and <code>operator</code>.</li>
-<li>In <a href="https://julialang.org/">Julia</a>, functions are values too: the manual covers <a href="https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions">anonymous functions</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping">composition and piping</a> with <code>∘</code> and <code>|&gt;</code>, and <a href="https://docs.julialang.org/en/v1/manual/functions/#man-vectorized">applying a function to each element</a> with a dot, as in <code>f.(xs)</code>. Julia also <a href="https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing">marks a function that changes its arguments</a> with a name ending in <code>!</code>, such as <code>sort!</code>, so a reader can tell at the call which functions are not pure.</li>
 <li>JavaScript arrays have <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"><code>map()</code></a>, <code><a href="https://rdrr.io/r/stats/filter.html">filter()</a></code> and <code>reduce()</code>.</li>
 <li>Java added <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html">lambda expressions</a> in Java 8.</li>
-<li>In R, functions are values. Base R has <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html"><code>Map()</code>, <code>Filter()</code> and <code>Reduce()</code></a> and <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>, and the package <a href="https://purrr.tidyverse.org/">purrr</a> provides <code>map()</code> and its relatives.</li>
 </ul>
-<p>At the other end, <a href="https://www.haskell.org/">Haskell</a> keeps every function pure, and marks in each function’s type whether it does input or output.</p>
-<p>A common way to mix the styles is to write the logic of a program as pure functions, which can be tested and reasoned about, and to keep the input, output and changing state in a thin outer layer that calls them. The strengths in <a href="#rem-fp-strengths" class="quarto-xref">Remark&nbsp;1</a> then apply to most of the code, and only the outer layer has to deal with input, output and state.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-julia-functional" class="proof remark">
+<p><span class="proof-title"><em>Remark 22</em> (Functional tools in Julia). </span>In <a href="https://julialang.org/">Julia</a>, <a href="../chapters/writing-functions.html#def-program-function">functions</a> are values: the manual covers <a href="https://docs.julialang.org/en/v1/manual/functions/#man-anonymous-functions">anonymous functions</a>, <a href="https://docs.julialang.org/en/v1/manual/functions/#Function-composition-and-piping">composition and piping</a> with <code>∘</code> and <code>|&gt;</code>, and <a href="https://docs.julialang.org/en/v1/manual/functions/#man-vectorized">applying a function to each element</a> with a dot, as in <code>f.(xs)</code>. Julia also <a href="https://docs.julialang.org/en/v1/manual/functions/#man-argument-passing">marks a function that changes its arguments</a> with a name ending in <code>!</code>, such as <code>sort!</code>, so a reader can tell at the call which functions are not pure.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-r-functional" class="proof remark">
+<p><span class="proof-title"><em>Remark 23</em> (Functional tools in R). </span>In R, <a href="../chapters/writing-functions.html#def-program-function">functions</a> are values. Base R has <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/funprog.html"><code>Map()</code>, <code>Filter()</code> and <code>Reduce()</code></a> and <code><a href="https://rdrr.io/r/base/lapply.html">lapply()</a></code>, and the package <a href="https://purrr.tidyverse.org/">purrr</a> provides <code>map()</code> and its relatives.</p>
 </div>
 </div>
 </div>
@@ -1451,15 +1698,91 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <div class="callout-body-container callout-body">
 <ul>
 <li>Jerry Cain’s CS 107 handouts on Scheme, on the <a href="https://see.stanford.edu/Course/CS107">course page</a>, work many more examples, among them flattening nested lists and listing permutations; his lectures 19 to 23 <span class="citation" data-cites="cain2008cs107videos"><a href="#ref-cain2008cs107videos" role="doc-biblioref">[9]</a></span> cover the same ground.</li>
-<li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
-<li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
 <li>Harold Abelson and Gerald Jay Sussman’s <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book.html"><em>Structure and Interpretation of Computer Programs</em></a> <span class="citation" data-cites="abelson1996structure"><a href="#ref-abelson1996structure" role="doc-biblioref">[10]</a></span>, free online, teaches recursion, <a href="../chapters/higher-order-functions.html#def-higher-order">higher-order</a> <a href="../chapters/writing-functions.html#def-program-function">procedures</a>, <a href="https://docs.racket-lang.org/reference/lambda.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._lambda%29%29" class="racket-doc-link" title="lambda in the Racket documentation"><code>lambda</code></a>, and lists in Scheme, in its first two chapters. The chapters of these notes follow its chapters 1 to 3.</li>
-<li>The Racket website’s <a href="https://racket-lang.org/books.html">list of books</a> names textbooks that teach Racket, among them <em>How to Design Programs</em> and <em>Programming Languages: Application and Interpretation</em>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="read-functional-scheme" class="watch-anchor">
+<div class="callout callout-style-default callout-reading callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Reading</span>Racket and Scheme
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Racket’s tutorial <a href="https://docs.racket-lang.org/quick/"><em>Quick: An Introduction to Racket with Pictures</em></a> is a short first tour of the language, built on drawing pictures.</li>
 <li>Dorai Sitaram’s <a href="https://ds26gte.github.io/tyscheme/"><em>Teach Yourself Scheme in Fixnum Days</em></a>, free online, is a short, practical introduction to <a href="https://www.scheme.org/">Scheme</a>, the language Racket grew from. Its Chapters 2 to 6 cover data types, procedures, conditionals, local <a href="../chapters/functional-programming.html#def-variable">variables</a> and recursion, including mapping a procedure across a list; its later chapters go on to macros, continuations and other features this course does not use.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="read-functional-design" class="watch-anchor">
+<div class="callout callout-style-default callout-reading callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Reading</span>Books that use Racket
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li>The textbook <a href="https://htdp.org/"><em>How to Design Programs</em></a> teaches a step-by-step method for writing functional programs.</li>
+<li>The Racket website’s <a href="https://racket-lang.org/books.html">list of books</a> names textbooks that teach Racket, among them <em>How to Design Programs</em> and <em>Programming Languages: Application and Interpretation</em>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="read-functional-data" class="watch-anchor">
+<div class="callout callout-style-default callout-reading callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Reading</span>Functional programming with tables of data
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
 <li>
 <a href="https://dcic-world.org/"><em>A Data-Centric Introduction to Computing</em></a>, by Fisler, Krishnamurthi, Lerner and Politz, applies recursion and higher-order functions to tables of data, first in the language Pyret and then in Python.</li>
 <li>
 <a href="https://bootstrapworld.org/curricula/">Bootstrap</a>, a free curriculum for grades 4 to 12 whose team includes the four authors of DCIC, teaches functions with contracts, examples and the design recipe of <em>How to Design Programs</em>. Its data science lessons, such as <a href="https://bootstrapworld.org/materials/fall2026/en-us/lessons/table-functions-dr/index.shtml?pathway=data-science">defining functions on table rows</a>, are a gentle warm-up in Pyret.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="read-functional-r" class="watch-anchor">
+<div class="callout callout-style-default callout-reading callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Reading</span>Functional programming in R
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
 <li>Charles Geyer’s <a href="https://www.stat.umn.edu/geyer/8054/notes/functional.html#:~:text=A%20blog%20post,4.3.3%20Argument%20evaluation">notes on functional programming in R</a>, for a statistics course at the University of Minnesota, cover functions as objects and argument evaluation.</li>
 <li>The R Core Team’s manual <em>R Language Definition</em> describes <a href="https://rstudio.github.io/r-manuals/r-lang/Functions.html">argument evaluation</a>, the lazy evaluation of the arguments of an R function, in its section on functions.</li>
 <li>Thomas Mailund’s <a href="https://link.springer.com/book/10.1007/978-1-4842-9487-1"><em>Functional Programming in R 4</em></a> (Apress) applies functional programming to statistical programming in R.</li>
@@ -1470,7 +1793,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="read-functional-further" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1479,7 +1802,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse show">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>Will Crichton’s CS 242 notes on <a href="https://stanford-cs242.github.io/f19/lectures/03-1-functional-basics">functional basics</a> and <a href="https://stanford-cs242.github.io/f19/lectures/03-2-algebraic-data-types">algebraic data types</a> build functional programs on types, in the language OCaml <span class="citation" data-cites="crichton2019cs242"><a href="#ref-crichton2019cs242" role="doc-biblioref">[11]</a></span>.</li>
@@ -1492,7 +1815,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="read-functional-proofs" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1501,7 +1824,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse show">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -1515,7 +1838,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="read-functional-proofs-more" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1524,7 +1847,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>
@@ -1536,7 +1859,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="read-functional-papers" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1545,7 +1868,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse show">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>John Hughes’s paper <a href="https://doi.org/10.1093/comjnl/32.2.98"><em>Why Functional Programming Matters</em></a> <span class="citation" data-cites="hughes1989why"><a href="#ref-hughes1989why" role="doc-biblioref">[2]</a></span> builds numerical methods and a game-playing program from small functions, to show how higher-order functions and lazy evaluation make programs modular.</li>
@@ -1557,7 +1880,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="read-functional-dm-texts" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1566,7 +1889,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse show">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>Thomas VanDrunen’s <a href="https://cs.wheaton.edu/~tvandrun/dmfp/"><em>Discrete Mathematics and Functional Programming</em></a> (Franklin, Beedle and Associates, 2012) teaches sets, logic, proof, relations and functions together with programming in the language Standard ML. His paper <a href="https://cs.wheaton.edu/~tvandrun/dmfp/case4dmfp.pdf"><em>The Case for Teaching Functional Programming in Discrete Math</em></a> (2011) argues for pairing the two subjects, as CSCI 201 does.</li>
@@ -1578,7 +1901,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div id="read-functional-dm-texts-more" class="watch-anchor">
 <div class="callout callout-style-default callout-reading callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1587,7 +1910,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse show">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>John O’Donnell, Cordelia Hall and Rex Page’s <em>Discrete Mathematics Using a Computer</em> (Springer, 2nd edition, 2006) implements each topic as a program in the language <a href="https://www.haskell.org/">Haskell</a>, and assumes no experience with functional programming. Its <a href="https://www.dcs.gla.ac.uk/~jtod/discrete-mathematics/">companion page</a> has the software and an instructor’s guide.</li>
@@ -1657,7 +1980,7 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"exm-list-update":"chapters/_subfiles/functional-programming/_list-update_exm.qmd","exr-check-out-functional":"chapters/_subfiles/functional-programming/_check-out-functional_exr.qmd","exr-check-out-pure":"chapters/_subfiles/functional-programming/_check-out-pure_exr.qmd","exr-overdue-pure":"chapters/_subfiles/functional-programming/_overdue-pure_exr.qmd","exr-overdue-test":"chapters/_subfiles/functional-programming/_overdue-test_exr.qmd","read-functional":"chapters/_subfiles/functional-programming/_functional_reading.qmd","read-functional-dm-texts":"chapters/_subfiles/functional-programming/_functional-dm-texts_reading.qmd","read-functional-dm-texts-more":"chapters/_subfiles/functional-programming/_functional-dm-texts-more_reading.qmd","read-functional-further":"chapters/_subfiles/functional-programming/_functional-further_reading.qmd","read-functional-papers":"chapters/_subfiles/functional-programming/_functional-papers_reading.qmd","read-functional-proofs":"chapters/_subfiles/functional-programming/_functional-proofs_reading.qmd","read-functional-proofs-more":"chapters/_subfiles/functional-programming/_functional-proofs-more_reading.qmd","rem-fp-costs":"chapters/_subfiles/functional-programming/_fp-costs_rem.qmd","rem-fp-mixed":"chapters/_subfiles/functional-programming/_fp-mixed_rem.qmd","rem-fp-strengths":"chapters/_subfiles/functional-programming/_fp-strengths_rem.qmd","sol-check-out-functional":"chapters/_subfiles/functional-programming/_check-out-functional_sol.qmd","sol-check-out-pure":"chapters/_subfiles/functional-programming/_check-out-pure_sol.qmd","sol-overdue-pure":"chapters/_subfiles/functional-programming/_overdue-pure_sol.qmd","sol-overdue-test":"chapters/_subfiles/functional-programming/_overdue-test_sol.qmd"},"page":"chapters/conclusions.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"exm-list-sharing":"chapters/_subfiles/functional-programming/_list-sharing_exm.qmd","exm-list-update":"chapters/_subfiles/functional-programming/_list-update_exm.qmd","exr-check-out-functional":"chapters/_subfiles/functional-programming/_check-out-functional_exr.qmd","exr-check-out-pure":"chapters/_subfiles/functional-programming/_check-out-pure_exr.qmd","exr-overdue-pure":"chapters/_subfiles/functional-programming/_overdue-pure_exr.qmd","exr-overdue-test":"chapters/_subfiles/functional-programming/_overdue-test_exr.qmd","read-functional":"chapters/_subfiles/functional-programming/_functional_reading.qmd","read-functional-data":"chapters/_subfiles/functional-programming/_functional-data_reading.qmd","read-functional-design":"chapters/_subfiles/functional-programming/_functional-design_reading.qmd","read-functional-dm-texts":"chapters/_subfiles/functional-programming/_functional-dm-texts_reading.qmd","read-functional-dm-texts-more":"chapters/_subfiles/functional-programming/_functional-dm-texts-more_reading.qmd","read-functional-further":"chapters/_subfiles/functional-programming/_functional-further_reading.qmd","read-functional-papers":"chapters/_subfiles/functional-programming/_functional-papers_reading.qmd","read-functional-proofs":"chapters/_subfiles/functional-programming/_functional-proofs_reading.qmd","read-functional-proofs-more":"chapters/_subfiles/functional-programming/_functional-proofs-more_reading.qmd","read-functional-r":"chapters/_subfiles/functional-programming/_functional-r_reading.qmd","read-functional-scheme":"chapters/_subfiles/functional-programming/_functional-scheme_reading.qmd","rem-copy-on-modify":"chapters/_subfiles/functional-programming/_copy-on-modify_rem.qmd","rem-fp-borrowed-tools":"chapters/_subfiles/functional-programming/_fp-borrowed-tools_rem.qmd","rem-fp-caching":"chapters/_subfiles/functional-programming/_fp-caching_rem.qmd","rem-fp-costs":"chapters/_subfiles/functional-programming/_fp-costs_rem.qmd","rem-fp-deep-recursion":"chapters/_subfiles/functional-programming/_fp-deep-recursion_rem.qmd","rem-fp-learning":"chapters/_subfiles/functional-programming/_fp-learning_rem.qmd","rem-fp-memory":"chapters/_subfiles/functional-programming/_fp-memory_rem.qmd","rem-fp-mixed":"chapters/_subfiles/functional-programming/_fp-mixed_rem.qmd","rem-fp-parallel":"chapters/_subfiles/functional-programming/_fp-parallel_rem.qmd","rem-fp-proofs":"chapters/_subfiles/functional-programming/_fp-proofs_rem.qmd","rem-fp-reuse":"chapters/_subfiles/functional-programming/_fp-reuse_rem.qmd","rem-fp-sequence-of-changes":"chapters/_subfiles/functional-programming/_fp-sequence-of-changes_rem.qmd","rem-fp-sharing":"chapters/_subfiles/functional-programming/_fp-sharing_rem.qmd","rem-fp-state":"chapters/_subfiles/functional-programming/_fp-state_rem.qmd","rem-fp-strengths":"chapters/_subfiles/functional-programming/_fp-strengths_rem.qmd","rem-fp-substitution":"chapters/_subfiles/functional-programming/_fp-substitution_rem.qmd","rem-fp-testing":"chapters/_subfiles/functional-programming/_fp-testing_rem.qmd","rem-fp-time":"chapters/_subfiles/functional-programming/_fp-time_rem.qmd","rem-fp-time-bounds":"chapters/_subfiles/functional-programming/_fp-time-bounds_rem.qmd","rem-fp-tracked-state":"chapters/_subfiles/functional-programming/_fp-tracked-state_rem.qmd","rem-julia-functional":"chapters/_subfiles/functional-programming/_julia-functional_rem.qmd","rem-r-deep-recursion":"chapters/_subfiles/functional-programming/_r-deep-recursion_rem.qmd","rem-r-functional":"chapters/_subfiles/functional-programming/_r-functional_rem.qmd","sol-check-out-functional":"chapters/_subfiles/functional-programming/_check-out-functional_sol.qmd","sol-check-out-pure":"chapters/_subfiles/functional-programming/_check-out-pure_sol.qmd","sol-overdue-pure":"chapters/_subfiles/functional-programming/_overdue-pure_sol.qmd","sol-overdue-test":"chapters/_subfiles/functional-programming/_overdue-test_sol.qmd"},"page":"chapters/conclusions.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3342,87 +3665,191 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>including that <span class="co">[</span><span class="ot">values do not change</span><span class="co">](#rem-fp-ideas-values)</span> and that <span class="co">[</span><span class="ot">programs are mathematics</span><span class="co">](#rem-fp-ideas-mathematics)</span>.</span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>This section compares what the ideas do well with what they do less well.</span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_list-update_exm.qmd &gt;}}</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_list-update_exm.qmd &gt;}}</span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-strengths_rem.qmd &gt;}}</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_list-sharing_exm.qmd &gt;}}</span>
 <span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-costs_rem.qmd &gt;}}</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_copy-on-modify_rem.qmd &gt;}}</span>
 <span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-mixed_rem.qmd &gt;}}</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-mixed_videos.qmd &gt;}}</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-strengths_rem.qmd &gt;}}</span>
 <span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-pure_exr.qmd &gt;}}</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-substitution_rem.qmd &gt;}}</span>
 <span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-pure_sol.qmd &gt;}}</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-proofs_rem.qmd &gt;}}</span>
 <span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-test_exr.qmd &gt;}}</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-testing_rem.qmd &gt;}}</span>
 <span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-test_sol.qmd &gt;}}</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-reuse_rem.qmd &gt;}}</span>
 <span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-pure_exr.qmd &gt;}}</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-parallel_rem.qmd &gt;}}</span>
 <span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-pure_sol.qmd &gt;}}</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-caching_rem.qmd &gt;}}</span>
 <span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-functional_exr.qmd &gt;}}</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-sharing_rem.qmd &gt;}}</span>
 <span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-functional_sol.qmd &gt;}}</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-costs_rem.qmd &gt;}}</span>
 <span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a><span class="fu"># Further reading</span></span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional_reading.qmd &gt;}}</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-time_rem.qmd &gt;}}</span>
 <span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-further_reading.qmd &gt;}}</span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-time-bounds_rem.qmd &gt;}}</span>
 <span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-proofs_reading.qmd &gt;}}</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-memory_rem.qmd &gt;}}</span>
 <span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-proofs-more_reading.qmd &gt;}}</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-state_rem.qmd &gt;}}</span>
 <span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-papers_reading.qmd &gt;}}</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-tracked-state_rem.qmd &gt;}}</span>
 <span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-dm-texts_reading.qmd &gt;}}</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-deep-recursion_rem.qmd &gt;}}</span>
 <span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-dm-texts-more_reading.qmd &gt;}}</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_r-deep-recursion_rem.qmd &gt;}}</span>
 <span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-learning_rem.qmd &gt;}}</span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-sequence-of-changes_rem.qmd &gt;}}</span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-mixed_rem.qmd &gt;}}</span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-borrowed-tools_rem.qmd &gt;}}</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_julia-functional_rem.qmd &gt;}}</span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_r-functional_rem.qmd &gt;}}</span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fp-mixed_videos.qmd &gt;}}</span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-pure_exr.qmd &gt;}}</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-pure_sol.qmd &gt;}}</span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-test_exr.qmd &gt;}}</span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_overdue-test_sol.qmd &gt;}}</span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-pure_exr.qmd &gt;}}</span>
+<span id="cb4-158"><a href="#cb4-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-159"><a href="#cb4-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-160"><a href="#cb4-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-161"><a href="#cb4-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-pure_sol.qmd &gt;}}</span>
+<span id="cb4-162"><a href="#cb4-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-163"><a href="#cb4-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-164"><a href="#cb4-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-165"><a href="#cb4-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-functional_exr.qmd &gt;}}</span>
+<span id="cb4-166"><a href="#cb4-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-167"><a href="#cb4-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-168"><a href="#cb4-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-169"><a href="#cb4-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_check-out-functional_sol.qmd &gt;}}</span>
+<span id="cb4-170"><a href="#cb4-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-171"><a href="#cb4-171" aria-hidden="true" tabindex="-1"></a><span class="fu"># Further reading</span></span>
+<span id="cb4-172"><a href="#cb4-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-173"><a href="#cb4-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional_reading.qmd &gt;}}</span>
+<span id="cb4-174"><a href="#cb4-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-175"><a href="#cb4-175" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-176"><a href="#cb4-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-177"><a href="#cb4-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-scheme_reading.qmd &gt;}}</span>
+<span id="cb4-178"><a href="#cb4-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-179"><a href="#cb4-179" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-180"><a href="#cb4-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-181"><a href="#cb4-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-design_reading.qmd &gt;}}</span>
+<span id="cb4-182"><a href="#cb4-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-183"><a href="#cb4-183" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-184"><a href="#cb4-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-185"><a href="#cb4-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-data_reading.qmd &gt;}}</span>
+<span id="cb4-186"><a href="#cb4-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-187"><a href="#cb4-187" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-188"><a href="#cb4-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-r_reading.qmd &gt;}}</span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-further_reading.qmd &gt;}}</span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-proofs_reading.qmd &gt;}}</span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-proofs-more_reading.qmd &gt;}}</span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-papers_reading.qmd &gt;}}</span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-dm-texts_reading.qmd &gt;}}</span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-213"><a href="#cb4-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_functional-dm-texts-more_reading.qmd &gt;}}</span>
+<span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

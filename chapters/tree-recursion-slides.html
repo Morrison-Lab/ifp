@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 22:32:05 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 00:33:52 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -561,7 +561,7 @@ Table&nbsp;1: The number of paths across each grid, by its width <code>right</co
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-grid-paths-entries" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Each entry is the sum of two others). </span>Each entry of <a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> is the value of <code>(paths right down)</code> for the <code>right</code> of its column and the <code>down</code> of its row. The first row and the first column are the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">base cases</a> of <a href="#/exm-grid-paths"><code>paths</code></a>. Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to <code>(paths right (- down 1))</code>, and the entry to the left is the answer to <code>(paths (- right 1) down)</code>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Each entry outside the first row and column is the sum of two others). </span>Each entry of <a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> is the value of <code>(paths right down)</code> for the <code>right</code> of its column and the <code>down</code> of its row. The first row and the first column are the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">base cases</a> of <a href="#/exm-grid-paths"><code>paths</code></a>. Each other entry is the sum of the entry above it and the entry to its left. The entry above is the answer to <code>(paths right (- down 1))</code>, and the entry to the left is the answer to <code>(paths (- right 1) down)</code>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-grid-paths-additions" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Nine additions fill the table). </span>Filling in <a href="#/tbl-grid-paths" class="quarto-xref">Table&nbsp;1</a> takes 9 additions, one for each entry that is not a base case. No entry is worked out twice, unlike the calls in <a href="#/fig-grid-paths-tree" class="quarto-xref">Figure&nbsp;2</a>. The last entry of the table says that <code>(paths 3 3)</code> is 20.</p>
@@ -585,6 +585,7 @@ Table&nbsp;1: The number of paths across each grid, by its width <code>right</co
 </div>
 </section><section class="slide level2"><div id="exr-splits" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Splitting a number into parts)</strong></span> Let <code>(splits n largest)</code> be the number of ways to split <code>n</code> into positive whole parts that are at most <code>largest</code>, ignoring their order, for a whole number <code>n</code> and a whole number <code>largest</code> that is at least 0. There is one way to split 0, with no parts. There is no way to split a negative number, or to split a positive number when <code>largest</code> is 0.</p>
+<p>For example, <code>(splits 5 3)</code> is 5, as <a href="#/exm-splits-of-five" class="quarto-xref">Example&nbsp;8</a> shows.</p>
 <p>Define <code>splits</code> as a function that calls itself twice: once for the ways that have no part equal to <code>largest</code>, and once for the ways that have at least one.</p>
 </div>
 </section><section class="slide level2"><div id="sol-splits" class="proof solution">
