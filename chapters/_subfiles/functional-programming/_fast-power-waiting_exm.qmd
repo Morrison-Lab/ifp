@@ -1,0 +1,35 @@
+::: {#exm-fast-power-waiting}
+#### The multiplications that wait
+
+@fig-fast-power-waiting counts the multiplications waiting at each step of @exm-fast-power-steps.
+
+::::: {#fig-fast-power-waiting}
+
+```{r}
+#| label: fast-power-waiting-plot
+#| echo: false
+#| fig-width: 4
+#| fig-height: 2.8
+#| out-width: 60%
+#| fig-alt: >-
+#|   Bar chart of waiting multiplications against step number
+#|   for (fast-power 2 10).
+#|   The bars rise from 0 at step 1 to 5 at steps 6 and 7,
+#|   then fall to 0 at step 12.
+waiting <- c(0:5, 5:0)
+old_par <- par(mar = c(4, 4, 0.5, 0.5))
+barplot(
+  waiting,
+  names.arg = seq_along(waiting),
+  cex.names = 0.7,
+  xlab = "Step",
+  ylab = "Waiting"
+)
+par(old_par)
+```
+
+Multiplications waiting at each step of `(fast-power 2 10)`.
+
+:::::
+
+:::

@@ -1,0 +1,8 @@
+::: {#rem-fast-power-ten}
+#### Five multiplications or ten
+
+The steps in @exm-fast-power-steps use `square` three times and `*` twice,
+so `(fast-power 2 10)` does 5 multiplications.
+`(power 2 10)` from @exm-recursive-power does 10.
+
+:::

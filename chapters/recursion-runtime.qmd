@@ -30,7 +30,13 @@ The figures, the proof, and the other examples and exercises were written for th
 Two functions can return the same value and take very different amounts of time.
 To compare them, count how many times each one does its main operation.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_recursive-power_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-values_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -51,6 +57,8 @@ for the operations that wait until a call returns.
 
 {{< include _subfiles/functional-programming/_power-iter_sol.qmd >}}
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_power_source.qmd >}}
 
 {{< slidebreak >}}
@@ -60,6 +68,10 @@ for the operations that wait until a call returns.
 {{< slidebreak >}}
 
 {{< include _subfiles/functional-programming/_power-r-stack_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_power-iter-deep_exm.qmd >}}
 
 # Halving the problem {#sec-halving-the-problem}
 
@@ -74,7 +86,19 @@ than one that subtracts 1.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_power-arguments_exm.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_fast-power-steps_exm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-ten_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_fast-power-waiting_exm.qmd >}}
 
 {{< slidebreak >}}
 
@@ -102,6 +126,8 @@ than one that subtracts 1.
 
 A plot, a bound, and a table compare the ways to find a power.
 
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_power-counts_exm.qmd >}}
 
 {{< slidebreak >}}
@@ -122,7 +148,15 @@ A plot, a bound, and a table compare the ways to find a power.
 
 {{< slidebreak >}}
 
+{{< include _subfiles/functional-programming/_fast-power-bound-equal_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include _subfiles/functional-programming/_power-growth_rem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/functional-programming/_waiting-multiplications_rem.qmd >}}
 
 {{< slidebreak >}}
 
