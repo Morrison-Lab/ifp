@@ -208,6 +208,36 @@ div.csl-indent {
 </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script><meta name="rainbow-parens" data-math="true" data-code="*" data-innermost="plain">
 <script type="application/json" id="racket-doc-links-map">{"racket":{"*":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29","-":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._-%29%29","/":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2F%29%29","=":"https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._~3d%29%29","cond":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._cond%29%29","define":"https://docs.racket-lang.org/reference/define.html#%28form._%28%28lib._racket%2Fprivate%2Fbase..rkt%29._define%29%29","else":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28lib._racket%2Fprivate%2Fletstx-scheme..rkt%29._else%29%29","even?":"https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29","if":"https://docs.racket-lang.org/reference/if.html#%28form._%28%28quote._~23~25kernel%29._if%29%29"}}</script><script type="application/json" id="xref-previews-config">{"kinds":["def","thm","lem","cor","prp","cnj","exm","exr","sol","rem","alg","fig","tbl","lst","eq","sec"],"sites":["https://morrison-lab.github.io/"]}</script><style>
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
+}
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
+}
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-reading.callout {
   border-left-color: #00695C;
 }
@@ -222,46 +252,6 @@ div.callout-reading.callout-style-default .callout-icon::before, div.callout-rea
   content: '\f518' !important;
   background-image: none;
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-prp.callout {
-  border-left-color: #827717;
-}
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
-}
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -271,46 +261,6 @@ div.callout-def.callout-style-default .callout-header {
 div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -326,6 +276,16 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
+div.callout-prp.callout {
+  border-left-color: #827717;
+}
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
+}
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -335,6 +295,46 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1135,7 +1135,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2027-01-01 16:45:42 (PST)</p>
+      <p class="date">Last modified: 2027-01-01 21:53:50 (PST)</p>
     </div>
   </div>
   
@@ -1172,9 +1172,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 <div class="callout-body-container">
 <div id="exm-recursive-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>. <a href="#fig-power-values" class="quarto-xref">Figure&nbsp;1</a> shows some of its values.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
+<p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example plots the values -->
+<p>For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Racket</a></li>
@@ -1208,7 +1208,18 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-</div><div class="column" style="width:45%;">
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-power-values" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Powers of 2)</strong></span> <a href="#fig-power-values" class="quarto-xref">Figure&nbsp;1</a> shows some values of the <code>power</code> of <a href="#exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>.</p>
 <div id="fig-power-values" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
@@ -1216,15 +1227,13 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="recursion-runtime_files/figure-html/power-values-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Powers of 2, computed by the R version of power."><img src="recursion-runtime_files/figure-html/power-values-plot-1.png" class="img-fluid figure-img" alt="Bar chart of power(2, n) against n for n from 0 to 5, with bar heights 1, 2, 4, 8, 16, and 32." width="384"></a></p>
+<figure class="figure"><p><a href="recursion-runtime_files/figure-html/power-values-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Powers of 2, computed by the R version of power."><img src="recursion-runtime_files/figure-html/power-values-plot-1.png" class="img-fluid figure-img" style="width:60.0%" alt="Bar chart of power(2, n) against n for n from 0 to 5, with bar heights 1, 2, 4, 8, 16, and 32."></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </figure>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -1394,7 +1403,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div>
 <div class="callout-body-container">
 <div id="exm-power-r-stack" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A recursion too deep for R)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (A recursion too deep for R)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: it illustrates the remark on memory just before it -->
 <p>In R, <code>power(1, 100000)</code> needs 100000 calls open at once. R stops with an error before it reaches the base case, since it limits how deep calls can nest:</p>
 <div class="cell">
@@ -1405,13 +1414,27 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <pre><code>#&gt; Error: evaluation nested too deeply: infinite recursion /
 #&gt; options(expressions=)?</code></pre>
 </div>
-<p><code>power_iter</code> from <a href="#sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does the same number of multiplications, and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> replaces each call instead of nesting a new one:</p>
+<!-- no-figure: the example is one error message -->
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-power-iter-deep" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The same power without nested calls)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: it illustrates the remark on memory two boxes before it -->
+<!-- no-figure: the example is one number -->
+<p><code>power_iter</code> from <a href="#sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does as many multiplications as the <code>power</code> in <a href="#exm-power-r-stack" class="quarto-xref">Example&nbsp;3</a>, and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> replaces each call instead of nesting a new one:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">power_iter</span><span class="op">(</span><span class="fl">1</span>, <span class="fl">100000</span>, <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<!-- no-figure: the example is one error message and one number -->
 </div>
 </div>
 </div>
@@ -1438,11 +1461,10 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div>
 <div class="callout-body-container">
 <div id="exm-fast-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Powers by squaring)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Powers by squaring)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example plots the exponent in each call -->
 <!-- check-example-placement: allow: the example introduces the method that the section studies -->
-<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even. In R, <code>n %% 2</code> is the remainder of <code>n</code> divided by 2, which is 0 when <code>n</code> is even.</p>
-<div class="columns">
-<div class="column" style="width:60%;">
+<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Racket</a></li>
@@ -1478,10 +1500,24 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <span><span class="co">#&gt; [1] 1024</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>In R, <code>n %% 2</code> is the remainder of <code>n</code> divided by 2, which is 0 when <code>n</code> is even.</p>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:40%;">
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-power-arguments" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The calls of <code>power</code> and of <code>fast-power</code>)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: it illustrates the method of the example before it -->
+<p><a href="#fig-power-arguments" class="quarto-xref">Figure&nbsp;2</a> shows that the <code>fast-power</code> of <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;5</a> reaches the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">base case</a> in fewer calls than the <code>power</code> of <a href="#exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>.</p>
 <div id="fig-power-arguments" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-arguments-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The exponent in each call, starting from <span class="math inline">\(n = 10\)</span>.
@@ -1489,7 +1525,7 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="recursion-runtime_files/figure-html/power-arguments-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The exponent in each call, starting from n = 10."><img src="recursion-runtime_files/figure-html/power-arguments-plot-1.png" class="img-fluid figure-img" alt="The argument n against the call number, starting from n = 10. For power, n falls by 1 each time and reaches 0 at call 11. For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6." width="384"></a></p>
+<figure class="figure"><p><a href="recursion-runtime_files/figure-html/power-arguments-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The exponent in each call, starting from n = 10."><img src="recursion-runtime_files/figure-html/power-arguments-plot-1.png" class="img-fluid figure-img" style="width:60.0%" alt="The argument n against the call number, starting from n = 10. For power, n falls by 1 each time and reaches 0 at call 11. For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6."></a></p>
 </figure>
 </div>
 </div>
@@ -1497,9 +1533,6 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 </div>
 </figure>
 </div>
-</div>
-</div>
-<p><a href="#fig-power-arguments" class="quarto-xref">Figure&nbsp;2</a> shows that <code>fast-power</code> reaches the base case in fewer calls than <code>power</code>.</p>
 </div>
 </div>
 </div>
@@ -1511,9 +1544,9 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 </div>
 <div class="callout-body-container">
 <div id="exm-fast-power-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The steps of <code>(fast-power 2 10)</code>)</strong></span> Replacing each call of <code>fast-power</code> from <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;3</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> gives these steps. <a href="#fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> counts the multiplications waiting at each one.</p>
-<div class="columns">
-<div class="column" style="width:60%;">
+<p><span class="theorem-title"><strong>Example 7 (The steps of <code>(fast-power 2 10)</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a list of steps written as code -->
+<p>Replacing each call of <code>fast-power</code> from <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;5</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> gives these steps.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Racket</a></li>
@@ -1550,7 +1583,30 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 </div>
 </div>
 </div>
-</div><div class="column" style="width:40%;">
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fast-power-ten" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Five multiplications or ten). </span>The steps in <a href="#exm-fast-power-steps" class="quarto-xref">Example&nbsp;7</a> use <code>square</code> three times and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>*</code></a> twice, so <code>(fast-power 2 10)</code> does 5 multiplications. <code>(power 2 10)</code> from <a href="#exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does 10.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-exm no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="exm-fast-power-waiting" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The multiplications that wait)</strong></span> <a href="#fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> counts the multiplications waiting at each step of <a href="#exm-fast-power-steps" class="quarto-xref">Example&nbsp;7</a>.</p>
 <div id="fig-fast-power-waiting" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fast-power-waiting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</code>.
@@ -1558,7 +1614,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Multiplications waiting at each step of (fast-power 2 10)."><img src="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" class="img-fluid figure-img" alt="Bar chart of waiting multiplications against step number for (fast-power 2 10). The bars rise from 0 at step 1 to 5 at steps 6 and 7, then fall to 0 at step 12." width="384"></a></p>
+<figure class="figure"><p><a href="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Multiplications waiting at each step of (fast-power 2 10)."><img src="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" class="img-fluid figure-img" style="width:60.0%" alt="Bar chart of waiting multiplications against step number for (fast-power 2 10). The bars rise from 0 at step 1 to 5 at steps 6 and 7, then fall to 0 at step 12."></a></p>
 </figure>
 </div>
 </div>
@@ -1566,9 +1622,6 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 </figure>
 </div>
-</div>
-</div>
-<p>The steps use <code>square</code> three times and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>*</code></a> twice, so <code>(fast-power 2 10)</code> does 5 multiplications. <code>(power 2 10)</code> from <a href="#exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does 10.</p>
 </div>
 </div>
 </div>
@@ -1580,7 +1633,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 <div class="callout-body-container">
 <div id="exr-fast-power-count" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Counting multiplications in <code>fast-power</code>)</strong></span> <a href="#exm-fast-power-steps" class="quarto-xref">Example&nbsp;4</a> counts the multiplications that <code>(fast-power 2 10)</code> does.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Counting multiplications in <code>fast-power</code>)</strong></span> <a href="#rem-fast-power-ten" class="quarto-xref">Remark&nbsp;3</a> counts the multiplications that <code>(fast-power 2 10)</code> does.</p>
 <p>How many multiplications does <code>(fast-power 2 13)</code> do?</p>
 </div>
 </div>
@@ -1615,7 +1668,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 <div class="callout-body-container">
 <div id="exr-double-exponent" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Doubling the exponent)</strong></span> <code>(fast-power 2 1000)</code> from <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;3</a> does 15 multiplications.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Doubling the exponent)</strong></span> <code>(fast-power 2 1000)</code> from <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;5</a> does 15 multiplications.</p>
 <p>How many multiplications does <code>(fast-power 2 2000)</code> do?</p>
 </div>
 </div>
@@ -1662,7 +1715,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 <div class="callout-body-container">
 <div id="rem-double-exponent" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Doubling the exponent adds one step or <span class="math inline">\(n\)</span> steps). </span>As in <a href="#sol-double-exponent" class="quarto-xref">Solution&nbsp;4</a>, doubling a positive <span class="math inline">\(n\)</span> adds one multiplication to the work of <code>fast-power</code>. It adds <span class="math inline">\(n\)</span> multiplications to the work of <code>power</code> from <a href="#exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>: <code>(power 2 2000)</code> does 1000 more than <code>(power 2 1000)</code>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Doubling the exponent adds one step or <span class="math inline">\(n\)</span> steps). </span>As in <a href="#sol-double-exponent" class="quarto-xref">Solution&nbsp;4</a>, doubling a positive <span class="math inline">\(n\)</span> adds one multiplication to the work of <code>fast-power</code>. It adds <span class="math inline">\(n\)</span> multiplications to the work of <code>power</code> from <a href="#exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>: <code>(power 2 2000)</code> does 1000 more than <code>(power 2 1000)</code>.</p>
 </div>
 </div>
 </div>
@@ -1677,7 +1730,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 <div class="callout-body-container">
 <div id="exm-power-counts" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Comparing the two counts)</strong></span> <a href="#fig-power-counts" class="quarto-xref">Figure&nbsp;4</a> plots the number of multiplications that <a href="#exm-recursive-power"><code>power</code></a> and <a href="#exm-fast-power"><code>fast-power</code></a> do, for <span class="math inline">\(n\)</span> from 0 to 64.</p>
+<p><span class="theorem-title"><strong>Example 9 (Comparing the two counts)</strong></span> <a href="#fig-power-counts" class="quarto-xref">Figure&nbsp;4</a> plots the number of multiplications that <a href="#exm-recursive-power"><code>power</code></a> and <a href="#exm-fast-power"><code>fast-power</code></a> do, for <span class="math inline">\(n\)</span> from 0 to 64.</p>
 <div id="fig-power-counts" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</code> do to find <span class="math inline">\(b^n\)</span>.
@@ -1705,7 +1758,7 @@ Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</cod
 </div>
 <div class="callout-body-container">
 <div id="exr-fast-power-bound" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Bounding the multiplications of <code>fast-power</code>)</strong></span> In <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;3</a>, a call with an odd <span class="math inline">\(n\)</span> multiplies by <span class="math inline">\(b\)</span> and passes on an even number. A call with an even <span class="math inline">\(n \ge 2\)</span> squares and passes on half of <span class="math inline">\(n\)</span>. Halving an integer <span class="math inline">\(n \ge 1\)</span> again and again, and rounding down each time, reaches 1 after <span class="math inline">\(\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}\)</span> steps, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Bounding the multiplications of <code>fast-power</code>)</strong></span> In <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;5</a>, a call with an odd <span class="math inline">\(n\)</span> multiplies by <span class="math inline">\(b\)</span> and passes on an even number. A call with an even <span class="math inline">\(n \ge 2\)</span> squares and passes on half of <span class="math inline">\(n\)</span>. Halving an integer <span class="math inline">\(n \ge 1\)</span> again and again, and rounding down each time, reaches 1 after <span class="math inline">\(\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}\)</span> steps, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2.</p>
 <p>For <span class="math inline">\(n \ge 1\)</span>, what is the largest number of multiplications that <code>(fast-power b n)</code> can do, in terms of <span class="math inline">\(\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}\)</span>?</p>
 </div>
 </div>
@@ -1741,7 +1794,7 @@ Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</cod
 </div>
 <div class="callout-body-container">
 <div id="thm-fast-power-bound" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (<code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications)</strong></span> Let <span class="math inline">\(M(n)\)</span> be the number of multiplications that <code>(fast-power b n)</code> of <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;3</a> does. For every integer <span class="math inline">\(n \ge 1\)</span>, <code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (<code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications)</strong></span> Let <span class="math inline">\(M(n)\)</span> be the number of multiplications that <code>(fast-power b n)</code> of <a href="#exm-fast-power" class="quarto-xref">Example&nbsp;5</a> does. For every integer <span class="math inline">\(n \ge 1\)</span>, <code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2:</p>
 <p><span id="eq-fast-power-bound"><span class="math display">\[
 M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 \tag{2}\]</span></span></p>
@@ -1755,14 +1808,14 @@ M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Proof</span>Proof
+<span class="screen-reader-only">Proof</span>Proof (The recurrence relation)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><a href="#exm-fast-power" class="quarto-xref">Example&nbsp;3</a> gives an initial value and a <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-recurrence-relation" class="cross-site-xref">recurrence relation</a> for <span class="math inline">\(M\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em> (The recurrence relation). </span><a href="#exm-fast-power" class="quarto-xref">Example&nbsp;5</a> gives an initial value and a <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-recurrence-relation" class="cross-site-xref">recurrence relation</a> for the multiplication count <span class="math inline">\(M\)</span>:</p>
 <ul>
 <li>
 <span class="math inline">\(M(0) = 0\)</span>;</li>
@@ -1771,9 +1824,43 @@ M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 <li>
 <span class="math inline">\(M(n) = M(n - 1) + 1\)</span> when <span class="math inline">\(n\)</span> is odd.</li>
 </ul>
-<p>We use <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction" class="cross-site-xref">strong induction</a>. Let <span class="math inline">\(n \ge 1\)</span> be an integer, and suppose <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every integer <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>.</p>
-<p><strong>Case <span class="math inline">\(n = 1\)</span>.</strong> <span class="math inline">\(M(1) = M(0) + 1 = 1\)</span>, and <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 1\right\rfloor\mathclose{} + 1 = 2 \cdot 0 + 1 = 1\)</span>.</p>
-<p><strong>Case <span class="math inline">\(n\)</span> even.</strong> Then <span class="math inline">\(n/2 \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>, so</p>
+<p>The rest of the proof uses <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction" class="cross-site-xref">strong induction</a> on <span class="math inline">\(n\)</span>: it shows that <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for an <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(n \ge 1\)</span> when it holds for every integer <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof (The case where <span class="math inline">\(n\)</span> is 1)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is 1). </span>The two sides of <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> are equal when <span class="math inline">\(n = 1\)</span>: <span class="math inline">\(M(1) = M(0) + 1 = 1\)</span>, and <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 1\right\rfloor\mathclose{} + 1 = 2 \cdot 0 + 1 = 1\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof (The case where <span class="math inline">\(n\)</span> is even)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is even). </span>Let <span class="math inline">\(n \ge 2\)</span> be even, and suppose <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>. Then <span class="math inline">\(n/2 \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>, so</p>
 <p><span id="eq-fast-power-even"><span class="math display">\[
 \begin{aligned}
 M(n)
@@ -1790,8 +1877,25 @@ M(n)
 \\&amp;&lt; 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 \end{aligned}
 \tag{3}\]</span></span></p>
-<p><strong>Case <span class="math inline">\(n\)</span> odd and <span class="math inline">\(n \ge 3\)</span>.</strong> Let <span class="math inline">\(k = (n - 1)/2\)</span>. Then <span class="math inline">\(k \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span> and <span class="math inline">\(n - 1 = 2k\)</span> is even, so</p>
-<p><span id="eq-fast-power-odd"><span class="math display">\[
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof (The case where <span class="math inline">\(n\)</span> is odd and at least 3)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is odd and at least 3). </span>Let <span class="math inline">\(n \ge 3\)</span> be odd, and suppose <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>. Let <span class="math inline">\(k = (n - 1)/2\)</span>. Then <span class="math inline">\(k \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span> and <span class="math inline">\(n - 1 = 2k\)</span> is even, so</p>
+<p><span id="eq-fast-power-odd-first"><span class="math display">\[
 \begin{aligned}
 M(n)
 &amp;= M(n - 1) + 1
@@ -1799,19 +1903,64 @@ M(n)
 \\&amp;= \mathopen{}\left(M(k) + 1\right)\mathclose{} + 1
 &amp;&amp; \text{(recurrence relation, $n - 1$ even)}
 \\&amp;= M(k) + 2
+&amp;&amp; \text{(arithmetic)}
 \\&amp;\le \mathopen{}\left(2 \mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 2
 &amp;&amp; \text{(strong induction hypothesis)}
 \\&amp;= 2 \mathopen{}\left(\mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 1
+&amp;&amp; \text{(arithmetic)}.
+\end{aligned}
+\tag{4}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof (The case where <span class="math inline">\(n\)</span> is odd, from <span class="math inline">\(k\)</span> back to <span class="math inline">\(n\)</span>)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is odd, from <span class="math inline">\(k\)</span> back to <span class="math inline">\(n\)</span>). </span>Let <span class="math inline">\(n \ge 3\)</span> be an odd <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> and <span class="math inline">\(k = (n - 1)/2\)</span>. When <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every integer <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>, <a href="#eq-fast-power-odd-first" class="quarto-xref">Equation&nbsp;4</a> gives</p>
+<p><span id="eq-fast-power-odd"><span class="math display">\[
+\begin{aligned}
+M(n)
+&amp;\le 2 \mathopen{}\left(\mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 1
+&amp;&amp; \text{(the first part of this case)}
 \\&amp;= 2 \mathopen{}\left\lfloor\log_2 k + 1\right\rfloor\mathclose{} + 1
 &amp;&amp; \text{(adding 1 raises the floor by 1)}
 \\&amp;= 2 \mathopen{}\left\lfloor\log_2 (2k)\right\rfloor\mathclose{} + 1
 &amp;&amp; \text{(since $\log_2 (2k) = \log_2 2 + \log_2 k$)}
 \\&amp;= 2 \mathopen{}\left\lfloor\log_2 (n - 1)\right\rfloor\mathclose{} + 1
+&amp;&amp; \text{(since $2k = n - 1$)}
 \\&amp;\le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1
 &amp;&amp; \text{(since $n - 1 &lt; n$)}.
 \end{aligned}
-\tag{4}\]</span></span></p>
-<p>In every case <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for <span class="math inline">\(n\)</span>, so by strong induction it holds for every integer <span class="math inline">\(n \ge 1\)</span>.</p>
+\tag{5}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof (Conclusion)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (Conclusion). </span>The three cases, <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(n\)</span> even, and <span class="math inline">\(n\)</span> odd with <span class="math inline">\(n \ge 3\)</span>, cover every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(n \ge 1\)</span>. In each case <a href="#eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for <span class="math inline">\(n\)</span>, so by <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction" class="cross-site-xref">strong induction</a> it holds for every integer <span class="math inline">\(n \ge 1\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1823,7 +1972,7 @@ M(n)
 </div>
 <div class="callout-body-container">
 <div id="exm-fast-power-bound" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Comparing the bound with the counts)</strong></span> <a href="#fig-fast-power-bound" class="quarto-xref">Figure&nbsp;5</a> plots the number of multiplications that <code>fast-power</code> does with the bound of <a href="#thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Example 10 (Comparing the bound with the counts)</strong></span> <a href="#fig-fast-power-bound" class="quarto-xref">Figure&nbsp;5</a> plots the number of multiplications that <code>fast-power</code> does with the bound of <a href="#thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 <div id="fig-fast-power-bound" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fast-power-bound-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bound on them.
@@ -1839,7 +1988,18 @@ Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bo
 </div>
 </figure>
 </div>
-<p>The count equals the bound at 1, 3, 7, 15, 31, and 63. Halving any of these numbers and rounding down gives an odd number until it reaches 1, so <code>fast-power</code> multiplies by <span class="math inline">\(b\)</span> before every squaring.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-fast-power-bound-equal" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (The exponents where the count equals the bound). </span>In <a href="#fig-fast-power-bound" class="quarto-xref">Figure&nbsp;5</a>, the multiplication count of <code>fast-power</code> equals the bound at <span class="math inline">\(n\)</span> equal to 1, 3, 7, 15, 31, and 63. Halving any of these <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integers</a> and rounding down gives an odd number until it reaches 1, so <code>fast-power</code> multiplies by the base <span class="math inline">\(b\)</span> before every squaring.</p>
 </div>
 </div>
 </div>
@@ -1851,7 +2011,19 @@ Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bo
 </div>
 <div class="callout-body-container">
 <div id="rem-power-growth" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Orders of growth). </span>An order of growth says how fast a running time grows as <span class="math inline">\(n\)</span> grows. Count each multiplication as one step. Then the <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time" class="cross-site-xref">running time</a> of <code>power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n)\)</span></a>, by <a href="#sol-power-count" class="quarto-xref">Solution&nbsp;1</a>. The running time of <code>fast-power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref"><span class="math inline">\(O(\log n)\)</span></a>, by <a href="#thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Orders of growth). </span>An order of growth says how fast a running time grows as <span class="math inline">\(n\)</span> grows. Count each multiplication as one step. Then the <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time" class="cross-site-xref">running time</a> of <code>power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n)\)</span></a>, by <a href="#sol-power-count" class="quarto-xref">Solution&nbsp;1</a>. The running time of <code>fast-power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref"><span class="math inline">\(O(\log n)\)</span></a>, by <a href="#thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-remark no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="rem-waiting-multiplications" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (Waiting multiplications in <code>power</code> and <code>fast-power</code>). </span>Every multiplication of <a href="#exm-recursive-power"><code>power</code></a> and of <a href="#exm-fast-power"><code>fast-power</code></a> waits for the base case, as <a href="#fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> shows for <code>fast-power</code>. So for each of those two <a href="../chapters/writing-functions.html#def-program-function">functions</a>, the most multiplications waiting at one step is the number of multiplications that it does.</p>
 </div>
 </div>
 </div>
@@ -1863,7 +2035,7 @@ Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bo
 </div>
 <div class="callout-body-container">
 <div id="exm-power-costs" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Time and memory of the three functions)</strong></span> <a href="#tbl-power-costs" class="quarto-xref">Table&nbsp;1</a> compares <a href="#exm-recursive-power"><code>power</code></a>, <a href="#sol-power-iter"><code>power-iter</code></a>, and <a href="#exm-fast-power"><code>fast-power</code></a>. Every multiplication of <code>power</code> and of <code>fast-power</code> waits for the base case, as <a href="#fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> shows for <code>fast-power</code>. So for each of those two functions, the most multiplications waiting at one step is the number that it does.</p>
+<p><span class="theorem-title"><strong>Example 11 (Time and memory of the three functions)</strong></span> <a href="#tbl-power-costs" class="quarto-xref">Table&nbsp;1</a> compares <a href="#exm-recursive-power"><code>power</code></a>, <a href="#sol-power-iter"><code>power-iter</code></a>, and <a href="#exm-fast-power"><code>fast-power</code></a>.</p>
 <div id="tbl-power-costs" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-power-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The work and the waiting work of three ways to find <span class="math inline">\(b^n\)</span>, for <span class="math inline">\(n \ge 1\)</span>.
@@ -1914,14 +2086,14 @@ Table&nbsp;1: The work and the waiting work of three ways to find <span class="m
 </div>
 <div class="callout-body-container">
 <div id="rem-power-step-size" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Multiplying long integers takes more than one step). </span>Racket’s integers can have any number of digits, and multiplying long integers takes longer than multiplying short ones. So the count of multiplications describes the time well only while the numbers stay short.</p>
+<p><span class="proof-title"><em>Remark 8</em> (Multiplying long integers takes more than one step). </span>Racket’s integers can have any number of digits, and multiplying long integers takes longer than multiplying short ones. So the count of multiplications describes the time well only while the numbers stay short.</p>
 </div>
 </div>
 </div>
 </div>
 <div id="watch-lecture-1b-from-26-01" class="watch-anchor">
 <div class="callout callout-style-default callout-videos callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1930,7 +2102,7 @@ Table&nbsp;1: The work and the waiting work of three ways to find <span class="m
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse show">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <p>Gerald Jay Sussman measures the time and space a process takes by the size of its substitution steps, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=1561s">Lecture 1B, from 26:01</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#ref-abelson1986sicpvideos" role="doc-biblioref">[3]</a></span>.</p>
 <p>Brian Harvey gives CS 61A’s <a href="https://archive.org/details/ucberkeley_webcast_32L5j10rrK0">lecture on orders of growth</a> (53 min) <span class="citation" data-cites="harvey2011cs61avideos"><a href="#ref-harvey2011cs61avideos" role="doc-biblioref">[4]</a></span>.</p>
@@ -1964,7 +2136,7 @@ Table&nbsp;1: The work and the waiting work of three ways to find <span class="m
 
 <!-- -->
 
-<script type="application/json" id="div-edit-links-page">{"files":{"exm-fast-power":"chapters/_subfiles/functional-programming/_fast-power_exm.qmd","exm-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_exm.qmd","exm-fast-power-steps":"chapters/_subfiles/functional-programming/_fast-power-steps_exm.qmd","exm-power-costs":"chapters/_subfiles/functional-programming/_power-costs_exm.qmd","exm-power-counts":"chapters/_subfiles/functional-programming/_power-counts_exm.qmd","exm-power-r-stack":"chapters/_subfiles/functional-programming/_power-r-stack_exm.qmd","exm-recursive-power":"chapters/_subfiles/functional-programming/_recursive-power_exm.qmd","exr-double-exponent":"chapters/_subfiles/functional-programming/_double-exponent_exr.qmd","exr-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_exr.qmd","exr-fast-power-count":"chapters/_subfiles/functional-programming/_fast-power-count_exr.qmd","exr-power-count":"chapters/_subfiles/functional-programming/_power-count_exr.qmd","exr-power-iter":"chapters/_subfiles/functional-programming/_power-iter_exr.qmd","rem-double-exponent":"chapters/_subfiles/functional-programming/_double-exponent_rem.qmd","rem-power-growth":"chapters/_subfiles/functional-programming/_power-growth_rem.qmd","rem-power-iter-memory":"chapters/_subfiles/functional-programming/_power-iter-memory_rem.qmd","rem-power-step-size":"chapters/_subfiles/functional-programming/_power-step-size_rem.qmd","rem-squaring-powers":"chapters/_subfiles/functional-programming/_squaring-powers_rem.qmd","sol-double-exponent":"chapters/_subfiles/functional-programming/_double-exponent_sol.qmd","sol-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_sol.qmd","sol-fast-power-count":"chapters/_subfiles/functional-programming/_fast-power-count_sol.qmd","sol-power-count":"chapters/_subfiles/functional-programming/_power-count_sol.qmd","sol-power-iter":"chapters/_subfiles/functional-programming/_power-iter_sol.qmd","thm-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_thm.qmd"},"page":"chapters/recursion-runtime.qmd"}</script><style>
+<script type="application/json" id="div-edit-links-page">{"files":{"exm-fast-power":"chapters/_subfiles/functional-programming/_fast-power_exm.qmd","exm-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_exm.qmd","exm-fast-power-steps":"chapters/_subfiles/functional-programming/_fast-power-steps_exm.qmd","exm-fast-power-waiting":"chapters/_subfiles/functional-programming/_fast-power-waiting_exm.qmd","exm-power-arguments":"chapters/_subfiles/functional-programming/_power-arguments_exm.qmd","exm-power-costs":"chapters/_subfiles/functional-programming/_power-costs_exm.qmd","exm-power-counts":"chapters/_subfiles/functional-programming/_power-counts_exm.qmd","exm-power-iter-deep":"chapters/_subfiles/functional-programming/_power-iter-deep_exm.qmd","exm-power-r-stack":"chapters/_subfiles/functional-programming/_power-r-stack_exm.qmd","exm-power-values":"chapters/_subfiles/functional-programming/_power-values_exm.qmd","exm-recursive-power":"chapters/_subfiles/functional-programming/_recursive-power_exm.qmd","exr-double-exponent":"chapters/_subfiles/functional-programming/_double-exponent_exr.qmd","exr-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_exr.qmd","exr-fast-power-count":"chapters/_subfiles/functional-programming/_fast-power-count_exr.qmd","exr-power-count":"chapters/_subfiles/functional-programming/_power-count_exr.qmd","exr-power-iter":"chapters/_subfiles/functional-programming/_power-iter_exr.qmd","rem-double-exponent":"chapters/_subfiles/functional-programming/_double-exponent_rem.qmd","rem-fast-power-bound-equal":"chapters/_subfiles/functional-programming/_fast-power-bound-equal_rem.qmd","rem-fast-power-ten":"chapters/_subfiles/functional-programming/_fast-power-ten_rem.qmd","rem-power-growth":"chapters/_subfiles/functional-programming/_power-growth_rem.qmd","rem-power-iter-memory":"chapters/_subfiles/functional-programming/_power-iter-memory_rem.qmd","rem-power-step-size":"chapters/_subfiles/functional-programming/_power-step-size_rem.qmd","rem-squaring-powers":"chapters/_subfiles/functional-programming/_squaring-powers_rem.qmd","rem-waiting-multiplications":"chapters/_subfiles/functional-programming/_waiting-multiplications_rem.qmd","sol-double-exponent":"chapters/_subfiles/functional-programming/_double-exponent_sol.qmd","sol-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_sol.qmd","sol-fast-power-count":"chapters/_subfiles/functional-programming/_fast-power-count_sol.qmd","sol-power-count":"chapters/_subfiles/functional-programming/_power-count_sol.qmd","sol-power-iter":"chapters/_subfiles/functional-programming/_power-iter_sol.qmd","thm-fast-power-bound":"chapters/_subfiles/functional-programming/_fast-power-bound_thm.qmd"},"page":"chapters/recursion-runtime.qmd"}</script><style>
 .div-edit-link {
   margin-left: 0.35em;
   font-size: 0.8em;
@@ -3650,116 +3822,150 @@ document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
 <span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>Two functions can return the same value and take very different amounts of time.</span>
 <span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>To compare them, count how many times each one does its main operation.</span>
 <span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_recursive-power_exm.qmd &gt;}}</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_recursive-power_exm.qmd &gt;}}</span>
 <span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-count_exr.qmd &gt;}}</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-values_exm.qmd &gt;}}</span>
 <span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-count_sol.qmd &gt;}}</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a><span class="fu"># Time and memory {#sec-time-and-memory}</span></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-count_exr.qmd &gt;}}</span>
 <span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>A recursive function also uses memory,</span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>for the operations that wait until a call returns.</span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter_exr.qmd &gt;}}</span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter_sol.qmd &gt;}}</span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-count_sol.qmd &gt;}}</span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a><span class="fu"># Time and memory {#sec-time-and-memory}</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>A recursive function also uses memory,</span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a>for the operations that wait until a call returns.</span>
 <span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power_source.qmd &gt;}}</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter_exr.qmd &gt;}}</span>
 <span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter-memory_rem.qmd &gt;}}</span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter_sol.qmd &gt;}}</span>
 <span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-r-stack_exm.qmd &gt;}}</span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power_source.qmd &gt;}}</span>
 <span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a><span class="fu"># Halving the problem {#sec-halving-the-problem}</span></span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>A function that halves its input reaches the base case in far fewer steps</span>
-<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a>than one that subtracts 1.</span>
-<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_squaring-powers_rem.qmd &gt;}}</span>
-<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power_exm.qmd &gt;}}</span>
-<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-steps_exm.qmd &gt;}}</span>
-<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter-memory_rem.qmd &gt;}}</span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-r-stack_exm.qmd &gt;}}</span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-iter-deep_exm.qmd &gt;}}</span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a><span class="fu"># Halving the problem {#sec-halving-the-problem}</span></span>
+<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a>A function that halves its input reaches the base case in far fewer steps</span>
+<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a>than one that subtracts 1.</span>
 <span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-count_exr.qmd &gt;}}</span>
+<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_squaring-powers_rem.qmd &gt;}}</span>
 <span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-count_sol.qmd &gt;}}</span>
+<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power_exm.qmd &gt;}}</span>
 <span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_double-exponent_exr.qmd &gt;}}</span>
+<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-arguments_exm.qmd &gt;}}</span>
 <span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_double-exponent_sol.qmd &gt;}}</span>
+<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-steps_exm.qmd &gt;}}</span>
 <span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power_source.qmd &gt;}}</span>
+<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-ten_rem.qmd &gt;}}</span>
 <span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_double-exponent_rem.qmd &gt;}}</span>
+<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a><span class="fu"># Comparing orders of growth {#sec-comparing-growth}</span></span>
+<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-waiting_exm.qmd &gt;}}</span>
 <span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a>A plot, a bound, and a table compare the ways to find a power.</span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-counts_exm.qmd &gt;}}</span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-count_exr.qmd &gt;}}</span>
 <span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_exr.qmd &gt;}}</span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-count_sol.qmd &gt;}}</span>
 <span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_sol.qmd &gt;}}</span>
+<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_double-exponent_exr.qmd &gt;}}</span>
 <span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_thm.qmd &gt;}}</span>
+<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_double-exponent_sol.qmd &gt;}}</span>
 <span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power_source.qmd &gt;}}</span>
 <span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_exm.qmd &gt;}}</span>
+<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_double-exponent_rem.qmd &gt;}}</span>
 <span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-growth_rem.qmd &gt;}}</span>
+<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a><span class="fu"># Comparing orders of growth {#sec-comparing-growth}</span></span>
 <span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a>A plot, a bound, and a table compare the ways to find a power.</span>
 <span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-costs_exm.qmd &gt;}}</span>
+<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-counts_exm.qmd &gt;}}</span>
 <span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-step-size_rem.qmd &gt;}}</span>
+<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_exr.qmd &gt;}}</span>
 <span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_recursion-runtime_videos.qmd &gt;}}</span>
+<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
 <span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_sol.qmd &gt;}}</span>
 <span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_thm.qmd &gt;}}</span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound_exm.qmd &gt;}}</span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_fast-power-bound-equal_rem.qmd &gt;}}</span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-growth_rem.qmd &gt;}}</span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_waiting-multiplications_rem.qmd &gt;}}</span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-costs_exm.qmd &gt;}}</span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_power-step-size_rem.qmd &gt;}}</span>
+<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a>{{&lt; include _subfiles/functional-programming/_recursion-runtime_videos.qmd &gt;}}</span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

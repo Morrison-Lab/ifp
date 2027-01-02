@@ -342,7 +342,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 16:45:42 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 21:53:50 (PST)</p>
 </section><section class="slide level2"><!-- Registers the knitr engine for `racket` chunks (tools/racket-engine.R).
 Include it once, near the top of a chapter, before its first racket chunk.
 The paths are relative to chapters/, where knitr runs a chapter's chunks. --><div class="callout callout-note callout-titled callout-style-simple">
@@ -362,10 +362,10 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 <span class="header-section-number">1</span> Counting steps</h1>
 
 </section><section class="slide level2"><p>Two functions can return the same value and take very different amounts of time. To compare them, count how many times each one does its main operation.</p>
-<div id="exm-recursive-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>. <a href="#/fig-power-values" class="quarto-xref">Figure&nbsp;1</a> shows some of its values.</p>
-<div class="columns">
-<div class="column" style="width:55%;">
+</section><section class="slide level2"><div id="exm-recursive-power" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Powers by repeated multiplication)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example plots the values -->
+<p>For a number <span class="math inline">\(b\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers" class="cross-site-xref">non-negative integer</a> <span class="math inline">\(n\)</span>, the power <span class="math inline">\(b^n\)</span> is 1 when <span class="math inline">\(n = 0\)</span>, and <span class="math inline">\(b \cdot b^{n-1}\)</span> when <span class="math inline">\(n \ge 1\)</span>. Each of those two facts becomes one <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>power</code>, as in the <a href="../chapters/recursive-functions.html#exm-fact">recursive factorial</a>.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">Racket</a></li>
@@ -399,7 +399,9 @@ The paths are relative to chapters/, where knitr runs a chapter's chunks. --><di
 </div>
 </div>
 </div>
-</div><div class="column" style="width:45%;">
+</div>
+</section><section class="slide level2"><div id="exm-power-values" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Powers of 2)</strong></span> <a href="#/fig-power-values" class="quarto-xref">Figure&nbsp;1</a> shows some values of the <code>power</code> of <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>.</p>
 <div id="fig-power-values" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-values-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
@@ -407,7 +409,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="recursion-runtime_files/figure-html/power-values-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Powers of 2, computed by the R version of power."><img data-src="recursion-runtime_files/figure-html/power-values-plot-1.png" alt="Bar chart of power(2, n) against n for n from 0 to 5, with bar heights 1, 2, 4, 8, 16, and 32." width="384"></a></p>
+<figure><p><a href="recursion-runtime_files/figure-html/power-values-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Powers of 2, computed by the R version of power."><img data-src="recursion-runtime_files/figure-html/power-values-plot-1.png" style="width:60.0%" alt="Bar chart of power(2, n) against n for n from 0 to 5, with bar heights 1, 2, 4, 8, 16, and 32."></a></p>
 </figure>
 </div>
 </div>
@@ -415,7 +417,6 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div>
 </figure>
 </div>
-</div></div>
 </div>
 </section><section class="slide level2"><div id="exr-power-count" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Counting multiplications in <code>power</code>)</strong></span> <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> defines <code>power</code>. To see the multiplications that a call does, replace each call of <code>power</code> with its <a href="../chapters/writing-functions.html#def-function-body">body</a>.</p>
@@ -499,7 +500,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 </div>
 <p>With 1 for <code>acc</code>, the call returns <span class="math inline">\(b^n\)</span> itself.</p>
 </div>
-<div class="callout callout-note callout-titled callout-style-simple">
+</section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -516,7 +517,7 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <p><span class="proof-title"><em>Remark 1</em> (The same time, less memory). </span><code>power-iter</code> in <a href="#/sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does <span class="math inline">\(n\)</span> multiplications, as <code>power</code> in <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does. It has none waiting at any step, so the <a href="../chapters/tail-recursion.html#def-call-stack">call stack</a> in Racket stays the same size for every <span class="math inline">\(n\)</span>. A <a href="../chapters/tail-recursion.html#def-tail-call">tail call</a> saves memory here, not multiplications. Doing fewer multiplications takes a different way to find the power.</p>
 </div>
 </section><section class="slide level2"><div id="exm-power-r-stack" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (A recursion too deep for R)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3 (A recursion too deep for R)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: it illustrates the remark on memory just before it -->
 <p>In R, <code>power(1, 100000)</code> needs 100000 calls open at once. R stops with an error before it reaches the base case, since it limits how deep calls can nest:</p>
 <div class="cell">
@@ -527,13 +528,18 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <pre><code>#&gt; Error: evaluation nested too deeply: infinite recursion /
 #&gt; options(expressions=)?</code></pre>
 </div>
-<p><code>power_iter</code> from <a href="#/sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does the same number of multiplications, and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> replaces each call instead of nesting a new one:</p>
+<!-- no-figure: the example is one error message -->
+</div>
+</section><section class="slide level2"><div id="exm-power-iter-deep" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The same power without nested calls)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: it illustrates the remark on memory two boxes before it -->
+<!-- no-figure: the example is one number -->
+<p><code>power_iter</code> from <a href="#/sol-power-iter" class="quarto-xref">Solution&nbsp;2</a> does as many multiplications as the <code>power</code> in <a href="#/exm-power-r-stack" class="quarto-xref">Example&nbsp;3</a>, and <code><a href="https://rdrr.io/r/base/Tailcall.html">Tailcall()</a></code> replaces each call instead of nesting a new one:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">power_iter</span>(<span class="dv">1</span>, <span class="dv">100000</span>, <span class="dv">1</span>)</span>
 <span id="cb9-2"><a aria-label="2"></a><span class="co">#&gt; [1] 1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<!-- no-figure: the example is one error message and one number -->
 </div>
 </section></section><section><section id="sec-halving-the-problem" class="title-slide slide level1 center" data-number="3"><h1>
 <span class="header-section-number">3</span> Halving the problem</h1>
@@ -543,11 +549,10 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <p><span class="proof-title"><em>Remark 2</em> (Squaring a power doubles its exponent). </span>When <span class="math inline">\(n\)</span> is even, <span class="math inline">\(b^n = (b^{n/2})^2\)</span>. So one multiplication, a squaring, takes <span class="math inline">\(b^{n/2}\)</span> to <span class="math inline">\(b^n\)</span>. When <span class="math inline">\(n\)</span> is odd, <span class="math inline">\(b^n = b \cdot b^{n-1}\)</span>, and <span class="math inline">\(n - 1\)</span> is even. So at least every second step halves the exponent.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fast-power" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Powers by squaring)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 5 (Powers by squaring)</strong></span> &nbsp;</p>
+<!-- no-figure: the next example plots the exponent in each call -->
 <!-- check-example-placement: allow: the example introduces the method that the section studies -->
-<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#/rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even. In R, <code>n %% 2</code> is the remainder of <code>n</code> divided by 2, which is 0 when <code>n</code> is even.</p>
-<div class="columns">
-<div class="column" style="width:60%;">
+<p>Each of the two facts about <span class="math inline">\(b^n\)</span> for <span class="math inline">\(n \ge 1\)</span> in <a href="#/rem-squaring-powers" class="quarto-xref">Remark&nbsp;2</a> becomes a <a href="../chapters/writing-functions.html#def-branch">branch</a> of <code>fast-power</code>. Racket’s <a href="https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29" class="racket-doc-link" title="even? in the Racket documentation"><code>(even? n)</code></a> returns true when <span class="math inline">\(n\)</span> is even.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-4" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-4-1">Racket</a></li>
@@ -583,10 +588,15 @@ Figure&nbsp;1: Powers of 2, computed by the R version of <code>power</code>.
 <span id="cb11-12"><a aria-label="12"></a><span class="co">#&gt; [1] 1024</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>In R, <code>n %% 2</code> is the remainder of <code>n</code> divided by 2, which is 0 when <code>n</code> is even.</p>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:40%;">
+</div>
+</section><section class="slide level2"><div id="exm-power-arguments" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (The calls of <code>power</code> and of <code>fast-power</code>)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: it illustrates the method of the example before it -->
+<p><a href="#/fig-power-arguments" class="quarto-xref">Figure&nbsp;2</a> shows that the <code>fast-power</code> of <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> reaches the <a href="https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm" class="cross-site-xref">base case</a> in fewer calls than the <code>power</code> of <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>.</p>
 <div id="fig-power-arguments" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-arguments-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The exponent in each call, starting from <span class="math inline">\(n = 10\)</span>.
@@ -594,7 +604,7 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="recursion-runtime_files/figure-html/power-arguments-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The exponent in each call, starting from n = 10."><img data-src="recursion-runtime_files/figure-html/power-arguments-plot-1.png" alt="The argument n against the call number, starting from n = 10. For power, n falls by 1 each time and reaches 0 at call 11. For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6." width="384"></a></p>
+<figure><p><a href="recursion-runtime_files/figure-html/power-arguments-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The exponent in each call, starting from n = 10."><img data-src="recursion-runtime_files/figure-html/power-arguments-plot-1.png" style="width:60.0%" alt="The argument n against the call number, starting from n = 10. For power, n falls by 1 each time and reaches 0 at call 11. For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6."></a></p>
 </figure>
 </div>
 </div>
@@ -602,13 +612,11 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 </div>
 </figure>
 </div>
-</div></div>
-<p><a href="#/fig-power-arguments" class="quarto-xref">Figure&nbsp;2</a> shows that <code>fast-power</code> reaches the base case in fewer calls than <code>power</code>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fast-power-steps" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The steps of <code>(fast-power 2 10)</code>)</strong></span> Replacing each call of <code>fast-power</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> gives these steps. <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> counts the multiplications waiting at each one.</p>
-<div class="columns">
-<div class="column" style="width:60%;">
+<p><span class="theorem-title"><strong>Example 7 (The steps of <code>(fast-power 2 10)</code>)</strong></span> &nbsp;</p>
+<!-- no-figure: the example is a list of steps written as code -->
+<p>Replacing each call of <code>fast-power</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> with its <a href="../chapters/writing-functions.html#def-function-body">body</a> gives these steps.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-5" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-5-1">Racket</a></li>
@@ -645,7 +653,12 @@ Figure&nbsp;2: The exponent in each call, starting from <span class="math inline
 </div>
 </div>
 </div>
-</div><div class="column" style="width:40%;">
+</div>
+</section><section class="slide level2"><div id="rem-fast-power-ten" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Five multiplications or ten). </span>The steps in <a href="#/exm-fast-power-steps" class="quarto-xref">Example&nbsp;7</a> use <code>square</code> three times and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>*</code></a> twice, so <code>(fast-power 2 10)</code> does 5 multiplications. <code>(power 2 10)</code> from <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does 10.</p>
+</div>
+</section><section class="slide level2"><div id="exm-fast-power-waiting" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The multiplications that wait)</strong></span> <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> counts the multiplications waiting at each step of <a href="#/exm-fast-power-steps" class="quarto-xref">Example&nbsp;7</a>.</p>
 <div id="fig-fast-power-waiting" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fast-power-waiting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</code>.
@@ -653,7 +666,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Multiplications waiting at each step of (fast-power 2 10)."><img data-src="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" alt="Bar chart of waiting multiplications against step number for (fast-power 2 10). The bars rise from 0 at step 1 to 5 at steps 6 and 7, then fall to 0 at step 12." width="384"></a></p>
+<figure><p><a href="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Multiplications waiting at each step of (fast-power 2 10)."><img data-src="recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png" style="width:60.0%" alt="Bar chart of waiting multiplications against step number for (fast-power 2 10). The bars rise from 0 at step 1 to 5 at steps 6 and 7, then fall to 0 at step 12."></a></p>
 </figure>
 </div>
 </div>
@@ -661,11 +674,9 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 </figure>
 </div>
-</div></div>
-<p>The steps use <code>square</code> three times and <a href="https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29" class="racket-doc-link" title="* in the Racket documentation"><code>*</code></a> twice, so <code>(fast-power 2 10)</code> does 5 multiplications. <code>(power 2 10)</code> from <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a> does 10.</p>
 </div>
 </section><section class="slide level2"><div id="exr-fast-power-count" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Counting multiplications in <code>fast-power</code>)</strong></span> <a href="#/exm-fast-power-steps" class="quarto-xref">Example&nbsp;4</a> counts the multiplications that <code>(fast-power 2 10)</code> does.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Counting multiplications in <code>fast-power</code>)</strong></span> <a href="#/rem-fast-power-ten" class="quarto-xref">Remark&nbsp;3</a> counts the multiplications that <code>(fast-power 2 10)</code> does.</p>
 <p>How many multiplications does <code>(fast-power 2 13)</code> do?</p>
 </div>
 </section><section class="slide level2"><div id="sol-fast-power-count" class="proof solution">
@@ -676,7 +687,7 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 <p>Each arrow in <a href="#/eq-fast-power-thirteen" class="quarto-xref">Equation&nbsp;1</a> is one multiplication. An odd number loses 1, and the call multiplies by 2. An even number is halved, and the call squares.</p>
 </div>
 </section><section class="slide level2"><div id="exr-double-exponent" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Doubling the exponent)</strong></span> <code>(fast-power 2 1000)</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a> does 15 multiplications.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Doubling the exponent)</strong></span> <code>(fast-power 2 1000)</code> from <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> does 15 multiplications.</p>
 <p>How many multiplications does <code>(fast-power 2 2000)</code> do?</p>
 </div>
 </section><section class="slide level2"><div id="sol-double-exponent" class="proof solution">
@@ -696,14 +707,14 @@ Figure&nbsp;3: Multiplications waiting at each step of <code>(fast-power 2 10)</
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-double-exponent" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Doubling the exponent adds one step or <span class="math inline">\(n\)</span> steps). </span>As in <a href="#/sol-double-exponent" class="quarto-xref">Solution&nbsp;4</a>, doubling a positive <span class="math inline">\(n\)</span> adds one multiplication to the work of <code>fast-power</code>. It adds <span class="math inline">\(n\)</span> multiplications to the work of <code>power</code> from <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>: <code>(power 2 2000)</code> does 1000 more than <code>(power 2 1000)</code>.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Doubling the exponent adds one step or <span class="math inline">\(n\)</span> steps). </span>As in <a href="#/sol-double-exponent" class="quarto-xref">Solution&nbsp;4</a>, doubling a positive <span class="math inline">\(n\)</span> adds one multiplication to the work of <code>fast-power</code>. It adds <span class="math inline">\(n\)</span> multiplications to the work of <code>power</code> from <a href="#/exm-recursive-power" class="quarto-xref">Example&nbsp;1</a>: <code>(power 2 2000)</code> does 1000 more than <code>(power 2 1000)</code>.</p>
 </div>
 </section></section><section><section id="sec-comparing-growth" class="title-slide slide level1 center" data-number="4"><h1>
 <span class="header-section-number">4</span> Comparing orders of growth</h1>
 
 </section><section class="slide level2"><p>A plot, a bound, and a table compare the ways to find a power.</p>
-<div id="exm-power-counts" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Comparing the two counts)</strong></span> <a href="#/fig-power-counts" class="quarto-xref">Figure&nbsp;4</a> plots the number of multiplications that <a href="#/exm-recursive-power"><code>power</code></a> and <a href="#/exm-fast-power"><code>fast-power</code></a> do, for <span class="math inline">\(n\)</span> from 0 to 64.</p>
+</section><section class="slide level2"><div id="exm-power-counts" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Comparing the two counts)</strong></span> <a href="#/fig-power-counts" class="quarto-xref">Figure&nbsp;4</a> plots the number of multiplications that <a href="#/exm-recursive-power"><code>power</code></a> and <a href="#/exm-fast-power"><code>fast-power</code></a> do, for <span class="math inline">\(n\)</span> from 0 to 64.</p>
 <div id="fig-power-counts" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-power-counts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</code> do to find <span class="math inline">\(b^n\)</span>.
@@ -722,7 +733,7 @@ Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</cod
 <p>At <span class="math inline">\(n = 64\)</span> they do 64 and 7.</p>
 </div>
 </section><section class="slide level2"><div id="exr-fast-power-bound" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Bounding the multiplications of <code>fast-power</code>)</strong></span> In <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a>, a call with an odd <span class="math inline">\(n\)</span> multiplies by <span class="math inline">\(b\)</span> and passes on an even number. A call with an even <span class="math inline">\(n \ge 2\)</span> squares and passes on half of <span class="math inline">\(n\)</span>. Halving an integer <span class="math inline">\(n \ge 1\)</span> again and again, and rounding down each time, reaches 1 after <span class="math inline">\(\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}\)</span> steps, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Bounding the multiplications of <code>fast-power</code>)</strong></span> In <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a>, a call with an odd <span class="math inline">\(n\)</span> multiplies by <span class="math inline">\(b\)</span> and passes on an even number. A call with an even <span class="math inline">\(n \ge 2\)</span> squares and passes on half of <span class="math inline">\(n\)</span>. Halving an integer <span class="math inline">\(n \ge 1\)</span> again and again, and rounding down each time, reaches 1 after <span class="math inline">\(\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}\)</span> steps, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2.</p>
 <p>For <span class="math inline">\(n \ge 1\)</span>, what is the largest number of multiplications that <code>(fast-power b n)</code> can do, in terms of <span class="math inline">\(\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}\)</span>?</p>
 </div>
 </section><section class="slide level2"><div id="sol-fast-power-bound" class="proof solution">
@@ -734,13 +745,13 @@ Figure&nbsp;4: Multiplications that <code>power</code> and <code>fast-power</cod
 </ul>
 </div>
 </section><section class="slide level2"><div id="thm-fast-power-bound" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (<code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications)</strong></span> Let <span class="math inline">\(M(n)\)</span> be the number of multiplications that <code>(fast-power b n)</code> of <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a> does. For every integer <span class="math inline">\(n \ge 1\)</span>, <code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2:</p>
+<p><span class="theorem-title"><strong>Theorem 1 (<code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications)</strong></span> Let <span class="math inline">\(M(n)\)</span> be the number of multiplications that <code>(fast-power b n)</code> of <a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> does. For every integer <span class="math inline">\(n \ge 1\)</span>, <code>fast-power</code> does at most <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1\)</span> multiplications, where <span class="math inline">\(\mathopen{}\left\lfloor x\right\rfloor\mathclose{}\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor" class="cross-site-xref">floor</a> of <span class="math inline">\(x\)</span> and <span class="math inline">\(\log_2\)</span> is the <a href="https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm" class="cross-site-xref">logarithm</a> with base 2:</p>
 <p><span id="eq-fast-power-bound"><span class="math display">\[
 M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 \tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;3</a> gives an initial value and a <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-recurrence-relation" class="cross-site-xref">recurrence relation</a> for <span class="math inline">\(M\)</span>:</p>
+<p><span class="proof-title"><em>Proof</em> (The recurrence relation). </span><a href="#/exm-fast-power" class="quarto-xref">Example&nbsp;5</a> gives an initial value and a <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-recurrence-relation" class="cross-site-xref">recurrence relation</a> for the multiplication count <span class="math inline">\(M\)</span>:</p>
 <ul>
 <li>
 <span class="math inline">\(M(0) = 0\)</span>;</li>
@@ -749,9 +760,13 @@ M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 <li>
 <span class="math inline">\(M(n) = M(n - 1) + 1\)</span> when <span class="math inline">\(n\)</span> is odd.</li>
 </ul>
-<p>We use <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction" class="cross-site-xref">strong induction</a>. Let <span class="math inline">\(n \ge 1\)</span> be an integer, and suppose <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every integer <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>.</p>
-<p><strong>Case <span class="math inline">\(n = 1\)</span>.</strong> <span class="math inline">\(M(1) = M(0) + 1 = 1\)</span>, and <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 1\right\rfloor\mathclose{} + 1 = 2 \cdot 0 + 1 = 1\)</span>.</p>
-<p><strong>Case <span class="math inline">\(n\)</span> even.</strong> Then <span class="math inline">\(n/2 \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>, so</p>
+<p>The rest of the proof uses <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction" class="cross-site-xref">strong induction</a> on <span class="math inline">\(n\)</span>: it shows that <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for an <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(n \ge 1\)</span> when it holds for every integer <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is 1). </span>The two sides of <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> are equal when <span class="math inline">\(n = 1\)</span>: <span class="math inline">\(M(1) = M(0) + 1 = 1\)</span>, and <span class="math inline">\(2 \mathopen{}\left\lfloor\log_2 1\right\rfloor\mathclose{} + 1 = 2 \cdot 0 + 1 = 1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is even). </span>Let <span class="math inline">\(n \ge 2\)</span> be even, and suppose <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>. Then <span class="math inline">\(n/2 \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>, so</p>
 <p><span id="eq-fast-power-even"><span class="math display">\[
 \begin{aligned}
 M(n)
@@ -768,8 +783,10 @@ M(n)
 \\&amp;&lt; 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 \end{aligned}
 \tag{3}\]</span></span></p>
-<p><strong>Case <span class="math inline">\(n\)</span> odd and <span class="math inline">\(n \ge 3\)</span>.</strong> Let <span class="math inline">\(k = (n - 1)/2\)</span>. Then <span class="math inline">\(k \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span> and <span class="math inline">\(n - 1 = 2k\)</span> is even, so</p>
-<p><span id="eq-fast-power-odd"><span class="math display">\[
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is odd and at least 3). </span>Let <span class="math inline">\(n \ge 3\)</span> be odd, and suppose <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>. Let <span class="math inline">\(k = (n - 1)/2\)</span>. Then <span class="math inline">\(k \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span> and <span class="math inline">\(n - 1 = 2k\)</span> is even, so</p>
+<p><span id="eq-fast-power-odd-first"><span class="math display">\[
 \begin{aligned}
 M(n)
 &amp;= M(n - 1) + 1
@@ -777,22 +794,37 @@ M(n)
 \\&amp;= \mathopen{}\left(M(k) + 1\right)\mathclose{} + 1
 &amp;&amp; \text{(recurrence relation, $n - 1$ even)}
 \\&amp;= M(k) + 2
+&amp;&amp; \text{(arithmetic)}
 \\&amp;\le \mathopen{}\left(2 \mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 2
 &amp;&amp; \text{(strong induction hypothesis)}
 \\&amp;= 2 \mathopen{}\left(\mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 1
+&amp;&amp; \text{(arithmetic)}.
+\end{aligned}
+\tag{4}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (The case where <span class="math inline">\(n\)</span> is odd, from <span class="math inline">\(k\)</span> back to <span class="math inline">\(n\)</span>). </span>Let <span class="math inline">\(n \ge 3\)</span> be an odd <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> and <span class="math inline">\(k = (n - 1)/2\)</span>. When <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for every integer <span class="math inline">\(m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}\)</span>, <a href="#/eq-fast-power-odd-first" class="quarto-xref">Equation&nbsp;4</a> gives</p>
+<p><span id="eq-fast-power-odd"><span class="math display">\[
+\begin{aligned}
+M(n)
+&amp;\le 2 \mathopen{}\left(\mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 1
+&amp;&amp; \text{(the first part of this case)}
 \\&amp;= 2 \mathopen{}\left\lfloor\log_2 k + 1\right\rfloor\mathclose{} + 1
 &amp;&amp; \text{(adding 1 raises the floor by 1)}
 \\&amp;= 2 \mathopen{}\left\lfloor\log_2 (2k)\right\rfloor\mathclose{} + 1
 &amp;&amp; \text{(since $\log_2 (2k) = \log_2 2 + \log_2 k$)}
 \\&amp;= 2 \mathopen{}\left\lfloor\log_2 (n - 1)\right\rfloor\mathclose{} + 1
+&amp;&amp; \text{(since $2k = n - 1$)}
 \\&amp;\le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1
 &amp;&amp; \text{(since $n - 1 &lt; n$)}.
 \end{aligned}
-\tag{4}\]</span></span></p>
-<p>In every case <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for <span class="math inline">\(n\)</span>, so by strong induction it holds for every integer <span class="math inline">\(n \ge 1\)</span>.</p>
+\tag{5}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div class="proof">
+<p><span class="proof-title"><em>Proof</em> (Conclusion). </span>The three cases, <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(n\)</span> even, and <span class="math inline">\(n\)</span> odd with <span class="math inline">\(n \ge 3\)</span>, cover every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integer</a> <span class="math inline">\(n \ge 1\)</span>. In each case <a href="#/eq-fast-power-bound" class="quarto-xref">Equation&nbsp;2</a> holds for <span class="math inline">\(n\)</span>, so by <a href="https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction" class="cross-site-xref">strong induction</a> it holds for every integer <span class="math inline">\(n \ge 1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fast-power-bound" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (Comparing the bound with the counts)</strong></span> <a href="#/fig-fast-power-bound" class="quarto-xref">Figure&nbsp;5</a> plots the number of multiplications that <code>fast-power</code> does with the bound of <a href="#/thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="theorem-title"><strong>Example 10 (Comparing the bound with the counts)</strong></span> <a href="#/fig-fast-power-bound" class="quarto-xref">Figure&nbsp;5</a> plots the number of multiplications that <code>fast-power</code> does with the bound of <a href="#/thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 <div id="fig-fast-power-bound" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fast-power-bound-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bound on them.
@@ -808,13 +840,18 @@ Figure&nbsp;5: The multiplications that <code>fast-power</code> does, and the bo
 </div>
 </figure>
 </div>
-<p>The count equals the bound at 1, 3, 7, 15, 31, and 63. Halving any of these numbers and rounding down gives an odd number until it reaches 1, so <code>fast-power</code> multiplies by <span class="math inline">\(b\)</span> before every squaring.</p>
+</div>
+</section><section class="slide level2"><div id="rem-fast-power-bound-equal" class="proof remark">
+<p><span class="proof-title"><em>Remark 5</em> (The exponents where the count equals the bound). </span>In <a href="#/fig-fast-power-bound" class="quarto-xref">Figure&nbsp;5</a>, the multiplication count of <code>fast-power</code> equals the bound at <span class="math inline">\(n\)</span> equal to 1, 3, 7, 15, 31, and 63. Halving any of these <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers" class="cross-site-xref">integers</a> and rounding down gives an odd number until it reaches 1, so <code>fast-power</code> multiplies by the base <span class="math inline">\(b\)</span> before every squaring.</p>
 </div>
 </section><section class="slide level2"><div id="rem-power-growth" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Orders of growth). </span>An order of growth says how fast a running time grows as <span class="math inline">\(n\)</span> grows. Count each multiplication as one step. Then the <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time" class="cross-site-xref">running time</a> of <code>power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n)\)</span></a>, by <a href="#/sol-power-count" class="quarto-xref">Solution&nbsp;1</a>. The running time of <code>fast-power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref"><span class="math inline">\(O(\log n)\)</span></a>, by <a href="#/thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Orders of growth). </span>An order of growth says how fast a running time grows as <span class="math inline">\(n\)</span> grows. Count each multiplication as one step. Then the <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time" class="cross-site-xref">running time</a> of <code>power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-theta" class="cross-site-xref"><span class="math inline">\(\Theta(n)\)</span></a>, by <a href="#/sol-power-count" class="quarto-xref">Solution&nbsp;1</a>. The running time of <code>fast-power</code> is <a href="https://morrison-lab.github.io/mcs/chapters/asymptotic-notation.html#def-big-o" class="cross-site-xref"><span class="math inline">\(O(\log n)\)</span></a>, by <a href="#/thm-fast-power-bound" class="quarto-xref">Theorem&nbsp;1</a>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-waiting-multiplications" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (Waiting multiplications in <code>power</code> and <code>fast-power</code>). </span>Every multiplication of <a href="#/exm-recursive-power"><code>power</code></a> and of <a href="#/exm-fast-power"><code>fast-power</code></a> waits for the base case, as <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> shows for <code>fast-power</code>. So for each of those two <a href="../chapters/writing-functions.html#def-program-function">functions</a>, the most multiplications waiting at one step is the number of multiplications that it does.</p>
 </div>
 </section><section class="slide level2"><div id="exm-power-costs" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Time and memory of the three functions)</strong></span> <a href="#/tbl-power-costs" class="quarto-xref">Table&nbsp;1</a> compares <a href="#/exm-recursive-power"><code>power</code></a>, <a href="#/sol-power-iter"><code>power-iter</code></a>, and <a href="#/exm-fast-power"><code>fast-power</code></a>. Every multiplication of <code>power</code> and of <code>fast-power</code> waits for the base case, as <a href="#/fig-fast-power-waiting" class="quarto-xref">Figure&nbsp;3</a> shows for <code>fast-power</code>. So for each of those two functions, the most multiplications waiting at one step is the number that it does.</p>
+<p><span class="theorem-title"><strong>Example 11 (Time and memory of the three functions)</strong></span> <a href="#/tbl-power-costs" class="quarto-xref">Table&nbsp;1</a> compares <a href="#/exm-recursive-power"><code>power</code></a>, <a href="#/sol-power-iter"><code>power-iter</code></a>, and <a href="#/exm-fast-power"><code>fast-power</code></a>.</p>
 <div id="tbl-power-costs" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-power-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The work and the waiting work of three ways to find <span class="math inline">\(b^n\)</span>, for <span class="math inline">\(n \ge 1\)</span>.
@@ -856,7 +893,7 @@ Table&nbsp;1: The work and the waiting work of three ways to find <span class="m
 <!-- no-figure: the table is the comparison -->
 </div>
 </section><section class="slide level2"><div id="rem-power-step-size" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Multiplying long integers takes more than one step). </span>Racket’s integers can have any number of digits, and multiplying long integers takes longer than multiplying short ones. So the count of multiplications describes the time well only while the numbers stay short.</p>
+<p><span class="proof-title"><em>Remark 8</em> (Multiplying long integers takes more than one step). </span>Racket’s integers can have any number of digits, and multiplying long integers takes longer than multiplying short ones. So the count of multiplications describes the time well only while the numbers stay short.</p>
 </div>
 </section><section class="slide level2"><div class="videos">
 <p>Gerald Jay Sussman measures the time and space a process takes by the size of its substitution steps, in <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU&amp;t=1561s">Lecture 1B, from 26:01</a> <span class="citation" data-cites="abelson1986sicpvideos"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>

@@ -16,7 +16,7 @@ Counting the steps and the memory of a recursive function
 
 Published
 
-Last modified: 2027-01-01 16:45:42 (PST)
+Last modified: 2027-01-01 21:53:50 (PST)
 
 > **NOTE:**
 >
@@ -28,7 +28,9 @@ Two functions can return the same value and take very different amounts of time.
 
 > **NOTE:**
 >
-> **Example 1 (Powers by repeated multiplication)** For a number $b$ and a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $n$, the power $b^n$ is 1 when $n = 0$, and $b \cdot b^{n-1}$ when $n \ge 1$. Each of those two facts becomes one [branch](../chapters/writing-functions.llms.md#def-branch) of `power`, as in the [recursive factorial](../chapters/recursive-functions.llms.md#exm-fact). [Figure 1](#fig-power-values) shows some of its values.
+> **Example 1 (Powers by repeated multiplication)**  
+>
+> For a number $b$ and a [non-negative integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-nonnegative-integers) $n$, the power $b^n$ is 1 when $n = 0$, and $b \cdot b^{n-1}$ when $n \ge 1$. Each of those two facts becomes one [branch](../chapters/writing-functions.llms.md#def-branch) of `power`, as in the [recursive factorial](../chapters/recursive-functions.llms.md#exm-fact).
 >
 > ## Racket
 >
@@ -58,6 +60,10 @@ Two functions can return the same value and take very different amounts of time.
 > power(2, 10)
 > #> [1] 1024
 > ```
+
+> **NOTE:**
+>
+> **Example 2 (Powers of 2)** [Figure 1](#fig-power-values) shows some values of the `power` of [Example 1](#exm-recursive-power).
 >
 > [![Bar chart of power(2, n) against n for n from 0 to 5, with bar heights 1, 2, 4, 8, 16, and 32.](recursion-runtime_files/figure-html/power-values-plot-1.png)](recursion-runtime_files/figure-html/power-values-plot-1.png "Figure 1: Powers of 2, computed by the R version of power.")
 >
@@ -157,7 +163,7 @@ A recursive function also uses memory, for the operations that wait until a call
 
 > **NOTE:**
 >
-> **Example 2 (A recursion too deep for R)**  
+> **Example 3 (A recursion too deep for R)**  
 >
 > In R, `power(1, 100000)` needs 100000 calls open at once. R stops with an error before it reaches the base case, since it limits how deep calls can nest:
 >
@@ -169,8 +175,12 @@ A recursive function also uses memory, for the operations that wait until a call
 >
 >     #> Error: evaluation nested too deeply: infinite recursion /
 >     #> options(expressions=)?
+
+> **NOTE:**
 >
-> `power_iter` from [Solution 2](#sol-power-iter) does the same number of multiplications, and [`Tailcall()`](https://rdrr.io/r/base/Tailcall.html) replaces each call instead of nesting a new one:
+> **Example 4 (The same power without nested calls)**  
+>
+> `power_iter` from [Solution 2](#sol-power-iter) does as many multiplications as the `power` in [Example 3](#exm-power-r-stack), and [`Tailcall()`](https://rdrr.io/r/base/Tailcall.html) replaces each call instead of nesting a new one:
 >
 > Show code
 >
@@ -189,9 +199,9 @@ A function that halves its input reaches the base case in far fewer steps than o
 
 > **NOTE:**
 >
-> **Example 3 (Powers by squaring)**  
+> **Example 5 (Powers by squaring)**  
 >
-> Each of the two facts about $b^n$ for $n \ge 1$ in [Remark 2](#rem-squaring-powers) becomes a [branch](../chapters/writing-functions.llms.md#def-branch) of `fast-power`. Racket’s [`(even? n)`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation") returns true when $n$ is even. In R, `n %% 2` is the remainder of `n` divided by 2, which is 0 when `n` is even.
+> Each of the two facts about $b^n$ for $n \ge 1$ in [Remark 2](#rem-squaring-powers) becomes a [branch](../chapters/writing-functions.llms.md#def-branch) of `fast-power`. Racket’s [`(even? n)`](https://docs.racket-lang.org/reference/number-types.html#%28def._%28%28quote._~23~25kernel%29._even~3f%29%29 "even? in the Racket documentation") returns true when $n$ is even.
 >
 > ## Racket
 >
@@ -227,15 +237,23 @@ A function that halves its input reaches the base case in far fewer steps than o
 > #> [1] 1024
 > ```
 >
-> [![The argument n against the call number, starting from n = 10. For power, n falls by 1 each time and reaches 0 at call 11. For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6.](recursion-runtime_files/figure-html/power-arguments-plot-1.png)](recursion-runtime_files/figure-html/power-arguments-plot-1.png "Figure 2: The exponent in each call, starting from n = 10.")
->
-> Figure 2: The exponent in each call, starting from $n = 10$.
->
-> [Figure 2](#fig-power-arguments) shows that `fast-power` reaches the base case in fewer calls than `power`.
+> In R, `n %% 2` is the remainder of `n` divided by 2, which is 0 when `n` is even.
 
 > **NOTE:**
 >
-> **Example 4 (The steps of `(fast-power 2 10)`)** Replacing each call of `fast-power` from [Example 3](#exm-fast-power) with its [body](../chapters/writing-functions.llms.md#def-function-body) gives these steps. [Figure 3](#fig-fast-power-waiting) counts the multiplications waiting at each one.
+> **Example 6 (The calls of `power` and of `fast-power`)**  
+>
+> [Figure 2](#fig-power-arguments) shows that the `fast-power` of [Example 5](#exm-fast-power) reaches the [base case](https://morrison-lab.github.io/mcs/chapters/recursion.html#def-recursive-algorithm) in fewer calls than the `power` of [Example 1](#exm-recursive-power).
+>
+> [![The argument n against the call number, starting from n = 10. For power, n falls by 1 each time and reaches 0 at call 11. For fast-power, n goes 10, 5, 4, 2, 1, 0 and reaches 0 at call 6.](recursion-runtime_files/figure-html/power-arguments-plot-1.png)](recursion-runtime_files/figure-html/power-arguments-plot-1.png "Figure 2: The exponent in each call, starting from n = 10.")
+>
+> Figure 2: The exponent in each call, starting from $n = 10$.
+
+> **NOTE:**
+>
+> **Example 7 (The steps of `(fast-power 2 10)`)**  
+>
+> Replacing each call of `fast-power` from [Example 5](#exm-fast-power) with its [body](../chapters/writing-functions.llms.md#def-function-body) gives these steps.
 >
 > ## Racket
 >
@@ -270,16 +288,22 @@ A function that halves its input reaches the base case in far fewer steps than o
 > = square(32)
 > = 1024
 > ```
+
+> **NOTE:**
+>
+> *Remark 3* (Five multiplications or ten). The steps in [Example 7](#exm-fast-power-steps) use `square` three times and [`*`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") twice, so `(fast-power 2 10)` does 5 multiplications. `(power 2 10)` from [Example 1](#exm-recursive-power) does 10.
+
+> **NOTE:**
+>
+> **Example 8 (The multiplications that wait)** [Figure 3](#fig-fast-power-waiting) counts the multiplications waiting at each step of [Example 7](#exm-fast-power-steps).
 >
 > [![Bar chart of waiting multiplications against step number for (fast-power 2 10). The bars rise from 0 at step 1 to 5 at steps 6 and 7, then fall to 0 at step 12.](recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png)](recursion-runtime_files/figure-html/fast-power-waiting-plot-1.png "Figure 3: Multiplications waiting at each step of (fast-power 2 10).")
 >
 > Figure 3: Multiplications waiting at each step of `(fast-power 2 10)`.
->
-> The steps use `square` three times and [`*`](https://docs.racket-lang.org/reference/generic-numbers.html#%28def._%28%28quote._~23~25kernel%29._%2A%29%29 "* in the Racket documentation") twice, so `(fast-power 2 10)` does 5 multiplications. `(power 2 10)` from [Example 1](#exm-recursive-power) does 10.
 
 > **NOTE:**
 >
-> **Exercise 3 (Counting multiplications in `fast-power`)** [Example 4](#exm-fast-power-steps) counts the multiplications that `(fast-power 2 10)` does.
+> **Exercise 3 (Counting multiplications in `fast-power`)** [Remark 3](#rem-fast-power-ten) counts the multiplications that `(fast-power 2 10)` does.
 >
 > How many multiplications does `(fast-power 2 13)` do?
 
@@ -294,7 +318,7 @@ A function that halves its input reaches the base case in far fewer steps than o
 
 > **NOTE:**
 >
-> **Exercise 4 (Doubling the exponent)** `(fast-power 2 1000)` from [Example 3](#exm-fast-power) does 15 multiplications.
+> **Exercise 4 (Doubling the exponent)** `(fast-power 2 1000)` from [Example 5](#exm-fast-power) does 15 multiplications.
 >
 > How many multiplications does `(fast-power 2 2000)` do?
 
@@ -308,7 +332,7 @@ A function that halves its input reaches the base case in far fewer steps than o
 
 > **NOTE:**
 >
-> *Remark 3* (Doubling the exponent adds one step or $n$ steps). As in [Solution 4](#sol-double-exponent), doubling a positive $n$ adds one multiplication to the work of `fast-power`. It adds $n$ multiplications to the work of `power` from [Example 1](#exm-recursive-power): `(power 2 2000)` does 1000 more than `(power 2 1000)`.
+> *Remark 4* (Doubling the exponent adds one step or $n$ steps). As in [Solution 4](#sol-double-exponent), doubling a positive $n$ adds one multiplication to the work of `fast-power`. It adds $n$ multiplications to the work of `power` from [Example 1](#exm-recursive-power): `(power 2 2000)` does 1000 more than `(power 2 1000)`.
 
 # 4 Comparing orders of growth
 
@@ -316,7 +340,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Example 5 (Comparing the two counts)** [Figure 4](#fig-power-counts) plots the number of multiplications that [`power`](#exm-recursive-power) and [`fast-power`](#exm-fast-power) do, for $n$ from 0 to 64.
+> **Example 9 (Comparing the two counts)** [Figure 4](#fig-power-counts) plots the number of multiplications that [`power`](#exm-recursive-power) and [`fast-power`](#exm-fast-power) do, for $n$ from 0 to 64.
 >
 > [![Multiplications against n for n from 0 to 64. The points for power lie on a straight line from 0 to 64. The points for fast-power stay low and uneven, between 0 and 11.](recursion-runtime_files/figure-html/power-counts-plot-1.png)](recursion-runtime_files/figure-html/power-counts-plot-1.png "Figure 4: Multiplications that power and fast-power do to find b^n.")
 >
@@ -326,7 +350,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Exercise 5 (Bounding the multiplications of `fast-power`)** In [Example 3](#exm-fast-power), a call with an odd $n$ multiplies by $b$ and passes on an even number. A call with an even $n \ge 2$ squares and passes on half of $n$. Halving an integer $n \ge 1$ again and again, and rounding down each time, reaches 1 after $\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}$ steps, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2.
+> **Exercise 5 (Bounding the multiplications of `fast-power`)** In [Example 5](#exm-fast-power), a call with an odd $n$ multiplies by $b$ and passes on an even number. A call with an even $n \ge 2$ squares and passes on half of $n$. Halving an integer $n \ge 1$ again and again, and rounding down each time, reaches 1 after $\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}$ steps, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2.
 >
 > For $n \ge 1$, what is the largest number of multiplications that `(fast-power b n)` can do, in terms of $\mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{}$?
 
@@ -340,24 +364,28 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> **Theorem 1 (`fast-power` does at most** $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications) Let $M(n)$ be the number of multiplications that `(fast-power b n)` of [Example 3](#exm-fast-power) does. For every integer $n \ge 1$, `fast-power` does at most $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2:
+> **Theorem 1 (`fast-power` does at most** $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications) Let $M(n)$ be the number of multiplications that `(fast-power b n)` of [Example 5](#exm-fast-power) does. For every integer $n \ge 1$, `fast-power` does at most $2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1$ multiplications, where $\mathopen{}\left\lfloor x\right\rfloor\mathclose{}$ is the [floor](https://morrison-lab.github.io/mcs/chapters/functions.html#def-floor) of $x$ and $\log_2$ is the [logarithm](https://morrison-lab.github.io/mcs/chapters/growth-rates.html#def-logarithm) with base 2:
 >
 > $$M(n) \le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 > \tag{2}$$
 
 > **NOTE:**
 >
-> *Proof*. [Example 3](#exm-fast-power) gives an initial value and a [recurrence relation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-recurrence-relation) for $M$:
+> *Proof* (The recurrence relation). [Example 5](#exm-fast-power) gives an initial value and a [recurrence relation](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-recurrence-relation) for the multiplication count $M$:
 >
 > - $M(0) = 0$;
 > - $M(n) = M(n/2) + 1$ when $n \ge 2$ is even;
 > - $M(n) = M(n - 1) + 1$ when $n$ is odd.
 >
-> We use [strong induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction). Let $n \ge 1$ be an integer, and suppose [Equation 2](#eq-fast-power-bound) holds for every integer $m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$.
+> The rest of the proof uses [strong induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction) on $n$: it shows that [Equation 2](#eq-fast-power-bound) holds for an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $n \ge 1$ when it holds for every integer $m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$.
+
+> **NOTE:**
 >
-> **Case** $n = 1$. $M(1) = M(0) + 1 = 1$, and $2 \mathopen{}\left\lfloor\log_2 1\right\rfloor\mathclose{} + 1 = 2 \cdot 0 + 1 = 1$.
+> *Proof* (The case where $n$ is 1). The two sides of [Equation 2](#eq-fast-power-bound) are equal when $n = 1$: $M(1) = M(0) + 1 = 1$, and $2 \mathopen{}\left\lfloor\log_2 1\right\rfloor\mathclose{} + 1 = 2 \cdot 0 + 1 = 1$.
+
+> **NOTE:**
 >
-> **Case** $n$ even. Then $n/2 \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$, so
+> *Proof* (The case where $n$ is even). Let $n \ge 2$ be even, and suppose [Equation 2](#eq-fast-power-bound) holds for every [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$. Then $n/2 \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$, so
 >
 > $$\begin{aligned}
 > M(n)
@@ -374,8 +402,10 @@ A plot, a bound, and a table compare the ways to find a power.
 > \\&< 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1.
 > \end{aligned}
 > \tag{3}$$
+
+> **NOTE:**
 >
-> **Case** $n$ odd and $n \ge 3$. Let $k = (n - 1)/2$. Then $k \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$ and $n - 1 = 2k$ is even, so
+> *Proof* (The case where $n$ is odd and at least 3). Let $n \ge 3$ be odd, and suppose [Equation 2](#eq-fast-power-bound) holds for every [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$. Let $k = (n - 1)/2$. Then $k \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$ and $n - 1 = 2k$ is even, so
 >
 > $$\begin{aligned}
 > M(n)
@@ -384,38 +414,60 @@ A plot, a bound, and a table compare the ways to find a power.
 > \\&= \mathopen{}\left(M(k) + 1\right)\mathclose{} + 1
 > && \text{(recurrence relation, $n - 1$ even)}
 > \\&= M(k) + 2
+> && \text{(arithmetic)}
 > \\&\le \mathopen{}\left(2 \mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 2
 > && \text{(strong induction hypothesis)}
 > \\&= 2 \mathopen{}\left(\mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 1
+> && \text{(arithmetic)}.
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> *Proof* (The case where $n$ is odd, from $k$ back to $n$). Let $n \ge 3$ be an odd [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) and $k = (n - 1)/2$. When [Equation 2](#eq-fast-power-bound) holds for every integer $m \in {\mathopen{}\left\{1, \ldots, n - 1\right\}\mathclose{}}$, [Equation 4](#eq-fast-power-odd-first) gives
+>
+> $$\begin{aligned}
+> M(n)
+> &\le 2 \mathopen{}\left(\mathopen{}\left\lfloor\log_2 k\right\rfloor\mathclose{} + 1\right)\mathclose{} + 1
+> && \text{(the first part of this case)}
 > \\&= 2 \mathopen{}\left\lfloor\log_2 k + 1\right\rfloor\mathclose{} + 1
 > && \text{(adding 1 raises the floor by 1)}
 > \\&= 2 \mathopen{}\left\lfloor\log_2 (2k)\right\rfloor\mathclose{} + 1
 > && \text{(since $\log_2 (2k) = \log_2 2 + \log_2 k$)}
 > \\&= 2 \mathopen{}\left\lfloor\log_2 (n - 1)\right\rfloor\mathclose{} + 1
+> && \text{(since $2k = n - 1$)}
 > \\&\le 2 \mathopen{}\left\lfloor\log_2 n\right\rfloor\mathclose{} + 1
 > && \text{(since $n - 1 < n$)}.
 > \end{aligned}
-> \tag{4}$$
->
-> In every case [Equation 2](#eq-fast-power-bound) holds for $n$, so by strong induction it holds for every integer $n \ge 1$.
+> \tag{5}$$
 
 > **NOTE:**
 >
-> **Example 6 (Comparing the bound with the counts)** [Figure 5](#fig-fast-power-bound) plots the number of multiplications that `fast-power` does with the bound of [Theorem 1](#thm-fast-power-bound).
+> *Proof* (Conclusion). The three cases, $n = 1$, $n$ even, and $n$ odd with $n \ge 3$, cover every [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) $n \ge 1$. In each case [Equation 2](#eq-fast-power-bound) holds for $n$, so by [strong induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-strong-induction) it holds for every integer $n \ge 1$.
+
+> **NOTE:**
+>
+> **Example 10 (Comparing the bound with the counts)** [Figure 5](#fig-fast-power-bound) plots the number of multiplications that `fast-power` does with the bound of [Theorem 1](#thm-fast-power-bound).
 >
 > [![Multiplications against n for n from 1 to 64. The bound is a staircase that rises by 2 at each power of 2, from 1 to 13. The counts for fast-power are never above it, and touch it at 1, 3, 7, 15, 31, and 63.](recursion-runtime_files/figure-html/fast-power-bound-plot-1.png)](recursion-runtime_files/figure-html/fast-power-bound-plot-1.png "Figure 5: The multiplications that fast-power does, and the bound on them.")
 >
 > Figure 5: The multiplications that `fast-power` does, and the bound on them.
->
-> The count equals the bound at 1, 3, 7, 15, 31, and 63. Halving any of these numbers and rounding down gives an odd number until it reaches 1, so `fast-power` multiplies by $b$ before every squaring.
 
 > **NOTE:**
 >
-> *Remark 4* (Orders of growth). An order of growth says how fast a running time grows as $n$ grows. Count each multiplication as one step. Then the [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) of `power` is $\Theta(n)$, by [Solution 1](#sol-power-count). The running time of `fast-power` is $O(\log n)$, by [Theorem 1](#thm-fast-power-bound).
+> *Remark 5* (The exponents where the count equals the bound). In [Figure 5](#fig-fast-power-bound), the multiplication count of `fast-power` equals the bound at $n$ equal to 1, 3, 7, 15, 31, and 63. Halving any of these [integers](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers) and rounding down gives an odd number until it reaches 1, so `fast-power` multiplies by the base $b$ before every squaring.
 
 > **NOTE:**
 >
-> **Example 7 (Time and memory of the three functions)** [Table 1](#tbl-power-costs) compares [`power`](#exm-recursive-power), [`power-iter`](#sol-power-iter), and [`fast-power`](#exm-fast-power). Every multiplication of `power` and of `fast-power` waits for the base case, as [Figure 3](#fig-fast-power-waiting) shows for `fast-power`. So for each of those two functions, the most multiplications waiting at one step is the number that it does.
+> *Remark 6* (Orders of growth). An order of growth says how fast a running time grows as $n$ grows. Count each multiplication as one step. Then the [running time](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-running-time) of `power` is $\Theta(n)$, by [Solution 1](#sol-power-count). The running time of `fast-power` is $O(\log n)$, by [Theorem 1](#thm-fast-power-bound).
+
+> **NOTE:**
+>
+> *Remark 7* (Waiting multiplications in `power` and `fast-power`). Every multiplication of [`power`](#exm-recursive-power) and of [`fast-power`](#exm-fast-power) waits for the base case, as [Figure 3](#fig-fast-power-waiting) shows for `fast-power`. So for each of those two [functions](../chapters/writing-functions.llms.md#def-program-function), the most multiplications waiting at one step is the number of multiplications that it does.
+
+> **NOTE:**
+>
+> **Example 11 (Time and memory of the three functions)** [Table 1](#tbl-power-costs) compares [`power`](#exm-recursive-power), [`power-iter`](#sol-power-iter), and [`fast-power`](#exm-fast-power).
 >
 > | Function | Multiplications | Most waiting at one step |
 > |:---|:---|:---|
@@ -427,7 +479,7 @@ A plot, a bound, and a table compare the ways to find a power.
 
 > **NOTE:**
 >
-> *Remark 5* (Multiplying long integers takes more than one step). Racket’s integers can have any number of digits, and multiplying long integers takes longer than multiplying short ones. So the count of multiplications describes the time well only while the numbers stay short.
+> *Remark 8* (Multiplying long integers takes more than one step). Racket’s integers can have any number of digits, and multiplying long integers takes longer than multiplying short ones. So the count of multiplications describes the time well only while the numbers stay short.
 
 > **NOTE:**
 >
